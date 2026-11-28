@@ -3,6 +3,8 @@
 
 # XDC: new/constraints.xdc
 
+# XDC: imports/Downloads/sd_pins.xdc
+
 # Block Designs: bd/mb_block/mb_block.bd
 set_property KEEP_HIERARCHY SOFT [get_cells -hier -filter {REF_NAME==mb_block || ORIG_REF_NAME==mb_block} -quiet] -quiet
 

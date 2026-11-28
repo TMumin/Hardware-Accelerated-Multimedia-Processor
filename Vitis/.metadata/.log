@@ -21786,3 +21786,201 @@ Copyright 1986-2020 Xilinx, Inc. All Rights Reserved.]. Thread: Worker-4: Launch
 
 !ENTRY com.xilinx.sdk.utils 0 0 2026-11-24 20:51:29.344
 !MESSAGE XSCT command with result: [disconnect tcfchan#2], Result: [null, ]. Thread: Thread-107
+!SESSION 2026-11-28 13:14:12.560 -----------------------------------------------
+eclipse.buildId=2022.2
+java.version=11.0.11
+java.vendor=Oracle Corporation
+BootLoader constants: OS=win32, ARCH=x86_64, WS=win32, NL=en_US
+Command-line arguments:  -os win32 -ws win32 -arch x86_64
+
+!ENTRY org.eclipse.ui 4 4 2026-11-28 13:17:44.683
+!MESSAGE Plug-in 'org.eclipse.ui.editors' contributed an invalid Menu Extension (Path: 'navigate' is invalid): org.eclipse.ui.edit.text.gotoLastEditPosition
+
+!ENTRY org.eclipse.launchbar.core 2 0 2026-11-28 13:17:52.306
+!MESSAGE Enablement expression is missing for descriptor type org.eclipse.cdt.debug.core.coreBuildDescriptorType
+
+!ENTRY org.eclipse.launchbar.core 2 0 2026-11-28 13:17:52.308
+!MESSAGE Enablement expression is missing for config provider for org.eclipse.cdt.debug.core.coreBuildDescriptorType
+
+!ENTRY org.eclipse.launchbar.core 2 0 2026-11-28 13:17:52.308
+!MESSAGE Enablement expression is missing for config provider for org.eclipse.cdt.debug.core.coreBuildDescriptorType
+
+!ENTRY com.xilinx.sdk.utils 0 0 2026-11-28 13:17:54.246
+!MESSAGE XSCT Command: [set sdk::sdk_chan tcfchan#0], Thread: Thread-26
+
+!ENTRY com.xilinx.sdk.utils 0 0 2026-11-28 13:17:54.246
+!MESSAGE XSCT Command: [::hsi::utils::init_repo], Thread: Worker-0: Initializing s/w repositories
+
+!ENTRY com.xilinx.sdk.utils 0 0 2026-11-28 13:17:54.263
+!MESSAGE XSCT Command: [plnx-install-path  ; ::scw::scw_mode gui], Thread: Thread-10
+
+!ENTRY com.xilinx.sdk.utils 0 0 2026-11-28 13:17:54.265
+!MESSAGE XSCT command with result: [set sdk::sdk_chan tcfchan#0], Result: [null, tcfchan#0]. Thread: Thread-26
+
+!ENTRY com.xilinx.sdk.utils 0 0 2026-11-28 13:17:54.277
+!MESSAGE XSCT Command: [setws C:/Users/taise/Desktop/Homework/SEM_3/ECE_385/Image_Processor/Vitis], Thread: Thread-26
+
+!ENTRY com.xilinx.sdk.utils 0 0 2026-11-28 13:18:01.687
+!MESSAGE XSCT command with result: [::hsi::utils::init_repo], Result: [null, ]. Thread: Worker-0: Initializing s/w repositories
+
+!ENTRY com.xilinx.sdk.utils 0 0 2026-11-28 13:18:01.687
+!MESSAGE XSCT command with result: [plnx-install-path  ; ::scw::scw_mode gui], Result: [null, ]. Thread: Thread-10
+
+!ENTRY com.xilinx.sdk.utils 0 0 2026-11-28 13:18:01.687
+!MESSAGE XSCT Command: [set query_var1 $::env(RDI_DATADIR)], Thread: Worker-0: Initializing s/w repositories
+
+!ENTRY com.xilinx.sdk.utils 0 0 2026-11-28 13:18:01.687
+!MESSAGE XSCT command with result: [setws C:/Users/taise/Desktop/Homework/SEM_3/ECE_385/Image_Processor/Vitis], Result: [null, ]. Thread: Thread-26
+
+!ENTRY com.xilinx.sdk.utils 0 0 2026-11-28 13:18:01.718
+!MESSAGE XSCT command with result: [set query_var1 $::env(RDI_DATADIR)], Result: [null, C:/Xilinx/Vitis/2022.2/data]. Thread: Worker-0: Initializing s/w repositories
+
+!ENTRY com.xilinx.sdk.utils 0 0 2026-11-28 13:18:33.664
+!MESSAGE XSCT Command: [platform read {C:/Users/taise/Desktop/Homework/SEM_3/ECE_385/Image_Processor/Vitis/top_level/platform.spr}], Thread: Worker-7: Reading platform
+
+!ENTRY com.xilinx.sdk.utils 0 0 2026-11-28 13:18:34.475
+!MESSAGE XSCT command with result: [platform read {C:/Users/taise/Desktop/Homework/SEM_3/ECE_385/Image_Processor/Vitis/top_level/platform.spr}], Result: [null, ]. Thread: Worker-7: Reading platform
+
+!ENTRY com.xilinx.sdk.utils 0 0 2026-11-28 13:18:34.533
+!MESSAGE XSCT Command: [platform active {top_level}], Thread: Worker-7: Reading platform
+
+!ENTRY com.xilinx.sdk.utils 0 0 2026-11-28 13:18:34.535
+!MESSAGE XSCT command with result: [platform active {top_level}], Result: [null, ]. Thread: Worker-7: Reading platform
+
+!ENTRY com.xilinx.sdk.utils 0 0 2026-11-28 13:18:37.422
+!MESSAGE XSCT Command: [platform config -updatehw {C:/Users/taise/Desktop/Homework/SEM_3/ECE_385/Image_Processor/Vivado/top_level.xsa}], Thread: Worker-6: Updating hardware platform
+
+!ENTRY com.xilinx.sdk.utils 0 0 2026-11-28 13:18:38.745
+!MESSAGE XSCT command with result: [platform config -updatehw {C:/Users/taise/Desktop/Homework/SEM_3/ECE_385/Image_Processor/Vivado/top_level.xsa}], Result: [null, ]. Thread: Worker-6: Updating hardware platform
+
+!ENTRY com.xilinx.sdk.utils 0 0 2026-11-28 13:19:00.371
+!MESSAGE XSCT Command: [::hsi::utils::openhw C:/Users/taise/Desktop/Homework/SEM_3/ECE_385/Image_Processor/Vitis/top_level/export/top_level/hw/top_level.xsa], Thread: Worker-8: Build Project
+
+!ENTRY com.xilinx.sdk.utils 0 0 2026-11-28 13:19:00.984
+!MESSAGE XSCT command with result: [::hsi::utils::openhw C:/Users/taise/Desktop/Homework/SEM_3/ECE_385/Image_Processor/Vitis/top_level/export/top_level/hw/top_level.xsa], Result: [null, ]. Thread: Worker-8: Build Project
+
+!ENTRY com.xilinx.sdk.utils 0 0 2026-11-28 13:19:01.000
+!MESSAGE XSCT Command: [ ::hsi::utils::set_current_hw_sw C:/Users/taise/Desktop/Homework/SEM_3/ECE_385/Image_Processor/Vitis/top_level/export/top_level/hw/top_level.xsa C:/Users/taise/Desktop/Homework/SEM_3/ECE_385/Image_Processor/Vitis/top_level/export/top_level/sw/top_level/standalone_microblaze_0/system.mss ], Thread: Worker-8: Build Project
+
+!ENTRY com.xilinx.sdk.utils 0 0 2026-11-28 13:19:01.013
+!MESSAGE XSCT command with result: [ ::hsi::utils::set_current_hw_sw C:/Users/taise/Desktop/Homework/SEM_3/ECE_385/Image_Processor/Vitis/top_level/export/top_level/hw/top_level.xsa C:/Users/taise/Desktop/Homework/SEM_3/ECE_385/Image_Processor/Vitis/top_level/export/top_level/sw/top_level/standalone_microblaze_0/system.mss ], Result: [null, ]. Thread: Worker-8: Build Project
+
+!ENTRY com.xilinx.sdk.utils 0 0 2026-11-28 13:19:01.016
+!MESSAGE XSCT Command: [::hsi::utils::get_hw_sw_details -json C:/Users/taise/Desktop/Homework/SEM_3/ECE_385/Image_Processor/Vitis/top_level/export/top_level/hw/top_level.xsa C:/Users/taise/Desktop/Homework/SEM_3/ECE_385/Image_Processor/Vitis/top_level/export/top_level/sw/top_level/standalone_microblaze_0/system.mss], Thread: Worker-8: Build Project
+
+!ENTRY com.xilinx.sdk.utils 0 0 2026-11-28 13:19:01.024
+!MESSAGE XSCT command with result: [::hsi::utils::get_hw_sw_details -json C:/Users/taise/Desktop/Homework/SEM_3/ECE_385/Image_Processor/Vitis/top_level/export/top_level/hw/top_level.xsa C:/Users/taise/Desktop/Homework/SEM_3/ECE_385/Image_Processor/Vitis/top_level/export/top_level/sw/top_level/standalone_microblaze_0/system.mss], Result: [null, {"procname": "microblaze_0",
+"osname": "standalone",
+"osver": "8.0",
+}]. Thread: Worker-8: Build Project
+
+!ENTRY com.xilinx.sdk.utils 1 0 2026-11-28 13:19:01.026
+!MESSAGE Generating MD5 hash for file: C:\Users\taise\Desktop\Homework\SEM_3\ECE_385\Image_Processor\Vitis\top_level\export\top_level\sw\top_level\standalone_microblaze_0\system.mss ...
+
+!ENTRY com.xilinx.sdk.utils 0 0 2026-11-28 13:19:01.032
+!MESSAGE XSCT Command: [::hsi::utils::closesw C:/Users/taise/Desktop/Homework/SEM_3/ECE_385/Image_Processor/Vitis/top_level/export/top_level/sw/top_level/standalone_microblaze_0/system.mss], Thread: Worker-8: Build Project
+
+!ENTRY com.xilinx.sdk.utils 0 0 2026-11-28 13:19:01.040
+!MESSAGE XSCT command with result: [::hsi::utils::closesw C:/Users/taise/Desktop/Homework/SEM_3/ECE_385/Image_Processor/Vitis/top_level/export/top_level/sw/top_level/standalone_microblaze_0/system.mss], Result: [null, ]. Thread: Worker-8: Build Project
+
+!ENTRY com.xilinx.sdk.utils 0 0 2026-11-28 13:19:07.848
+!MESSAGE XSCT Command: [::hsi::utils::openhw C:/Users/taise/Desktop/Homework/SEM_3/ECE_385/Image_Processor/Vitis/top_level/export/top_level/hw/top_level.xsa], Thread: Worker-8: Build Project
+
+!ENTRY com.xilinx.sdk.utils 0 0 2026-11-28 13:19:07.850
+!MESSAGE XSCT command with result: [::hsi::utils::openhw C:/Users/taise/Desktop/Homework/SEM_3/ECE_385/Image_Processor/Vitis/top_level/export/top_level/hw/top_level.xsa], Result: [null, ]. Thread: Worker-8: Build Project
+
+!ENTRY com.xilinx.sdk.utils 0 0 2026-11-28 13:19:07.854
+!MESSAGE XSCT Command: [hsi::internal::extract_hw_files -quiet bit mmi bmm -dir {C:\Users\taise\Desktop\Homework\SEM_3\ECE_385\Image_Processor\Vitis\processor\_ide\bitstream}], Thread: Worker-8: Build Project
+
+!ENTRY com.xilinx.sdk.utils 0 0 2026-11-28 13:19:07.879
+!MESSAGE XSCT command with result: [hsi::internal::extract_hw_files -quiet bit mmi bmm -dir {C:\Users\taise\Desktop\Homework\SEM_3\ECE_385\Image_Processor\Vitis\processor\_ide\bitstream}], Result: [null, ]. Thread: Worker-8: Build Project
+
+!ENTRY com.xilinx.sdk.utils 0 0 2026-11-28 13:19:07.892
+!MESSAGE XSCT Command: [::hsi::utils::get_design_properties -json C:/Users/taise/Desktop/Homework/SEM_3/ECE_385/Image_Processor/Vitis/top_level/export/top_level/hw/top_level.xsa], Thread: Worker-8: Build Project
+
+!ENTRY com.xilinx.sdk.utils 0 0 2026-11-28 13:19:07.899
+!MESSAGE XSCT command with result: [::hsi::utils::get_design_properties -json C:/Users/taise/Desktop/Homework/SEM_3/ECE_385/Image_Processor/Vitis/top_level/export/top_level/hw/top_level.xsa], Result: [null, {"device": "7s50",
+"family": "spartan7",
+"timestamp": "Sat Nov 28 00:35:27 2026",
+"vivado_version": "2022.2",
+"part": "xc7s50csga324-1",
+}]. Thread: Worker-8: Build Project
+
+!ENTRY com.xilinx.sdk.utils 0 0 2026-11-28 13:19:07.899
+!MESSAGE XSCT Command: [::hsi::utils::get_all_periphs -json C:/Users/taise/Desktop/Homework/SEM_3/ECE_385/Image_Processor/Vitis/top_level/export/top_level/hw/top_level.xsa], Thread: Worker-8: Build Project
+
+!ENTRY com.xilinx.sdk.utils 0 0 2026-11-28 13:19:07.906
+!MESSAGE XSCT command with result: [::hsi::utils::get_all_periphs -json C:/Users/taise/Desktop/Homework/SEM_3/ECE_385/Image_Processor/Vitis/top_level/export/top_level/hw/top_level.xsa], Result: [null, {"axi_gpio_conv": {"hier_name": "axi_gpio_conv",
+"type": "axi_gpio",
+"version": "2.0",
+"ip_type": "PERIPHERAL",
+},
+"axi_uartlite_0": {"hier_name": "axi_uartlite_0",
+"type": "axi_uartlite",
+"version": "2.0",
+"ip_type": "PERIPHERAL",
+},
+"gpio_usb_int": {"hier_name": "gpio_usb_int",
+"type": "axi_gpio",
+"version": "2.0",
+"ip_type": "PERIPHERAL",
+},
+"gpio_usb_keycode": {"hier_name": "gpio_usb_keycode",
+"type": "axi_gpio",
+"version": "2.0",
+"ip_type": "PERIPHERAL",
+},
+"gpio_usb_rst": {"hier_name": "gpio_usb_rst",
+"type": "axi_gpio",
+"version": "2.0",
+"ip_type": "PERIPHERAL",
+},
+"mdm_1": {"hier_name": "mdm_1",
+"type": "mdm",
+"version": "3.2",
+"ip_type": "DEBUG",
+},
+"microblaze_0": {"hier_name": "microblaze_0",
+"type": "microblaze",
+"version": "11.0",
+"ip_type": "PROCESSOR",
+},
+"microblaze_0_axi_intc": {"hier_name": "microblaze_0_axi_intc",
+"type": "axi_intc",
+"version": "4.1",
+"ip_type": "INTERRUPT_CNTLR",
+},
+"microblaze_0_axi_periph": {"hier_name": "microblaze_0_axi_periph",
+"type": "axi_interconnect",
+"version": "2.1",
+"ip_type": "BUS",
+},
+"mig_7series_0": {"hier_name": "mig_7series_0",
+"type": "mig_7series",
+"version": "4.2",
+"ip_type": "MEMORY_CNTLR",
+},
+"rst_mig_7series_0_83M": {"hier_name": "rst_mig_7series_0_83M",
+"type": "proc_sys_reset",
+"version": "5.0",
+"ip_type": "PERIPHERAL",
+},
+"spi_usb": {"hier_name": "spi_usb",
+"type": "axi_quad_spi",
+"version": "3.2",
+"ip_type": "MEMORY_CNTLR",
+},
+"timer_usb_axi": {"hier_name": "timer_usb_axi",
+"type": "axi_timer",
+"version": "2.0",
+"ip_type": "PERIPHERAL",
+},
+"xlconcat_0": {"hier_name": "xlconcat_0",
+"type": "xlconcat",
+"version": "2.1",
+"ip_type": "PERIPHERAL",
+},
+}]. Thread: Worker-8: Build Project
+
+!ENTRY com.xilinx.sdk.utils 1 0 2026-11-28 13:19:08.197
+!MESSAGE Tool usage for 'SDX_NO_OP_BUILD' updated to '1'

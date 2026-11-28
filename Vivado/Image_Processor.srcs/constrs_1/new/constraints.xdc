@@ -136,3 +136,9 @@ set_property -dict {PACKAGE_PIN H17 IOSTANDARD LVCMOS33 PULLUP TRUE} [get_ports 
 create_clock -period 40.000 -name cam_pclk [get_ports cam_pclk]
 ## Only if Place Design errors that PCLK is not on a clock-capable pin, uncomment:
 # set_property CLOCK_DEDICATED_ROUTE FALSE [get_nets cam_pclk_IBUF]
+
+# Clock-domain crossings of the DDR3 image path (25 MHz video <-> 83.33 MHz MIG ui_clk).
+# All of them are gray-code pointers, toggle/pulse handshakes or payloads held stable for >= 25 us,
+# so they only need a bounded datapath delay, not a synchronous timing check.
+set_max_delay -datapath_only -from [get_clocks clk_out1_clk_wiz_0] -to [get_clocks clk_pll_i] 10.0
+set_max_delay -datapath_only -from [get_clocks clk_pll_i] -to [get_clocks clk_out1_clk_wiz_0] 10.0

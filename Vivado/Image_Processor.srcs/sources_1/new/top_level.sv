@@ -1,9 +1,5 @@
 `timescale 1ns / 1ps
-// Module Name: top_level
-//
-// CONV_GPIO: uncomment the next line AFTER adding the dual-channel AXI GPIO (axi_gpio_conv) to the block
-// design and making its two channels external as gpio_conv_data and gpio_conv_ctl.
- `define CONV_GPIO
+`define CONV_GPIO
 
 module top_level(
     input logic Clk,                    // 100 MHz board clock, used by clk_wiz for HDMI
@@ -45,7 +41,13 @@ module top_level(
     output logic hdmi_tmds_clk_n,
     output logic hdmi_tmds_clk_p,
     output logic [2:0]hdmi_tmds_data_n,
-    output logic [2:0]hdmi_tmds_data_p
+    output logic [2:0]hdmi_tmds_data_p,
+
+    //SD card (SPI mode)
+    output logic sd_cs_n,
+    output logic sd_mosi,
+    output logic sd_sclk,
+    input  logic sd_miso
     );
     
     logic [31:0] keycode0_gpio, keycode1_gpio;  // keycode1_gpio unused
@@ -85,16 +87,41 @@ module top_level(
     
     //To prevent trailing window
     logic [9:0]  drawX_n, drawY_n;
-    logic [16:0] addr_w;
     logic [11:0] pix_w;
     
     assign drawX_n = (drawX == 10'd639) ? 10'd639 : drawX + 10'd1;
     assign drawY_n = (drawY == 10'd479) ? 10'd479 : drawY + 10'd1;
-    assign addr_w  = drawY_n[9:1] * 320 + drawX_n[9:1];
     
+    // AXI master to DDR3 (through the block design interconnect)
+    logic        ui_clk, ui_aresetn;
+    logic [31:0] img_axi_awaddr, img_axi_wdata, img_axi_araddr, img_axi_rdata;
+    logic [7:0]  img_axi_awlen, img_axi_arlen;
+    logic [2:0]  img_axi_awsize, img_axi_awprot, img_axi_arsize, img_axi_arprot;
+    logic [1:0]  img_axi_awburst, img_axi_arburst, img_axi_bresp, img_axi_rresp;
+    logic [0:0]  img_axi_awlock, img_axi_arlock;
+    logic [3:0]  img_axi_awcache, img_axi_awqos, img_axi_wstrb, img_axi_arcache, img_axi_arqos;
+    logic        img_axi_awvalid, img_axi_awready, img_axi_wlast, img_axi_wvalid, img_axi_wready;
+    logic        img_axi_bvalid, img_axi_bready, img_axi_arvalid, img_axi_arready;
+    logic        img_axi_rlast, img_axi_rvalid, img_axi_rready;
+
     mb_block mb_block_i (
         .SYS_CLK_clk_n(SYS_CLK_clk_n),
         .SYS_CLK_clk_p(SYS_CLK_clk_p),
+        .ui_clk(ui_clk),
+        .ui_aresetn(ui_aresetn),
+        .img_axi_awaddr(img_axi_awaddr), .img_axi_awlen(img_axi_awlen), .img_axi_awsize(img_axi_awsize),
+        .img_axi_awburst(img_axi_awburst), .img_axi_awlock(img_axi_awlock), .img_axi_awcache(img_axi_awcache),
+        .img_axi_awprot(img_axi_awprot), .img_axi_awqos(img_axi_awqos),
+        .img_axi_awvalid(img_axi_awvalid), .img_axi_awready(img_axi_awready),
+        .img_axi_wdata(img_axi_wdata), .img_axi_wstrb(img_axi_wstrb), .img_axi_wlast(img_axi_wlast),
+        .img_axi_wvalid(img_axi_wvalid), .img_axi_wready(img_axi_wready),
+        .img_axi_bresp(img_axi_bresp), .img_axi_bvalid(img_axi_bvalid), .img_axi_bready(img_axi_bready),
+        .img_axi_araddr(img_axi_araddr), .img_axi_arlen(img_axi_arlen), .img_axi_arsize(img_axi_arsize),
+        .img_axi_arburst(img_axi_arburst), .img_axi_arlock(img_axi_arlock), .img_axi_arcache(img_axi_arcache),
+        .img_axi_arprot(img_axi_arprot), .img_axi_arqos(img_axi_arqos),
+        .img_axi_arvalid(img_axi_arvalid), .img_axi_arready(img_axi_arready),
+        .img_axi_rdata(img_axi_rdata), .img_axi_rresp(img_axi_rresp), .img_axi_rlast(img_axi_rlast),
+        .img_axi_rvalid(img_axi_rvalid), .img_axi_rready(img_axi_rready),
         .ddr3_addr(ddr3_addr),
         .ddr3_ba(ddr3_ba),
         .ddr3_cas_n(ddr3_cas_n),
@@ -178,28 +205,61 @@ module top_level(
         .TMDS_DATA_N(hdmi_tmds_data_n)          
     );
     
-    logic [16:0] addr;
     logic [11:0] pix, pix_d;
     
     always_ff @ (posedge clk_25MHz) begin
         pix_d <= pix;
     end
 
-    assign addr = drawY[9:1] * 320 + drawX[9:1];
     
     assign red_raw = pix_d[11:8];
     assign green_raw = pix_d[7:4];
     assign blue_raw = pix_d[3:0];
     
-    //Image Rom Module
-    image_rom image_rom_i(
-        .clk(clk_25MHz),
-        .addr(addr),
-        .data(pix),
-        .addr_w(addr_w),
-        .data_w(pix_w)
+    logic [7:0] keycode, keycode_meta, keycode_last, keycode_prev;
+    // ---- SD gallery: 10 images (keys 1..9,0), 640x480, loaded from the SD card into DDR3 at boot ----
+    logic        sd_push_en, sd_push_full, sd_done, sd_error, img_ready;
+    logic [31:0] sd_push_data;
+    logic [3:0]  img_sel = 4'd0;                 // default: image 1
+
+    sd_image_loader #(.NIMG(10), .SECT_PER_IMG(1200), .BASE_SECTOR(32'd0), .SDHC(1'b1)) sd_loader_i (
+        .clk(clk_25MHz), .rst(reset_ah | ~locked),
+        .push_en(sd_push_en), .push_data(sd_push_data), .full(sd_push_full),
+        .done(sd_done), .error(sd_error),
+        .sd_cs_n(sd_cs_n), .sd_sclk(sd_sclk), .sd_mosi(sd_mosi), .sd_miso(sd_miso)
     );
-    
+
+    ddr_image_src #(.NIMG(10), .IMG_BASE(32'h8700_0000)) img_src_i (
+        .clk_vid(clk_25MHz), .rst_vid(reset_ah | ~locked),
+        .drawX(drawX), .drawX_n(drawX_n), .drawY(drawY), .drawY_n(drawY_n),
+        .img_sel(img_sel), .pix(pix), .pix_w(pix_w), .ready(img_ready),
+        .push_en(sd_push_en), .push_data(sd_push_data), .push_full(sd_push_full),
+        .aclk(ui_clk), .aresetn(ui_aresetn),
+        .m_axi_awaddr(img_axi_awaddr), .m_axi_awlen(img_axi_awlen), .m_axi_awsize(img_axi_awsize), .m_axi_awburst(img_axi_awburst),
+        .m_axi_awlock(img_axi_awlock), .m_axi_awcache(img_axi_awcache), .m_axi_awprot(img_axi_awprot), .m_axi_awqos(img_axi_awqos),
+        .m_axi_awvalid(img_axi_awvalid), .m_axi_awready(img_axi_awready),
+        .m_axi_wdata(img_axi_wdata), .m_axi_wstrb(img_axi_wstrb), .m_axi_wlast(img_axi_wlast),
+        .m_axi_wvalid(img_axi_wvalid), .m_axi_wready(img_axi_wready),
+        .m_axi_bresp(img_axi_bresp), .m_axi_bvalid(img_axi_bvalid), .m_axi_bready(img_axi_bready),
+        .m_axi_araddr(img_axi_araddr), .m_axi_arlen(img_axi_arlen), .m_axi_arsize(img_axi_arsize), .m_axi_arburst(img_axi_arburst),
+        .m_axi_arlock(img_axi_arlock), .m_axi_arcache(img_axi_arcache), .m_axi_arprot(img_axi_arprot), .m_axi_arqos(img_axi_arqos),
+        .m_axi_arvalid(img_axi_arvalid), .m_axi_arready(img_axi_arready),
+        .m_axi_rdata(img_axi_rdata), .m_axi_rresp(img_axi_rresp), .m_axi_rlast(img_axi_rlast),
+        .m_axi_rvalid(img_axi_rvalid), .m_axi_rready(img_axi_rready)
+    );
+
+    // key '1'..'9' = 0x1e..0x26 -> image 0..8, key '0' = 0x27 -> image 9 (takes effect at the next frame)
+    always_ff @(posedge clk_25MHz) begin
+        if (keycode >= 8'h1e && keycode <= 8'h27) img_sel <= 4'(keycode - 8'h1e);
+    end
+
+    // Black until the selected image is in DDR3; red if the SD card failed.
+    logic loading_s2, error_s1, error_s2;
+    always_ff @(posedge clk_25MHz) begin
+        loading_s2 <= ~img_ready;
+        error_s1   <= sd_error;   error_s2 <= error_s1;
+    end
+
     logic [3:0] gray;
     
     //Grayscale Module for regular filter
@@ -455,7 +515,6 @@ module top_level(
     
     //Programmable 3x3 convolution: one register file (written by the MicroBlaze) feeds three engines (R, G, B).
     //K selects the custom kernel; ] selects a fixed Laplacian through the same engines.
-    logic [7:0] keycode, keycode_meta, keycode_last, keycode_prev;
 
     logic [71:0]       conv_kernel;
     logic [3:0]        conv_shift, conv_cursor;
@@ -538,7 +597,9 @@ module top_level(
     // Overlay colours. Panel background dims the video behind it.
     always_comb begin
         {red_filtered, green_filtered, blue_filtered} = {red_mux, green_mux, blue_mux};
-        if (hud_en) begin
+        if (error_s2)        {red_filtered, green_filtered, blue_filtered} = 12'hF00;   // SD init/read failed
+        else if (loading_s2) {red_filtered, green_filtered, blue_filtered} = 12'h000;   // loading
+        if (hud_en && !loading_s2 && !error_s2) begin
             case (hud_kind)
                 3'd1: {red_filtered, green_filtered, blue_filtered} = {2'b00, red_mux[3:2], 2'b00, green_mux[3:2], 2'b00, blue_mux[3:2]};
                 3'd2: {red_filtered, green_filtered, blue_filtered} = 12'h888;   // border

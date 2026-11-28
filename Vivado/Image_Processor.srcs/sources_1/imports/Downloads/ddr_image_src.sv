@@ -1,0 +1,138 @@
+`timescale 1ns / 1ps
+// 640x480 image source for the video pipeline, backed by DDR3 over AXI.
+//   - loader words arrive in clk_vid (push_*), cross to the AXI clock through a FIFO and are written to DDR3
+//   - the selected image is fetched one line at a time into 3 rotating line buffers (two read copies each:
+//     raw pixel at (x,y) and look-ahead pixel at (x+1,y+1)), so pix/pix_w behave like the old ROM outputs
+//     (1 clock after the address inputs)
+//   - the image changes only at a frame boundary
+module ddr_image_src #(
+    parameter int          NIMG     = 10,
+    parameter logic [31:0] IMG_BASE = 32'h8700_0000
+)(
+    input  logic        clk_vid, rst_vid,
+    input  logic [9:0]  drawX, drawX_n, drawY, drawY_n,   // video position and look-ahead position
+    input  logic [3:0]  img_sel,
+    output logic [11:0] pix, pix_w,
+    output logic        ready,                            // selected image is fully in DDR3
+    // loader side (clk_vid)
+    input  logic        push_en,
+    input  logic [31:0] push_data,
+    output logic        push_full,
+    // AXI (aclk = MIG ui_clk)
+    input  logic        aclk, aresetn,
+    output logic [31:0] m_axi_awaddr, output logic [7:0] m_axi_awlen, output logic [2:0] m_axi_awsize, output logic [1:0] m_axi_awburst,
+    output logic [0:0]  m_axi_awlock, output logic [3:0] m_axi_awcache, output logic [2:0] m_axi_awprot, output logic [3:0] m_axi_awqos,
+    output logic        m_axi_awvalid, input logic m_axi_awready,
+    output logic [31:0] m_axi_wdata, output logic [3:0] m_axi_wstrb, output logic m_axi_wlast, output logic m_axi_wvalid, input logic m_axi_wready,
+    input  logic [1:0]  m_axi_bresp, input logic m_axi_bvalid, output logic m_axi_bready,
+    output logic [31:0] m_axi_araddr, output logic [7:0] m_axi_arlen, output logic [2:0] m_axi_arsize, output logic [1:0] m_axi_arburst,
+    output logic [0:0]  m_axi_arlock, output logic [3:0] m_axi_arcache, output logic [2:0] m_axi_arprot, output logic [3:0] m_axi_arqos,
+    output logic        m_axi_arvalid, input logic m_axi_arready,
+    input  logic [31:0] m_axi_rdata, input logic [1:0] m_axi_rresp, input logic m_axi_rlast, input logic m_axi_rvalid, output logic m_axi_rready
+);
+    // ---------------- loader FIFO ----------------
+    logic [31:0] ff_data; logic ff_empty, ff_rd; logic [8:0] ff_level;
+    logic rst_ui;
+    assign rst_ui = ~aresetn;
+
+    async_fifo #(.DW(32), .AW(8)) wr_fifo (
+        .wclk(clk_vid), .wrst(rst_vid), .wr_en(push_en), .wr_data(push_data), .full(push_full),
+        .rclk(aclk), .rrst(rst_ui), .rd_en(ff_rd), .rd_data(ff_data), .empty(ff_empty), .rd_level(ff_level)
+    );
+
+    // ---------------- AXI master ----------------
+    logic        req_ui, line_we;
+    logic [8:0]  req_line_ui;
+    logic [3:0]  req_img_ui, imgs_done;
+    logic [1:0]  line_buf;
+    logic [8:0]  line_waddr;
+    logic [31:0] line_wdata;
+
+    img_axi_master #(.NIMG(NIMG), .IMG_BASE(IMG_BASE)) axi_i (
+        .aclk(aclk), .aresetn(aresetn),
+        .fifo_data(ff_data), .fifo_level(ff_level), .fifo_rd(ff_rd), .imgs_done(imgs_done),
+        .req(req_ui), .req_line(req_line_ui), .req_img(req_img_ui),
+        .line_we(line_we), .line_buf(line_buf), .line_waddr(line_waddr), .line_wdata(line_wdata),
+        .awaddr(m_axi_awaddr), .awlen(m_axi_awlen), .awsize(m_axi_awsize), .awburst(m_axi_awburst),
+        .awlock(m_axi_awlock), .awcache(m_axi_awcache), .awprot(m_axi_awprot), .awqos(m_axi_awqos),
+        .awvalid(m_axi_awvalid), .awready(m_axi_awready),
+        .wdata(m_axi_wdata), .wstrb(m_axi_wstrb), .wlast(m_axi_wlast), .wvalid(m_axi_wvalid), .wready(m_axi_wready),
+        .bresp(m_axi_bresp), .bvalid(m_axi_bvalid), .bready(m_axi_bready),
+        .araddr(m_axi_araddr), .arlen(m_axi_arlen), .arsize(m_axi_arsize), .arburst(m_axi_arburst),
+        .arlock(m_axi_arlock), .arcache(m_axi_arcache), .arprot(m_axi_arprot), .arqos(m_axi_arqos),
+        .arvalid(m_axi_arvalid), .arready(m_axi_arready),
+        .rdata(m_axi_rdata), .rresp(m_axi_rresp), .rlast(m_axi_rlast), .rvalid(m_axi_rvalid), .rready(m_axi_rready)
+    );
+
+    // ---------------- line requests (clk_vid -> aclk) ----------------
+    // At the start of display line y, fetch image line y+2 (mod 525) if it is a visible line (0..479).
+    // That also preloads lines 0 and 1 during the last two blanking lines.
+    logic [3:0]  sel_frame;
+    logic        req_tog;
+    logic [8:0]  req_line_v;
+    logic [3:0]  req_img_v;
+    wire         ls = (drawX == 10'd0);
+    wire [10:0]  t0 = {1'b0, drawY} + 11'd2;
+    wire [10:0]  tgt = (t0 >= 11'd525) ? (t0 - 11'd525) : t0;
+
+    always_ff @(posedge clk_vid) begin
+        if (rst_vid) begin
+            sel_frame <= 4'd0; req_tog <= 1'b0; req_line_v <= '0; req_img_v <= '0;
+        end else if (ls) begin
+            if (drawY == 10'd522) sel_frame <= (img_sel >= NIMG[3:0]) ? 4'd0 : img_sel;
+            if (tgt < 11'd480) begin
+                req_line_v <= tgt[8:0];
+                req_img_v  <= sel_frame;
+                req_tog    <= ~req_tog;
+            end
+        end
+    end
+
+    (* ASYNC_REG = "TRUE" *) logic [1:0] tog_s;
+    logic tog_q;
+    always_ff @(posedge aclk) begin
+        tog_s <= {tog_s[0], req_tog};
+        tog_q <= tog_s[1];
+    end
+    assign req_ui      = (tog_s[1] != tog_q) && aresetn;
+    assign req_line_ui = req_line_v;      // stable for >= 25 us after the toggle
+    assign req_img_ui  = req_img_v;
+
+    // ---------------- images-done (aclk -> clk_vid), gray coded ----------------
+    logic [3:0] done_gray;
+    (* ASYNC_REG = "TRUE" *) logic [3:0] dg_s1, dg_s2;
+    logic [3:0] done_vid;
+    always_ff @(posedge aclk) done_gray <= (imgs_done >> 1) ^ imgs_done;
+    always_ff @(posedge clk_vid) begin
+        dg_s1 <= done_gray; dg_s2 <= dg_s1;
+        for (int i = 0; i < 4; i++) done_vid[i] <= ^(dg_s2 >> i);
+        ready <= (sel_frame < done_vid);
+    end
+
+    // ---------------- line buffers ----------------
+    logic [31:0] rq [3], lq [3];
+    for (genvar k = 0; k < 3; k++) begin : lb
+        (* ram_style = "block" *) logic [31:0] mem_r [0:319];
+        (* ram_style = "block" *) logic [31:0] mem_l [0:319];
+        always_ff @(posedge aclk) if (line_we && line_buf == 2'(k)) begin
+            mem_r[line_waddr] <= line_wdata;
+            mem_l[line_waddr] <= line_wdata;
+        end
+        always_ff @(posedge clk_vid) begin
+            rq[k] <= mem_r[drawX[9:1]];
+            lq[k] <= mem_l[drawX_n[9:1]];
+        end
+    end
+    logic        rh_d, lh_d;
+    logic [1:0]  rsel_d, lsel_d;
+    always_ff @(posedge clk_vid) begin
+        rh_d   <= drawX[0];
+        lh_d   <= drawX_n[0];
+        rsel_d <= 2'(drawY % 3);
+        lsel_d <= 2'(drawY_n % 3);
+    end
+    wire [31:0] rword = (rsel_d == 2'd0) ? rq[0] : (rsel_d == 2'd1) ? rq[1] : rq[2];
+    wire [31:0] lword = (lsel_d == 2'd0) ? lq[0] : (lsel_d == 2'd1) ? lq[1] : lq[2];
+    assign pix   = rh_d ? rword[27:16] : rword[11:0];
+    assign pix_w = lh_d ? lword[27:16] : lword[11:0];
+endmodule

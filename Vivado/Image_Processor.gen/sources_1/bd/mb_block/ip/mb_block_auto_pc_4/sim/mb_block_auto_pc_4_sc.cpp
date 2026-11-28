@@ -64,7 +64,7 @@ mb_block_auto_pc_4_sc::mb_block_auto_pc_4_sc(const sc_core::sc_module_name& nm) 
     model_param_props.addLong("C_M_AXI_PROTOCOL", "2");
     model_param_props.addLong("C_S_AXI_PROTOCOL", "0");
     model_param_props.addLong("C_IGNORE_ID", "0");
-    model_param_props.addLong("C_AXI_ID_WIDTH", "2");
+    model_param_props.addLong("C_AXI_ID_WIDTH", "4");
     model_param_props.addLong("C_AXI_ADDR_WIDTH", "32");
     model_param_props.addLong("C_AXI_DATA_WIDTH", "32");
     model_param_props.addLong("C_AXI_SUPPORTS_WRITE", "1");

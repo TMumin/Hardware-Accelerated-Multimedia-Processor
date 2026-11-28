@@ -1,7 +1,7 @@
 //Copyright 1986-2022 Xilinx, Inc. All Rights Reserved.
 //--------------------------------------------------------------------------------
 //Tool Version: Vivado v.2022.2 (win64) Build 3671981 Fri Oct 14 05:00:03 MDT 2022
-//Date        : Mon Nov 23 17:32:44 2026
+//Date        : Sat Nov 28 00:34:57 2026
 //Host        : Taiseer-Laptop running 64-bit major release  (build 9200)
 //Command     : generate_target mb_block.bd
 //Design      : mb_block
@@ -94,7 +94,7 @@ module m00_couplers_imp_1TK4492
   input [31:0]S_AXI_araddr;
   input [1:0]S_AXI_arburst;
   input [3:0]S_AXI_arcache;
-  input [1:0]S_AXI_arid;
+  input [3:0]S_AXI_arid;
   input [7:0]S_AXI_arlen;
   input [0:0]S_AXI_arlock;
   input [2:0]S_AXI_arprot;
@@ -106,7 +106,7 @@ module m00_couplers_imp_1TK4492
   input [31:0]S_AXI_awaddr;
   input [1:0]S_AXI_awburst;
   input [3:0]S_AXI_awcache;
-  input [1:0]S_AXI_awid;
+  input [3:0]S_AXI_awid;
   input [7:0]S_AXI_awlen;
   input [0:0]S_AXI_awlock;
   input [2:0]S_AXI_awprot;
@@ -115,12 +115,12 @@ module m00_couplers_imp_1TK4492
   input [3:0]S_AXI_awregion;
   input [2:0]S_AXI_awsize;
   input S_AXI_awvalid;
-  output [1:0]S_AXI_bid;
+  output [3:0]S_AXI_bid;
   input S_AXI_bready;
   output [1:0]S_AXI_bresp;
   output S_AXI_bvalid;
   output [31:0]S_AXI_rdata;
-  output [1:0]S_AXI_rid;
+  output [3:0]S_AXI_rid;
   output S_AXI_rlast;
   input S_AXI_rready;
   output [1:0]S_AXI_rresp;
@@ -153,7 +153,7 @@ module m00_couplers_imp_1TK4492
   wire [31:0]m00_couplers_to_auto_pc_ARADDR;
   wire [1:0]m00_couplers_to_auto_pc_ARBURST;
   wire [3:0]m00_couplers_to_auto_pc_ARCACHE;
-  wire [1:0]m00_couplers_to_auto_pc_ARID;
+  wire [3:0]m00_couplers_to_auto_pc_ARID;
   wire [7:0]m00_couplers_to_auto_pc_ARLEN;
   wire [0:0]m00_couplers_to_auto_pc_ARLOCK;
   wire [2:0]m00_couplers_to_auto_pc_ARPROT;
@@ -165,7 +165,7 @@ module m00_couplers_imp_1TK4492
   wire [31:0]m00_couplers_to_auto_pc_AWADDR;
   wire [1:0]m00_couplers_to_auto_pc_AWBURST;
   wire [3:0]m00_couplers_to_auto_pc_AWCACHE;
-  wire [1:0]m00_couplers_to_auto_pc_AWID;
+  wire [3:0]m00_couplers_to_auto_pc_AWID;
   wire [7:0]m00_couplers_to_auto_pc_AWLEN;
   wire [0:0]m00_couplers_to_auto_pc_AWLOCK;
   wire [2:0]m00_couplers_to_auto_pc_AWPROT;
@@ -174,12 +174,12 @@ module m00_couplers_imp_1TK4492
   wire [3:0]m00_couplers_to_auto_pc_AWREGION;
   wire [2:0]m00_couplers_to_auto_pc_AWSIZE;
   wire m00_couplers_to_auto_pc_AWVALID;
-  wire [1:0]m00_couplers_to_auto_pc_BID;
+  wire [3:0]m00_couplers_to_auto_pc_BID;
   wire m00_couplers_to_auto_pc_BREADY;
   wire [1:0]m00_couplers_to_auto_pc_BRESP;
   wire m00_couplers_to_auto_pc_BVALID;
   wire [31:0]m00_couplers_to_auto_pc_RDATA;
-  wire [1:0]m00_couplers_to_auto_pc_RID;
+  wire [3:0]m00_couplers_to_auto_pc_RID;
   wire m00_couplers_to_auto_pc_RLAST;
   wire m00_couplers_to_auto_pc_RREADY;
   wire [1:0]m00_couplers_to_auto_pc_RRESP;
@@ -203,11 +203,11 @@ module m00_couplers_imp_1TK4492
   assign S_ARESETN_1 = S_ARESETN;
   assign S_AXI_arready = m00_couplers_to_auto_pc_ARREADY;
   assign S_AXI_awready = m00_couplers_to_auto_pc_AWREADY;
-  assign S_AXI_bid[1:0] = m00_couplers_to_auto_pc_BID;
+  assign S_AXI_bid[3:0] = m00_couplers_to_auto_pc_BID;
   assign S_AXI_bresp[1:0] = m00_couplers_to_auto_pc_BRESP;
   assign S_AXI_bvalid = m00_couplers_to_auto_pc_BVALID;
   assign S_AXI_rdata[31:0] = m00_couplers_to_auto_pc_RDATA;
-  assign S_AXI_rid[1:0] = m00_couplers_to_auto_pc_RID;
+  assign S_AXI_rid[3:0] = m00_couplers_to_auto_pc_RID;
   assign S_AXI_rlast = m00_couplers_to_auto_pc_RLAST;
   assign S_AXI_rresp[1:0] = m00_couplers_to_auto_pc_RRESP;
   assign S_AXI_rvalid = m00_couplers_to_auto_pc_RVALID;
@@ -223,7 +223,7 @@ module m00_couplers_imp_1TK4492
   assign m00_couplers_to_auto_pc_ARADDR = S_AXI_araddr[31:0];
   assign m00_couplers_to_auto_pc_ARBURST = S_AXI_arburst[1:0];
   assign m00_couplers_to_auto_pc_ARCACHE = S_AXI_arcache[3:0];
-  assign m00_couplers_to_auto_pc_ARID = S_AXI_arid[1:0];
+  assign m00_couplers_to_auto_pc_ARID = S_AXI_arid[3:0];
   assign m00_couplers_to_auto_pc_ARLEN = S_AXI_arlen[7:0];
   assign m00_couplers_to_auto_pc_ARLOCK = S_AXI_arlock[0];
   assign m00_couplers_to_auto_pc_ARPROT = S_AXI_arprot[2:0];
@@ -234,7 +234,7 @@ module m00_couplers_imp_1TK4492
   assign m00_couplers_to_auto_pc_AWADDR = S_AXI_awaddr[31:0];
   assign m00_couplers_to_auto_pc_AWBURST = S_AXI_awburst[1:0];
   assign m00_couplers_to_auto_pc_AWCACHE = S_AXI_awcache[3:0];
-  assign m00_couplers_to_auto_pc_AWID = S_AXI_awid[1:0];
+  assign m00_couplers_to_auto_pc_AWID = S_AXI_awid[3:0];
   assign m00_couplers_to_auto_pc_AWLEN = S_AXI_awlen[7:0];
   assign m00_couplers_to_auto_pc_AWLOCK = S_AXI_awlock[0];
   assign m00_couplers_to_auto_pc_AWPROT = S_AXI_awprot[2:0];
@@ -394,7 +394,7 @@ module m01_couplers_imp_UT2LJ
   input [31:0]S_AXI_araddr;
   input [1:0]S_AXI_arburst;
   input [3:0]S_AXI_arcache;
-  input [1:0]S_AXI_arid;
+  input [3:0]S_AXI_arid;
   input [7:0]S_AXI_arlen;
   input [0:0]S_AXI_arlock;
   input [2:0]S_AXI_arprot;
@@ -406,7 +406,7 @@ module m01_couplers_imp_UT2LJ
   input [31:0]S_AXI_awaddr;
   input [1:0]S_AXI_awburst;
   input [3:0]S_AXI_awcache;
-  input [1:0]S_AXI_awid;
+  input [3:0]S_AXI_awid;
   input [7:0]S_AXI_awlen;
   input [0:0]S_AXI_awlock;
   input [2:0]S_AXI_awprot;
@@ -415,12 +415,12 @@ module m01_couplers_imp_UT2LJ
   input [3:0]S_AXI_awregion;
   input [2:0]S_AXI_awsize;
   input S_AXI_awvalid;
-  output [1:0]S_AXI_bid;
+  output [3:0]S_AXI_bid;
   input S_AXI_bready;
   output [1:0]S_AXI_bresp;
   output S_AXI_bvalid;
   output [31:0]S_AXI_rdata;
-  output [1:0]S_AXI_rid;
+  output [3:0]S_AXI_rid;
   output S_AXI_rlast;
   input S_AXI_rready;
   output [1:0]S_AXI_rresp;
@@ -453,7 +453,7 @@ module m01_couplers_imp_UT2LJ
   wire [31:0]m01_couplers_to_auto_pc_ARADDR;
   wire [1:0]m01_couplers_to_auto_pc_ARBURST;
   wire [3:0]m01_couplers_to_auto_pc_ARCACHE;
-  wire [1:0]m01_couplers_to_auto_pc_ARID;
+  wire [3:0]m01_couplers_to_auto_pc_ARID;
   wire [7:0]m01_couplers_to_auto_pc_ARLEN;
   wire [0:0]m01_couplers_to_auto_pc_ARLOCK;
   wire [2:0]m01_couplers_to_auto_pc_ARPROT;
@@ -465,7 +465,7 @@ module m01_couplers_imp_UT2LJ
   wire [31:0]m01_couplers_to_auto_pc_AWADDR;
   wire [1:0]m01_couplers_to_auto_pc_AWBURST;
   wire [3:0]m01_couplers_to_auto_pc_AWCACHE;
-  wire [1:0]m01_couplers_to_auto_pc_AWID;
+  wire [3:0]m01_couplers_to_auto_pc_AWID;
   wire [7:0]m01_couplers_to_auto_pc_AWLEN;
   wire [0:0]m01_couplers_to_auto_pc_AWLOCK;
   wire [2:0]m01_couplers_to_auto_pc_AWPROT;
@@ -474,12 +474,12 @@ module m01_couplers_imp_UT2LJ
   wire [3:0]m01_couplers_to_auto_pc_AWREGION;
   wire [2:0]m01_couplers_to_auto_pc_AWSIZE;
   wire m01_couplers_to_auto_pc_AWVALID;
-  wire [1:0]m01_couplers_to_auto_pc_BID;
+  wire [3:0]m01_couplers_to_auto_pc_BID;
   wire m01_couplers_to_auto_pc_BREADY;
   wire [1:0]m01_couplers_to_auto_pc_BRESP;
   wire m01_couplers_to_auto_pc_BVALID;
   wire [31:0]m01_couplers_to_auto_pc_RDATA;
-  wire [1:0]m01_couplers_to_auto_pc_RID;
+  wire [3:0]m01_couplers_to_auto_pc_RID;
   wire m01_couplers_to_auto_pc_RLAST;
   wire m01_couplers_to_auto_pc_RREADY;
   wire [1:0]m01_couplers_to_auto_pc_RRESP;
@@ -503,11 +503,11 @@ module m01_couplers_imp_UT2LJ
   assign S_ARESETN_1 = S_ARESETN;
   assign S_AXI_arready = m01_couplers_to_auto_pc_ARREADY;
   assign S_AXI_awready = m01_couplers_to_auto_pc_AWREADY;
-  assign S_AXI_bid[1:0] = m01_couplers_to_auto_pc_BID;
+  assign S_AXI_bid[3:0] = m01_couplers_to_auto_pc_BID;
   assign S_AXI_bresp[1:0] = m01_couplers_to_auto_pc_BRESP;
   assign S_AXI_bvalid = m01_couplers_to_auto_pc_BVALID;
   assign S_AXI_rdata[31:0] = m01_couplers_to_auto_pc_RDATA;
-  assign S_AXI_rid[1:0] = m01_couplers_to_auto_pc_RID;
+  assign S_AXI_rid[3:0] = m01_couplers_to_auto_pc_RID;
   assign S_AXI_rlast = m01_couplers_to_auto_pc_RLAST;
   assign S_AXI_rresp[1:0] = m01_couplers_to_auto_pc_RRESP;
   assign S_AXI_rvalid = m01_couplers_to_auto_pc_RVALID;
@@ -523,7 +523,7 @@ module m01_couplers_imp_UT2LJ
   assign m01_couplers_to_auto_pc_ARADDR = S_AXI_araddr[31:0];
   assign m01_couplers_to_auto_pc_ARBURST = S_AXI_arburst[1:0];
   assign m01_couplers_to_auto_pc_ARCACHE = S_AXI_arcache[3:0];
-  assign m01_couplers_to_auto_pc_ARID = S_AXI_arid[1:0];
+  assign m01_couplers_to_auto_pc_ARID = S_AXI_arid[3:0];
   assign m01_couplers_to_auto_pc_ARLEN = S_AXI_arlen[7:0];
   assign m01_couplers_to_auto_pc_ARLOCK = S_AXI_arlock[0];
   assign m01_couplers_to_auto_pc_ARPROT = S_AXI_arprot[2:0];
@@ -534,7 +534,7 @@ module m01_couplers_imp_UT2LJ
   assign m01_couplers_to_auto_pc_AWADDR = S_AXI_awaddr[31:0];
   assign m01_couplers_to_auto_pc_AWBURST = S_AXI_awburst[1:0];
   assign m01_couplers_to_auto_pc_AWCACHE = S_AXI_awcache[3:0];
-  assign m01_couplers_to_auto_pc_AWID = S_AXI_awid[1:0];
+  assign m01_couplers_to_auto_pc_AWID = S_AXI_awid[3:0];
   assign m01_couplers_to_auto_pc_AWLEN = S_AXI_awlen[7:0];
   assign m01_couplers_to_auto_pc_AWLOCK = S_AXI_awlock[0];
   assign m01_couplers_to_auto_pc_AWPROT = S_AXI_awprot[2:0];
@@ -694,7 +694,7 @@ module m02_couplers_imp_1ST4AV9
   input [31:0]S_AXI_araddr;
   input [1:0]S_AXI_arburst;
   input [3:0]S_AXI_arcache;
-  input [1:0]S_AXI_arid;
+  input [3:0]S_AXI_arid;
   input [7:0]S_AXI_arlen;
   input [0:0]S_AXI_arlock;
   input [2:0]S_AXI_arprot;
@@ -706,7 +706,7 @@ module m02_couplers_imp_1ST4AV9
   input [31:0]S_AXI_awaddr;
   input [1:0]S_AXI_awburst;
   input [3:0]S_AXI_awcache;
-  input [1:0]S_AXI_awid;
+  input [3:0]S_AXI_awid;
   input [7:0]S_AXI_awlen;
   input [0:0]S_AXI_awlock;
   input [2:0]S_AXI_awprot;
@@ -715,12 +715,12 @@ module m02_couplers_imp_1ST4AV9
   input [3:0]S_AXI_awregion;
   input [2:0]S_AXI_awsize;
   input S_AXI_awvalid;
-  output [1:0]S_AXI_bid;
+  output [3:0]S_AXI_bid;
   input S_AXI_bready;
   output [1:0]S_AXI_bresp;
   output S_AXI_bvalid;
   output [31:0]S_AXI_rdata;
-  output [1:0]S_AXI_rid;
+  output [3:0]S_AXI_rid;
   output S_AXI_rlast;
   input S_AXI_rready;
   output [1:0]S_AXI_rresp;
@@ -753,7 +753,7 @@ module m02_couplers_imp_1ST4AV9
   wire [31:0]m02_couplers_to_auto_pc_ARADDR;
   wire [1:0]m02_couplers_to_auto_pc_ARBURST;
   wire [3:0]m02_couplers_to_auto_pc_ARCACHE;
-  wire [1:0]m02_couplers_to_auto_pc_ARID;
+  wire [3:0]m02_couplers_to_auto_pc_ARID;
   wire [7:0]m02_couplers_to_auto_pc_ARLEN;
   wire [0:0]m02_couplers_to_auto_pc_ARLOCK;
   wire [2:0]m02_couplers_to_auto_pc_ARPROT;
@@ -765,7 +765,7 @@ module m02_couplers_imp_1ST4AV9
   wire [31:0]m02_couplers_to_auto_pc_AWADDR;
   wire [1:0]m02_couplers_to_auto_pc_AWBURST;
   wire [3:0]m02_couplers_to_auto_pc_AWCACHE;
-  wire [1:0]m02_couplers_to_auto_pc_AWID;
+  wire [3:0]m02_couplers_to_auto_pc_AWID;
   wire [7:0]m02_couplers_to_auto_pc_AWLEN;
   wire [0:0]m02_couplers_to_auto_pc_AWLOCK;
   wire [2:0]m02_couplers_to_auto_pc_AWPROT;
@@ -774,12 +774,12 @@ module m02_couplers_imp_1ST4AV9
   wire [3:0]m02_couplers_to_auto_pc_AWREGION;
   wire [2:0]m02_couplers_to_auto_pc_AWSIZE;
   wire m02_couplers_to_auto_pc_AWVALID;
-  wire [1:0]m02_couplers_to_auto_pc_BID;
+  wire [3:0]m02_couplers_to_auto_pc_BID;
   wire m02_couplers_to_auto_pc_BREADY;
   wire [1:0]m02_couplers_to_auto_pc_BRESP;
   wire m02_couplers_to_auto_pc_BVALID;
   wire [31:0]m02_couplers_to_auto_pc_RDATA;
-  wire [1:0]m02_couplers_to_auto_pc_RID;
+  wire [3:0]m02_couplers_to_auto_pc_RID;
   wire m02_couplers_to_auto_pc_RLAST;
   wire m02_couplers_to_auto_pc_RREADY;
   wire [1:0]m02_couplers_to_auto_pc_RRESP;
@@ -803,11 +803,11 @@ module m02_couplers_imp_1ST4AV9
   assign S_ARESETN_1 = S_ARESETN;
   assign S_AXI_arready = m02_couplers_to_auto_pc_ARREADY;
   assign S_AXI_awready = m02_couplers_to_auto_pc_AWREADY;
-  assign S_AXI_bid[1:0] = m02_couplers_to_auto_pc_BID;
+  assign S_AXI_bid[3:0] = m02_couplers_to_auto_pc_BID;
   assign S_AXI_bresp[1:0] = m02_couplers_to_auto_pc_BRESP;
   assign S_AXI_bvalid = m02_couplers_to_auto_pc_BVALID;
   assign S_AXI_rdata[31:0] = m02_couplers_to_auto_pc_RDATA;
-  assign S_AXI_rid[1:0] = m02_couplers_to_auto_pc_RID;
+  assign S_AXI_rid[3:0] = m02_couplers_to_auto_pc_RID;
   assign S_AXI_rlast = m02_couplers_to_auto_pc_RLAST;
   assign S_AXI_rresp[1:0] = m02_couplers_to_auto_pc_RRESP;
   assign S_AXI_rvalid = m02_couplers_to_auto_pc_RVALID;
@@ -823,7 +823,7 @@ module m02_couplers_imp_1ST4AV9
   assign m02_couplers_to_auto_pc_ARADDR = S_AXI_araddr[31:0];
   assign m02_couplers_to_auto_pc_ARBURST = S_AXI_arburst[1:0];
   assign m02_couplers_to_auto_pc_ARCACHE = S_AXI_arcache[3:0];
-  assign m02_couplers_to_auto_pc_ARID = S_AXI_arid[1:0];
+  assign m02_couplers_to_auto_pc_ARID = S_AXI_arid[3:0];
   assign m02_couplers_to_auto_pc_ARLEN = S_AXI_arlen[7:0];
   assign m02_couplers_to_auto_pc_ARLOCK = S_AXI_arlock[0];
   assign m02_couplers_to_auto_pc_ARPROT = S_AXI_arprot[2:0];
@@ -834,7 +834,7 @@ module m02_couplers_imp_1ST4AV9
   assign m02_couplers_to_auto_pc_AWADDR = S_AXI_awaddr[31:0];
   assign m02_couplers_to_auto_pc_AWBURST = S_AXI_awburst[1:0];
   assign m02_couplers_to_auto_pc_AWCACHE = S_AXI_awcache[3:0];
-  assign m02_couplers_to_auto_pc_AWID = S_AXI_awid[1:0];
+  assign m02_couplers_to_auto_pc_AWID = S_AXI_awid[3:0];
   assign m02_couplers_to_auto_pc_AWLEN = S_AXI_awlen[7:0];
   assign m02_couplers_to_auto_pc_AWLOCK = S_AXI_awlock[0];
   assign m02_couplers_to_auto_pc_AWPROT = S_AXI_awprot[2:0];
@@ -994,7 +994,7 @@ module m03_couplers_imp_1VI1NO
   input [31:0]S_AXI_araddr;
   input [1:0]S_AXI_arburst;
   input [3:0]S_AXI_arcache;
-  input [1:0]S_AXI_arid;
+  input [3:0]S_AXI_arid;
   input [7:0]S_AXI_arlen;
   input [0:0]S_AXI_arlock;
   input [2:0]S_AXI_arprot;
@@ -1006,7 +1006,7 @@ module m03_couplers_imp_1VI1NO
   input [31:0]S_AXI_awaddr;
   input [1:0]S_AXI_awburst;
   input [3:0]S_AXI_awcache;
-  input [1:0]S_AXI_awid;
+  input [3:0]S_AXI_awid;
   input [7:0]S_AXI_awlen;
   input [0:0]S_AXI_awlock;
   input [2:0]S_AXI_awprot;
@@ -1015,12 +1015,12 @@ module m03_couplers_imp_1VI1NO
   input [3:0]S_AXI_awregion;
   input [2:0]S_AXI_awsize;
   input S_AXI_awvalid;
-  output [1:0]S_AXI_bid;
+  output [3:0]S_AXI_bid;
   input S_AXI_bready;
   output [1:0]S_AXI_bresp;
   output S_AXI_bvalid;
   output [31:0]S_AXI_rdata;
-  output [1:0]S_AXI_rid;
+  output [3:0]S_AXI_rid;
   output S_AXI_rlast;
   input S_AXI_rready;
   output [1:0]S_AXI_rresp;
@@ -1053,7 +1053,7 @@ module m03_couplers_imp_1VI1NO
   wire [31:0]m03_couplers_to_auto_pc_ARADDR;
   wire [1:0]m03_couplers_to_auto_pc_ARBURST;
   wire [3:0]m03_couplers_to_auto_pc_ARCACHE;
-  wire [1:0]m03_couplers_to_auto_pc_ARID;
+  wire [3:0]m03_couplers_to_auto_pc_ARID;
   wire [7:0]m03_couplers_to_auto_pc_ARLEN;
   wire [0:0]m03_couplers_to_auto_pc_ARLOCK;
   wire [2:0]m03_couplers_to_auto_pc_ARPROT;
@@ -1065,7 +1065,7 @@ module m03_couplers_imp_1VI1NO
   wire [31:0]m03_couplers_to_auto_pc_AWADDR;
   wire [1:0]m03_couplers_to_auto_pc_AWBURST;
   wire [3:0]m03_couplers_to_auto_pc_AWCACHE;
-  wire [1:0]m03_couplers_to_auto_pc_AWID;
+  wire [3:0]m03_couplers_to_auto_pc_AWID;
   wire [7:0]m03_couplers_to_auto_pc_AWLEN;
   wire [0:0]m03_couplers_to_auto_pc_AWLOCK;
   wire [2:0]m03_couplers_to_auto_pc_AWPROT;
@@ -1074,12 +1074,12 @@ module m03_couplers_imp_1VI1NO
   wire [3:0]m03_couplers_to_auto_pc_AWREGION;
   wire [2:0]m03_couplers_to_auto_pc_AWSIZE;
   wire m03_couplers_to_auto_pc_AWVALID;
-  wire [1:0]m03_couplers_to_auto_pc_BID;
+  wire [3:0]m03_couplers_to_auto_pc_BID;
   wire m03_couplers_to_auto_pc_BREADY;
   wire [1:0]m03_couplers_to_auto_pc_BRESP;
   wire m03_couplers_to_auto_pc_BVALID;
   wire [31:0]m03_couplers_to_auto_pc_RDATA;
-  wire [1:0]m03_couplers_to_auto_pc_RID;
+  wire [3:0]m03_couplers_to_auto_pc_RID;
   wire m03_couplers_to_auto_pc_RLAST;
   wire m03_couplers_to_auto_pc_RREADY;
   wire [1:0]m03_couplers_to_auto_pc_RRESP;
@@ -1103,11 +1103,11 @@ module m03_couplers_imp_1VI1NO
   assign S_ARESETN_1 = S_ARESETN;
   assign S_AXI_arready = m03_couplers_to_auto_pc_ARREADY;
   assign S_AXI_awready = m03_couplers_to_auto_pc_AWREADY;
-  assign S_AXI_bid[1:0] = m03_couplers_to_auto_pc_BID;
+  assign S_AXI_bid[3:0] = m03_couplers_to_auto_pc_BID;
   assign S_AXI_bresp[1:0] = m03_couplers_to_auto_pc_BRESP;
   assign S_AXI_bvalid = m03_couplers_to_auto_pc_BVALID;
   assign S_AXI_rdata[31:0] = m03_couplers_to_auto_pc_RDATA;
-  assign S_AXI_rid[1:0] = m03_couplers_to_auto_pc_RID;
+  assign S_AXI_rid[3:0] = m03_couplers_to_auto_pc_RID;
   assign S_AXI_rlast = m03_couplers_to_auto_pc_RLAST;
   assign S_AXI_rresp[1:0] = m03_couplers_to_auto_pc_RRESP;
   assign S_AXI_rvalid = m03_couplers_to_auto_pc_RVALID;
@@ -1123,7 +1123,7 @@ module m03_couplers_imp_1VI1NO
   assign m03_couplers_to_auto_pc_ARADDR = S_AXI_araddr[31:0];
   assign m03_couplers_to_auto_pc_ARBURST = S_AXI_arburst[1:0];
   assign m03_couplers_to_auto_pc_ARCACHE = S_AXI_arcache[3:0];
-  assign m03_couplers_to_auto_pc_ARID = S_AXI_arid[1:0];
+  assign m03_couplers_to_auto_pc_ARID = S_AXI_arid[3:0];
   assign m03_couplers_to_auto_pc_ARLEN = S_AXI_arlen[7:0];
   assign m03_couplers_to_auto_pc_ARLOCK = S_AXI_arlock[0];
   assign m03_couplers_to_auto_pc_ARPROT = S_AXI_arprot[2:0];
@@ -1134,7 +1134,7 @@ module m03_couplers_imp_1VI1NO
   assign m03_couplers_to_auto_pc_AWADDR = S_AXI_awaddr[31:0];
   assign m03_couplers_to_auto_pc_AWBURST = S_AXI_awburst[1:0];
   assign m03_couplers_to_auto_pc_AWCACHE = S_AXI_awcache[3:0];
-  assign m03_couplers_to_auto_pc_AWID = S_AXI_awid[1:0];
+  assign m03_couplers_to_auto_pc_AWID = S_AXI_awid[3:0];
   assign m03_couplers_to_auto_pc_AWLEN = S_AXI_awlen[7:0];
   assign m03_couplers_to_auto_pc_AWLOCK = S_AXI_awlock[0];
   assign m03_couplers_to_auto_pc_AWPROT = S_AXI_awprot[2:0];
@@ -1294,7 +1294,7 @@ module m04_couplers_imp_1SCR8U8
   input [31:0]S_AXI_araddr;
   input [1:0]S_AXI_arburst;
   input [3:0]S_AXI_arcache;
-  input [1:0]S_AXI_arid;
+  input [3:0]S_AXI_arid;
   input [7:0]S_AXI_arlen;
   input [0:0]S_AXI_arlock;
   input [2:0]S_AXI_arprot;
@@ -1306,7 +1306,7 @@ module m04_couplers_imp_1SCR8U8
   input [31:0]S_AXI_awaddr;
   input [1:0]S_AXI_awburst;
   input [3:0]S_AXI_awcache;
-  input [1:0]S_AXI_awid;
+  input [3:0]S_AXI_awid;
   input [7:0]S_AXI_awlen;
   input [0:0]S_AXI_awlock;
   input [2:0]S_AXI_awprot;
@@ -1315,12 +1315,12 @@ module m04_couplers_imp_1SCR8U8
   input [3:0]S_AXI_awregion;
   input [2:0]S_AXI_awsize;
   input S_AXI_awvalid;
-  output [1:0]S_AXI_bid;
+  output [3:0]S_AXI_bid;
   input S_AXI_bready;
   output [1:0]S_AXI_bresp;
   output S_AXI_bvalid;
   output [31:0]S_AXI_rdata;
-  output [1:0]S_AXI_rid;
+  output [3:0]S_AXI_rid;
   output S_AXI_rlast;
   input S_AXI_rready;
   output [1:0]S_AXI_rresp;
@@ -1353,7 +1353,7 @@ module m04_couplers_imp_1SCR8U8
   wire [31:0]m04_couplers_to_auto_pc_ARADDR;
   wire [1:0]m04_couplers_to_auto_pc_ARBURST;
   wire [3:0]m04_couplers_to_auto_pc_ARCACHE;
-  wire [1:0]m04_couplers_to_auto_pc_ARID;
+  wire [3:0]m04_couplers_to_auto_pc_ARID;
   wire [7:0]m04_couplers_to_auto_pc_ARLEN;
   wire [0:0]m04_couplers_to_auto_pc_ARLOCK;
   wire [2:0]m04_couplers_to_auto_pc_ARPROT;
@@ -1365,7 +1365,7 @@ module m04_couplers_imp_1SCR8U8
   wire [31:0]m04_couplers_to_auto_pc_AWADDR;
   wire [1:0]m04_couplers_to_auto_pc_AWBURST;
   wire [3:0]m04_couplers_to_auto_pc_AWCACHE;
-  wire [1:0]m04_couplers_to_auto_pc_AWID;
+  wire [3:0]m04_couplers_to_auto_pc_AWID;
   wire [7:0]m04_couplers_to_auto_pc_AWLEN;
   wire [0:0]m04_couplers_to_auto_pc_AWLOCK;
   wire [2:0]m04_couplers_to_auto_pc_AWPROT;
@@ -1374,12 +1374,12 @@ module m04_couplers_imp_1SCR8U8
   wire [3:0]m04_couplers_to_auto_pc_AWREGION;
   wire [2:0]m04_couplers_to_auto_pc_AWSIZE;
   wire m04_couplers_to_auto_pc_AWVALID;
-  wire [1:0]m04_couplers_to_auto_pc_BID;
+  wire [3:0]m04_couplers_to_auto_pc_BID;
   wire m04_couplers_to_auto_pc_BREADY;
   wire [1:0]m04_couplers_to_auto_pc_BRESP;
   wire m04_couplers_to_auto_pc_BVALID;
   wire [31:0]m04_couplers_to_auto_pc_RDATA;
-  wire [1:0]m04_couplers_to_auto_pc_RID;
+  wire [3:0]m04_couplers_to_auto_pc_RID;
   wire m04_couplers_to_auto_pc_RLAST;
   wire m04_couplers_to_auto_pc_RREADY;
   wire [1:0]m04_couplers_to_auto_pc_RRESP;
@@ -1403,11 +1403,11 @@ module m04_couplers_imp_1SCR8U8
   assign S_ARESETN_1 = S_ARESETN;
   assign S_AXI_arready = m04_couplers_to_auto_pc_ARREADY;
   assign S_AXI_awready = m04_couplers_to_auto_pc_AWREADY;
-  assign S_AXI_bid[1:0] = m04_couplers_to_auto_pc_BID;
+  assign S_AXI_bid[3:0] = m04_couplers_to_auto_pc_BID;
   assign S_AXI_bresp[1:0] = m04_couplers_to_auto_pc_BRESP;
   assign S_AXI_bvalid = m04_couplers_to_auto_pc_BVALID;
   assign S_AXI_rdata[31:0] = m04_couplers_to_auto_pc_RDATA;
-  assign S_AXI_rid[1:0] = m04_couplers_to_auto_pc_RID;
+  assign S_AXI_rid[3:0] = m04_couplers_to_auto_pc_RID;
   assign S_AXI_rlast = m04_couplers_to_auto_pc_RLAST;
   assign S_AXI_rresp[1:0] = m04_couplers_to_auto_pc_RRESP;
   assign S_AXI_rvalid = m04_couplers_to_auto_pc_RVALID;
@@ -1423,7 +1423,7 @@ module m04_couplers_imp_1SCR8U8
   assign m04_couplers_to_auto_pc_ARADDR = S_AXI_araddr[31:0];
   assign m04_couplers_to_auto_pc_ARBURST = S_AXI_arburst[1:0];
   assign m04_couplers_to_auto_pc_ARCACHE = S_AXI_arcache[3:0];
-  assign m04_couplers_to_auto_pc_ARID = S_AXI_arid[1:0];
+  assign m04_couplers_to_auto_pc_ARID = S_AXI_arid[3:0];
   assign m04_couplers_to_auto_pc_ARLEN = S_AXI_arlen[7:0];
   assign m04_couplers_to_auto_pc_ARLOCK = S_AXI_arlock[0];
   assign m04_couplers_to_auto_pc_ARPROT = S_AXI_arprot[2:0];
@@ -1434,7 +1434,7 @@ module m04_couplers_imp_1SCR8U8
   assign m04_couplers_to_auto_pc_AWADDR = S_AXI_awaddr[31:0];
   assign m04_couplers_to_auto_pc_AWBURST = S_AXI_awburst[1:0];
   assign m04_couplers_to_auto_pc_AWCACHE = S_AXI_awcache[3:0];
-  assign m04_couplers_to_auto_pc_AWID = S_AXI_awid[1:0];
+  assign m04_couplers_to_auto_pc_AWID = S_AXI_awid[3:0];
   assign m04_couplers_to_auto_pc_AWLEN = S_AXI_awlen[7:0];
   assign m04_couplers_to_auto_pc_AWLOCK = S_AXI_awlock[0];
   assign m04_couplers_to_auto_pc_AWPROT = S_AXI_awprot[2:0];
@@ -1593,7 +1593,7 @@ module m05_couplers_imp_2FAMHT
   output [31:0]M_AXI_araddr;
   output [1:0]M_AXI_arburst;
   output [3:0]M_AXI_arcache;
-  output [1:0]M_AXI_arid;
+  output [3:0]M_AXI_arid;
   output [7:0]M_AXI_arlen;
   output [0:0]M_AXI_arlock;
   output [2:0]M_AXI_arprot;
@@ -1604,7 +1604,7 @@ module m05_couplers_imp_2FAMHT
   output [31:0]M_AXI_awaddr;
   output [1:0]M_AXI_awburst;
   output [3:0]M_AXI_awcache;
-  output [1:0]M_AXI_awid;
+  output [3:0]M_AXI_awid;
   output [7:0]M_AXI_awlen;
   output [0:0]M_AXI_awlock;
   output [2:0]M_AXI_awprot;
@@ -1612,12 +1612,12 @@ module m05_couplers_imp_2FAMHT
   input [0:0]M_AXI_awready;
   output [2:0]M_AXI_awsize;
   output [0:0]M_AXI_awvalid;
-  input [1:0]M_AXI_bid;
+  input [3:0]M_AXI_bid;
   output [0:0]M_AXI_bready;
   input [1:0]M_AXI_bresp;
   input [0:0]M_AXI_bvalid;
   input [31:0]M_AXI_rdata;
-  input [1:0]M_AXI_rid;
+  input [3:0]M_AXI_rid;
   input [0:0]M_AXI_rlast;
   output [0:0]M_AXI_rready;
   input [1:0]M_AXI_rresp;
@@ -1632,7 +1632,7 @@ module m05_couplers_imp_2FAMHT
   input [31:0]S_AXI_araddr;
   input [1:0]S_AXI_arburst;
   input [3:0]S_AXI_arcache;
-  input [1:0]S_AXI_arid;
+  input [3:0]S_AXI_arid;
   input [7:0]S_AXI_arlen;
   input [0:0]S_AXI_arlock;
   input [2:0]S_AXI_arprot;
@@ -1643,7 +1643,7 @@ module m05_couplers_imp_2FAMHT
   input [31:0]S_AXI_awaddr;
   input [1:0]S_AXI_awburst;
   input [3:0]S_AXI_awcache;
-  input [1:0]S_AXI_awid;
+  input [3:0]S_AXI_awid;
   input [7:0]S_AXI_awlen;
   input [0:0]S_AXI_awlock;
   input [2:0]S_AXI_awprot;
@@ -1651,12 +1651,12 @@ module m05_couplers_imp_2FAMHT
   output [0:0]S_AXI_awready;
   input [2:0]S_AXI_awsize;
   input [0:0]S_AXI_awvalid;
-  output [1:0]S_AXI_bid;
+  output [3:0]S_AXI_bid;
   input [0:0]S_AXI_bready;
   output [1:0]S_AXI_bresp;
   output [0:0]S_AXI_bvalid;
   output [31:0]S_AXI_rdata;
-  output [1:0]S_AXI_rid;
+  output [3:0]S_AXI_rid;
   output [0:0]S_AXI_rlast;
   input [0:0]S_AXI_rready;
   output [1:0]S_AXI_rresp;
@@ -1670,7 +1670,7 @@ module m05_couplers_imp_2FAMHT
   wire [31:0]m05_couplers_to_m05_couplers_ARADDR;
   wire [1:0]m05_couplers_to_m05_couplers_ARBURST;
   wire [3:0]m05_couplers_to_m05_couplers_ARCACHE;
-  wire [1:0]m05_couplers_to_m05_couplers_ARID;
+  wire [3:0]m05_couplers_to_m05_couplers_ARID;
   wire [7:0]m05_couplers_to_m05_couplers_ARLEN;
   wire [0:0]m05_couplers_to_m05_couplers_ARLOCK;
   wire [2:0]m05_couplers_to_m05_couplers_ARPROT;
@@ -1681,7 +1681,7 @@ module m05_couplers_imp_2FAMHT
   wire [31:0]m05_couplers_to_m05_couplers_AWADDR;
   wire [1:0]m05_couplers_to_m05_couplers_AWBURST;
   wire [3:0]m05_couplers_to_m05_couplers_AWCACHE;
-  wire [1:0]m05_couplers_to_m05_couplers_AWID;
+  wire [3:0]m05_couplers_to_m05_couplers_AWID;
   wire [7:0]m05_couplers_to_m05_couplers_AWLEN;
   wire [0:0]m05_couplers_to_m05_couplers_AWLOCK;
   wire [2:0]m05_couplers_to_m05_couplers_AWPROT;
@@ -1689,12 +1689,12 @@ module m05_couplers_imp_2FAMHT
   wire [0:0]m05_couplers_to_m05_couplers_AWREADY;
   wire [2:0]m05_couplers_to_m05_couplers_AWSIZE;
   wire [0:0]m05_couplers_to_m05_couplers_AWVALID;
-  wire [1:0]m05_couplers_to_m05_couplers_BID;
+  wire [3:0]m05_couplers_to_m05_couplers_BID;
   wire [0:0]m05_couplers_to_m05_couplers_BREADY;
   wire [1:0]m05_couplers_to_m05_couplers_BRESP;
   wire [0:0]m05_couplers_to_m05_couplers_BVALID;
   wire [31:0]m05_couplers_to_m05_couplers_RDATA;
-  wire [1:0]m05_couplers_to_m05_couplers_RID;
+  wire [3:0]m05_couplers_to_m05_couplers_RID;
   wire [0:0]m05_couplers_to_m05_couplers_RLAST;
   wire [0:0]m05_couplers_to_m05_couplers_RREADY;
   wire [1:0]m05_couplers_to_m05_couplers_RRESP;
@@ -1708,7 +1708,7 @@ module m05_couplers_imp_2FAMHT
   assign M_AXI_araddr[31:0] = m05_couplers_to_m05_couplers_ARADDR;
   assign M_AXI_arburst[1:0] = m05_couplers_to_m05_couplers_ARBURST;
   assign M_AXI_arcache[3:0] = m05_couplers_to_m05_couplers_ARCACHE;
-  assign M_AXI_arid[1:0] = m05_couplers_to_m05_couplers_ARID;
+  assign M_AXI_arid[3:0] = m05_couplers_to_m05_couplers_ARID;
   assign M_AXI_arlen[7:0] = m05_couplers_to_m05_couplers_ARLEN;
   assign M_AXI_arlock[0] = m05_couplers_to_m05_couplers_ARLOCK;
   assign M_AXI_arprot[2:0] = m05_couplers_to_m05_couplers_ARPROT;
@@ -1718,7 +1718,7 @@ module m05_couplers_imp_2FAMHT
   assign M_AXI_awaddr[31:0] = m05_couplers_to_m05_couplers_AWADDR;
   assign M_AXI_awburst[1:0] = m05_couplers_to_m05_couplers_AWBURST;
   assign M_AXI_awcache[3:0] = m05_couplers_to_m05_couplers_AWCACHE;
-  assign M_AXI_awid[1:0] = m05_couplers_to_m05_couplers_AWID;
+  assign M_AXI_awid[3:0] = m05_couplers_to_m05_couplers_AWID;
   assign M_AXI_awlen[7:0] = m05_couplers_to_m05_couplers_AWLEN;
   assign M_AXI_awlock[0] = m05_couplers_to_m05_couplers_AWLOCK;
   assign M_AXI_awprot[2:0] = m05_couplers_to_m05_couplers_AWPROT;
@@ -1733,11 +1733,11 @@ module m05_couplers_imp_2FAMHT
   assign M_AXI_wvalid[0] = m05_couplers_to_m05_couplers_WVALID;
   assign S_AXI_arready[0] = m05_couplers_to_m05_couplers_ARREADY;
   assign S_AXI_awready[0] = m05_couplers_to_m05_couplers_AWREADY;
-  assign S_AXI_bid[1:0] = m05_couplers_to_m05_couplers_BID;
+  assign S_AXI_bid[3:0] = m05_couplers_to_m05_couplers_BID;
   assign S_AXI_bresp[1:0] = m05_couplers_to_m05_couplers_BRESP;
   assign S_AXI_bvalid[0] = m05_couplers_to_m05_couplers_BVALID;
   assign S_AXI_rdata[31:0] = m05_couplers_to_m05_couplers_RDATA;
-  assign S_AXI_rid[1:0] = m05_couplers_to_m05_couplers_RID;
+  assign S_AXI_rid[3:0] = m05_couplers_to_m05_couplers_RID;
   assign S_AXI_rlast[0] = m05_couplers_to_m05_couplers_RLAST;
   assign S_AXI_rresp[1:0] = m05_couplers_to_m05_couplers_RRESP;
   assign S_AXI_rvalid[0] = m05_couplers_to_m05_couplers_RVALID;
@@ -1745,7 +1745,7 @@ module m05_couplers_imp_2FAMHT
   assign m05_couplers_to_m05_couplers_ARADDR = S_AXI_araddr[31:0];
   assign m05_couplers_to_m05_couplers_ARBURST = S_AXI_arburst[1:0];
   assign m05_couplers_to_m05_couplers_ARCACHE = S_AXI_arcache[3:0];
-  assign m05_couplers_to_m05_couplers_ARID = S_AXI_arid[1:0];
+  assign m05_couplers_to_m05_couplers_ARID = S_AXI_arid[3:0];
   assign m05_couplers_to_m05_couplers_ARLEN = S_AXI_arlen[7:0];
   assign m05_couplers_to_m05_couplers_ARLOCK = S_AXI_arlock[0];
   assign m05_couplers_to_m05_couplers_ARPROT = S_AXI_arprot[2:0];
@@ -1756,7 +1756,7 @@ module m05_couplers_imp_2FAMHT
   assign m05_couplers_to_m05_couplers_AWADDR = S_AXI_awaddr[31:0];
   assign m05_couplers_to_m05_couplers_AWBURST = S_AXI_awburst[1:0];
   assign m05_couplers_to_m05_couplers_AWCACHE = S_AXI_awcache[3:0];
-  assign m05_couplers_to_m05_couplers_AWID = S_AXI_awid[1:0];
+  assign m05_couplers_to_m05_couplers_AWID = S_AXI_awid[3:0];
   assign m05_couplers_to_m05_couplers_AWLEN = S_AXI_awlen[7:0];
   assign m05_couplers_to_m05_couplers_AWLOCK = S_AXI_awlock[0];
   assign m05_couplers_to_m05_couplers_AWPROT = S_AXI_awprot[2:0];
@@ -1764,12 +1764,12 @@ module m05_couplers_imp_2FAMHT
   assign m05_couplers_to_m05_couplers_AWREADY = M_AXI_awready[0];
   assign m05_couplers_to_m05_couplers_AWSIZE = S_AXI_awsize[2:0];
   assign m05_couplers_to_m05_couplers_AWVALID = S_AXI_awvalid[0];
-  assign m05_couplers_to_m05_couplers_BID = M_AXI_bid[1:0];
+  assign m05_couplers_to_m05_couplers_BID = M_AXI_bid[3:0];
   assign m05_couplers_to_m05_couplers_BREADY = S_AXI_bready[0];
   assign m05_couplers_to_m05_couplers_BRESP = M_AXI_bresp[1:0];
   assign m05_couplers_to_m05_couplers_BVALID = M_AXI_bvalid[0];
   assign m05_couplers_to_m05_couplers_RDATA = M_AXI_rdata[31:0];
-  assign m05_couplers_to_m05_couplers_RID = M_AXI_rid[1:0];
+  assign m05_couplers_to_m05_couplers_RID = M_AXI_rid[3:0];
   assign m05_couplers_to_m05_couplers_RLAST = M_AXI_rlast[0];
   assign m05_couplers_to_m05_couplers_RREADY = S_AXI_rready[0];
   assign m05_couplers_to_m05_couplers_RRESP = M_AXI_rresp[1:0];
@@ -1866,7 +1866,7 @@ module m06_couplers_imp_1QRRYF7
   input [31:0]S_AXI_araddr;
   input [1:0]S_AXI_arburst;
   input [3:0]S_AXI_arcache;
-  input [1:0]S_AXI_arid;
+  input [3:0]S_AXI_arid;
   input [7:0]S_AXI_arlen;
   input [0:0]S_AXI_arlock;
   input [2:0]S_AXI_arprot;
@@ -1878,7 +1878,7 @@ module m06_couplers_imp_1QRRYF7
   input [31:0]S_AXI_awaddr;
   input [1:0]S_AXI_awburst;
   input [3:0]S_AXI_awcache;
-  input [1:0]S_AXI_awid;
+  input [3:0]S_AXI_awid;
   input [7:0]S_AXI_awlen;
   input [0:0]S_AXI_awlock;
   input [2:0]S_AXI_awprot;
@@ -1887,12 +1887,12 @@ module m06_couplers_imp_1QRRYF7
   input [3:0]S_AXI_awregion;
   input [2:0]S_AXI_awsize;
   input S_AXI_awvalid;
-  output [1:0]S_AXI_bid;
+  output [3:0]S_AXI_bid;
   input S_AXI_bready;
   output [1:0]S_AXI_bresp;
   output S_AXI_bvalid;
   output [31:0]S_AXI_rdata;
-  output [1:0]S_AXI_rid;
+  output [3:0]S_AXI_rid;
   output S_AXI_rlast;
   input S_AXI_rready;
   output [1:0]S_AXI_rresp;
@@ -1925,7 +1925,7 @@ module m06_couplers_imp_1QRRYF7
   wire [31:0]m06_couplers_to_auto_pc_ARADDR;
   wire [1:0]m06_couplers_to_auto_pc_ARBURST;
   wire [3:0]m06_couplers_to_auto_pc_ARCACHE;
-  wire [1:0]m06_couplers_to_auto_pc_ARID;
+  wire [3:0]m06_couplers_to_auto_pc_ARID;
   wire [7:0]m06_couplers_to_auto_pc_ARLEN;
   wire [0:0]m06_couplers_to_auto_pc_ARLOCK;
   wire [2:0]m06_couplers_to_auto_pc_ARPROT;
@@ -1937,7 +1937,7 @@ module m06_couplers_imp_1QRRYF7
   wire [31:0]m06_couplers_to_auto_pc_AWADDR;
   wire [1:0]m06_couplers_to_auto_pc_AWBURST;
   wire [3:0]m06_couplers_to_auto_pc_AWCACHE;
-  wire [1:0]m06_couplers_to_auto_pc_AWID;
+  wire [3:0]m06_couplers_to_auto_pc_AWID;
   wire [7:0]m06_couplers_to_auto_pc_AWLEN;
   wire [0:0]m06_couplers_to_auto_pc_AWLOCK;
   wire [2:0]m06_couplers_to_auto_pc_AWPROT;
@@ -1946,12 +1946,12 @@ module m06_couplers_imp_1QRRYF7
   wire [3:0]m06_couplers_to_auto_pc_AWREGION;
   wire [2:0]m06_couplers_to_auto_pc_AWSIZE;
   wire m06_couplers_to_auto_pc_AWVALID;
-  wire [1:0]m06_couplers_to_auto_pc_BID;
+  wire [3:0]m06_couplers_to_auto_pc_BID;
   wire m06_couplers_to_auto_pc_BREADY;
   wire [1:0]m06_couplers_to_auto_pc_BRESP;
   wire m06_couplers_to_auto_pc_BVALID;
   wire [31:0]m06_couplers_to_auto_pc_RDATA;
-  wire [1:0]m06_couplers_to_auto_pc_RID;
+  wire [3:0]m06_couplers_to_auto_pc_RID;
   wire m06_couplers_to_auto_pc_RLAST;
   wire m06_couplers_to_auto_pc_RREADY;
   wire [1:0]m06_couplers_to_auto_pc_RRESP;
@@ -1975,11 +1975,11 @@ module m06_couplers_imp_1QRRYF7
   assign S_ARESETN_1 = S_ARESETN;
   assign S_AXI_arready = m06_couplers_to_auto_pc_ARREADY;
   assign S_AXI_awready = m06_couplers_to_auto_pc_AWREADY;
-  assign S_AXI_bid[1:0] = m06_couplers_to_auto_pc_BID;
+  assign S_AXI_bid[3:0] = m06_couplers_to_auto_pc_BID;
   assign S_AXI_bresp[1:0] = m06_couplers_to_auto_pc_BRESP;
   assign S_AXI_bvalid = m06_couplers_to_auto_pc_BVALID;
   assign S_AXI_rdata[31:0] = m06_couplers_to_auto_pc_RDATA;
-  assign S_AXI_rid[1:0] = m06_couplers_to_auto_pc_RID;
+  assign S_AXI_rid[3:0] = m06_couplers_to_auto_pc_RID;
   assign S_AXI_rlast = m06_couplers_to_auto_pc_RLAST;
   assign S_AXI_rresp[1:0] = m06_couplers_to_auto_pc_RRESP;
   assign S_AXI_rvalid = m06_couplers_to_auto_pc_RVALID;
@@ -1995,7 +1995,7 @@ module m06_couplers_imp_1QRRYF7
   assign m06_couplers_to_auto_pc_ARADDR = S_AXI_araddr[31:0];
   assign m06_couplers_to_auto_pc_ARBURST = S_AXI_arburst[1:0];
   assign m06_couplers_to_auto_pc_ARCACHE = S_AXI_arcache[3:0];
-  assign m06_couplers_to_auto_pc_ARID = S_AXI_arid[1:0];
+  assign m06_couplers_to_auto_pc_ARID = S_AXI_arid[3:0];
   assign m06_couplers_to_auto_pc_ARLEN = S_AXI_arlen[7:0];
   assign m06_couplers_to_auto_pc_ARLOCK = S_AXI_arlock[0];
   assign m06_couplers_to_auto_pc_ARPROT = S_AXI_arprot[2:0];
@@ -2006,7 +2006,7 @@ module m06_couplers_imp_1QRRYF7
   assign m06_couplers_to_auto_pc_AWADDR = S_AXI_awaddr[31:0];
   assign m06_couplers_to_auto_pc_AWBURST = S_AXI_awburst[1:0];
   assign m06_couplers_to_auto_pc_AWCACHE = S_AXI_awcache[3:0];
-  assign m06_couplers_to_auto_pc_AWID = S_AXI_awid[1:0];
+  assign m06_couplers_to_auto_pc_AWID = S_AXI_awid[3:0];
   assign m06_couplers_to_auto_pc_AWLEN = S_AXI_awlen[7:0];
   assign m06_couplers_to_auto_pc_AWLOCK = S_AXI_awlock[0];
   assign m06_couplers_to_auto_pc_AWPROT = S_AXI_awprot[2:0];
@@ -2166,7 +2166,7 @@ module m07_couplers_imp_3PYGGY
   input [31:0]S_AXI_araddr;
   input [1:0]S_AXI_arburst;
   input [3:0]S_AXI_arcache;
-  input [1:0]S_AXI_arid;
+  input [3:0]S_AXI_arid;
   input [7:0]S_AXI_arlen;
   input [0:0]S_AXI_arlock;
   input [2:0]S_AXI_arprot;
@@ -2178,7 +2178,7 @@ module m07_couplers_imp_3PYGGY
   input [31:0]S_AXI_awaddr;
   input [1:0]S_AXI_awburst;
   input [3:0]S_AXI_awcache;
-  input [1:0]S_AXI_awid;
+  input [3:0]S_AXI_awid;
   input [7:0]S_AXI_awlen;
   input [0:0]S_AXI_awlock;
   input [2:0]S_AXI_awprot;
@@ -2187,12 +2187,12 @@ module m07_couplers_imp_3PYGGY
   input [3:0]S_AXI_awregion;
   input [2:0]S_AXI_awsize;
   input S_AXI_awvalid;
-  output [1:0]S_AXI_bid;
+  output [3:0]S_AXI_bid;
   input S_AXI_bready;
   output [1:0]S_AXI_bresp;
   output S_AXI_bvalid;
   output [31:0]S_AXI_rdata;
-  output [1:0]S_AXI_rid;
+  output [3:0]S_AXI_rid;
   output S_AXI_rlast;
   input S_AXI_rready;
   output [1:0]S_AXI_rresp;
@@ -2225,7 +2225,7 @@ module m07_couplers_imp_3PYGGY
   wire [31:0]m07_couplers_to_auto_pc_ARADDR;
   wire [1:0]m07_couplers_to_auto_pc_ARBURST;
   wire [3:0]m07_couplers_to_auto_pc_ARCACHE;
-  wire [1:0]m07_couplers_to_auto_pc_ARID;
+  wire [3:0]m07_couplers_to_auto_pc_ARID;
   wire [7:0]m07_couplers_to_auto_pc_ARLEN;
   wire [0:0]m07_couplers_to_auto_pc_ARLOCK;
   wire [2:0]m07_couplers_to_auto_pc_ARPROT;
@@ -2237,7 +2237,7 @@ module m07_couplers_imp_3PYGGY
   wire [31:0]m07_couplers_to_auto_pc_AWADDR;
   wire [1:0]m07_couplers_to_auto_pc_AWBURST;
   wire [3:0]m07_couplers_to_auto_pc_AWCACHE;
-  wire [1:0]m07_couplers_to_auto_pc_AWID;
+  wire [3:0]m07_couplers_to_auto_pc_AWID;
   wire [7:0]m07_couplers_to_auto_pc_AWLEN;
   wire [0:0]m07_couplers_to_auto_pc_AWLOCK;
   wire [2:0]m07_couplers_to_auto_pc_AWPROT;
@@ -2246,12 +2246,12 @@ module m07_couplers_imp_3PYGGY
   wire [3:0]m07_couplers_to_auto_pc_AWREGION;
   wire [2:0]m07_couplers_to_auto_pc_AWSIZE;
   wire m07_couplers_to_auto_pc_AWVALID;
-  wire [1:0]m07_couplers_to_auto_pc_BID;
+  wire [3:0]m07_couplers_to_auto_pc_BID;
   wire m07_couplers_to_auto_pc_BREADY;
   wire [1:0]m07_couplers_to_auto_pc_BRESP;
   wire m07_couplers_to_auto_pc_BVALID;
   wire [31:0]m07_couplers_to_auto_pc_RDATA;
-  wire [1:0]m07_couplers_to_auto_pc_RID;
+  wire [3:0]m07_couplers_to_auto_pc_RID;
   wire m07_couplers_to_auto_pc_RLAST;
   wire m07_couplers_to_auto_pc_RREADY;
   wire [1:0]m07_couplers_to_auto_pc_RRESP;
@@ -2275,11 +2275,11 @@ module m07_couplers_imp_3PYGGY
   assign S_ARESETN_1 = S_ARESETN;
   assign S_AXI_arready = m07_couplers_to_auto_pc_ARREADY;
   assign S_AXI_awready = m07_couplers_to_auto_pc_AWREADY;
-  assign S_AXI_bid[1:0] = m07_couplers_to_auto_pc_BID;
+  assign S_AXI_bid[3:0] = m07_couplers_to_auto_pc_BID;
   assign S_AXI_bresp[1:0] = m07_couplers_to_auto_pc_BRESP;
   assign S_AXI_bvalid = m07_couplers_to_auto_pc_BVALID;
   assign S_AXI_rdata[31:0] = m07_couplers_to_auto_pc_RDATA;
-  assign S_AXI_rid[1:0] = m07_couplers_to_auto_pc_RID;
+  assign S_AXI_rid[3:0] = m07_couplers_to_auto_pc_RID;
   assign S_AXI_rlast = m07_couplers_to_auto_pc_RLAST;
   assign S_AXI_rresp[1:0] = m07_couplers_to_auto_pc_RRESP;
   assign S_AXI_rvalid = m07_couplers_to_auto_pc_RVALID;
@@ -2295,7 +2295,7 @@ module m07_couplers_imp_3PYGGY
   assign m07_couplers_to_auto_pc_ARADDR = S_AXI_araddr[31:0];
   assign m07_couplers_to_auto_pc_ARBURST = S_AXI_arburst[1:0];
   assign m07_couplers_to_auto_pc_ARCACHE = S_AXI_arcache[3:0];
-  assign m07_couplers_to_auto_pc_ARID = S_AXI_arid[1:0];
+  assign m07_couplers_to_auto_pc_ARID = S_AXI_arid[3:0];
   assign m07_couplers_to_auto_pc_ARLEN = S_AXI_arlen[7:0];
   assign m07_couplers_to_auto_pc_ARLOCK = S_AXI_arlock[0];
   assign m07_couplers_to_auto_pc_ARPROT = S_AXI_arprot[2:0];
@@ -2306,7 +2306,7 @@ module m07_couplers_imp_3PYGGY
   assign m07_couplers_to_auto_pc_AWADDR = S_AXI_awaddr[31:0];
   assign m07_couplers_to_auto_pc_AWBURST = S_AXI_awburst[1:0];
   assign m07_couplers_to_auto_pc_AWCACHE = S_AXI_awcache[3:0];
-  assign m07_couplers_to_auto_pc_AWID = S_AXI_awid[1:0];
+  assign m07_couplers_to_auto_pc_AWID = S_AXI_awid[3:0];
   assign m07_couplers_to_auto_pc_AWLEN = S_AXI_awlen[7:0];
   assign m07_couplers_to_auto_pc_AWLOCK = S_AXI_awlock[0];
   assign m07_couplers_to_auto_pc_AWPROT = S_AXI_awprot[2:0];
@@ -2466,7 +2466,7 @@ module m08_couplers_imp_1XO1QIY
   input [31:0]S_AXI_araddr;
   input [1:0]S_AXI_arburst;
   input [3:0]S_AXI_arcache;
-  input [1:0]S_AXI_arid;
+  input [3:0]S_AXI_arid;
   input [7:0]S_AXI_arlen;
   input [0:0]S_AXI_arlock;
   input [2:0]S_AXI_arprot;
@@ -2478,7 +2478,7 @@ module m08_couplers_imp_1XO1QIY
   input [31:0]S_AXI_awaddr;
   input [1:0]S_AXI_awburst;
   input [3:0]S_AXI_awcache;
-  input [1:0]S_AXI_awid;
+  input [3:0]S_AXI_awid;
   input [7:0]S_AXI_awlen;
   input [0:0]S_AXI_awlock;
   input [2:0]S_AXI_awprot;
@@ -2487,12 +2487,12 @@ module m08_couplers_imp_1XO1QIY
   input [3:0]S_AXI_awregion;
   input [2:0]S_AXI_awsize;
   input S_AXI_awvalid;
-  output [1:0]S_AXI_bid;
+  output [3:0]S_AXI_bid;
   input S_AXI_bready;
   output [1:0]S_AXI_bresp;
   output S_AXI_bvalid;
   output [31:0]S_AXI_rdata;
-  output [1:0]S_AXI_rid;
+  output [3:0]S_AXI_rid;
   output S_AXI_rlast;
   input S_AXI_rready;
   output [1:0]S_AXI_rresp;
@@ -2525,7 +2525,7 @@ module m08_couplers_imp_1XO1QIY
   wire [31:0]m08_couplers_to_auto_pc_ARADDR;
   wire [1:0]m08_couplers_to_auto_pc_ARBURST;
   wire [3:0]m08_couplers_to_auto_pc_ARCACHE;
-  wire [1:0]m08_couplers_to_auto_pc_ARID;
+  wire [3:0]m08_couplers_to_auto_pc_ARID;
   wire [7:0]m08_couplers_to_auto_pc_ARLEN;
   wire [0:0]m08_couplers_to_auto_pc_ARLOCK;
   wire [2:0]m08_couplers_to_auto_pc_ARPROT;
@@ -2537,7 +2537,7 @@ module m08_couplers_imp_1XO1QIY
   wire [31:0]m08_couplers_to_auto_pc_AWADDR;
   wire [1:0]m08_couplers_to_auto_pc_AWBURST;
   wire [3:0]m08_couplers_to_auto_pc_AWCACHE;
-  wire [1:0]m08_couplers_to_auto_pc_AWID;
+  wire [3:0]m08_couplers_to_auto_pc_AWID;
   wire [7:0]m08_couplers_to_auto_pc_AWLEN;
   wire [0:0]m08_couplers_to_auto_pc_AWLOCK;
   wire [2:0]m08_couplers_to_auto_pc_AWPROT;
@@ -2546,12 +2546,12 @@ module m08_couplers_imp_1XO1QIY
   wire [3:0]m08_couplers_to_auto_pc_AWREGION;
   wire [2:0]m08_couplers_to_auto_pc_AWSIZE;
   wire m08_couplers_to_auto_pc_AWVALID;
-  wire [1:0]m08_couplers_to_auto_pc_BID;
+  wire [3:0]m08_couplers_to_auto_pc_BID;
   wire m08_couplers_to_auto_pc_BREADY;
   wire [1:0]m08_couplers_to_auto_pc_BRESP;
   wire m08_couplers_to_auto_pc_BVALID;
   wire [31:0]m08_couplers_to_auto_pc_RDATA;
-  wire [1:0]m08_couplers_to_auto_pc_RID;
+  wire [3:0]m08_couplers_to_auto_pc_RID;
   wire m08_couplers_to_auto_pc_RLAST;
   wire m08_couplers_to_auto_pc_RREADY;
   wire [1:0]m08_couplers_to_auto_pc_RRESP;
@@ -2575,11 +2575,11 @@ module m08_couplers_imp_1XO1QIY
   assign S_ARESETN_1 = S_ARESETN;
   assign S_AXI_arready = m08_couplers_to_auto_pc_ARREADY;
   assign S_AXI_awready = m08_couplers_to_auto_pc_AWREADY;
-  assign S_AXI_bid[1:0] = m08_couplers_to_auto_pc_BID;
+  assign S_AXI_bid[3:0] = m08_couplers_to_auto_pc_BID;
   assign S_AXI_bresp[1:0] = m08_couplers_to_auto_pc_BRESP;
   assign S_AXI_bvalid = m08_couplers_to_auto_pc_BVALID;
   assign S_AXI_rdata[31:0] = m08_couplers_to_auto_pc_RDATA;
-  assign S_AXI_rid[1:0] = m08_couplers_to_auto_pc_RID;
+  assign S_AXI_rid[3:0] = m08_couplers_to_auto_pc_RID;
   assign S_AXI_rlast = m08_couplers_to_auto_pc_RLAST;
   assign S_AXI_rresp[1:0] = m08_couplers_to_auto_pc_RRESP;
   assign S_AXI_rvalid = m08_couplers_to_auto_pc_RVALID;
@@ -2595,7 +2595,7 @@ module m08_couplers_imp_1XO1QIY
   assign m08_couplers_to_auto_pc_ARADDR = S_AXI_araddr[31:0];
   assign m08_couplers_to_auto_pc_ARBURST = S_AXI_arburst[1:0];
   assign m08_couplers_to_auto_pc_ARCACHE = S_AXI_arcache[3:0];
-  assign m08_couplers_to_auto_pc_ARID = S_AXI_arid[1:0];
+  assign m08_couplers_to_auto_pc_ARID = S_AXI_arid[3:0];
   assign m08_couplers_to_auto_pc_ARLEN = S_AXI_arlen[7:0];
   assign m08_couplers_to_auto_pc_ARLOCK = S_AXI_arlock[0];
   assign m08_couplers_to_auto_pc_ARPROT = S_AXI_arprot[2:0];
@@ -2606,7 +2606,7 @@ module m08_couplers_imp_1XO1QIY
   assign m08_couplers_to_auto_pc_AWADDR = S_AXI_awaddr[31:0];
   assign m08_couplers_to_auto_pc_AWBURST = S_AXI_awburst[1:0];
   assign m08_couplers_to_auto_pc_AWCACHE = S_AXI_awcache[3:0];
-  assign m08_couplers_to_auto_pc_AWID = S_AXI_awid[1:0];
+  assign m08_couplers_to_auto_pc_AWID = S_AXI_awid[3:0];
   assign m08_couplers_to_auto_pc_AWLEN = S_AXI_awlen[7:0];
   assign m08_couplers_to_auto_pc_AWLOCK = S_AXI_awlock[0];
   assign m08_couplers_to_auto_pc_AWPROT = S_AXI_awprot[2:0];
@@ -2681,7 +2681,7 @@ module m08_couplers_imp_1XO1QIY
         .s_axi_wvalid(m08_couplers_to_auto_pc_WVALID));
 endmodule
 
-(* CORE_GENERATION_INFO = "mb_block,IP_Integrator,{x_ipVendor=xilinx.com,x_ipLibrary=BlockDiagram,x_ipName=mb_block,x_ipVersion=1.00.a,x_ipLanguage=VERILOG,numBlks=36,numReposBlks=23,numNonXlnxBlks=0,numHierBlks=13,maxHierDepth=0,numSysgenBlks=0,numHlsBlks=0,numHdlrefBlks=0,numPkgbdBlks=0,bdsource=USER,da_axi4_cnt=26,da_board_cnt=12,da_clkrst_cnt=1,da_mb_cnt=2,synth_mode=OOC_per_IP}" *) (* HW_HANDOFF = "mb_block.hwdef" *) 
+(* CORE_GENERATION_INFO = "mb_block,IP_Integrator,{x_ipVendor=xilinx.com,x_ipLibrary=BlockDiagram,x_ipName=mb_block,x_ipVersion=1.00.a,x_ipLanguage=VERILOG,numBlks=37,numReposBlks=23,numNonXlnxBlks=0,numHierBlks=14,maxHierDepth=0,numSysgenBlks=0,numHlsBlks=0,numHdlrefBlks=0,numPkgbdBlks=0,bdsource=USER,da_axi4_cnt=26,da_board_cnt=12,da_clkrst_cnt=1,da_mb_cnt=2,synth_mode=OOC_per_IP}" *) (* HW_HANDOFF = "mb_block.hwdef" *) 
 module mb_block
    (SYS_CLK_clk_n,
     SYS_CLK_clk_p,
@@ -2707,9 +2707,48 @@ module mb_block
     gpio_usb_keycode_1_tri_o,
     gpio_usb_keycode_1_tri_t,
     gpio_usb_rst_tri_o,
+    img_axi_araddr,
+    img_axi_arburst,
+    img_axi_arcache,
+    img_axi_arid,
+    img_axi_arlen,
+    img_axi_arlock,
+    img_axi_arprot,
+    img_axi_arqos,
+    img_axi_arready,
+    img_axi_arsize,
+    img_axi_arvalid,
+    img_axi_awaddr,
+    img_axi_awburst,
+    img_axi_awcache,
+    img_axi_awid,
+    img_axi_awlen,
+    img_axi_awlock,
+    img_axi_awprot,
+    img_axi_awqos,
+    img_axi_awready,
+    img_axi_awsize,
+    img_axi_awvalid,
+    img_axi_bid,
+    img_axi_bready,
+    img_axi_bresp,
+    img_axi_bvalid,
+    img_axi_rdata,
+    img_axi_rid,
+    img_axi_rlast,
+    img_axi_rready,
+    img_axi_rresp,
+    img_axi_rvalid,
+    img_axi_wdata,
+    img_axi_wlast,
+    img_axi_wready,
+    img_axi_wstrb,
+    img_axi_wvalid,
     reset_rtl_0,
     uart_rxd,
     uart_txd,
+    ui_aresetn,
+    ui_clk,
     usb_spi_miso,
     usb_spi_mosi,
     usb_spi_sclk,
@@ -2738,14 +2777,90 @@ module mb_block
   (* X_INTERFACE_INFO = "xilinx.com:interface:gpio:1.0 gpio_usb_keycode_1 TRI_O" *) output [31:0]gpio_usb_keycode_1_tri_o;
   (* X_INTERFACE_INFO = "xilinx.com:interface:gpio:1.0 gpio_usb_keycode_1 TRI_T" *) output [31:0]gpio_usb_keycode_1_tri_t;
   (* X_INTERFACE_INFO = "xilinx.com:interface:gpio:1.0 gpio_usb_rst TRI_O" *) output [0:0]gpio_usb_rst_tri_o;
+  (* X_INTERFACE_INFO = "xilinx.com:interface:aximm:1.0 img_axi ARADDR" *) (* X_INTERFACE_PARAMETER = "XIL_INTERFACENAME img_axi, ADDR_WIDTH 32, ARUSER_WIDTH 0, AWUSER_WIDTH 0, BUSER_WIDTH 0, CLK_DOMAIN mb_block_mig_7series_0_0_ui_clk, DATA_WIDTH 32, FREQ_HZ 83333333, HAS_BRESP 1, HAS_BURST 1, HAS_CACHE 1, HAS_LOCK 1, HAS_PROT 1, HAS_QOS 1, HAS_REGION 0, HAS_RRESP 1, HAS_WSTRB 1, ID_WIDTH 2, INSERT_VIP 0, MAX_BURST_LENGTH 256, NUM_READ_OUTSTANDING 2, NUM_READ_THREADS 1, NUM_WRITE_OUTSTANDING 2, NUM_WRITE_THREADS 1, PHASE 0, PROTOCOL AXI4, READ_WRITE_MODE READ_WRITE, RUSER_BITS_PER_BYTE 0, RUSER_WIDTH 0, SUPPORTS_NARROW_BURST 1, WUSER_BITS_PER_BYTE 0, WUSER_WIDTH 0" *) input [31:0]img_axi_araddr;
+  (* X_INTERFACE_INFO = "xilinx.com:interface:aximm:1.0 img_axi ARBURST" *) input [1:0]img_axi_arburst;
+  (* X_INTERFACE_INFO = "xilinx.com:interface:aximm:1.0 img_axi ARCACHE" *) input [3:0]img_axi_arcache;
+  (* X_INTERFACE_INFO = "xilinx.com:interface:aximm:1.0 img_axi ARID" *) input [3:0]img_axi_arid;
+  (* X_INTERFACE_INFO = "xilinx.com:interface:aximm:1.0 img_axi ARLEN" *) input [7:0]img_axi_arlen;
+  (* X_INTERFACE_INFO = "xilinx.com:interface:aximm:1.0 img_axi ARLOCK" *) input [0:0]img_axi_arlock;
+  (* X_INTERFACE_INFO = "xilinx.com:interface:aximm:1.0 img_axi ARPROT" *) input [2:0]img_axi_arprot;
+  (* X_INTERFACE_INFO = "xilinx.com:interface:aximm:1.0 img_axi ARQOS" *) input [3:0]img_axi_arqos;
+  (* X_INTERFACE_INFO = "xilinx.com:interface:aximm:1.0 img_axi ARREADY" *) output [0:0]img_axi_arready;
+  (* X_INTERFACE_INFO = "xilinx.com:interface:aximm:1.0 img_axi ARSIZE" *) input [2:0]img_axi_arsize;
+  (* X_INTERFACE_INFO = "xilinx.com:interface:aximm:1.0 img_axi ARVALID" *) input [0:0]img_axi_arvalid;
+  (* X_INTERFACE_INFO = "xilinx.com:interface:aximm:1.0 img_axi AWADDR" *) input [31:0]img_axi_awaddr;
+  (* X_INTERFACE_INFO = "xilinx.com:interface:aximm:1.0 img_axi AWBURST" *) input [1:0]img_axi_awburst;
+  (* X_INTERFACE_INFO = "xilinx.com:interface:aximm:1.0 img_axi AWCACHE" *) input [3:0]img_axi_awcache;
+  (* X_INTERFACE_INFO = "xilinx.com:interface:aximm:1.0 img_axi AWID" *) input [3:0]img_axi_awid;
+  (* X_INTERFACE_INFO = "xilinx.com:interface:aximm:1.0 img_axi AWLEN" *) input [7:0]img_axi_awlen;
+  (* X_INTERFACE_INFO = "xilinx.com:interface:aximm:1.0 img_axi AWLOCK" *) input [0:0]img_axi_awlock;
+  (* X_INTERFACE_INFO = "xilinx.com:interface:aximm:1.0 img_axi AWPROT" *) input [2:0]img_axi_awprot;
+  (* X_INTERFACE_INFO = "xilinx.com:interface:aximm:1.0 img_axi AWQOS" *) input [3:0]img_axi_awqos;
+  (* X_INTERFACE_INFO = "xilinx.com:interface:aximm:1.0 img_axi AWREADY" *) output [0:0]img_axi_awready;
+  (* X_INTERFACE_INFO = "xilinx.com:interface:aximm:1.0 img_axi AWSIZE" *) input [2:0]img_axi_awsize;
+  (* X_INTERFACE_INFO = "xilinx.com:interface:aximm:1.0 img_axi AWVALID" *) input [0:0]img_axi_awvalid;
+  (* X_INTERFACE_INFO = "xilinx.com:interface:aximm:1.0 img_axi BID" *) output [3:0]img_axi_bid;
+  (* X_INTERFACE_INFO = "xilinx.com:interface:aximm:1.0 img_axi BREADY" *) input [0:0]img_axi_bready;
+  (* X_INTERFACE_INFO = "xilinx.com:interface:aximm:1.0 img_axi BRESP" *) output [1:0]img_axi_bresp;
+  (* X_INTERFACE_INFO = "xilinx.com:interface:aximm:1.0 img_axi BVALID" *) output [0:0]img_axi_bvalid;
+  (* X_INTERFACE_INFO = "xilinx.com:interface:aximm:1.0 img_axi RDATA" *) output [31:0]img_axi_rdata;
+  (* X_INTERFACE_INFO = "xilinx.com:interface:aximm:1.0 img_axi RID" *) output [3:0]img_axi_rid;
+  (* X_INTERFACE_INFO = "xilinx.com:interface:aximm:1.0 img_axi RLAST" *) output [0:0]img_axi_rlast;
+  (* X_INTERFACE_INFO = "xilinx.com:interface:aximm:1.0 img_axi RREADY" *) input [0:0]img_axi_rready;
+  (* X_INTERFACE_INFO = "xilinx.com:interface:aximm:1.0 img_axi RRESP" *) output [1:0]img_axi_rresp;
+  (* X_INTERFACE_INFO = "xilinx.com:interface:aximm:1.0 img_axi RVALID" *) output [0:0]img_axi_rvalid;
+  (* X_INTERFACE_INFO = "xilinx.com:interface:aximm:1.0 img_axi WDATA" *) input [31:0]img_axi_wdata;
+  (* X_INTERFACE_INFO = "xilinx.com:interface:aximm:1.0 img_axi WLAST" *) input [0:0]img_axi_wlast;
+  (* X_INTERFACE_INFO = "xilinx.com:interface:aximm:1.0 img_axi WREADY" *) output [0:0]img_axi_wready;
+  (* X_INTERFACE_INFO = "xilinx.com:interface:aximm:1.0 img_axi WSTRB" *) input [3:0]img_axi_wstrb;
+  (* X_INTERFACE_INFO = "xilinx.com:interface:aximm:1.0 img_axi WVALID" *) input [0:0]img_axi_wvalid;
   (* X_INTERFACE_INFO = "xilinx.com:signal:reset:1.0 RST.RESET_RTL_0 RST" *) (* X_INTERFACE_PARAMETER = "XIL_INTERFACENAME RST.RESET_RTL_0, INSERT_VIP 0, POLARITY ACTIVE_LOW" *) input reset_rtl_0;
   (* X_INTERFACE_INFO = "xilinx.com:interface:uart:1.0 uart RxD" *) input uart_rxd;
   (* X_INTERFACE_INFO = "xilinx.com:interface:uart:1.0 uart TxD" *) output uart_txd;
+  (* X_INTERFACE_INFO = "xilinx.com:signal:reset:1.0 RST.UI_ARESETN RST" *) (* X_INTERFACE_PARAMETER = "XIL_INTERFACENAME RST.UI_ARESETN, INSERT_VIP 0, POLARITY ACTIVE_LOW" *) output [0:0]ui_aresetn;
+  (* X_INTERFACE_INFO = "xilinx.com:signal:clock:1.0 CLK.UI_CLK CLK" *) (* X_INTERFACE_PARAMETER = "XIL_INTERFACENAME CLK.UI_CLK, ASSOCIATED_BUSIF img_axi, CLK_DOMAIN mb_block_mig_7series_0_0_ui_clk, FREQ_HZ 83333333, FREQ_TOLERANCE_HZ 0, INSERT_VIP 0, PHASE 0" *) output ui_clk;
   input usb_spi_miso;
   output usb_spi_mosi;
   output usb_spi_sclk;
   output [0:0]usb_spi_ss;
 
+  wire [31:0]S03_AXI_0_1_ARADDR;
+  wire [1:0]S03_AXI_0_1_ARBURST;
+  wire [3:0]S03_AXI_0_1_ARCACHE;
+  wire [3:0]S03_AXI_0_1_ARID;
+  wire [7:0]S03_AXI_0_1_ARLEN;
+  wire [0:0]S03_AXI_0_1_ARLOCK;
+  wire [2:0]S03_AXI_0_1_ARPROT;
+  wire [3:0]S03_AXI_0_1_ARQOS;
+  wire [0:0]S03_AXI_0_1_ARREADY;
+  wire [2:0]S03_AXI_0_1_ARSIZE;
+  wire [0:0]S03_AXI_0_1_ARVALID;
+  wire [31:0]S03_AXI_0_1_AWADDR;
+  wire [1:0]S03_AXI_0_1_AWBURST;
+  wire [3:0]S03_AXI_0_1_AWCACHE;
+  wire [3:0]S03_AXI_0_1_AWID;
+  wire [7:0]S03_AXI_0_1_AWLEN;
+  wire [0:0]S03_AXI_0_1_AWLOCK;
+  wire [2:0]S03_AXI_0_1_AWPROT;
+  wire [3:0]S03_AXI_0_1_AWQOS;
+  wire [0:0]S03_AXI_0_1_AWREADY;
+  wire [2:0]S03_AXI_0_1_AWSIZE;
+  wire [0:0]S03_AXI_0_1_AWVALID;
+  wire [3:0]S03_AXI_0_1_BID;
+  wire [0:0]S03_AXI_0_1_BREADY;
+  wire [1:0]S03_AXI_0_1_BRESP;
+  wire [0:0]S03_AXI_0_1_BVALID;
+  wire [31:0]S03_AXI_0_1_RDATA;
+  wire [3:0]S03_AXI_0_1_RID;
+  wire [0:0]S03_AXI_0_1_RLAST;
+  wire [0:0]S03_AXI_0_1_RREADY;
+  wire [1:0]S03_AXI_0_1_RRESP;
+  wire [0:0]S03_AXI_0_1_RVALID;
+  wire [31:0]S03_AXI_0_1_WDATA;
+  wire [0:0]S03_AXI_0_1_WLAST;
+  wire [0:0]S03_AXI_0_1_WREADY;
+  wire [3:0]S03_AXI_0_1_WSTRB;
+  wire [0:0]S03_AXI_0_1_WVALID;
   wire SYS_CLK_0_1_CLK_N;
   wire SYS_CLK_0_1_CLK_P;
   wire [31:0]axi_gpio_conv_GPIO2_TRI_O;
@@ -2784,12 +2899,12 @@ module mb_block
   wire [0:0]microblaze_0_M_AXI_DC_AWREADY;
   wire [2:0]microblaze_0_M_AXI_DC_AWSIZE;
   wire microblaze_0_M_AXI_DC_AWVALID;
-  wire [1:0]microblaze_0_M_AXI_DC_BID;
+  wire [3:0]microblaze_0_M_AXI_DC_BID;
   wire microblaze_0_M_AXI_DC_BREADY;
   wire [1:0]microblaze_0_M_AXI_DC_BRESP;
   wire [0:0]microblaze_0_M_AXI_DC_BVALID;
   wire [31:0]microblaze_0_M_AXI_DC_RDATA;
-  wire [1:0]microblaze_0_M_AXI_DC_RID;
+  wire [3:0]microblaze_0_M_AXI_DC_RID;
   wire [0:0]microblaze_0_M_AXI_DC_RLAST;
   wire microblaze_0_M_AXI_DC_RREADY;
   wire [1:0]microblaze_0_M_AXI_DC_RRESP;
@@ -2821,12 +2936,12 @@ module mb_block
   wire [0:0]microblaze_0_M_AXI_IC_AWREADY;
   wire [2:0]microblaze_0_M_AXI_IC_AWSIZE;
   wire microblaze_0_M_AXI_IC_AWVALID;
-  wire [1:0]microblaze_0_M_AXI_IC_BID;
+  wire [3:0]microblaze_0_M_AXI_IC_BID;
   wire microblaze_0_M_AXI_IC_BREADY;
   wire [1:0]microblaze_0_M_AXI_IC_BRESP;
   wire [0:0]microblaze_0_M_AXI_IC_BVALID;
   wire [31:0]microblaze_0_M_AXI_IC_RDATA;
-  wire [1:0]microblaze_0_M_AXI_IC_RID;
+  wire [3:0]microblaze_0_M_AXI_IC_RID;
   wire [0:0]microblaze_0_M_AXI_IC_RLAST;
   wire microblaze_0_M_AXI_IC_RREADY;
   wire [1:0]microblaze_0_M_AXI_IC_RRESP;
@@ -2926,7 +3041,7 @@ module mb_block
   wire [31:0]microblaze_0_axi_periph_M05_AXI_ARADDR;
   wire [1:0]microblaze_0_axi_periph_M05_AXI_ARBURST;
   wire [3:0]microblaze_0_axi_periph_M05_AXI_ARCACHE;
-  wire [1:0]microblaze_0_axi_periph_M05_AXI_ARID;
+  wire [3:0]microblaze_0_axi_periph_M05_AXI_ARID;
   wire [7:0]microblaze_0_axi_periph_M05_AXI_ARLEN;
   wire [0:0]microblaze_0_axi_periph_M05_AXI_ARLOCK;
   wire [2:0]microblaze_0_axi_periph_M05_AXI_ARPROT;
@@ -2937,7 +3052,7 @@ module mb_block
   wire [31:0]microblaze_0_axi_periph_M05_AXI_AWADDR;
   wire [1:0]microblaze_0_axi_periph_M05_AXI_AWBURST;
   wire [3:0]microblaze_0_axi_periph_M05_AXI_AWCACHE;
-  wire [1:0]microblaze_0_axi_periph_M05_AXI_AWID;
+  wire [3:0]microblaze_0_axi_periph_M05_AXI_AWID;
   wire [7:0]microblaze_0_axi_periph_M05_AXI_AWLEN;
   wire [0:0]microblaze_0_axi_periph_M05_AXI_AWLOCK;
   wire [2:0]microblaze_0_axi_periph_M05_AXI_AWPROT;
@@ -2945,12 +3060,12 @@ module mb_block
   wire microblaze_0_axi_periph_M05_AXI_AWREADY;
   wire [2:0]microblaze_0_axi_periph_M05_AXI_AWSIZE;
   wire [0:0]microblaze_0_axi_periph_M05_AXI_AWVALID;
-  wire [1:0]microblaze_0_axi_periph_M05_AXI_BID;
+  wire [3:0]microblaze_0_axi_periph_M05_AXI_BID;
   wire [0:0]microblaze_0_axi_periph_M05_AXI_BREADY;
   wire [1:0]microblaze_0_axi_periph_M05_AXI_BRESP;
   wire microblaze_0_axi_periph_M05_AXI_BVALID;
   wire [31:0]microblaze_0_axi_periph_M05_AXI_RDATA;
-  wire [1:0]microblaze_0_axi_periph_M05_AXI_RID;
+  wire [3:0]microblaze_0_axi_periph_M05_AXI_RID;
   wire microblaze_0_axi_periph_M05_AXI_RLAST;
   wire [0:0]microblaze_0_axi_periph_M05_AXI_RREADY;
   wire [1:0]microblaze_0_axi_periph_M05_AXI_RRESP;
@@ -3068,6 +3183,32 @@ module mb_block
   wire usb_spi_miso_1;
   wire [3:0]xlconcat_0_dout;
 
+  assign S03_AXI_0_1_ARADDR = img_axi_araddr[31:0];
+  assign S03_AXI_0_1_ARBURST = img_axi_arburst[1:0];
+  assign S03_AXI_0_1_ARCACHE = img_axi_arcache[3:0];
+  assign S03_AXI_0_1_ARID = img_axi_arid[3:0];
+  assign S03_AXI_0_1_ARLEN = img_axi_arlen[7:0];
+  assign S03_AXI_0_1_ARLOCK = img_axi_arlock[0];
+  assign S03_AXI_0_1_ARPROT = img_axi_arprot[2:0];
+  assign S03_AXI_0_1_ARQOS = img_axi_arqos[3:0];
+  assign S03_AXI_0_1_ARSIZE = img_axi_arsize[2:0];
+  assign S03_AXI_0_1_ARVALID = img_axi_arvalid[0];
+  assign S03_AXI_0_1_AWADDR = img_axi_awaddr[31:0];
+  assign S03_AXI_0_1_AWBURST = img_axi_awburst[1:0];
+  assign S03_AXI_0_1_AWCACHE = img_axi_awcache[3:0];
+  assign S03_AXI_0_1_AWID = img_axi_awid[3:0];
+  assign S03_AXI_0_1_AWLEN = img_axi_awlen[7:0];
+  assign S03_AXI_0_1_AWLOCK = img_axi_awlock[0];
+  assign S03_AXI_0_1_AWPROT = img_axi_awprot[2:0];
+  assign S03_AXI_0_1_AWQOS = img_axi_awqos[3:0];
+  assign S03_AXI_0_1_AWSIZE = img_axi_awsize[2:0];
+  assign S03_AXI_0_1_AWVALID = img_axi_awvalid[0];
+  assign S03_AXI_0_1_BREADY = img_axi_bready[0];
+  assign S03_AXI_0_1_RREADY = img_axi_rready[0];
+  assign S03_AXI_0_1_WDATA = img_axi_wdata[31:0];
+  assign S03_AXI_0_1_WLAST = img_axi_wlast[0];
+  assign S03_AXI_0_1_WSTRB = img_axi_wstrb[3:0];
+  assign S03_AXI_0_1_WVALID = img_axi_wvalid[0];
   assign SYS_CLK_0_1_CLK_N = SYS_CLK_clk_n;
   assign SYS_CLK_0_1_CLK_P = SYS_CLK_clk_p;
   assign axi_uartlite_0_UART_RxD = uart_rxd;
@@ -3090,8 +3231,21 @@ module mb_block
   assign gpio_usb_keycode_1_tri_t[31:0] = gpio_usb_keycode_GPIO2_TRI_T;
   assign gpio_usb_keycode_GPIO2_TRI_I = gpio_usb_keycode_1_tri_i[31:0];
   assign gpio_usb_rst_tri_o[0] = gpio_usb_rst_GPIO_TRI_O;
+  assign img_axi_arready[0] = S03_AXI_0_1_ARREADY;
+  assign img_axi_awready[0] = S03_AXI_0_1_AWREADY;
+  assign img_axi_bid[3:0] = S03_AXI_0_1_BID;
+  assign img_axi_bresp[1:0] = S03_AXI_0_1_BRESP;
+  assign img_axi_bvalid[0] = S03_AXI_0_1_BVALID;
+  assign img_axi_rdata[31:0] = S03_AXI_0_1_RDATA;
+  assign img_axi_rid[3:0] = S03_AXI_0_1_RID;
+  assign img_axi_rlast[0] = S03_AXI_0_1_RLAST;
+  assign img_axi_rresp[1:0] = S03_AXI_0_1_RRESP;
+  assign img_axi_rvalid[0] = S03_AXI_0_1_RVALID;
+  assign img_axi_wready[0] = S03_AXI_0_1_WREADY;
   assign reset_rtl_0_1 = reset_rtl_0;
   assign uart_txd = axi_uartlite_0_UART_TxD;
+  assign ui_aresetn[0] = rst_mig_7series_0_83M_peripheral_aresetn;
+  assign ui_clk = microblaze_0_Clk_1;
   assign usb_spi_miso_1 = usb_spi_miso;
   assign usb_spi_mosi = spi_usb_io0_o;
   assign usb_spi_sclk = spi_usb_sck_o;
@@ -3645,7 +3799,46 @@ module mb_block
         .S02_AXI_wlast(microblaze_0_M_AXI_IC_WLAST),
         .S02_AXI_wready(microblaze_0_M_AXI_IC_WREADY),
         .S02_AXI_wstrb(microblaze_0_M_AXI_IC_WSTRB),
-        .S02_AXI_wvalid(microblaze_0_M_AXI_IC_WVALID));
+        .S02_AXI_wvalid(microblaze_0_M_AXI_IC_WVALID),
+        .S03_ACLK(microblaze_0_Clk_1),
+        .S03_ARESETN(rst_mig_7series_0_83M_peripheral_aresetn),
+        .S03_AXI_araddr(S03_AXI_0_1_ARADDR),
+        .S03_AXI_arburst(S03_AXI_0_1_ARBURST),
+        .S03_AXI_arcache(S03_AXI_0_1_ARCACHE),
+        .S03_AXI_arid(S03_AXI_0_1_ARID),
+        .S03_AXI_arlen(S03_AXI_0_1_ARLEN),
+        .S03_AXI_arlock(S03_AXI_0_1_ARLOCK),
+        .S03_AXI_arprot(S03_AXI_0_1_ARPROT),
+        .S03_AXI_arqos(S03_AXI_0_1_ARQOS),
+        .S03_AXI_arready(S03_AXI_0_1_ARREADY),
+        .S03_AXI_arsize(S03_AXI_0_1_ARSIZE),
+        .S03_AXI_arvalid(S03_AXI_0_1_ARVALID),
+        .S03_AXI_awaddr(S03_AXI_0_1_AWADDR),
+        .S03_AXI_awburst(S03_AXI_0_1_AWBURST),
+        .S03_AXI_awcache(S03_AXI_0_1_AWCACHE),
+        .S03_AXI_awid(S03_AXI_0_1_AWID),
+        .S03_AXI_awlen(S03_AXI_0_1_AWLEN),
+        .S03_AXI_awlock(S03_AXI_0_1_AWLOCK),
+        .S03_AXI_awprot(S03_AXI_0_1_AWPROT),
+        .S03_AXI_awqos(S03_AXI_0_1_AWQOS),
+        .S03_AXI_awready(S03_AXI_0_1_AWREADY),
+        .S03_AXI_awsize(S03_AXI_0_1_AWSIZE),
+        .S03_AXI_awvalid(S03_AXI_0_1_AWVALID),
+        .S03_AXI_bid(S03_AXI_0_1_BID),
+        .S03_AXI_bready(S03_AXI_0_1_BREADY),
+        .S03_AXI_bresp(S03_AXI_0_1_BRESP),
+        .S03_AXI_bvalid(S03_AXI_0_1_BVALID),
+        .S03_AXI_rdata(S03_AXI_0_1_RDATA),
+        .S03_AXI_rid(S03_AXI_0_1_RID),
+        .S03_AXI_rlast(S03_AXI_0_1_RLAST),
+        .S03_AXI_rready(S03_AXI_0_1_RREADY),
+        .S03_AXI_rresp(S03_AXI_0_1_RRESP),
+        .S03_AXI_rvalid(S03_AXI_0_1_RVALID),
+        .S03_AXI_wdata(S03_AXI_0_1_WDATA),
+        .S03_AXI_wlast(S03_AXI_0_1_WLAST),
+        .S03_AXI_wready(S03_AXI_0_1_WREADY),
+        .S03_AXI_wstrb(S03_AXI_0_1_WSTRB),
+        .S03_AXI_wvalid(S03_AXI_0_1_WVALID));
   mb_block_mig_7series_0_0 mig_7series_0
        (.aresetn(rst_mig_7series_0_83M_peripheral_aresetn),
         .clk_ref_i(mig_7series_0_ui_addn_clk_0),
@@ -4068,7 +4261,46 @@ module mb_block_microblaze_0_axi_periph_1
     S02_AXI_wlast,
     S02_AXI_wready,
     S02_AXI_wstrb,
-    S02_AXI_wvalid);
+    S02_AXI_wvalid,
+    S03_ACLK,
+    S03_ARESETN,
+    S03_AXI_araddr,
+    S03_AXI_arburst,
+    S03_AXI_arcache,
+    S03_AXI_arid,
+    S03_AXI_arlen,
+    S03_AXI_arlock,
+    S03_AXI_arprot,
+    S03_AXI_arqos,
+    S03_AXI_arready,
+    S03_AXI_arsize,
+    S03_AXI_arvalid,
+    S03_AXI_awaddr,
+    S03_AXI_awburst,
+    S03_AXI_awcache,
+    S03_AXI_awid,
+    S03_AXI_awlen,
+    S03_AXI_awlock,
+    S03_AXI_awprot,
+    S03_AXI_awqos,
+    S03_AXI_awready,
+    S03_AXI_awsize,
+    S03_AXI_awvalid,
+    S03_AXI_bid,
+    S03_AXI_bready,
+    S03_AXI_bresp,
+    S03_AXI_bvalid,
+    S03_AXI_rdata,
+    S03_AXI_rid,
+    S03_AXI_rlast,
+    S03_AXI_rready,
+    S03_AXI_rresp,
+    S03_AXI_rvalid,
+    S03_AXI_wdata,
+    S03_AXI_wlast,
+    S03_AXI_wready,
+    S03_AXI_wstrb,
+    S03_AXI_wvalid);
   input ACLK;
   input ARESETN;
   input M00_ACLK;
@@ -4171,7 +4403,7 @@ module mb_block_microblaze_0_axi_periph_1
   output [31:0]M05_AXI_araddr;
   output [1:0]M05_AXI_arburst;
   output [3:0]M05_AXI_arcache;
-  output [1:0]M05_AXI_arid;
+  output [3:0]M05_AXI_arid;
   output [7:0]M05_AXI_arlen;
   output [0:0]M05_AXI_arlock;
   output [2:0]M05_AXI_arprot;
@@ -4182,7 +4414,7 @@ module mb_block_microblaze_0_axi_periph_1
   output [31:0]M05_AXI_awaddr;
   output [1:0]M05_AXI_awburst;
   output [3:0]M05_AXI_awcache;
-  output [1:0]M05_AXI_awid;
+  output [3:0]M05_AXI_awid;
   output [7:0]M05_AXI_awlen;
   output [0:0]M05_AXI_awlock;
   output [2:0]M05_AXI_awprot;
@@ -4190,12 +4422,12 @@ module mb_block_microblaze_0_axi_periph_1
   input [0:0]M05_AXI_awready;
   output [2:0]M05_AXI_awsize;
   output [0:0]M05_AXI_awvalid;
-  input [1:0]M05_AXI_bid;
+  input [3:0]M05_AXI_bid;
   output [0:0]M05_AXI_bready;
   input [1:0]M05_AXI_bresp;
   input [0:0]M05_AXI_bvalid;
   input [31:0]M05_AXI_rdata;
-  input [1:0]M05_AXI_rid;
+  input [3:0]M05_AXI_rid;
   input [0:0]M05_AXI_rlast;
   output [0:0]M05_AXI_rready;
   input [1:0]M05_AXI_rresp;
@@ -4307,12 +4539,12 @@ module mb_block_microblaze_0_axi_periph_1
   output [0:0]S01_AXI_awready;
   input [2:0]S01_AXI_awsize;
   input [0:0]S01_AXI_awvalid;
-  output [1:0]S01_AXI_bid;
+  output [3:0]S01_AXI_bid;
   input [0:0]S01_AXI_bready;
   output [1:0]S01_AXI_bresp;
   output [0:0]S01_AXI_bvalid;
   output [31:0]S01_AXI_rdata;
-  output [1:0]S01_AXI_rid;
+  output [3:0]S01_AXI_rid;
   output [0:0]S01_AXI_rlast;
   input [0:0]S01_AXI_rready;
   output [1:0]S01_AXI_rresp;
@@ -4346,12 +4578,12 @@ module mb_block_microblaze_0_axi_periph_1
   output [0:0]S02_AXI_awready;
   input [2:0]S02_AXI_awsize;
   input [0:0]S02_AXI_awvalid;
-  output [1:0]S02_AXI_bid;
+  output [3:0]S02_AXI_bid;
   input [0:0]S02_AXI_bready;
   output [1:0]S02_AXI_bresp;
   output [0:0]S02_AXI_bvalid;
   output [31:0]S02_AXI_rdata;
-  output [1:0]S02_AXI_rid;
+  output [3:0]S02_AXI_rid;
   output [0:0]S02_AXI_rlast;
   input [0:0]S02_AXI_rready;
   output [1:0]S02_AXI_rresp;
@@ -4361,6 +4593,45 @@ module mb_block_microblaze_0_axi_periph_1
   output [0:0]S02_AXI_wready;
   input [3:0]S02_AXI_wstrb;
   input [0:0]S02_AXI_wvalid;
+  input S03_ACLK;
+  input S03_ARESETN;
+  input [31:0]S03_AXI_araddr;
+  input [1:0]S03_AXI_arburst;
+  input [3:0]S03_AXI_arcache;
+  input [3:0]S03_AXI_arid;
+  input [7:0]S03_AXI_arlen;
+  input [0:0]S03_AXI_arlock;
+  input [2:0]S03_AXI_arprot;
+  input [3:0]S03_AXI_arqos;
+  output [0:0]S03_AXI_arready;
+  input [2:0]S03_AXI_arsize;
+  input [0:0]S03_AXI_arvalid;
+  input [31:0]S03_AXI_awaddr;
+  input [1:0]S03_AXI_awburst;
+  input [3:0]S03_AXI_awcache;
+  input [3:0]S03_AXI_awid;
+  input [7:0]S03_AXI_awlen;
+  input [0:0]S03_AXI_awlock;
+  input [2:0]S03_AXI_awprot;
+  input [3:0]S03_AXI_awqos;
+  output [0:0]S03_AXI_awready;
+  input [2:0]S03_AXI_awsize;
+  input [0:0]S03_AXI_awvalid;
+  output [3:0]S03_AXI_bid;
+  input [0:0]S03_AXI_bready;
+  output [1:0]S03_AXI_bresp;
+  output [0:0]S03_AXI_bvalid;
+  output [31:0]S03_AXI_rdata;
+  output [3:0]S03_AXI_rid;
+  output [0:0]S03_AXI_rlast;
+  input [0:0]S03_AXI_rready;
+  output [1:0]S03_AXI_rresp;
+  output [0:0]S03_AXI_rvalid;
+  input [31:0]S03_AXI_wdata;
+  input [0:0]S03_AXI_wlast;
+  output [0:0]S03_AXI_wready;
+  input [3:0]S03_AXI_wstrb;
+  input [0:0]S03_AXI_wvalid;
 
   wire [31:0]m00_couplers_to_microblaze_0_axi_periph_ARADDR;
   wire m00_couplers_to_microblaze_0_axi_periph_ARREADY;
@@ -4450,7 +4721,7 @@ module mb_block_microblaze_0_axi_periph_1
   wire [31:0]m05_couplers_to_microblaze_0_axi_periph_ARADDR;
   wire [1:0]m05_couplers_to_microblaze_0_axi_periph_ARBURST;
   wire [3:0]m05_couplers_to_microblaze_0_axi_periph_ARCACHE;
-  wire [1:0]m05_couplers_to_microblaze_0_axi_periph_ARID;
+  wire [3:0]m05_couplers_to_microblaze_0_axi_periph_ARID;
   wire [7:0]m05_couplers_to_microblaze_0_axi_periph_ARLEN;
   wire [0:0]m05_couplers_to_microblaze_0_axi_periph_ARLOCK;
   wire [2:0]m05_couplers_to_microblaze_0_axi_periph_ARPROT;
@@ -4461,7 +4732,7 @@ module mb_block_microblaze_0_axi_periph_1
   wire [31:0]m05_couplers_to_microblaze_0_axi_periph_AWADDR;
   wire [1:0]m05_couplers_to_microblaze_0_axi_periph_AWBURST;
   wire [3:0]m05_couplers_to_microblaze_0_axi_periph_AWCACHE;
-  wire [1:0]m05_couplers_to_microblaze_0_axi_periph_AWID;
+  wire [3:0]m05_couplers_to_microblaze_0_axi_periph_AWID;
   wire [7:0]m05_couplers_to_microblaze_0_axi_periph_AWLEN;
   wire [0:0]m05_couplers_to_microblaze_0_axi_periph_AWLOCK;
   wire [2:0]m05_couplers_to_microblaze_0_axi_periph_AWPROT;
@@ -4469,12 +4740,12 @@ module mb_block_microblaze_0_axi_periph_1
   wire [0:0]m05_couplers_to_microblaze_0_axi_periph_AWREADY;
   wire [2:0]m05_couplers_to_microblaze_0_axi_periph_AWSIZE;
   wire [0:0]m05_couplers_to_microblaze_0_axi_periph_AWVALID;
-  wire [1:0]m05_couplers_to_microblaze_0_axi_periph_BID;
+  wire [3:0]m05_couplers_to_microblaze_0_axi_periph_BID;
   wire [0:0]m05_couplers_to_microblaze_0_axi_periph_BREADY;
   wire [1:0]m05_couplers_to_microblaze_0_axi_periph_BRESP;
   wire [0:0]m05_couplers_to_microblaze_0_axi_periph_BVALID;
   wire [31:0]m05_couplers_to_microblaze_0_axi_periph_RDATA;
-  wire [1:0]m05_couplers_to_microblaze_0_axi_periph_RID;
+  wire [3:0]m05_couplers_to_microblaze_0_axi_periph_RID;
   wire [0:0]m05_couplers_to_microblaze_0_axi_periph_RLAST;
   wire [0:0]m05_couplers_to_microblaze_0_axi_periph_RREADY;
   wire [1:0]m05_couplers_to_microblaze_0_axi_periph_RRESP;
@@ -4578,12 +4849,12 @@ module mb_block_microblaze_0_axi_periph_1
   wire [0:0]microblaze_0_axi_periph_to_s01_couplers_AWREADY;
   wire [2:0]microblaze_0_axi_periph_to_s01_couplers_AWSIZE;
   wire [0:0]microblaze_0_axi_periph_to_s01_couplers_AWVALID;
-  wire [1:0]microblaze_0_axi_periph_to_s01_couplers_BID;
+  wire [3:0]microblaze_0_axi_periph_to_s01_couplers_BID;
   wire [0:0]microblaze_0_axi_periph_to_s01_couplers_BREADY;
   wire [1:0]microblaze_0_axi_periph_to_s01_couplers_BRESP;
   wire [0:0]microblaze_0_axi_periph_to_s01_couplers_BVALID;
   wire [31:0]microblaze_0_axi_periph_to_s01_couplers_RDATA;
-  wire [1:0]microblaze_0_axi_periph_to_s01_couplers_RID;
+  wire [3:0]microblaze_0_axi_periph_to_s01_couplers_RID;
   wire [0:0]microblaze_0_axi_periph_to_s01_couplers_RLAST;
   wire [0:0]microblaze_0_axi_periph_to_s01_couplers_RREADY;
   wire [1:0]microblaze_0_axi_periph_to_s01_couplers_RRESP;
@@ -4615,12 +4886,12 @@ module mb_block_microblaze_0_axi_periph_1
   wire [0:0]microblaze_0_axi_periph_to_s02_couplers_AWREADY;
   wire [2:0]microblaze_0_axi_periph_to_s02_couplers_AWSIZE;
   wire [0:0]microblaze_0_axi_periph_to_s02_couplers_AWVALID;
-  wire [1:0]microblaze_0_axi_periph_to_s02_couplers_BID;
+  wire [3:0]microblaze_0_axi_periph_to_s02_couplers_BID;
   wire [0:0]microblaze_0_axi_periph_to_s02_couplers_BREADY;
   wire [1:0]microblaze_0_axi_periph_to_s02_couplers_BRESP;
   wire [0:0]microblaze_0_axi_periph_to_s02_couplers_BVALID;
   wire [31:0]microblaze_0_axi_periph_to_s02_couplers_RDATA;
-  wire [1:0]microblaze_0_axi_periph_to_s02_couplers_RID;
+  wire [3:0]microblaze_0_axi_periph_to_s02_couplers_RID;
   wire [0:0]microblaze_0_axi_periph_to_s02_couplers_RLAST;
   wire [0:0]microblaze_0_axi_periph_to_s02_couplers_RREADY;
   wire [1:0]microblaze_0_axi_periph_to_s02_couplers_RRESP;
@@ -4630,6 +4901,43 @@ module mb_block_microblaze_0_axi_periph_1
   wire [0:0]microblaze_0_axi_periph_to_s02_couplers_WREADY;
   wire [3:0]microblaze_0_axi_periph_to_s02_couplers_WSTRB;
   wire [0:0]microblaze_0_axi_periph_to_s02_couplers_WVALID;
+  wire [31:0]microblaze_0_axi_periph_to_s03_couplers_ARADDR;
+  wire [1:0]microblaze_0_axi_periph_to_s03_couplers_ARBURST;
+  wire [3:0]microblaze_0_axi_periph_to_s03_couplers_ARCACHE;
+  wire [3:0]microblaze_0_axi_periph_to_s03_couplers_ARID;
+  wire [7:0]microblaze_0_axi_periph_to_s03_couplers_ARLEN;
+  wire [0:0]microblaze_0_axi_periph_to_s03_couplers_ARLOCK;
+  wire [2:0]microblaze_0_axi_periph_to_s03_couplers_ARPROT;
+  wire [3:0]microblaze_0_axi_periph_to_s03_couplers_ARQOS;
+  wire [0:0]microblaze_0_axi_periph_to_s03_couplers_ARREADY;
+  wire [2:0]microblaze_0_axi_periph_to_s03_couplers_ARSIZE;
+  wire [0:0]microblaze_0_axi_periph_to_s03_couplers_ARVALID;
+  wire [31:0]microblaze_0_axi_periph_to_s03_couplers_AWADDR;
+  wire [1:0]microblaze_0_axi_periph_to_s03_couplers_AWBURST;
+  wire [3:0]microblaze_0_axi_periph_to_s03_couplers_AWCACHE;
+  wire [3:0]microblaze_0_axi_periph_to_s03_couplers_AWID;
+  wire [7:0]microblaze_0_axi_periph_to_s03_couplers_AWLEN;
+  wire [0:0]microblaze_0_axi_periph_to_s03_couplers_AWLOCK;
+  wire [2:0]microblaze_0_axi_periph_to_s03_couplers_AWPROT;
+  wire [3:0]microblaze_0_axi_periph_to_s03_couplers_AWQOS;
+  wire [0:0]microblaze_0_axi_periph_to_s03_couplers_AWREADY;
+  wire [2:0]microblaze_0_axi_periph_to_s03_couplers_AWSIZE;
+  wire [0:0]microblaze_0_axi_periph_to_s03_couplers_AWVALID;
+  wire [3:0]microblaze_0_axi_periph_to_s03_couplers_BID;
+  wire [0:0]microblaze_0_axi_periph_to_s03_couplers_BREADY;
+  wire [1:0]microblaze_0_axi_periph_to_s03_couplers_BRESP;
+  wire [0:0]microblaze_0_axi_periph_to_s03_couplers_BVALID;
+  wire [31:0]microblaze_0_axi_periph_to_s03_couplers_RDATA;
+  wire [3:0]microblaze_0_axi_periph_to_s03_couplers_RID;
+  wire [0:0]microblaze_0_axi_periph_to_s03_couplers_RLAST;
+  wire [0:0]microblaze_0_axi_periph_to_s03_couplers_RREADY;
+  wire [1:0]microblaze_0_axi_periph_to_s03_couplers_RRESP;
+  wire [0:0]microblaze_0_axi_periph_to_s03_couplers_RVALID;
+  wire [31:0]microblaze_0_axi_periph_to_s03_couplers_WDATA;
+  wire [0:0]microblaze_0_axi_periph_to_s03_couplers_WLAST;
+  wire [0:0]microblaze_0_axi_periph_to_s03_couplers_WREADY;
+  wire [3:0]microblaze_0_axi_periph_to_s03_couplers_WSTRB;
+  wire [0:0]microblaze_0_axi_periph_to_s03_couplers_WVALID;
   wire [31:0]s00_couplers_to_xbar_ARADDR;
   wire [1:0]s00_couplers_to_xbar_ARBURST;
   wire [3:0]s00_couplers_to_xbar_ARCACHE;
@@ -4685,12 +4993,12 @@ module mb_block_microblaze_0_axi_periph_1
   wire [1:1]s01_couplers_to_xbar_AWREADY;
   wire [2:0]s01_couplers_to_xbar_AWSIZE;
   wire [0:0]s01_couplers_to_xbar_AWVALID;
-  wire [3:2]s01_couplers_to_xbar_BID;
+  wire [7:4]s01_couplers_to_xbar_BID;
   wire [0:0]s01_couplers_to_xbar_BREADY;
   wire [3:2]s01_couplers_to_xbar_BRESP;
   wire [1:1]s01_couplers_to_xbar_BVALID;
   wire [63:32]s01_couplers_to_xbar_RDATA;
-  wire [3:2]s01_couplers_to_xbar_RID;
+  wire [7:4]s01_couplers_to_xbar_RID;
   wire [1:1]s01_couplers_to_xbar_RLAST;
   wire [0:0]s01_couplers_to_xbar_RREADY;
   wire [3:2]s01_couplers_to_xbar_RRESP;
@@ -4722,12 +5030,12 @@ module mb_block_microblaze_0_axi_periph_1
   wire [2:2]s02_couplers_to_xbar_AWREADY;
   wire [2:0]s02_couplers_to_xbar_AWSIZE;
   wire [0:0]s02_couplers_to_xbar_AWVALID;
-  wire [5:4]s02_couplers_to_xbar_BID;
+  wire [11:8]s02_couplers_to_xbar_BID;
   wire [0:0]s02_couplers_to_xbar_BREADY;
   wire [5:4]s02_couplers_to_xbar_BRESP;
   wire [2:2]s02_couplers_to_xbar_BVALID;
   wire [95:64]s02_couplers_to_xbar_RDATA;
-  wire [5:4]s02_couplers_to_xbar_RID;
+  wire [11:8]s02_couplers_to_xbar_RID;
   wire [2:2]s02_couplers_to_xbar_RLAST;
   wire [0:0]s02_couplers_to_xbar_RREADY;
   wire [5:4]s02_couplers_to_xbar_RRESP;
@@ -4737,10 +5045,47 @@ module mb_block_microblaze_0_axi_periph_1
   wire [2:2]s02_couplers_to_xbar_WREADY;
   wire [3:0]s02_couplers_to_xbar_WSTRB;
   wire [0:0]s02_couplers_to_xbar_WVALID;
+  wire [31:0]s03_couplers_to_xbar_ARADDR;
+  wire [1:0]s03_couplers_to_xbar_ARBURST;
+  wire [3:0]s03_couplers_to_xbar_ARCACHE;
+  wire [3:0]s03_couplers_to_xbar_ARID;
+  wire [7:0]s03_couplers_to_xbar_ARLEN;
+  wire [0:0]s03_couplers_to_xbar_ARLOCK;
+  wire [2:0]s03_couplers_to_xbar_ARPROT;
+  wire [3:0]s03_couplers_to_xbar_ARQOS;
+  wire [3:3]s03_couplers_to_xbar_ARREADY;
+  wire [2:0]s03_couplers_to_xbar_ARSIZE;
+  wire [0:0]s03_couplers_to_xbar_ARVALID;
+  wire [31:0]s03_couplers_to_xbar_AWADDR;
+  wire [1:0]s03_couplers_to_xbar_AWBURST;
+  wire [3:0]s03_couplers_to_xbar_AWCACHE;
+  wire [3:0]s03_couplers_to_xbar_AWID;
+  wire [7:0]s03_couplers_to_xbar_AWLEN;
+  wire [0:0]s03_couplers_to_xbar_AWLOCK;
+  wire [2:0]s03_couplers_to_xbar_AWPROT;
+  wire [3:0]s03_couplers_to_xbar_AWQOS;
+  wire [3:3]s03_couplers_to_xbar_AWREADY;
+  wire [2:0]s03_couplers_to_xbar_AWSIZE;
+  wire [0:0]s03_couplers_to_xbar_AWVALID;
+  wire [15:12]s03_couplers_to_xbar_BID;
+  wire [0:0]s03_couplers_to_xbar_BREADY;
+  wire [7:6]s03_couplers_to_xbar_BRESP;
+  wire [3:3]s03_couplers_to_xbar_BVALID;
+  wire [127:96]s03_couplers_to_xbar_RDATA;
+  wire [15:12]s03_couplers_to_xbar_RID;
+  wire [3:3]s03_couplers_to_xbar_RLAST;
+  wire [0:0]s03_couplers_to_xbar_RREADY;
+  wire [7:6]s03_couplers_to_xbar_RRESP;
+  wire [3:3]s03_couplers_to_xbar_RVALID;
+  wire [31:0]s03_couplers_to_xbar_WDATA;
+  wire [0:0]s03_couplers_to_xbar_WLAST;
+  wire [3:3]s03_couplers_to_xbar_WREADY;
+  wire [3:0]s03_couplers_to_xbar_WSTRB;
+  wire [0:0]s03_couplers_to_xbar_WVALID;
   wire [31:0]xbar_to_m00_couplers_ARADDR;
   wire [1:0]xbar_to_m00_couplers_ARBURST;
   wire [3:0]xbar_to_m00_couplers_ARCACHE;
-  wire [1:0]xbar_to_m00_couplers_ARID;
+  wire [3:0]xbar_to_m00_couplers_ARID;
   wire [7:0]xbar_to_m00_couplers_ARLEN;
   wire [0:0]xbar_to_m00_couplers_ARLOCK;
   wire [2:0]xbar_to_m00_couplers_ARPROT;
@@ -4752,7 +5097,7 @@ module mb_block_microblaze_0_axi_periph_1
   wire [31:0]xbar_to_m00_couplers_AWADDR;
   wire [1:0]xbar_to_m00_couplers_AWBURST;
   wire [3:0]xbar_to_m00_couplers_AWCACHE;
-  wire [1:0]xbar_to_m00_couplers_AWID;
+  wire [3:0]xbar_to_m00_couplers_AWID;
   wire [7:0]xbar_to_m00_couplers_AWLEN;
   wire [0:0]xbar_to_m00_couplers_AWLOCK;
   wire [2:0]xbar_to_m00_couplers_AWPROT;
@@ -4761,12 +5106,12 @@ module mb_block_microblaze_0_axi_periph_1
   wire [3:0]xbar_to_m00_couplers_AWREGION;
   wire [2:0]xbar_to_m00_couplers_AWSIZE;
   wire [0:0]xbar_to_m00_couplers_AWVALID;
-  wire [1:0]xbar_to_m00_couplers_BID;
+  wire [3:0]xbar_to_m00_couplers_BID;
   wire [0:0]xbar_to_m00_couplers_BREADY;
   wire [1:0]xbar_to_m00_couplers_BRESP;
   wire xbar_to_m00_couplers_BVALID;
   wire [31:0]xbar_to_m00_couplers_RDATA;
-  wire [1:0]xbar_to_m00_couplers_RID;
+  wire [3:0]xbar_to_m00_couplers_RID;
   wire xbar_to_m00_couplers_RLAST;
   wire [0:0]xbar_to_m00_couplers_RREADY;
   wire [1:0]xbar_to_m00_couplers_RRESP;
@@ -4779,7 +5124,7 @@ module mb_block_microblaze_0_axi_periph_1
   wire [63:32]xbar_to_m01_couplers_ARADDR;
   wire [3:2]xbar_to_m01_couplers_ARBURST;
   wire [7:4]xbar_to_m01_couplers_ARCACHE;
-  wire [3:2]xbar_to_m01_couplers_ARID;
+  wire [7:4]xbar_to_m01_couplers_ARID;
   wire [15:8]xbar_to_m01_couplers_ARLEN;
   wire [1:1]xbar_to_m01_couplers_ARLOCK;
   wire [5:3]xbar_to_m01_couplers_ARPROT;
@@ -4791,7 +5136,7 @@ module mb_block_microblaze_0_axi_periph_1
   wire [63:32]xbar_to_m01_couplers_AWADDR;
   wire [3:2]xbar_to_m01_couplers_AWBURST;
   wire [7:4]xbar_to_m01_couplers_AWCACHE;
-  wire [3:2]xbar_to_m01_couplers_AWID;
+  wire [7:4]xbar_to_m01_couplers_AWID;
   wire [15:8]xbar_to_m01_couplers_AWLEN;
   wire [1:1]xbar_to_m01_couplers_AWLOCK;
   wire [5:3]xbar_to_m01_couplers_AWPROT;
@@ -4800,12 +5145,12 @@ module mb_block_microblaze_0_axi_periph_1
   wire [7:4]xbar_to_m01_couplers_AWREGION;
   wire [5:3]xbar_to_m01_couplers_AWSIZE;
   wire [1:1]xbar_to_m01_couplers_AWVALID;
-  wire [1:0]xbar_to_m01_couplers_BID;
+  wire [3:0]xbar_to_m01_couplers_BID;
   wire [1:1]xbar_to_m01_couplers_BREADY;
   wire [1:0]xbar_to_m01_couplers_BRESP;
   wire xbar_to_m01_couplers_BVALID;
   wire [31:0]xbar_to_m01_couplers_RDATA;
-  wire [1:0]xbar_to_m01_couplers_RID;
+  wire [3:0]xbar_to_m01_couplers_RID;
   wire xbar_to_m01_couplers_RLAST;
   wire [1:1]xbar_to_m01_couplers_RREADY;
   wire [1:0]xbar_to_m01_couplers_RRESP;
@@ -4818,7 +5163,7 @@ module mb_block_microblaze_0_axi_periph_1
   wire [95:64]xbar_to_m02_couplers_ARADDR;
   wire [5:4]xbar_to_m02_couplers_ARBURST;
   wire [11:8]xbar_to_m02_couplers_ARCACHE;
-  wire [5:4]xbar_to_m02_couplers_ARID;
+  wire [11:8]xbar_to_m02_couplers_ARID;
   wire [23:16]xbar_to_m02_couplers_ARLEN;
   wire [2:2]xbar_to_m02_couplers_ARLOCK;
   wire [8:6]xbar_to_m02_couplers_ARPROT;
@@ -4830,7 +5175,7 @@ module mb_block_microblaze_0_axi_periph_1
   wire [95:64]xbar_to_m02_couplers_AWADDR;
   wire [5:4]xbar_to_m02_couplers_AWBURST;
   wire [11:8]xbar_to_m02_couplers_AWCACHE;
-  wire [5:4]xbar_to_m02_couplers_AWID;
+  wire [11:8]xbar_to_m02_couplers_AWID;
   wire [23:16]xbar_to_m02_couplers_AWLEN;
   wire [2:2]xbar_to_m02_couplers_AWLOCK;
   wire [8:6]xbar_to_m02_couplers_AWPROT;
@@ -4839,12 +5184,12 @@ module mb_block_microblaze_0_axi_periph_1
   wire [11:8]xbar_to_m02_couplers_AWREGION;
   wire [8:6]xbar_to_m02_couplers_AWSIZE;
   wire [2:2]xbar_to_m02_couplers_AWVALID;
-  wire [1:0]xbar_to_m02_couplers_BID;
+  wire [3:0]xbar_to_m02_couplers_BID;
   wire [2:2]xbar_to_m02_couplers_BREADY;
   wire [1:0]xbar_to_m02_couplers_BRESP;
   wire xbar_to_m02_couplers_BVALID;
   wire [31:0]xbar_to_m02_couplers_RDATA;
-  wire [1:0]xbar_to_m02_couplers_RID;
+  wire [3:0]xbar_to_m02_couplers_RID;
   wire xbar_to_m02_couplers_RLAST;
   wire [2:2]xbar_to_m02_couplers_RREADY;
   wire [1:0]xbar_to_m02_couplers_RRESP;
@@ -4857,7 +5202,7 @@ module mb_block_microblaze_0_axi_periph_1
   wire [127:96]xbar_to_m03_couplers_ARADDR;
   wire [7:6]xbar_to_m03_couplers_ARBURST;
   wire [15:12]xbar_to_m03_couplers_ARCACHE;
-  wire [7:6]xbar_to_m03_couplers_ARID;
+  wire [15:12]xbar_to_m03_couplers_ARID;
   wire [31:24]xbar_to_m03_couplers_ARLEN;
   wire [3:3]xbar_to_m03_couplers_ARLOCK;
   wire [11:9]xbar_to_m03_couplers_ARPROT;
@@ -4869,7 +5214,7 @@ module mb_block_microblaze_0_axi_periph_1
   wire [127:96]xbar_to_m03_couplers_AWADDR;
   wire [7:6]xbar_to_m03_couplers_AWBURST;
   wire [15:12]xbar_to_m03_couplers_AWCACHE;
-  wire [7:6]xbar_to_m03_couplers_AWID;
+  wire [15:12]xbar_to_m03_couplers_AWID;
   wire [31:24]xbar_to_m03_couplers_AWLEN;
   wire [3:3]xbar_to_m03_couplers_AWLOCK;
   wire [11:9]xbar_to_m03_couplers_AWPROT;
@@ -4878,12 +5223,12 @@ module mb_block_microblaze_0_axi_periph_1
   wire [15:12]xbar_to_m03_couplers_AWREGION;
   wire [11:9]xbar_to_m03_couplers_AWSIZE;
   wire [3:3]xbar_to_m03_couplers_AWVALID;
-  wire [1:0]xbar_to_m03_couplers_BID;
+  wire [3:0]xbar_to_m03_couplers_BID;
   wire [3:3]xbar_to_m03_couplers_BREADY;
   wire [1:0]xbar_to_m03_couplers_BRESP;
   wire xbar_to_m03_couplers_BVALID;
   wire [31:0]xbar_to_m03_couplers_RDATA;
-  wire [1:0]xbar_to_m03_couplers_RID;
+  wire [3:0]xbar_to_m03_couplers_RID;
   wire xbar_to_m03_couplers_RLAST;
   wire [3:3]xbar_to_m03_couplers_RREADY;
   wire [1:0]xbar_to_m03_couplers_RRESP;
@@ -4896,7 +5241,7 @@ module mb_block_microblaze_0_axi_periph_1
   wire [159:128]xbar_to_m04_couplers_ARADDR;
   wire [9:8]xbar_to_m04_couplers_ARBURST;
   wire [19:16]xbar_to_m04_couplers_ARCACHE;
-  wire [9:8]xbar_to_m04_couplers_ARID;
+  wire [19:16]xbar_to_m04_couplers_ARID;
   wire [39:32]xbar_to_m04_couplers_ARLEN;
   wire [4:4]xbar_to_m04_couplers_ARLOCK;
   wire [14:12]xbar_to_m04_couplers_ARPROT;
@@ -4908,7 +5253,7 @@ module mb_block_microblaze_0_axi_periph_1
   wire [159:128]xbar_to_m04_couplers_AWADDR;
   wire [9:8]xbar_to_m04_couplers_AWBURST;
   wire [19:16]xbar_to_m04_couplers_AWCACHE;
-  wire [9:8]xbar_to_m04_couplers_AWID;
+  wire [19:16]xbar_to_m04_couplers_AWID;
   wire [39:32]xbar_to_m04_couplers_AWLEN;
   wire [4:4]xbar_to_m04_couplers_AWLOCK;
   wire [14:12]xbar_to_m04_couplers_AWPROT;
@@ -4917,12 +5262,12 @@ module mb_block_microblaze_0_axi_periph_1
   wire [19:16]xbar_to_m04_couplers_AWREGION;
   wire [14:12]xbar_to_m04_couplers_AWSIZE;
   wire [4:4]xbar_to_m04_couplers_AWVALID;
-  wire [1:0]xbar_to_m04_couplers_BID;
+  wire [3:0]xbar_to_m04_couplers_BID;
   wire [4:4]xbar_to_m04_couplers_BREADY;
   wire [1:0]xbar_to_m04_couplers_BRESP;
   wire xbar_to_m04_couplers_BVALID;
   wire [31:0]xbar_to_m04_couplers_RDATA;
-  wire [1:0]xbar_to_m04_couplers_RID;
+  wire [3:0]xbar_to_m04_couplers_RID;
   wire xbar_to_m04_couplers_RLAST;
   wire [4:4]xbar_to_m04_couplers_RREADY;
   wire [1:0]xbar_to_m04_couplers_RRESP;
@@ -4935,7 +5280,7 @@ module mb_block_microblaze_0_axi_periph_1
   wire [191:160]xbar_to_m05_couplers_ARADDR;
   wire [11:10]xbar_to_m05_couplers_ARBURST;
   wire [23:20]xbar_to_m05_couplers_ARCACHE;
-  wire [11:10]xbar_to_m05_couplers_ARID;
+  wire [23:20]xbar_to_m05_couplers_ARID;
   wire [47:40]xbar_to_m05_couplers_ARLEN;
   wire [5:5]xbar_to_m05_couplers_ARLOCK;
   wire [17:15]xbar_to_m05_couplers_ARPROT;
@@ -4946,7 +5291,7 @@ module mb_block_microblaze_0_axi_periph_1
   wire [191:160]xbar_to_m05_couplers_AWADDR;
   wire [11:10]xbar_to_m05_couplers_AWBURST;
   wire [23:20]xbar_to_m05_couplers_AWCACHE;
-  wire [11:10]xbar_to_m05_couplers_AWID;
+  wire [23:20]xbar_to_m05_couplers_AWID;
   wire [47:40]xbar_to_m05_couplers_AWLEN;
   wire [5:5]xbar_to_m05_couplers_AWLOCK;
   wire [17:15]xbar_to_m05_couplers_AWPROT;
@@ -4954,12 +5299,12 @@ module mb_block_microblaze_0_axi_periph_1
   wire [0:0]xbar_to_m05_couplers_AWREADY;
   wire [17:15]xbar_to_m05_couplers_AWSIZE;
   wire [5:5]xbar_to_m05_couplers_AWVALID;
-  wire [1:0]xbar_to_m05_couplers_BID;
+  wire [3:0]xbar_to_m05_couplers_BID;
   wire [5:5]xbar_to_m05_couplers_BREADY;
   wire [1:0]xbar_to_m05_couplers_BRESP;
   wire [0:0]xbar_to_m05_couplers_BVALID;
   wire [31:0]xbar_to_m05_couplers_RDATA;
-  wire [1:0]xbar_to_m05_couplers_RID;
+  wire [3:0]xbar_to_m05_couplers_RID;
   wire [0:0]xbar_to_m05_couplers_RLAST;
   wire [5:5]xbar_to_m05_couplers_RREADY;
   wire [1:0]xbar_to_m05_couplers_RRESP;
@@ -4972,7 +5317,7 @@ module mb_block_microblaze_0_axi_periph_1
   wire [223:192]xbar_to_m06_couplers_ARADDR;
   wire [13:12]xbar_to_m06_couplers_ARBURST;
   wire [27:24]xbar_to_m06_couplers_ARCACHE;
-  wire [13:12]xbar_to_m06_couplers_ARID;
+  wire [27:24]xbar_to_m06_couplers_ARID;
   wire [55:48]xbar_to_m06_couplers_ARLEN;
   wire [6:6]xbar_to_m06_couplers_ARLOCK;
   wire [20:18]xbar_to_m06_couplers_ARPROT;
@@ -4984,7 +5329,7 @@ module mb_block_microblaze_0_axi_periph_1
   wire [223:192]xbar_to_m06_couplers_AWADDR;
   wire [13:12]xbar_to_m06_couplers_AWBURST;
   wire [27:24]xbar_to_m06_couplers_AWCACHE;
-  wire [13:12]xbar_to_m06_couplers_AWID;
+  wire [27:24]xbar_to_m06_couplers_AWID;
   wire [55:48]xbar_to_m06_couplers_AWLEN;
   wire [6:6]xbar_to_m06_couplers_AWLOCK;
   wire [20:18]xbar_to_m06_couplers_AWPROT;
@@ -4993,12 +5338,12 @@ module mb_block_microblaze_0_axi_periph_1
   wire [27:24]xbar_to_m06_couplers_AWREGION;
   wire [20:18]xbar_to_m06_couplers_AWSIZE;
   wire [6:6]xbar_to_m06_couplers_AWVALID;
-  wire [1:0]xbar_to_m06_couplers_BID;
+  wire [3:0]xbar_to_m06_couplers_BID;
   wire [6:6]xbar_to_m06_couplers_BREADY;
   wire [1:0]xbar_to_m06_couplers_BRESP;
   wire xbar_to_m06_couplers_BVALID;
   wire [31:0]xbar_to_m06_couplers_RDATA;
-  wire [1:0]xbar_to_m06_couplers_RID;
+  wire [3:0]xbar_to_m06_couplers_RID;
   wire xbar_to_m06_couplers_RLAST;
   wire [6:6]xbar_to_m06_couplers_RREADY;
   wire [1:0]xbar_to_m06_couplers_RRESP;
@@ -5011,7 +5356,7 @@ module mb_block_microblaze_0_axi_periph_1
   wire [255:224]xbar_to_m07_couplers_ARADDR;
   wire [15:14]xbar_to_m07_couplers_ARBURST;
   wire [31:28]xbar_to_m07_couplers_ARCACHE;
-  wire [15:14]xbar_to_m07_couplers_ARID;
+  wire [31:28]xbar_to_m07_couplers_ARID;
   wire [63:56]xbar_to_m07_couplers_ARLEN;
   wire [7:7]xbar_to_m07_couplers_ARLOCK;
   wire [23:21]xbar_to_m07_couplers_ARPROT;
@@ -5023,7 +5368,7 @@ module mb_block_microblaze_0_axi_periph_1
   wire [255:224]xbar_to_m07_couplers_AWADDR;
   wire [15:14]xbar_to_m07_couplers_AWBURST;
   wire [31:28]xbar_to_m07_couplers_AWCACHE;
-  wire [15:14]xbar_to_m07_couplers_AWID;
+  wire [31:28]xbar_to_m07_couplers_AWID;
   wire [63:56]xbar_to_m07_couplers_AWLEN;
   wire [7:7]xbar_to_m07_couplers_AWLOCK;
   wire [23:21]xbar_to_m07_couplers_AWPROT;
@@ -5032,12 +5377,12 @@ module mb_block_microblaze_0_axi_periph_1
   wire [31:28]xbar_to_m07_couplers_AWREGION;
   wire [23:21]xbar_to_m07_couplers_AWSIZE;
   wire [7:7]xbar_to_m07_couplers_AWVALID;
-  wire [1:0]xbar_to_m07_couplers_BID;
+  wire [3:0]xbar_to_m07_couplers_BID;
   wire [7:7]xbar_to_m07_couplers_BREADY;
   wire [1:0]xbar_to_m07_couplers_BRESP;
   wire xbar_to_m07_couplers_BVALID;
   wire [31:0]xbar_to_m07_couplers_RDATA;
-  wire [1:0]xbar_to_m07_couplers_RID;
+  wire [3:0]xbar_to_m07_couplers_RID;
   wire xbar_to_m07_couplers_RLAST;
   wire [7:7]xbar_to_m07_couplers_RREADY;
   wire [1:0]xbar_to_m07_couplers_RRESP;
@@ -5050,7 +5395,7 @@ module mb_block_microblaze_0_axi_periph_1
   wire [287:256]xbar_to_m08_couplers_ARADDR;
   wire [17:16]xbar_to_m08_couplers_ARBURST;
   wire [35:32]xbar_to_m08_couplers_ARCACHE;
-  wire [17:16]xbar_to_m08_couplers_ARID;
+  wire [35:32]xbar_to_m08_couplers_ARID;
   wire [71:64]xbar_to_m08_couplers_ARLEN;
   wire [8:8]xbar_to_m08_couplers_ARLOCK;
   wire [26:24]xbar_to_m08_couplers_ARPROT;
@@ -5062,7 +5407,7 @@ module mb_block_microblaze_0_axi_periph_1
   wire [287:256]xbar_to_m08_couplers_AWADDR;
   wire [17:16]xbar_to_m08_couplers_AWBURST;
   wire [35:32]xbar_to_m08_couplers_AWCACHE;
-  wire [17:16]xbar_to_m08_couplers_AWID;
+  wire [35:32]xbar_to_m08_couplers_AWID;
   wire [71:64]xbar_to_m08_couplers_AWLEN;
   wire [8:8]xbar_to_m08_couplers_AWLOCK;
   wire [26:24]xbar_to_m08_couplers_AWPROT;
@@ -5071,12 +5416,12 @@ module mb_block_microblaze_0_axi_periph_1
   wire [35:32]xbar_to_m08_couplers_AWREGION;
   wire [26:24]xbar_to_m08_couplers_AWSIZE;
   wire [8:8]xbar_to_m08_couplers_AWVALID;
-  wire [1:0]xbar_to_m08_couplers_BID;
+  wire [3:0]xbar_to_m08_couplers_BID;
   wire [8:8]xbar_to_m08_couplers_BREADY;
   wire [1:0]xbar_to_m08_couplers_BRESP;
   wire xbar_to_m08_couplers_BVALID;
   wire [31:0]xbar_to_m08_couplers_RDATA;
-  wire [1:0]xbar_to_m08_couplers_RID;
+  wire [3:0]xbar_to_m08_couplers_RID;
   wire xbar_to_m08_couplers_RLAST;
   wire [8:8]xbar_to_m08_couplers_RREADY;
   wire [1:0]xbar_to_m08_couplers_RRESP;
@@ -5088,8 +5433,8 @@ module mb_block_microblaze_0_axi_periph_1
   wire [8:8]xbar_to_m08_couplers_WVALID;
   wire [35:0]NLW_xbar_m_axi_arregion_UNCONNECTED;
   wire [35:0]NLW_xbar_m_axi_awregion_UNCONNECTED;
-  wire [5:0]NLW_xbar_s_axi_bid_UNCONNECTED;
-  wire [5:0]NLW_xbar_s_axi_rid_UNCONNECTED;
+  wire [15:0]NLW_xbar_s_axi_bid_UNCONNECTED;
+  wire [15:0]NLW_xbar_s_axi_rid_UNCONNECTED;
 
   assign M00_AXI_araddr[31:0] = m00_couplers_to_microblaze_0_axi_periph_ARADDR;
   assign M00_AXI_arvalid = m00_couplers_to_microblaze_0_axi_periph_ARVALID;
@@ -5139,7 +5484,7 @@ module mb_block_microblaze_0_axi_periph_1
   assign M05_AXI_araddr[31:0] = m05_couplers_to_microblaze_0_axi_periph_ARADDR;
   assign M05_AXI_arburst[1:0] = m05_couplers_to_microblaze_0_axi_periph_ARBURST;
   assign M05_AXI_arcache[3:0] = m05_couplers_to_microblaze_0_axi_periph_ARCACHE;
-  assign M05_AXI_arid[1:0] = m05_couplers_to_microblaze_0_axi_periph_ARID;
+  assign M05_AXI_arid[3:0] = m05_couplers_to_microblaze_0_axi_periph_ARID;
   assign M05_AXI_arlen[7:0] = m05_couplers_to_microblaze_0_axi_periph_ARLEN;
   assign M05_AXI_arlock[0] = m05_couplers_to_microblaze_0_axi_periph_ARLOCK;
   assign M05_AXI_arprot[2:0] = m05_couplers_to_microblaze_0_axi_periph_ARPROT;
@@ -5149,7 +5494,7 @@ module mb_block_microblaze_0_axi_periph_1
   assign M05_AXI_awaddr[31:0] = m05_couplers_to_microblaze_0_axi_periph_AWADDR;
   assign M05_AXI_awburst[1:0] = m05_couplers_to_microblaze_0_axi_periph_AWBURST;
   assign M05_AXI_awcache[3:0] = m05_couplers_to_microblaze_0_axi_periph_AWCACHE;
-  assign M05_AXI_awid[1:0] = m05_couplers_to_microblaze_0_axi_periph_AWID;
+  assign M05_AXI_awid[3:0] = m05_couplers_to_microblaze_0_axi_periph_AWID;
   assign M05_AXI_awlen[7:0] = m05_couplers_to_microblaze_0_axi_periph_AWLEN;
   assign M05_AXI_awlock[0] = m05_couplers_to_microblaze_0_axi_periph_AWLOCK;
   assign M05_AXI_awprot[2:0] = m05_couplers_to_microblaze_0_axi_periph_AWPROT;
@@ -5199,26 +5544,37 @@ module mb_block_microblaze_0_axi_periph_1
   assign S00_AXI_wready = microblaze_0_axi_periph_to_s00_couplers_WREADY;
   assign S01_AXI_arready[0] = microblaze_0_axi_periph_to_s01_couplers_ARREADY;
   assign S01_AXI_awready[0] = microblaze_0_axi_periph_to_s01_couplers_AWREADY;
-  assign S01_AXI_bid[1:0] = microblaze_0_axi_periph_to_s01_couplers_BID;
+  assign S01_AXI_bid[3:0] = microblaze_0_axi_periph_to_s01_couplers_BID;
   assign S01_AXI_bresp[1:0] = microblaze_0_axi_periph_to_s01_couplers_BRESP;
   assign S01_AXI_bvalid[0] = microblaze_0_axi_periph_to_s01_couplers_BVALID;
   assign S01_AXI_rdata[31:0] = microblaze_0_axi_periph_to_s01_couplers_RDATA;
-  assign S01_AXI_rid[1:0] = microblaze_0_axi_periph_to_s01_couplers_RID;
+  assign S01_AXI_rid[3:0] = microblaze_0_axi_periph_to_s01_couplers_RID;
   assign S01_AXI_rlast[0] = microblaze_0_axi_periph_to_s01_couplers_RLAST;
   assign S01_AXI_rresp[1:0] = microblaze_0_axi_periph_to_s01_couplers_RRESP;
   assign S01_AXI_rvalid[0] = microblaze_0_axi_periph_to_s01_couplers_RVALID;
   assign S01_AXI_wready[0] = microblaze_0_axi_periph_to_s01_couplers_WREADY;
   assign S02_AXI_arready[0] = microblaze_0_axi_periph_to_s02_couplers_ARREADY;
   assign S02_AXI_awready[0] = microblaze_0_axi_periph_to_s02_couplers_AWREADY;
-  assign S02_AXI_bid[1:0] = microblaze_0_axi_periph_to_s02_couplers_BID;
+  assign S02_AXI_bid[3:0] = microblaze_0_axi_periph_to_s02_couplers_BID;
   assign S02_AXI_bresp[1:0] = microblaze_0_axi_periph_to_s02_couplers_BRESP;
   assign S02_AXI_bvalid[0] = microblaze_0_axi_periph_to_s02_couplers_BVALID;
   assign S02_AXI_rdata[31:0] = microblaze_0_axi_periph_to_s02_couplers_RDATA;
-  assign S02_AXI_rid[1:0] = microblaze_0_axi_periph_to_s02_couplers_RID;
+  assign S02_AXI_rid[3:0] = microblaze_0_axi_periph_to_s02_couplers_RID;
   assign S02_AXI_rlast[0] = microblaze_0_axi_periph_to_s02_couplers_RLAST;
   assign S02_AXI_rresp[1:0] = microblaze_0_axi_periph_to_s02_couplers_RRESP;
   assign S02_AXI_rvalid[0] = microblaze_0_axi_periph_to_s02_couplers_RVALID;
   assign S02_AXI_wready[0] = microblaze_0_axi_periph_to_s02_couplers_WREADY;
+  assign S03_AXI_arready[0] = microblaze_0_axi_periph_to_s03_couplers_ARREADY;
+  assign S03_AXI_awready[0] = microblaze_0_axi_periph_to_s03_couplers_AWREADY;
+  assign S03_AXI_bid[3:0] = microblaze_0_axi_periph_to_s03_couplers_BID;
+  assign S03_AXI_bresp[1:0] = microblaze_0_axi_periph_to_s03_couplers_BRESP;
+  assign S03_AXI_bvalid[0] = microblaze_0_axi_periph_to_s03_couplers_BVALID;
+  assign S03_AXI_rdata[31:0] = microblaze_0_axi_periph_to_s03_couplers_RDATA;
+  assign S03_AXI_rid[3:0] = microblaze_0_axi_periph_to_s03_couplers_RID;
+  assign S03_AXI_rlast[0] = microblaze_0_axi_periph_to_s03_couplers_RLAST;
+  assign S03_AXI_rresp[1:0] = microblaze_0_axi_periph_to_s03_couplers_RRESP;
+  assign S03_AXI_rvalid[0] = microblaze_0_axi_periph_to_s03_couplers_RVALID;
+  assign S03_AXI_wready[0] = microblaze_0_axi_periph_to_s03_couplers_WREADY;
   assign m00_couplers_to_microblaze_0_axi_periph_ARREADY = M00_AXI_arready;
   assign m00_couplers_to_microblaze_0_axi_periph_AWREADY = M00_AXI_awready;
   assign m00_couplers_to_microblaze_0_axi_periph_BRESP = M00_AXI_bresp[1:0];
@@ -5261,11 +5617,11 @@ module mb_block_microblaze_0_axi_periph_1
   assign m04_couplers_to_microblaze_0_axi_periph_WREADY = M04_AXI_wready;
   assign m05_couplers_to_microblaze_0_axi_periph_ARREADY = M05_AXI_arready[0];
   assign m05_couplers_to_microblaze_0_axi_periph_AWREADY = M05_AXI_awready[0];
-  assign m05_couplers_to_microblaze_0_axi_periph_BID = M05_AXI_bid[1:0];
+  assign m05_couplers_to_microblaze_0_axi_periph_BID = M05_AXI_bid[3:0];
   assign m05_couplers_to_microblaze_0_axi_periph_BRESP = M05_AXI_bresp[1:0];
   assign m05_couplers_to_microblaze_0_axi_periph_BVALID = M05_AXI_bvalid[0];
   assign m05_couplers_to_microblaze_0_axi_periph_RDATA = M05_AXI_rdata[31:0];
-  assign m05_couplers_to_microblaze_0_axi_periph_RID = M05_AXI_rid[1:0];
+  assign m05_couplers_to_microblaze_0_axi_periph_RID = M05_AXI_rid[3:0];
   assign m05_couplers_to_microblaze_0_axi_periph_RLAST = M05_AXI_rlast[0];
   assign m05_couplers_to_microblaze_0_axi_periph_RRESP = M05_AXI_rresp[1:0];
   assign m05_couplers_to_microblaze_0_axi_periph_RVALID = M05_AXI_rvalid[0];
@@ -5359,6 +5715,32 @@ module mb_block_microblaze_0_axi_periph_1
   assign microblaze_0_axi_periph_to_s02_couplers_WLAST = S02_AXI_wlast[0];
   assign microblaze_0_axi_periph_to_s02_couplers_WSTRB = S02_AXI_wstrb[3:0];
   assign microblaze_0_axi_periph_to_s02_couplers_WVALID = S02_AXI_wvalid[0];
+  assign microblaze_0_axi_periph_to_s03_couplers_ARADDR = S03_AXI_araddr[31:0];
+  assign microblaze_0_axi_periph_to_s03_couplers_ARBURST = S03_AXI_arburst[1:0];
+  assign microblaze_0_axi_periph_to_s03_couplers_ARCACHE = S03_AXI_arcache[3:0];
+  assign microblaze_0_axi_periph_to_s03_couplers_ARID = S03_AXI_arid[3:0];
+  assign microblaze_0_axi_periph_to_s03_couplers_ARLEN = S03_AXI_arlen[7:0];
+  assign microblaze_0_axi_periph_to_s03_couplers_ARLOCK = S03_AXI_arlock[0];
+  assign microblaze_0_axi_periph_to_s03_couplers_ARPROT = S03_AXI_arprot[2:0];
+  assign microblaze_0_axi_periph_to_s03_couplers_ARQOS = S03_AXI_arqos[3:0];
+  assign microblaze_0_axi_periph_to_s03_couplers_ARSIZE = S03_AXI_arsize[2:0];
+  assign microblaze_0_axi_periph_to_s03_couplers_ARVALID = S03_AXI_arvalid[0];
+  assign microblaze_0_axi_periph_to_s03_couplers_AWADDR = S03_AXI_awaddr[31:0];
+  assign microblaze_0_axi_periph_to_s03_couplers_AWBURST = S03_AXI_awburst[1:0];
+  assign microblaze_0_axi_periph_to_s03_couplers_AWCACHE = S03_AXI_awcache[3:0];
+  assign microblaze_0_axi_periph_to_s03_couplers_AWID = S03_AXI_awid[3:0];
+  assign microblaze_0_axi_periph_to_s03_couplers_AWLEN = S03_AXI_awlen[7:0];
+  assign microblaze_0_axi_periph_to_s03_couplers_AWLOCK = S03_AXI_awlock[0];
+  assign microblaze_0_axi_periph_to_s03_couplers_AWPROT = S03_AXI_awprot[2:0];
+  assign microblaze_0_axi_periph_to_s03_couplers_AWQOS = S03_AXI_awqos[3:0];
+  assign microblaze_0_axi_periph_to_s03_couplers_AWSIZE = S03_AXI_awsize[2:0];
+  assign microblaze_0_axi_periph_to_s03_couplers_AWVALID = S03_AXI_awvalid[0];
+  assign microblaze_0_axi_periph_to_s03_couplers_BREADY = S03_AXI_bready[0];
+  assign microblaze_0_axi_periph_to_s03_couplers_RREADY = S03_AXI_rready[0];
+  assign microblaze_0_axi_periph_to_s03_couplers_WDATA = S03_AXI_wdata[31:0];
+  assign microblaze_0_axi_periph_to_s03_couplers_WLAST = S03_AXI_wlast[0];
+  assign microblaze_0_axi_periph_to_s03_couplers_WSTRB = S03_AXI_wstrb[3:0];
+  assign microblaze_0_axi_periph_to_s03_couplers_WVALID = S03_AXI_wvalid[0];
   m00_couplers_imp_1TK4492 m00_couplers
        (.M_ACLK(microblaze_0_axi_periph_ACLK_net),
         .M_ARESETN(microblaze_0_axi_periph_ARESETN_net),
@@ -6141,6 +6523,85 @@ module mb_block_microblaze_0_axi_periph_1
         .S_AXI_wready(microblaze_0_axi_periph_to_s02_couplers_WREADY),
         .S_AXI_wstrb(microblaze_0_axi_periph_to_s02_couplers_WSTRB),
         .S_AXI_wvalid(microblaze_0_axi_periph_to_s02_couplers_WVALID));
+  s03_couplers_imp_1Z12SVA s03_couplers
+       (.M_ACLK(microblaze_0_axi_periph_ACLK_net),
+        .M_ARESETN(microblaze_0_axi_periph_ARESETN_net),
+        .M_AXI_araddr(s03_couplers_to_xbar_ARADDR),
+        .M_AXI_arburst(s03_couplers_to_xbar_ARBURST),
+        .M_AXI_arcache(s03_couplers_to_xbar_ARCACHE),
+        .M_AXI_arid(s03_couplers_to_xbar_ARID),
+        .M_AXI_arlen(s03_couplers_to_xbar_ARLEN),
+        .M_AXI_arlock(s03_couplers_to_xbar_ARLOCK),
+        .M_AXI_arprot(s03_couplers_to_xbar_ARPROT),
+        .M_AXI_arqos(s03_couplers_to_xbar_ARQOS),
+        .M_AXI_arready(s03_couplers_to_xbar_ARREADY),
+        .M_AXI_arsize(s03_couplers_to_xbar_ARSIZE),
+        .M_AXI_arvalid(s03_couplers_to_xbar_ARVALID),
+        .M_AXI_awaddr(s03_couplers_to_xbar_AWADDR),
+        .M_AXI_awburst(s03_couplers_to_xbar_AWBURST),
+        .M_AXI_awcache(s03_couplers_to_xbar_AWCACHE),
+        .M_AXI_awid(s03_couplers_to_xbar_AWID),
+        .M_AXI_awlen(s03_couplers_to_xbar_AWLEN),
+        .M_AXI_awlock(s03_couplers_to_xbar_AWLOCK),
+        .M_AXI_awprot(s03_couplers_to_xbar_AWPROT),
+        .M_AXI_awqos(s03_couplers_to_xbar_AWQOS),
+        .M_AXI_awready(s03_couplers_to_xbar_AWREADY),
+        .M_AXI_awsize(s03_couplers_to_xbar_AWSIZE),
+        .M_AXI_awvalid(s03_couplers_to_xbar_AWVALID),
+        .M_AXI_bid(s03_couplers_to_xbar_BID),
+        .M_AXI_bready(s03_couplers_to_xbar_BREADY),
+        .M_AXI_bresp(s03_couplers_to_xbar_BRESP),
+        .M_AXI_bvalid(s03_couplers_to_xbar_BVALID),
+        .M_AXI_rdata(s03_couplers_to_xbar_RDATA),
+        .M_AXI_rid(s03_couplers_to_xbar_RID),
+        .M_AXI_rlast(s03_couplers_to_xbar_RLAST),
+        .M_AXI_rready(s03_couplers_to_xbar_RREADY),
+        .M_AXI_rresp(s03_couplers_to_xbar_RRESP),
+        .M_AXI_rvalid(s03_couplers_to_xbar_RVALID),
+        .M_AXI_wdata(s03_couplers_to_xbar_WDATA),
+        .M_AXI_wlast(s03_couplers_to_xbar_WLAST),
+        .M_AXI_wready(s03_couplers_to_xbar_WREADY),
+        .M_AXI_wstrb(s03_couplers_to_xbar_WSTRB),
+        .M_AXI_wvalid(s03_couplers_to_xbar_WVALID),
+        .S_ACLK(microblaze_0_axi_periph_ACLK_net),
+        .S_ARESETN(microblaze_0_axi_periph_ARESETN_net),
+        .S_AXI_araddr(microblaze_0_axi_periph_to_s03_couplers_ARADDR),
+        .S_AXI_arburst(microblaze_0_axi_periph_to_s03_couplers_ARBURST),
+        .S_AXI_arcache(microblaze_0_axi_periph_to_s03_couplers_ARCACHE),
+        .S_AXI_arid(microblaze_0_axi_periph_to_s03_couplers_ARID),
+        .S_AXI_arlen(microblaze_0_axi_periph_to_s03_couplers_ARLEN),
+        .S_AXI_arlock(microblaze_0_axi_periph_to_s03_couplers_ARLOCK),
+        .S_AXI_arprot(microblaze_0_axi_periph_to_s03_couplers_ARPROT),
+        .S_AXI_arqos(microblaze_0_axi_periph_to_s03_couplers_ARQOS),
+        .S_AXI_arready(microblaze_0_axi_periph_to_s03_couplers_ARREADY),
+        .S_AXI_arsize(microblaze_0_axi_periph_to_s03_couplers_ARSIZE),
+        .S_AXI_arvalid(microblaze_0_axi_periph_to_s03_couplers_ARVALID),
+        .S_AXI_awaddr(microblaze_0_axi_periph_to_s03_couplers_AWADDR),
+        .S_AXI_awburst(microblaze_0_axi_periph_to_s03_couplers_AWBURST),
+        .S_AXI_awcache(microblaze_0_axi_periph_to_s03_couplers_AWCACHE),
+        .S_AXI_awid(microblaze_0_axi_periph_to_s03_couplers_AWID),
+        .S_AXI_awlen(microblaze_0_axi_periph_to_s03_couplers_AWLEN),
+        .S_AXI_awlock(microblaze_0_axi_periph_to_s03_couplers_AWLOCK),
+        .S_AXI_awprot(microblaze_0_axi_periph_to_s03_couplers_AWPROT),
+        .S_AXI_awqos(microblaze_0_axi_periph_to_s03_couplers_AWQOS),
+        .S_AXI_awready(microblaze_0_axi_periph_to_s03_couplers_AWREADY),
+        .S_AXI_awsize(microblaze_0_axi_periph_to_s03_couplers_AWSIZE),
+        .S_AXI_awvalid(microblaze_0_axi_periph_to_s03_couplers_AWVALID),
+        .S_AXI_bid(microblaze_0_axi_periph_to_s03_couplers_BID),
+        .S_AXI_bready(microblaze_0_axi_periph_to_s03_couplers_BREADY),
+        .S_AXI_bresp(microblaze_0_axi_periph_to_s03_couplers_BRESP),
+        .S_AXI_bvalid(microblaze_0_axi_periph_to_s03_couplers_BVALID),
+        .S_AXI_rdata(microblaze_0_axi_periph_to_s03_couplers_RDATA),
+        .S_AXI_rid(microblaze_0_axi_periph_to_s03_couplers_RID),
+        .S_AXI_rlast(microblaze_0_axi_periph_to_s03_couplers_RLAST),
+        .S_AXI_rready(microblaze_0_axi_periph_to_s03_couplers_RREADY),
+        .S_AXI_rresp(microblaze_0_axi_periph_to_s03_couplers_RRESP),
+        .S_AXI_rvalid(microblaze_0_axi_periph_to_s03_couplers_RVALID),
+        .S_AXI_wdata(microblaze_0_axi_periph_to_s03_couplers_WDATA),
+        .S_AXI_wlast(microblaze_0_axi_periph_to_s03_couplers_WLAST),
+        .S_AXI_wready(microblaze_0_axi_periph_to_s03_couplers_WREADY),
+        .S_AXI_wstrb(microblaze_0_axi_periph_to_s03_couplers_WSTRB),
+        .S_AXI_wvalid(microblaze_0_axi_periph_to_s03_couplers_WVALID));
   mb_block_xbar_1 xbar
        (.aclk(microblaze_0_axi_periph_ACLK_net),
         .aresetn(microblaze_0_axi_periph_ARESETN_net),
@@ -6183,43 +6644,43 @@ module mb_block_microblaze_0_axi_periph_1
         .m_axi_wready({xbar_to_m08_couplers_WREADY,xbar_to_m07_couplers_WREADY,xbar_to_m06_couplers_WREADY,xbar_to_m05_couplers_WREADY,xbar_to_m04_couplers_WREADY,xbar_to_m03_couplers_WREADY,xbar_to_m02_couplers_WREADY,xbar_to_m01_couplers_WREADY,xbar_to_m00_couplers_WREADY}),
         .m_axi_wstrb({xbar_to_m08_couplers_WSTRB,xbar_to_m07_couplers_WSTRB,xbar_to_m06_couplers_WSTRB,xbar_to_m05_couplers_WSTRB,xbar_to_m04_couplers_WSTRB,xbar_to_m03_couplers_WSTRB,xbar_to_m02_couplers_WSTRB,xbar_to_m01_couplers_WSTRB,xbar_to_m00_couplers_WSTRB}),
         .m_axi_wvalid({xbar_to_m08_couplers_WVALID,xbar_to_m07_couplers_WVALID,xbar_to_m06_couplers_WVALID,xbar_to_m05_couplers_WVALID,xbar_to_m04_couplers_WVALID,xbar_to_m03_couplers_WVALID,xbar_to_m02_couplers_WVALID,xbar_to_m01_couplers_WVALID,xbar_to_m00_couplers_WVALID}),
-        .s_axi_araddr({s02_couplers_to_xbar_ARADDR,s01_couplers_to_xbar_ARADDR,s00_couplers_to_xbar_ARADDR}),
-        .s_axi_arburst({s02_couplers_to_xbar_ARBURST,s01_couplers_to_xbar_ARBURST,s00_couplers_to_xbar_ARBURST}),
-        .s_axi_arcache({s02_couplers_to_xbar_ARCACHE,s01_couplers_to_xbar_ARCACHE,s00_couplers_to_xbar_ARCACHE}),
-        .s_axi_arid({1'b0,s02_couplers_to_xbar_ARID,1'b0,s01_couplers_to_xbar_ARID,1'b0,1'b0}),
-        .s_axi_arlen({s02_couplers_to_xbar_ARLEN,s01_couplers_to_xbar_ARLEN,s00_couplers_to_xbar_ARLEN}),
-        .s_axi_arlock({s02_couplers_to_xbar_ARLOCK,s01_couplers_to_xbar_ARLOCK,s00_couplers_to_xbar_ARLOCK}),
-        .s_axi_arprot({s02_couplers_to_xbar_ARPROT,s01_couplers_to_xbar_ARPROT,s00_couplers_to_xbar_ARPROT}),
-        .s_axi_arqos({s02_couplers_to_xbar_ARQOS,s01_couplers_to_xbar_ARQOS,s00_couplers_to_xbar_ARQOS}),
-        .s_axi_arready({s02_couplers_to_xbar_ARREADY,s01_couplers_to_xbar_ARREADY,s00_couplers_to_xbar_ARREADY}),
-        .s_axi_arsize({s02_couplers_to_xbar_ARSIZE,s01_couplers_to_xbar_ARSIZE,s00_couplers_to_xbar_ARSIZE}),
-        .s_axi_arvalid({s02_couplers_to_xbar_ARVALID,s01_couplers_to_xbar_ARVALID,s00_couplers_to_xbar_ARVALID}),
-        .s_axi_awaddr({s02_couplers_to_xbar_AWADDR,s01_couplers_to_xbar_AWADDR,s00_couplers_to_xbar_AWADDR}),
-        .s_axi_awburst({s02_couplers_to_xbar_AWBURST,s01_couplers_to_xbar_AWBURST,s00_couplers_to_xbar_AWBURST}),
-        .s_axi_awcache({s02_couplers_to_xbar_AWCACHE,s01_couplers_to_xbar_AWCACHE,s00_couplers_to_xbar_AWCACHE}),
-        .s_axi_awid({1'b0,s02_couplers_to_xbar_AWID,1'b0,s01_couplers_to_xbar_AWID,1'b0,1'b0}),
-        .s_axi_awlen({s02_couplers_to_xbar_AWLEN,s01_couplers_to_xbar_AWLEN,s00_couplers_to_xbar_AWLEN}),
-        .s_axi_awlock({s02_couplers_to_xbar_AWLOCK,s01_couplers_to_xbar_AWLOCK,s00_couplers_to_xbar_AWLOCK}),
-        .s_axi_awprot({s02_couplers_to_xbar_AWPROT,s01_couplers_to_xbar_AWPROT,s00_couplers_to_xbar_AWPROT}),
-        .s_axi_awqos({s02_couplers_to_xbar_AWQOS,s01_couplers_to_xbar_AWQOS,s00_couplers_to_xbar_AWQOS}),
-        .s_axi_awready({s02_couplers_to_xbar_AWREADY,s01_couplers_to_xbar_AWREADY,s00_couplers_to_xbar_AWREADY}),
-        .s_axi_awsize({s02_couplers_to_xbar_AWSIZE,s01_couplers_to_xbar_AWSIZE,s00_couplers_to_xbar_AWSIZE}),
-        .s_axi_awvalid({s02_couplers_to_xbar_AWVALID,s01_couplers_to_xbar_AWVALID,s00_couplers_to_xbar_AWVALID}),
-        .s_axi_bid({s02_couplers_to_xbar_BID,s01_couplers_to_xbar_BID,NLW_xbar_s_axi_bid_UNCONNECTED[1:0]}),
-        .s_axi_bready({s02_couplers_to_xbar_BREADY,s01_couplers_to_xbar_BREADY,s00_couplers_to_xbar_BREADY}),
-        .s_axi_bresp({s02_couplers_to_xbar_BRESP,s01_couplers_to_xbar_BRESP,s00_couplers_to_xbar_BRESP}),
-        .s_axi_bvalid({s02_couplers_to_xbar_BVALID,s01_couplers_to_xbar_BVALID,s00_couplers_to_xbar_BVALID}),
-        .s_axi_rdata({s02_couplers_to_xbar_RDATA,s01_couplers_to_xbar_RDATA,s00_couplers_to_xbar_RDATA}),
-        .s_axi_rid({s02_couplers_to_xbar_RID,s01_couplers_to_xbar_RID,NLW_xbar_s_axi_rid_UNCONNECTED[1:0]}),
-        .s_axi_rlast({s02_couplers_to_xbar_RLAST,s01_couplers_to_xbar_RLAST,s00_couplers_to_xbar_RLAST}),
-        .s_axi_rready({s02_couplers_to_xbar_RREADY,s01_couplers_to_xbar_RREADY,s00_couplers_to_xbar_RREADY}),
-        .s_axi_rresp({s02_couplers_to_xbar_RRESP,s01_couplers_to_xbar_RRESP,s00_couplers_to_xbar_RRESP}),
-        .s_axi_rvalid({s02_couplers_to_xbar_RVALID,s01_couplers_to_xbar_RVALID,s00_couplers_to_xbar_RVALID}),
-        .s_axi_wdata({s02_couplers_to_xbar_WDATA,s01_couplers_to_xbar_WDATA,s00_couplers_to_xbar_WDATA}),
-        .s_axi_wlast({s02_couplers_to_xbar_WLAST,s01_couplers_to_xbar_WLAST,s00_couplers_to_xbar_WLAST}),
-        .s_axi_wready({s02_couplers_to_xbar_WREADY,s01_couplers_to_xbar_WREADY,s00_couplers_to_xbar_WREADY}),
-        .s_axi_wstrb({s02_couplers_to_xbar_WSTRB,s01_couplers_to_xbar_WSTRB,s00_couplers_to_xbar_WSTRB}),
-        .s_axi_wvalid({s02_couplers_to_xbar_WVALID,s01_couplers_to_xbar_WVALID,s00_couplers_to_xbar_WVALID}));
+        .s_axi_araddr({s03_couplers_to_xbar_ARADDR,s02_couplers_to_xbar_ARADDR,s01_couplers_to_xbar_ARADDR,s00_couplers_to_xbar_ARADDR}),
+        .s_axi_arburst({s03_couplers_to_xbar_ARBURST,s02_couplers_to_xbar_ARBURST,s01_couplers_to_xbar_ARBURST,s00_couplers_to_xbar_ARBURST}),
+        .s_axi_arcache({s03_couplers_to_xbar_ARCACHE,s02_couplers_to_xbar_ARCACHE,s01_couplers_to_xbar_ARCACHE,s00_couplers_to_xbar_ARCACHE}),
+        .s_axi_arid({s03_couplers_to_xbar_ARID,1'b0,1'b0,1'b0,s02_couplers_to_xbar_ARID,1'b0,1'b0,1'b0,s01_couplers_to_xbar_ARID,1'b0,1'b0,1'b0,1'b0}),
+        .s_axi_arlen({s03_couplers_to_xbar_ARLEN,s02_couplers_to_xbar_ARLEN,s01_couplers_to_xbar_ARLEN,s00_couplers_to_xbar_ARLEN}),
+        .s_axi_arlock({s03_couplers_to_xbar_ARLOCK,s02_couplers_to_xbar_ARLOCK,s01_couplers_to_xbar_ARLOCK,s00_couplers_to_xbar_ARLOCK}),
+        .s_axi_arprot({s03_couplers_to_xbar_ARPROT,s02_couplers_to_xbar_ARPROT,s01_couplers_to_xbar_ARPROT,s00_couplers_to_xbar_ARPROT}),
+        .s_axi_arqos({s03_couplers_to_xbar_ARQOS,s02_couplers_to_xbar_ARQOS,s01_couplers_to_xbar_ARQOS,s00_couplers_to_xbar_ARQOS}),
+        .s_axi_arready({s03_couplers_to_xbar_ARREADY,s02_couplers_to_xbar_ARREADY,s01_couplers_to_xbar_ARREADY,s00_couplers_to_xbar_ARREADY}),
+        .s_axi_arsize({s03_couplers_to_xbar_ARSIZE,s02_couplers_to_xbar_ARSIZE,s01_couplers_to_xbar_ARSIZE,s00_couplers_to_xbar_ARSIZE}),
+        .s_axi_arvalid({s03_couplers_to_xbar_ARVALID,s02_couplers_to_xbar_ARVALID,s01_couplers_to_xbar_ARVALID,s00_couplers_to_xbar_ARVALID}),
+        .s_axi_awaddr({s03_couplers_to_xbar_AWADDR,s02_couplers_to_xbar_AWADDR,s01_couplers_to_xbar_AWADDR,s00_couplers_to_xbar_AWADDR}),
+        .s_axi_awburst({s03_couplers_to_xbar_AWBURST,s02_couplers_to_xbar_AWBURST,s01_couplers_to_xbar_AWBURST,s00_couplers_to_xbar_AWBURST}),
+        .s_axi_awcache({s03_couplers_to_xbar_AWCACHE,s02_couplers_to_xbar_AWCACHE,s01_couplers_to_xbar_AWCACHE,s00_couplers_to_xbar_AWCACHE}),
+        .s_axi_awid({s03_couplers_to_xbar_AWID,1'b0,1'b0,1'b0,s02_couplers_to_xbar_AWID,1'b0,1'b0,1'b0,s01_couplers_to_xbar_AWID,1'b0,1'b0,1'b0,1'b0}),
+        .s_axi_awlen({s03_couplers_to_xbar_AWLEN,s02_couplers_to_xbar_AWLEN,s01_couplers_to_xbar_AWLEN,s00_couplers_to_xbar_AWLEN}),
+        .s_axi_awlock({s03_couplers_to_xbar_AWLOCK,s02_couplers_to_xbar_AWLOCK,s01_couplers_to_xbar_AWLOCK,s00_couplers_to_xbar_AWLOCK}),
+        .s_axi_awprot({s03_couplers_to_xbar_AWPROT,s02_couplers_to_xbar_AWPROT,s01_couplers_to_xbar_AWPROT,s00_couplers_to_xbar_AWPROT}),
+        .s_axi_awqos({s03_couplers_to_xbar_AWQOS,s02_couplers_to_xbar_AWQOS,s01_couplers_to_xbar_AWQOS,s00_couplers_to_xbar_AWQOS}),
+        .s_axi_awready({s03_couplers_to_xbar_AWREADY,s02_couplers_to_xbar_AWREADY,s01_couplers_to_xbar_AWREADY,s00_couplers_to_xbar_AWREADY}),
+        .s_axi_awsize({s03_couplers_to_xbar_AWSIZE,s02_couplers_to_xbar_AWSIZE,s01_couplers_to_xbar_AWSIZE,s00_couplers_to_xbar_AWSIZE}),
+        .s_axi_awvalid({s03_couplers_to_xbar_AWVALID,s02_couplers_to_xbar_AWVALID,s01_couplers_to_xbar_AWVALID,s00_couplers_to_xbar_AWVALID}),
+        .s_axi_bid({s03_couplers_to_xbar_BID,s02_couplers_to_xbar_BID,s01_couplers_to_xbar_BID,NLW_xbar_s_axi_bid_UNCONNECTED[3:0]}),
+        .s_axi_bready({s03_couplers_to_xbar_BREADY,s02_couplers_to_xbar_BREADY,s01_couplers_to_xbar_BREADY,s00_couplers_to_xbar_BREADY}),
+        .s_axi_bresp({s03_couplers_to_xbar_BRESP,s02_couplers_to_xbar_BRESP,s01_couplers_to_xbar_BRESP,s00_couplers_to_xbar_BRESP}),
+        .s_axi_bvalid({s03_couplers_to_xbar_BVALID,s02_couplers_to_xbar_BVALID,s01_couplers_to_xbar_BVALID,s00_couplers_to_xbar_BVALID}),
+        .s_axi_rdata({s03_couplers_to_xbar_RDATA,s02_couplers_to_xbar_RDATA,s01_couplers_to_xbar_RDATA,s00_couplers_to_xbar_RDATA}),
+        .s_axi_rid({s03_couplers_to_xbar_RID,s02_couplers_to_xbar_RID,s01_couplers_to_xbar_RID,NLW_xbar_s_axi_rid_UNCONNECTED[3:0]}),
+        .s_axi_rlast({s03_couplers_to_xbar_RLAST,s02_couplers_to_xbar_RLAST,s01_couplers_to_xbar_RLAST,s00_couplers_to_xbar_RLAST}),
+        .s_axi_rready({s03_couplers_to_xbar_RREADY,s02_couplers_to_xbar_RREADY,s01_couplers_to_xbar_RREADY,s00_couplers_to_xbar_RREADY}),
+        .s_axi_rresp({s03_couplers_to_xbar_RRESP,s02_couplers_to_xbar_RRESP,s01_couplers_to_xbar_RRESP,s00_couplers_to_xbar_RRESP}),
+        .s_axi_rvalid({s03_couplers_to_xbar_RVALID,s02_couplers_to_xbar_RVALID,s01_couplers_to_xbar_RVALID,s00_couplers_to_xbar_RVALID}),
+        .s_axi_wdata({s03_couplers_to_xbar_WDATA,s02_couplers_to_xbar_WDATA,s01_couplers_to_xbar_WDATA,s00_couplers_to_xbar_WDATA}),
+        .s_axi_wlast({s03_couplers_to_xbar_WLAST,s02_couplers_to_xbar_WLAST,s01_couplers_to_xbar_WLAST,s00_couplers_to_xbar_WLAST}),
+        .s_axi_wready({s03_couplers_to_xbar_WREADY,s02_couplers_to_xbar_WREADY,s01_couplers_to_xbar_WREADY,s00_couplers_to_xbar_WREADY}),
+        .s_axi_wstrb({s03_couplers_to_xbar_WSTRB,s02_couplers_to_xbar_WSTRB,s01_couplers_to_xbar_WSTRB,s00_couplers_to_xbar_WSTRB}),
+        .s_axi_wvalid({s03_couplers_to_xbar_WVALID,s02_couplers_to_xbar_WVALID,s01_couplers_to_xbar_WVALID,s00_couplers_to_xbar_WVALID}));
 endmodule
 
 module s00_couplers_imp_5YIJ0K
@@ -6605,12 +7066,12 @@ module s01_couplers_imp_1XEVI91
   input [0:0]M_AXI_awready;
   output [2:0]M_AXI_awsize;
   output [0:0]M_AXI_awvalid;
-  input [1:0]M_AXI_bid;
+  input [3:0]M_AXI_bid;
   output [0:0]M_AXI_bready;
   input [1:0]M_AXI_bresp;
   input [0:0]M_AXI_bvalid;
   input [31:0]M_AXI_rdata;
-  input [1:0]M_AXI_rid;
+  input [3:0]M_AXI_rid;
   input [0:0]M_AXI_rlast;
   output [0:0]M_AXI_rready;
   input [1:0]M_AXI_rresp;
@@ -6644,12 +7105,12 @@ module s01_couplers_imp_1XEVI91
   output [0:0]S_AXI_awready;
   input [2:0]S_AXI_awsize;
   input [0:0]S_AXI_awvalid;
-  output [1:0]S_AXI_bid;
+  output [3:0]S_AXI_bid;
   input [0:0]S_AXI_bready;
   output [1:0]S_AXI_bresp;
   output [0:0]S_AXI_bvalid;
   output [31:0]S_AXI_rdata;
-  output [1:0]S_AXI_rid;
+  output [3:0]S_AXI_rid;
   output [0:0]S_AXI_rlast;
   input [0:0]S_AXI_rready;
   output [1:0]S_AXI_rresp;
@@ -6682,12 +7143,12 @@ module s01_couplers_imp_1XEVI91
   wire [0:0]s01_couplers_to_s01_couplers_AWREADY;
   wire [2:0]s01_couplers_to_s01_couplers_AWSIZE;
   wire [0:0]s01_couplers_to_s01_couplers_AWVALID;
-  wire [1:0]s01_couplers_to_s01_couplers_BID;
+  wire [3:0]s01_couplers_to_s01_couplers_BID;
   wire [0:0]s01_couplers_to_s01_couplers_BREADY;
   wire [1:0]s01_couplers_to_s01_couplers_BRESP;
   wire [0:0]s01_couplers_to_s01_couplers_BVALID;
   wire [31:0]s01_couplers_to_s01_couplers_RDATA;
-  wire [1:0]s01_couplers_to_s01_couplers_RID;
+  wire [3:0]s01_couplers_to_s01_couplers_RID;
   wire [0:0]s01_couplers_to_s01_couplers_RLAST;
   wire [0:0]s01_couplers_to_s01_couplers_RREADY;
   wire [1:0]s01_couplers_to_s01_couplers_RRESP;
@@ -6726,11 +7187,11 @@ module s01_couplers_imp_1XEVI91
   assign M_AXI_wvalid[0] = s01_couplers_to_s01_couplers_WVALID;
   assign S_AXI_arready[0] = s01_couplers_to_s01_couplers_ARREADY;
   assign S_AXI_awready[0] = s01_couplers_to_s01_couplers_AWREADY;
-  assign S_AXI_bid[1:0] = s01_couplers_to_s01_couplers_BID;
+  assign S_AXI_bid[3:0] = s01_couplers_to_s01_couplers_BID;
   assign S_AXI_bresp[1:0] = s01_couplers_to_s01_couplers_BRESP;
   assign S_AXI_bvalid[0] = s01_couplers_to_s01_couplers_BVALID;
   assign S_AXI_rdata[31:0] = s01_couplers_to_s01_couplers_RDATA;
-  assign S_AXI_rid[1:0] = s01_couplers_to_s01_couplers_RID;
+  assign S_AXI_rid[3:0] = s01_couplers_to_s01_couplers_RID;
   assign S_AXI_rlast[0] = s01_couplers_to_s01_couplers_RLAST;
   assign S_AXI_rresp[1:0] = s01_couplers_to_s01_couplers_RRESP;
   assign S_AXI_rvalid[0] = s01_couplers_to_s01_couplers_RVALID;
@@ -6757,12 +7218,12 @@ module s01_couplers_imp_1XEVI91
   assign s01_couplers_to_s01_couplers_AWREADY = M_AXI_awready[0];
   assign s01_couplers_to_s01_couplers_AWSIZE = S_AXI_awsize[2:0];
   assign s01_couplers_to_s01_couplers_AWVALID = S_AXI_awvalid[0];
-  assign s01_couplers_to_s01_couplers_BID = M_AXI_bid[1:0];
+  assign s01_couplers_to_s01_couplers_BID = M_AXI_bid[3:0];
   assign s01_couplers_to_s01_couplers_BREADY = S_AXI_bready[0];
   assign s01_couplers_to_s01_couplers_BRESP = M_AXI_bresp[1:0];
   assign s01_couplers_to_s01_couplers_BVALID = M_AXI_bvalid[0];
   assign s01_couplers_to_s01_couplers_RDATA = M_AXI_rdata[31:0];
-  assign s01_couplers_to_s01_couplers_RID = M_AXI_rid[1:0];
+  assign s01_couplers_to_s01_couplers_RID = M_AXI_rid[3:0];
   assign s01_couplers_to_s01_couplers_RLAST = M_AXI_rlast[0];
   assign s01_couplers_to_s01_couplers_RREADY = S_AXI_rready[0];
   assign s01_couplers_to_s01_couplers_RRESP = M_AXI_rresp[1:0];
@@ -6877,12 +7338,12 @@ module s02_couplers_imp_4MLGLJ
   input [0:0]M_AXI_awready;
   output [2:0]M_AXI_awsize;
   output [0:0]M_AXI_awvalid;
-  input [1:0]M_AXI_bid;
+  input [3:0]M_AXI_bid;
   output [0:0]M_AXI_bready;
   input [1:0]M_AXI_bresp;
   input [0:0]M_AXI_bvalid;
   input [31:0]M_AXI_rdata;
-  input [1:0]M_AXI_rid;
+  input [3:0]M_AXI_rid;
   input [0:0]M_AXI_rlast;
   output [0:0]M_AXI_rready;
   input [1:0]M_AXI_rresp;
@@ -6916,12 +7377,12 @@ module s02_couplers_imp_4MLGLJ
   output [0:0]S_AXI_awready;
   input [2:0]S_AXI_awsize;
   input [0:0]S_AXI_awvalid;
-  output [1:0]S_AXI_bid;
+  output [3:0]S_AXI_bid;
   input [0:0]S_AXI_bready;
   output [1:0]S_AXI_bresp;
   output [0:0]S_AXI_bvalid;
   output [31:0]S_AXI_rdata;
-  output [1:0]S_AXI_rid;
+  output [3:0]S_AXI_rid;
   output [0:0]S_AXI_rlast;
   input [0:0]S_AXI_rready;
   output [1:0]S_AXI_rresp;
@@ -6954,12 +7415,12 @@ module s02_couplers_imp_4MLGLJ
   wire [0:0]s02_couplers_to_s02_couplers_AWREADY;
   wire [2:0]s02_couplers_to_s02_couplers_AWSIZE;
   wire [0:0]s02_couplers_to_s02_couplers_AWVALID;
-  wire [1:0]s02_couplers_to_s02_couplers_BID;
+  wire [3:0]s02_couplers_to_s02_couplers_BID;
   wire [0:0]s02_couplers_to_s02_couplers_BREADY;
   wire [1:0]s02_couplers_to_s02_couplers_BRESP;
   wire [0:0]s02_couplers_to_s02_couplers_BVALID;
   wire [31:0]s02_couplers_to_s02_couplers_RDATA;
-  wire [1:0]s02_couplers_to_s02_couplers_RID;
+  wire [3:0]s02_couplers_to_s02_couplers_RID;
   wire [0:0]s02_couplers_to_s02_couplers_RLAST;
   wire [0:0]s02_couplers_to_s02_couplers_RREADY;
   wire [1:0]s02_couplers_to_s02_couplers_RRESP;
@@ -6998,11 +7459,11 @@ module s02_couplers_imp_4MLGLJ
   assign M_AXI_wvalid[0] = s02_couplers_to_s02_couplers_WVALID;
   assign S_AXI_arready[0] = s02_couplers_to_s02_couplers_ARREADY;
   assign S_AXI_awready[0] = s02_couplers_to_s02_couplers_AWREADY;
-  assign S_AXI_bid[1:0] = s02_couplers_to_s02_couplers_BID;
+  assign S_AXI_bid[3:0] = s02_couplers_to_s02_couplers_BID;
   assign S_AXI_bresp[1:0] = s02_couplers_to_s02_couplers_BRESP;
   assign S_AXI_bvalid[0] = s02_couplers_to_s02_couplers_BVALID;
   assign S_AXI_rdata[31:0] = s02_couplers_to_s02_couplers_RDATA;
-  assign S_AXI_rid[1:0] = s02_couplers_to_s02_couplers_RID;
+  assign S_AXI_rid[3:0] = s02_couplers_to_s02_couplers_RID;
   assign S_AXI_rlast[0] = s02_couplers_to_s02_couplers_RLAST;
   assign S_AXI_rresp[1:0] = s02_couplers_to_s02_couplers_RRESP;
   assign S_AXI_rvalid[0] = s02_couplers_to_s02_couplers_RVALID;
@@ -7029,12 +7490,12 @@ module s02_couplers_imp_4MLGLJ
   assign s02_couplers_to_s02_couplers_AWREADY = M_AXI_awready[0];
   assign s02_couplers_to_s02_couplers_AWSIZE = S_AXI_awsize[2:0];
   assign s02_couplers_to_s02_couplers_AWVALID = S_AXI_awvalid[0];
-  assign s02_couplers_to_s02_couplers_BID = M_AXI_bid[1:0];
+  assign s02_couplers_to_s02_couplers_BID = M_AXI_bid[3:0];
   assign s02_couplers_to_s02_couplers_BREADY = S_AXI_bready[0];
   assign s02_couplers_to_s02_couplers_BRESP = M_AXI_bresp[1:0];
   assign s02_couplers_to_s02_couplers_BVALID = M_AXI_bvalid[0];
   assign s02_couplers_to_s02_couplers_RDATA = M_AXI_rdata[31:0];
-  assign s02_couplers_to_s02_couplers_RID = M_AXI_rid[1:0];
+  assign s02_couplers_to_s02_couplers_RID = M_AXI_rid[3:0];
   assign s02_couplers_to_s02_couplers_RLAST = M_AXI_rlast[0];
   assign s02_couplers_to_s02_couplers_RREADY = S_AXI_rready[0];
   assign s02_couplers_to_s02_couplers_RRESP = M_AXI_rresp[1:0];
@@ -7044,4 +7505,276 @@ module s02_couplers_imp_4MLGLJ
   assign s02_couplers_to_s02_couplers_WREADY = M_AXI_wready[0];
   assign s02_couplers_to_s02_couplers_WSTRB = S_AXI_wstrb[3:0];
   assign s02_couplers_to_s02_couplers_WVALID = S_AXI_wvalid[0];
+endmodule
+
+module s03_couplers_imp_1Z12SVA
+   (M_ACLK,
+    M_ARESETN,
+    M_AXI_araddr,
+    M_AXI_arburst,
+    M_AXI_arcache,
+    M_AXI_arid,
+    M_AXI_arlen,
+    M_AXI_arlock,
+    M_AXI_arprot,
+    M_AXI_arqos,
+    M_AXI_arready,
+    M_AXI_arsize,
+    M_AXI_arvalid,
+    M_AXI_awaddr,
+    M_AXI_awburst,
+    M_AXI_awcache,
+    M_AXI_awid,
+    M_AXI_awlen,
+    M_AXI_awlock,
+    M_AXI_awprot,
+    M_AXI_awqos,
+    M_AXI_awready,
+    M_AXI_awsize,
+    M_AXI_awvalid,
+    M_AXI_bid,
+    M_AXI_bready,
+    M_AXI_bresp,
+    M_AXI_bvalid,
+    M_AXI_rdata,
+    M_AXI_rid,
+    M_AXI_rlast,
+    M_AXI_rready,
+    M_AXI_rresp,
+    M_AXI_rvalid,
+    M_AXI_wdata,
+    M_AXI_wlast,
+    M_AXI_wready,
+    M_AXI_wstrb,
+    M_AXI_wvalid,
+    S_ACLK,
+    S_ARESETN,
+    S_AXI_araddr,
+    S_AXI_arburst,
+    S_AXI_arcache,
+    S_AXI_arid,
+    S_AXI_arlen,
+    S_AXI_arlock,
+    S_AXI_arprot,
+    S_AXI_arqos,
+    S_AXI_arready,
+    S_AXI_arsize,
+    S_AXI_arvalid,
+    S_AXI_awaddr,
+    S_AXI_awburst,
+    S_AXI_awcache,
+    S_AXI_awid,
+    S_AXI_awlen,
+    S_AXI_awlock,
+    S_AXI_awprot,
+    S_AXI_awqos,
+    S_AXI_awready,
+    S_AXI_awsize,
+    S_AXI_awvalid,
+    S_AXI_bid,
+    S_AXI_bready,
+    S_AXI_bresp,
+    S_AXI_bvalid,
+    S_AXI_rdata,
+    S_AXI_rid,
+    S_AXI_rlast,
+    S_AXI_rready,
+    S_AXI_rresp,
+    S_AXI_rvalid,
+    S_AXI_wdata,
+    S_AXI_wlast,
+    S_AXI_wready,
+    S_AXI_wstrb,
+    S_AXI_wvalid);
+  input M_ACLK;
+  input M_ARESETN;
+  output [31:0]M_AXI_araddr;
+  output [1:0]M_AXI_arburst;
+  output [3:0]M_AXI_arcache;
+  output [3:0]M_AXI_arid;
+  output [7:0]M_AXI_arlen;
+  output [0:0]M_AXI_arlock;
+  output [2:0]M_AXI_arprot;
+  output [3:0]M_AXI_arqos;
+  input [0:0]M_AXI_arready;
+  output [2:0]M_AXI_arsize;
+  output [0:0]M_AXI_arvalid;
+  output [31:0]M_AXI_awaddr;
+  output [1:0]M_AXI_awburst;
+  output [3:0]M_AXI_awcache;
+  output [3:0]M_AXI_awid;
+  output [7:0]M_AXI_awlen;
+  output [0:0]M_AXI_awlock;
+  output [2:0]M_AXI_awprot;
+  output [3:0]M_AXI_awqos;
+  input [0:0]M_AXI_awready;
+  output [2:0]M_AXI_awsize;
+  output [0:0]M_AXI_awvalid;
+  input [3:0]M_AXI_bid;
+  output [0:0]M_AXI_bready;
+  input [1:0]M_AXI_bresp;
+  input [0:0]M_AXI_bvalid;
+  input [31:0]M_AXI_rdata;
+  input [3:0]M_AXI_rid;
+  input [0:0]M_AXI_rlast;
+  output [0:0]M_AXI_rready;
+  input [1:0]M_AXI_rresp;
+  input [0:0]M_AXI_rvalid;
+  output [31:0]M_AXI_wdata;
+  output [0:0]M_AXI_wlast;
+  input [0:0]M_AXI_wready;
+  output [3:0]M_AXI_wstrb;
+  output [0:0]M_AXI_wvalid;
+  input S_ACLK;
+  input S_ARESETN;
+  input [31:0]S_AXI_araddr;
+  input [1:0]S_AXI_arburst;
+  input [3:0]S_AXI_arcache;
+  input [3:0]S_AXI_arid;
+  input [7:0]S_AXI_arlen;
+  input [0:0]S_AXI_arlock;
+  input [2:0]S_AXI_arprot;
+  input [3:0]S_AXI_arqos;
+  output [0:0]S_AXI_arready;
+  input [2:0]S_AXI_arsize;
+  input [0:0]S_AXI_arvalid;
+  input [31:0]S_AXI_awaddr;
+  input [1:0]S_AXI_awburst;
+  input [3:0]S_AXI_awcache;
+  input [3:0]S_AXI_awid;
+  input [7:0]S_AXI_awlen;
+  input [0:0]S_AXI_awlock;
+  input [2:0]S_AXI_awprot;
+  input [3:0]S_AXI_awqos;
+  output [0:0]S_AXI_awready;
+  input [2:0]S_AXI_awsize;
+  input [0:0]S_AXI_awvalid;
+  output [3:0]S_AXI_bid;
+  input [0:0]S_AXI_bready;
+  output [1:0]S_AXI_bresp;
+  output [0:0]S_AXI_bvalid;
+  output [31:0]S_AXI_rdata;
+  output [3:0]S_AXI_rid;
+  output [0:0]S_AXI_rlast;
+  input [0:0]S_AXI_rready;
+  output [1:0]S_AXI_rresp;
+  output [0:0]S_AXI_rvalid;
+  input [31:0]S_AXI_wdata;
+  input [0:0]S_AXI_wlast;
+  output [0:0]S_AXI_wready;
+  input [3:0]S_AXI_wstrb;
+  input [0:0]S_AXI_wvalid;
+
+  wire [31:0]s03_couplers_to_s03_couplers_ARADDR;
+  wire [1:0]s03_couplers_to_s03_couplers_ARBURST;
+  wire [3:0]s03_couplers_to_s03_couplers_ARCACHE;
+  wire [3:0]s03_couplers_to_s03_couplers_ARID;
+  wire [7:0]s03_couplers_to_s03_couplers_ARLEN;
+  wire [0:0]s03_couplers_to_s03_couplers_ARLOCK;
+  wire [2:0]s03_couplers_to_s03_couplers_ARPROT;
+  wire [3:0]s03_couplers_to_s03_couplers_ARQOS;
+  wire [0:0]s03_couplers_to_s03_couplers_ARREADY;
+  wire [2:0]s03_couplers_to_s03_couplers_ARSIZE;
+  wire [0:0]s03_couplers_to_s03_couplers_ARVALID;
+  wire [31:0]s03_couplers_to_s03_couplers_AWADDR;
+  wire [1:0]s03_couplers_to_s03_couplers_AWBURST;
+  wire [3:0]s03_couplers_to_s03_couplers_AWCACHE;
+  wire [3:0]s03_couplers_to_s03_couplers_AWID;
+  wire [7:0]s03_couplers_to_s03_couplers_AWLEN;
+  wire [0:0]s03_couplers_to_s03_couplers_AWLOCK;
+  wire [2:0]s03_couplers_to_s03_couplers_AWPROT;
+  wire [3:0]s03_couplers_to_s03_couplers_AWQOS;
+  wire [0:0]s03_couplers_to_s03_couplers_AWREADY;
+  wire [2:0]s03_couplers_to_s03_couplers_AWSIZE;
+  wire [0:0]s03_couplers_to_s03_couplers_AWVALID;
+  wire [3:0]s03_couplers_to_s03_couplers_BID;
+  wire [0:0]s03_couplers_to_s03_couplers_BREADY;
+  wire [1:0]s03_couplers_to_s03_couplers_BRESP;
+  wire [0:0]s03_couplers_to_s03_couplers_BVALID;
+  wire [31:0]s03_couplers_to_s03_couplers_RDATA;
+  wire [3:0]s03_couplers_to_s03_couplers_RID;
+  wire [0:0]s03_couplers_to_s03_couplers_RLAST;
+  wire [0:0]s03_couplers_to_s03_couplers_RREADY;
+  wire [1:0]s03_couplers_to_s03_couplers_RRESP;
+  wire [0:0]s03_couplers_to_s03_couplers_RVALID;
+  wire [31:0]s03_couplers_to_s03_couplers_WDATA;
+  wire [0:0]s03_couplers_to_s03_couplers_WLAST;
+  wire [0:0]s03_couplers_to_s03_couplers_WREADY;
+  wire [3:0]s03_couplers_to_s03_couplers_WSTRB;
+  wire [0:0]s03_couplers_to_s03_couplers_WVALID;
+
+  assign M_AXI_araddr[31:0] = s03_couplers_to_s03_couplers_ARADDR;
+  assign M_AXI_arburst[1:0] = s03_couplers_to_s03_couplers_ARBURST;
+  assign M_AXI_arcache[3:0] = s03_couplers_to_s03_couplers_ARCACHE;
+  assign M_AXI_arid[3:0] = s03_couplers_to_s03_couplers_ARID;
+  assign M_AXI_arlen[7:0] = s03_couplers_to_s03_couplers_ARLEN;
+  assign M_AXI_arlock[0] = s03_couplers_to_s03_couplers_ARLOCK;
+  assign M_AXI_arprot[2:0] = s03_couplers_to_s03_couplers_ARPROT;
+  assign M_AXI_arqos[3:0] = s03_couplers_to_s03_couplers_ARQOS;
+  assign M_AXI_arsize[2:0] = s03_couplers_to_s03_couplers_ARSIZE;
+  assign M_AXI_arvalid[0] = s03_couplers_to_s03_couplers_ARVALID;
+  assign M_AXI_awaddr[31:0] = s03_couplers_to_s03_couplers_AWADDR;
+  assign M_AXI_awburst[1:0] = s03_couplers_to_s03_couplers_AWBURST;
+  assign M_AXI_awcache[3:0] = s03_couplers_to_s03_couplers_AWCACHE;
+  assign M_AXI_awid[3:0] = s03_couplers_to_s03_couplers_AWID;
+  assign M_AXI_awlen[7:0] = s03_couplers_to_s03_couplers_AWLEN;
+  assign M_AXI_awlock[0] = s03_couplers_to_s03_couplers_AWLOCK;
+  assign M_AXI_awprot[2:0] = s03_couplers_to_s03_couplers_AWPROT;
+  assign M_AXI_awqos[3:0] = s03_couplers_to_s03_couplers_AWQOS;
+  assign M_AXI_awsize[2:0] = s03_couplers_to_s03_couplers_AWSIZE;
+  assign M_AXI_awvalid[0] = s03_couplers_to_s03_couplers_AWVALID;
+  assign M_AXI_bready[0] = s03_couplers_to_s03_couplers_BREADY;
+  assign M_AXI_rready[0] = s03_couplers_to_s03_couplers_RREADY;
+  assign M_AXI_wdata[31:0] = s03_couplers_to_s03_couplers_WDATA;
+  assign M_AXI_wlast[0] = s03_couplers_to_s03_couplers_WLAST;
+  assign M_AXI_wstrb[3:0] = s03_couplers_to_s03_couplers_WSTRB;
+  assign M_AXI_wvalid[0] = s03_couplers_to_s03_couplers_WVALID;
+  assign S_AXI_arready[0] = s03_couplers_to_s03_couplers_ARREADY;
+  assign S_AXI_awready[0] = s03_couplers_to_s03_couplers_AWREADY;
+  assign S_AXI_bid[3:0] = s03_couplers_to_s03_couplers_BID;
+  assign S_AXI_bresp[1:0] = s03_couplers_to_s03_couplers_BRESP;
+  assign S_AXI_bvalid[0] = s03_couplers_to_s03_couplers_BVALID;
+  assign S_AXI_rdata[31:0] = s03_couplers_to_s03_couplers_RDATA;
+  assign S_AXI_rid[3:0] = s03_couplers_to_s03_couplers_RID;
+  assign S_AXI_rlast[0] = s03_couplers_to_s03_couplers_RLAST;
+  assign S_AXI_rresp[1:0] = s03_couplers_to_s03_couplers_RRESP;
+  assign S_AXI_rvalid[0] = s03_couplers_to_s03_couplers_RVALID;
+  assign S_AXI_wready[0] = s03_couplers_to_s03_couplers_WREADY;
+  assign s03_couplers_to_s03_couplers_ARADDR = S_AXI_araddr[31:0];
+  assign s03_couplers_to_s03_couplers_ARBURST = S_AXI_arburst[1:0];
+  assign s03_couplers_to_s03_couplers_ARCACHE = S_AXI_arcache[3:0];
+  assign s03_couplers_to_s03_couplers_ARID = S_AXI_arid[3:0];
+  assign s03_couplers_to_s03_couplers_ARLEN = S_AXI_arlen[7:0];
+  assign s03_couplers_to_s03_couplers_ARLOCK = S_AXI_arlock[0];
+  assign s03_couplers_to_s03_couplers_ARPROT = S_AXI_arprot[2:0];
+  assign s03_couplers_to_s03_couplers_ARQOS = S_AXI_arqos[3:0];
+  assign s03_couplers_to_s03_couplers_ARREADY = M_AXI_arready[0];
+  assign s03_couplers_to_s03_couplers_ARSIZE = S_AXI_arsize[2:0];
+  assign s03_couplers_to_s03_couplers_ARVALID = S_AXI_arvalid[0];
+  assign s03_couplers_to_s03_couplers_AWADDR = S_AXI_awaddr[31:0];
+  assign s03_couplers_to_s03_couplers_AWBURST = S_AXI_awburst[1:0];
+  assign s03_couplers_to_s03_couplers_AWCACHE = S_AXI_awcache[3:0];
+  assign s03_couplers_to_s03_couplers_AWID = S_AXI_awid[3:0];
+  assign s03_couplers_to_s03_couplers_AWLEN = S_AXI_awlen[7:0];
+  assign s03_couplers_to_s03_couplers_AWLOCK = S_AXI_awlock[0];
+  assign s03_couplers_to_s03_couplers_AWPROT = S_AXI_awprot[2:0];
+  assign s03_couplers_to_s03_couplers_AWQOS = S_AXI_awqos[3:0];
+  assign s03_couplers_to_s03_couplers_AWREADY = M_AXI_awready[0];
+  assign s03_couplers_to_s03_couplers_AWSIZE = S_AXI_awsize[2:0];
+  assign s03_couplers_to_s03_couplers_AWVALID = S_AXI_awvalid[0];
+  assign s03_couplers_to_s03_couplers_BID = M_AXI_bid[3:0];
+  assign s03_couplers_to_s03_couplers_BREADY = S_AXI_bready[0];
+  assign s03_couplers_to_s03_couplers_BRESP = M_AXI_bresp[1:0];
+  assign s03_couplers_to_s03_couplers_BVALID = M_AXI_bvalid[0];
+  assign s03_couplers_to_s03_couplers_RDATA = M_AXI_rdata[31:0];
+  assign s03_couplers_to_s03_couplers_RID = M_AXI_rid[3:0];
+  assign s03_couplers_to_s03_couplers_RLAST = M_AXI_rlast[0];
+  assign s03_couplers_to_s03_couplers_RREADY = S_AXI_rready[0];
+  assign s03_couplers_to_s03_couplers_RRESP = M_AXI_rresp[1:0];
+  assign s03_couplers_to_s03_couplers_RVALID = M_AXI_rvalid[0];
+  assign s03_couplers_to_s03_couplers_WDATA = S_AXI_wdata[31:0];
+  assign s03_couplers_to_s03_couplers_WLAST = S_AXI_wlast[0];
+  assign s03_couplers_to_s03_couplers_WREADY = M_AXI_wready[0];
+  assign s03_couplers_to_s03_couplers_WSTRB = S_AXI_wstrb[3:0];
+  assign s03_couplers_to_s03_couplers_WVALID = S_AXI_wvalid[0];
 endmodule

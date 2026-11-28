@@ -2,8 +2,8 @@
 # Vivado v2022.2 (64-bit)
 # SW Build 3671981 on Fri Oct 14 05:00:03 MDT 2022
 # IP Build 3669848 on Fri Oct 14 08:30:02 MDT 2022
-# Start of session at: Mon Nov 23 18:06:17 2026
-# Process ID: 159532
+# Start of session at: Sat Nov 28 00:35:38 2026
+# Process ID: 186224
 # Current directory: C:/Users/taise/Desktop/Homework/SEM_3/ECE_385/Image_Processor/Vivado/Image_Processor.runs/mb_block_mig_7series_0_0_synth_1
 # Command line: vivado.exe -log mb_block_mig_7series_0_0.vds -product Vivado -mode batch -messageDb vivado.pb -notrace -source mb_block_mig_7series_0_0.tcl
 # Log file: C:/Users/taise/Desktop/Homework/SEM_3/ECE_385/Image_Processor/Vivado/Image_Processor.runs/mb_block_mig_7series_0_0_synth_1/mb_block_mig_7series_0_0.vds
@@ -11,7 +11,7 @@
 # Running On: Taiseer-Laptop, OS: Windows, CPU Frequency: 2496 MHz, CPU Physical cores: 10, Host memory: 16849 MB
 #-----------------------------------------------------------
 source mb_block_mig_7series_0_0.tcl -notrace
-create_project: Time (s): cpu = 00:00:06 ; elapsed = 00:00:07 . Memory (MB): peak = 374.406 ; gain = 67.496
+create_project: Time (s): cpu = 00:00:07 ; elapsed = 00:00:07 . Memory (MB): peak = 374.262 ; gain = 58.031
 INFO: [IP_Flow 19-234] Refreshing IP repositories
 INFO: [IP_Flow 19-1700] Loaded user IP repository 'c:/Users/taise/Desktop/Homework/SEM_3/ECE_385/Image_Processor/IPs'.
 INFO: [IP_Flow 19-2313] Loaded Vivado IP repository 'C:/Xilinx/Vivado/2022.2/data/ip'.
@@ -24,7 +24,7 @@ INFO: [Common 17-349] Got license for feature 'Synthesis' and/or device 'xc7s50'
 INFO: [Device 21-403] Loading part xc7s50csga324-1
 INFO: [Synth 8-7079] Multithreading enabled for synth_design using a maximum of 2 processes.
 INFO: [Synth 8-7078] Launching helper process for spawning children vivado processes
-INFO: [Synth 8-7075] Helper process launched with PID 167756
+INFO: [Synth 8-7075] Helper process launched with PID 154820
 INFO: [Synth 8-11241] undeclared symbol 'REGCCE', assumed default net type 'wire' [C:/Xilinx/Vivado/2022.2/data/verilog/src/unimacro/BRAM_SINGLE_MACRO.v:2170]
 WARNING: [Synth 8-10515] begin/end is required for generate-for in this mode of Verilog [c:/Users/taise/Desktop/Homework/SEM_3/ECE_385/Image_Processor/Vivado/Image_Processor.gen/sources_1/bd/mb_block/ip/mb_block_mig_7series_0_0/mb_block_mig_7series_0_0/user_design/rtl/controller/mig_7series_v4_2_arb_row_col.v:253]
 INFO: [Synth 8-11241] undeclared symbol 'dbg_sel_po_incdec', assumed default net type 'wire' [c:/Users/taise/Desktop/Homework/SEM_3/ECE_385/Image_Processor/Vivado/Image_Processor.gen/sources_1/bd/mb_block/ip/mb_block_mig_7series_0_0/mb_block_mig_7series_0_0/user_design/rtl/mb_block_mig_7series_0_0_mig.v:1260]
@@ -32,7 +32,7 @@ INFO: [Synth 8-11241] undeclared symbol 'dbg_po_f_inc', assumed default net type
 INFO: [Synth 8-11241] undeclared symbol 'dbg_po_f_stg23_sel', assumed default net type 'wire' [c:/Users/taise/Desktop/Homework/SEM_3/ECE_385/Image_Processor/Vivado/Image_Processor.gen/sources_1/bd/mb_block/ip/mb_block_mig_7series_0_0/mb_block_mig_7series_0_0/user_design/rtl/mb_block_mig_7series_0_0_mig.v:1265]
 INFO: [Synth 8-11241] undeclared symbol 'dbg_po_f_dec', assumed default net type 'wire' [c:/Users/taise/Desktop/Homework/SEM_3/ECE_385/Image_Processor/Vivado/Image_Processor.gen/sources_1/bd/mb_block/ip/mb_block_mig_7series_0_0/mb_block_mig_7series_0_0/user_design/rtl/mb_block_mig_7series_0_0_mig.v:1266]
 ---------------------------------------------------------------------------------
-Starting RTL Elaboration : Time (s): cpu = 00:00:12 ; elapsed = 00:00:15 . Memory (MB): peak = 1208.484 ; gain = 411.559
+Starting RTL Elaboration : Time (s): cpu = 00:00:11 ; elapsed = 00:00:12 . Memory (MB): peak = 1207.809 ; gain = 410.863
 ---------------------------------------------------------------------------------
 INFO: [Synth 8-6157] synthesizing module 'mb_block_mig_7series_0_0' [c:/Users/taise/Desktop/Homework/SEM_3/ECE_385/Image_Processor/Vivado/Image_Processor.gen/sources_1/bd/mb_block/ip/mb_block_mig_7series_0_0/mb_block_mig_7series_0_0/user_design/rtl/mb_block_mig_7series_0_0.v:70]
 INFO: [Synth 8-6157] synthesizing module 'mb_block_mig_7series_0_0_mig' [c:/Users/taise/Desktop/Homework/SEM_3/ECE_385/Image_Processor/Vivado/Image_Processor.gen/sources_1/bd/mb_block/ip/mb_block_mig_7series_0_0/mb_block_mig_7series_0_0/user_design/rtl/mb_block_mig_7series_0_0_mig.v:75]
@@ -328,10 +328,10 @@ INFO: [Synth 8-6157] synthesizing module 'mig_7series_v4_2_memc_ui_top_axi' [c:/
 	Parameter PI_VAL_ADJ bound to: OFF - type: string 
 	Parameter SKIP_CALIB bound to: FALSE - type: string 
 	Parameter TAPSPERKCLK bound to: 112 - type: integer 
-	Parameter C_S_AXI_ID_WIDTH bound to: 2 - type: integer 
+	Parameter C_S_AXI_ID_WIDTH bound to: 4 - type: integer 
 	Parameter C_S_AXI_ADDR_WIDTH bound to: 27 - type: integer 
 	Parameter C_S_AXI_DATA_WIDTH bound to: 32 - type: integer 
-	Parameter C_S_AXI_SUPPORTS_NARROW_BURST bound to: 0 - type: integer 
+	Parameter C_S_AXI_SUPPORTS_NARROW_BURST bound to: 1 - type: integer 
 	Parameter C_RD_WR_ARB_ALGORITHM bound to: RD_PRI_REG - type: string 
 	Parameter C_S_AXI_REG_EN0 bound to: 20'b00000000000000000000 
 	Parameter C_S_AXI_REG_EN1 bound to: 20'b00000000000000000000 
@@ -822,18 +822,18 @@ WARNING: [Synth 8-7129] Port rd_data_addr[0] in module mig_7series_v4_2_ui_rd_da
 WARNING: [Synth 8-7129] Port rd_data_offset in module mig_7series_v4_2_ui_rd_data is either unconnected or has no load
 INFO: [Common 17-14] Message 'Synth 8-7129' appears 100 times and further instances of the messages will be disabled. Use the Tcl command set_msg_config to change the current settings.
 ---------------------------------------------------------------------------------
-Finished RTL Elaboration : Time (s): cpu = 00:00:30 ; elapsed = 00:00:35 . Memory (MB): peak = 1550.168 ; gain = 753.242
+Finished RTL Elaboration : Time (s): cpu = 00:00:27 ; elapsed = 00:00:29 . Memory (MB): peak = 1547.805 ; gain = 750.859
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
 Start Handling Custom Attributes
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
-Finished Handling Custom Attributes : Time (s): cpu = 00:00:31 ; elapsed = 00:00:36 . Memory (MB): peak = 1550.168 ; gain = 753.242
+Finished Handling Custom Attributes : Time (s): cpu = 00:00:28 ; elapsed = 00:00:30 . Memory (MB): peak = 1547.805 ; gain = 750.859
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
-Finished RTL Optimization Phase 1 : Time (s): cpu = 00:00:31 ; elapsed = 00:00:36 . Memory (MB): peak = 1550.168 ; gain = 753.242
+Finished RTL Optimization Phase 1 : Time (s): cpu = 00:00:28 ; elapsed = 00:00:30 . Memory (MB): peak = 1547.805 ; gain = 750.859
 ---------------------------------------------------------------------------------
-Netlist sorting complete. Time (s): cpu = 00:00:01 ; elapsed = 00:00:01 . Memory (MB): peak = 1554.180 ; gain = 0.000
+Netlist sorting complete. Time (s): cpu = 00:00:01 ; elapsed = 00:00:00.647 . Memory (MB): peak = 1547.805 ; gain = 0.000
 INFO: [Netlist 29-17] Analyzing 323 Unisim elements for replacement
 INFO: [Netlist 29-28] Unisim Transformation completed in 0 CPU seconds
 INFO: [Project 1-570] Preparing netlist for logic optimization
@@ -851,7 +851,7 @@ Resolution: To avoid this warning, move constraints listed in [.Xil/mb_block_mig
 INFO: [Timing 38-2] Deriving generated clocks
 Completed Processing XDC Constraints
 
-Netlist sorting complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.006 . Memory (MB): peak = 1661.355 ; gain = 0.000
+Netlist sorting complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.017 . Memory (MB): peak = 1647.727 ; gain = 0.000
 INFO: [Project 1-111] Unisim Transformation Summary:
   A total of 72 instances were transformed.
   IBUFGDS => IBUFDS: 1 instance 
@@ -861,18 +861,18 @@ INFO: [Project 1-111] Unisim Transformation Summary:
   OBUFDS => OBUFDS_DUAL_BUF (INV, OBUFDS(x2)): 1 instance 
   RAM32M => RAM32M (RAMD32(x6), RAMS32(x2)): 28 instances
 
-Constraint Validation Runtime : Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.350 . Memory (MB): peak = 1661.355 ; gain = 0.000
+Constraint Validation Runtime : Time (s): cpu = 00:00:01 ; elapsed = 00:00:00.797 . Memory (MB): peak = 1647.770 ; gain = 0.043
 INFO: [Designutils 20-5008] Incremental synthesis strategy off
 INFO: [Synth 8-11241] undeclared symbol 'REGCCE', assumed default net type 'wire' [C:/Xilinx/Vivado/2022.2/data/verilog/src/unimacro/BRAM_SINGLE_MACRO.v:2170]
 ---------------------------------------------------------------------------------
-Finished Constraint Validation : Time (s): cpu = 00:01:00 ; elapsed = 00:01:08 . Memory (MB): peak = 1661.355 ; gain = 864.430
+Finished Constraint Validation : Time (s): cpu = 00:00:54 ; elapsed = 00:00:58 . Memory (MB): peak = 1647.770 ; gain = 850.824
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
 Start Loading Part and Timing Information
 ---------------------------------------------------------------------------------
 Loading part: xc7s50csga324-1
 ---------------------------------------------------------------------------------
-Finished Loading Part and Timing Information : Time (s): cpu = 00:01:00 ; elapsed = 00:01:08 . Memory (MB): peak = 1661.355 ; gain = 864.430
+Finished Loading Part and Timing Information : Time (s): cpu = 00:00:54 ; elapsed = 00:00:58 . Memory (MB): peak = 1647.770 ; gain = 850.824
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
 Start Applying 'set_property' XDC Constraints
@@ -880,7 +880,7 @@ Start Applying 'set_property' XDC Constraints
 Applied set_property IO_BUFFER_TYPE = NONE for ddr3_ck_n[0]. (constraint file  c:/Users/taise/Desktop/Homework/SEM_3/ECE_385/Image_Processor/Vivado/Image_Processor.gen/sources_1/bd/mb_block/ip/mb_block_mig_7series_0_0/mb_block_mig_7series_0_0/user_design/constraints/mb_block_mig_7series_0_0.xdc, line 27).
 Applied set_property IO_BUFFER_TYPE = NONE for ddr3_ck_p[0]. (constraint file  c:/Users/taise/Desktop/Homework/SEM_3/ECE_385/Image_Processor/Vivado/Image_Processor.gen/sources_1/bd/mb_block/ip/mb_block_mig_7series_0_0/mb_block_mig_7series_0_0/user_design/constraints/mb_block_mig_7series_0_0.xdc, line 28).
 ---------------------------------------------------------------------------------
-Finished applying 'set_property' XDC Constraints : Time (s): cpu = 00:01:01 ; elapsed = 00:01:08 . Memory (MB): peak = 1661.355 ; gain = 864.430
+Finished applying 'set_property' XDC Constraints : Time (s): cpu = 00:00:54 ; elapsed = 00:00:58 . Memory (MB): peak = 1647.770 ; gain = 850.824
 ---------------------------------------------------------------------------------
 INFO: [Synth 8-802] inferred FSM for state register 'xadc_supplied_temperature.tempmon_state_reg' in module 'mig_7series_v4_2_tempmon'
 INFO: [Synth 8-802] inferred FSM for state register 'wl_state_r_reg' in module 'mig_7series_v4_2_ddr_phy_wrlvl'
@@ -1006,7 +1006,7 @@ INFO: [Synth 8-3898] No Re-encoding of one hot register 'tempmon_state_reg' in m
 ---------------------------------------------------------------------------------------------------
 INFO: [Synth 8-3354] encoded FSM with state register 'state_reg' using encoding 'sequential' in module 'mig_7series_v4_2_axi_mc_r_channel'
 ---------------------------------------------------------------------------------
-Finished RTL Optimization Phase 2 : Time (s): cpu = 00:01:18 ; elapsed = 00:01:28 . Memory (MB): peak = 1661.355 ; gain = 864.430
+Finished RTL Optimization Phase 2 : Time (s): cpu = 00:01:09 ; elapsed = 00:01:14 . Memory (MB): peak = 1647.770 ; gain = 850.824
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
 Start RTL Component Statistics 
@@ -1047,11 +1047,11 @@ Detailed RTL Component Info :
 	   2 Input      1 Bit         XORs := 19    
 +---Registers : 
 	              144 Bit    Registers := 1     
-	              133 Bit    Registers := 2     
+	              135 Bit    Registers := 2     
 	              128 Bit    Registers := 5     
 	               88 Bit    Registers := 1     
 	               80 Bit    Registers := 3     
-	               59 Bit    Registers := 2     
+	               61 Bit    Registers := 2     
 	               52 Bit    Registers := 1     
 	               32 Bit    Registers := 3     
 	               30 Bit    Registers := 1     
@@ -1064,15 +1064,15 @@ Detailed RTL Component Info :
 	               10 Bit    Registers := 4     
 	                9 Bit    Registers := 12    
 	                8 Bit    Registers := 22    
-	                7 Bit    Registers := 3     
+	                7 Bit    Registers := 5     
 	                6 Bit    Registers := 58    
-	                5 Bit    Registers := 50    
-	                4 Bit    Registers := 88    
+	                5 Bit    Registers := 48    
+	                4 Bit    Registers := 94    
 	                3 Bit    Registers := 80    
-	                2 Bit    Registers := 75    
+	                2 Bit    Registers := 69    
 	                1 Bit    Registers := 1697  
 +---Muxes : 
-	   2 Input  133 Bit        Muxes := 1     
+	   2 Input  135 Bit        Muxes := 1     
 	   2 Input  128 Bit        Muxes := 9     
 	   4 Input  128 Bit        Muxes := 1     
 	   2 Input  127 Bit        Muxes := 1     
@@ -1101,7 +1101,7 @@ Detailed RTL Component Info :
 	   2 Input    8 Bit        Muxes := 121   
 	   5 Input    8 Bit        Muxes := 1     
 	   8 Input    8 Bit        Muxes := 5     
-	   2 Input    7 Bit        Muxes := 72    
+	   2 Input    7 Bit        Muxes := 73    
 	   3 Input    7 Bit        Muxes := 2     
 	   4 Input    7 Bit        Muxes := 1     
 	   5 Input    7 Bit        Muxes := 2     
@@ -1112,7 +1112,7 @@ Detailed RTL Component Info :
 	  16 Input    6 Bit        Muxes := 1     
 	  24 Input    6 Bit        Muxes := 5     
 	   3 Input    6 Bit        Muxes := 2     
-	   2 Input    5 Bit        Muxes := 40    
+	   2 Input    5 Bit        Muxes := 39    
 	   8 Input    5 Bit        Muxes := 2     
 	  27 Input    5 Bit        Muxes := 1     
 	  58 Input    5 Bit        Muxes := 1     
@@ -1120,7 +1120,7 @@ Detailed RTL Component Info :
 	   4 Input    5 Bit        Muxes := 2     
 	   3 Input    5 Bit        Muxes := 8     
 	  32 Input    4 Bit        Muxes := 1     
-	   2 Input    4 Bit        Muxes := 51    
+	   2 Input    4 Bit        Muxes := 54    
 	   3 Input    4 Bit        Muxes := 2     
 	   8 Input    4 Bit        Muxes := 7     
 	   7 Input    4 Bit        Muxes := 1     
@@ -1131,7 +1131,7 @@ Detailed RTL Component Info :
 	   4 Input    3 Bit        Muxes := 3     
 	   9 Input    3 Bit        Muxes := 2     
 	   8 Input    3 Bit        Muxes := 1     
-	   2 Input    2 Bit        Muxes := 107   
+	   2 Input    2 Bit        Muxes := 104   
 	   3 Input    2 Bit        Muxes := 13    
 	   8 Input    2 Bit        Muxes := 4     
 	  27 Input    2 Bit        Muxes := 1     
@@ -1169,13 +1169,13 @@ WARNING: [Synth 8-3936] Found unconnected internal register 'byte_sel_data_map_r
 WARNING: [Synth 8-3936] Found unconnected internal register 'oclkdelay_start_dly_r_reg' and it is trimmed from '15' to '14' bits. [c:/Users/taise/Desktop/Homework/SEM_3/ECE_385/Image_Processor/Vivado/Image_Processor.gen/sources_1/bd/mb_block/ip/mb_block_mig_7series_0_0/mb_block_mig_7series_0_0/user_design/rtl/phy/mig_7series_v4_2_ddr_phy_init.v:1232]
 WARNING: [Synth 8-3936] Found unconnected internal register 'wrcal_start_dly_r_reg' and it is trimmed from '15' to '14' bits. [c:/Users/taise/Desktop/Homework/SEM_3/ECE_385/Image_Processor/Vivado/Image_Processor.gen/sources_1/bd/mb_block/ip/mb_block_mig_7series_0_0/mb_block_mig_7series_0_0/user_design/rtl/phy/mig_7series_v4_2_ddr_phy_init.v:1230]
 WARNING: [Synth 8-3332] Sequential element (FSM_onehot_cal1_state_r_reg[33]) is unused and will be removed from module mig_7series_v4_2_ddr_phy_rdlvl.
-WARNING: [Synth 8-3332] Sequential element (USE_WRITE.write_addr_inst/USE_BURSTS.cmd_queue/USE_FF_OUT.USE_FPGA_OUTPUT_PIPELINE.DATA_GEN[15].FDRE_inst) is unused and will be removed from module mig_7series_v4_2_ddr_axi_upsizer.
-WARNING: [Synth 8-3332] Sequential element (USE_WRITE.write_addr_inst/USE_BURSTS.cmd_queue/USE_FF_OUT.USE_FPGA_OUTPUT_PIPELINE.DATA_GEN[16].FDRE_inst) is unused and will be removed from module mig_7series_v4_2_ddr_axi_upsizer.
-WARNING: [Synth 8-3332] Sequential element (USE_READ.read_addr_inst/USE_BURSTS.cmd_queue/USE_FF_OUT.USE_FPGA_OUTPUT_PIPELINE.DATA_GEN[15].FDRE_inst) is unused and will be removed from module mig_7series_v4_2_ddr_axi_upsizer.
-WARNING: [Synth 8-3332] Sequential element (USE_READ.read_addr_inst/USE_BURSTS.cmd_queue/USE_FF_OUT.USE_FPGA_OUTPUT_PIPELINE.DATA_GEN[16].FDRE_inst) is unused and will be removed from module mig_7series_v4_2_ddr_axi_upsizer.
-WARNING: [Synth 8-3332] Sequential element (USE_READ.read_addr_inst/USE_BURSTS.cmd_queue/USE_FF_OUT.USE_FPGA_OUTPUT_PIPELINE.DATA_GEN[33].FDRE_inst) is unused and will be removed from module mig_7series_v4_2_ddr_axi_upsizer.
+WARNING: [Synth 8-3332] Sequential element (USE_UPSIZER.upsizer_d2/USE_WRITE.write_addr_inst/USE_BURSTS.cmd_queue/USE_FF_OUT.USE_FPGA_OUTPUT_PIPELINE.DATA_GEN[15].FDRE_inst) is unused and will be removed from module mig_7series_v4_2_axi_mc.
+WARNING: [Synth 8-3332] Sequential element (USE_UPSIZER.upsizer_d2/USE_WRITE.write_addr_inst/USE_BURSTS.cmd_queue/USE_FF_OUT.USE_FPGA_OUTPUT_PIPELINE.DATA_GEN[16].FDRE_inst) is unused and will be removed from module mig_7series_v4_2_axi_mc.
+WARNING: [Synth 8-3332] Sequential element (USE_UPSIZER.upsizer_d2/USE_READ.read_addr_inst/USE_BURSTS.cmd_queue/USE_FF_OUT.USE_FPGA_OUTPUT_PIPELINE.DATA_GEN[15].FDRE_inst) is unused and will be removed from module mig_7series_v4_2_axi_mc.
+WARNING: [Synth 8-3332] Sequential element (USE_UPSIZER.upsizer_d2/USE_READ.read_addr_inst/USE_BURSTS.cmd_queue/USE_FF_OUT.USE_FPGA_OUTPUT_PIPELINE.DATA_GEN[16].FDRE_inst) is unused and will be removed from module mig_7series_v4_2_axi_mc.
+WARNING: [Synth 8-3332] Sequential element (USE_UPSIZER.upsizer_d2/USE_READ.read_addr_inst/USE_BURSTS.cmd_queue/USE_FF_OUT.USE_FPGA_OUTPUT_PIPELINE.DATA_GEN[33].FDRE_inst) is unused and will be removed from module mig_7series_v4_2_axi_mc.
 ---------------------------------------------------------------------------------
-Finished Cross Boundary and Area Optimization : Time (s): cpu = 00:02:32 ; elapsed = 00:02:47 . Memory (MB): peak = 1661.355 ; gain = 864.430
+Finished Cross Boundary and Area Optimization : Time (s): cpu = 00:02:25 ; elapsed = 00:02:36 . Memory (MB): peak = 1647.770 ; gain = 850.824
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
 Start ROM, RAM, DSP, Shift Register and Retiming Reporting
@@ -1211,13 +1211,13 @@ Start Applying XDC Timing Constraints
 ---------------------------------------------------------------------------------
 WARNING: [Synth 8-3321] set_false_path : Empty through list for constraint at line 368 of c:/Users/taise/Desktop/Homework/SEM_3/ECE_385/Image_Processor/Vivado/Image_Processor.gen/sources_1/bd/mb_block/ip/mb_block_mig_7series_0_0/mb_block_mig_7series_0_0/user_design/constraints/mb_block_mig_7series_0_0.xdc. [c:/Users/taise/Desktop/Homework/SEM_3/ECE_385/Image_Processor/Vivado/Image_Processor.gen/sources_1/bd/mb_block/ip/mb_block_mig_7series_0_0/mb_block_mig_7series_0_0/user_design/constraints/mb_block_mig_7series_0_0.xdc:368]
 ---------------------------------------------------------------------------------
-Finished Applying XDC Timing Constraints : Time (s): cpu = 00:02:38 ; elapsed = 00:02:53 . Memory (MB): peak = 1661.355 ; gain = 864.430
+Finished Applying XDC Timing Constraints : Time (s): cpu = 00:02:30 ; elapsed = 00:02:41 . Memory (MB): peak = 1647.770 ; gain = 850.824
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
 Start Timing Optimization
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
-Finished Timing Optimization : Time (s): cpu = 00:02:38 ; elapsed = 00:02:54 . Memory (MB): peak = 1661.355 ; gain = 864.430
+Finished Timing Optimization : Time (s): cpu = 00:02:30 ; elapsed = 00:02:41 . Memory (MB): peak = 1647.770 ; gain = 850.824
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
 Start ROM, RAM, DSP, Shift Register and Retiming Reporting
@@ -1242,7 +1242,7 @@ Finished ROM, RAM, DSP, Shift Register and Retiming Reporting
 Start Technology Mapping
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
-Finished Technology Mapping : Time (s): cpu = 00:02:43 ; elapsed = 00:02:59 . Memory (MB): peak = 1661.355 ; gain = 864.430
+Finished Technology Mapping : Time (s): cpu = 00:02:34 ; elapsed = 00:02:45 . Memory (MB): peak = 1647.770 ; gain = 850.824
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
 Start IO Insertion
@@ -1260,37 +1260,37 @@ Start Final Netlist Cleanup
 Finished Final Netlist Cleanup
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
-Finished IO Insertion : Time (s): cpu = 00:02:47 ; elapsed = 00:03:02 . Memory (MB): peak = 1661.355 ; gain = 864.430
+Finished IO Insertion : Time (s): cpu = 00:02:37 ; elapsed = 00:02:48 . Memory (MB): peak = 1647.770 ; gain = 850.824
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
 Start Renaming Generated Instances
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
-Finished Renaming Generated Instances : Time (s): cpu = 00:02:47 ; elapsed = 00:03:02 . Memory (MB): peak = 1661.355 ; gain = 864.430
+Finished Renaming Generated Instances : Time (s): cpu = 00:02:37 ; elapsed = 00:02:48 . Memory (MB): peak = 1647.770 ; gain = 850.824
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
 Start Rebuilding User Hierarchy
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
-Finished Rebuilding User Hierarchy : Time (s): cpu = 00:02:48 ; elapsed = 00:03:04 . Memory (MB): peak = 1661.355 ; gain = 864.430
+Finished Rebuilding User Hierarchy : Time (s): cpu = 00:02:38 ; elapsed = 00:02:50 . Memory (MB): peak = 1647.770 ; gain = 850.824
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
 Start Renaming Generated Ports
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
-Finished Renaming Generated Ports : Time (s): cpu = 00:02:48 ; elapsed = 00:03:04 . Memory (MB): peak = 1661.355 ; gain = 864.430
+Finished Renaming Generated Ports : Time (s): cpu = 00:02:38 ; elapsed = 00:02:50 . Memory (MB): peak = 1647.770 ; gain = 850.824
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
 Start Handling Custom Attributes
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
-Finished Handling Custom Attributes : Time (s): cpu = 00:02:48 ; elapsed = 00:03:04 . Memory (MB): peak = 1661.355 ; gain = 864.430
+Finished Handling Custom Attributes : Time (s): cpu = 00:02:38 ; elapsed = 00:02:50 . Memory (MB): peak = 1647.770 ; gain = 850.824
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
 Start Renaming Generated Nets
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
-Finished Renaming Generated Nets : Time (s): cpu = 00:02:48 ; elapsed = 00:03:04 . Memory (MB): peak = 1661.355 ; gain = 864.430
+Finished Renaming Generated Nets : Time (s): cpu = 00:02:39 ; elapsed = 00:02:50 . Memory (MB): peak = 1647.770 ; gain = 850.824
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
 Start ROM, RAM, DSP, Shift Register and Retiming Reporting
@@ -1320,9 +1320,9 @@ Dynamic Shift Register Report:
 +------------+----------------+--------+------------+--------+---------+--------+--------+--------+
 |Module Name | RTL Name       | Length | Data Width | SRL16E | SRLC32E | Mux F7 | Mux F8 | Mux F9 | 
 +------------+----------------+--------+------------+--------+---------+--------+--------+--------+
-|dsrl        | memory_reg[7]  | 2      | 2          | 2      | 0       | 0      | 0      | 0      | 
+|dsrl        | memory_reg[7]  | 4      | 4          | 4      | 0       | 0      | 0      | 0      | 
 |dsrl__1     | memory_reg[31] | 129    | 129        | 0      | 129     | 0      | 0      | 0      | 
-|dsrl__2     | memory_reg[29] | 5      | 5          | 0      | 5       | 0      | 0      | 0      | 
+|dsrl__2     | memory_reg[29] | 7      | 7          | 0      | 7       | 0      | 0      | 0      | 
 +------------+----------------+--------+------------+--------+---------+--------+--------+--------+
 
 ---------------------------------------------------------------------------------
@@ -1351,15 +1351,15 @@ Report Cell Usage:
 |7     |IDELAYE2              |    16|
 |8     |IN_FIFO               |     2|
 |9     |ISERDESE2             |    16|
-|10    |LUT1                  |   416|
-|11    |LUT2                  |   552|
-|12    |LUT3                  |  1057|
-|13    |LUT4                  |  1342|
-|14    |LUT5                  |  1445|
-|15    |LUT6                  |  2064|
+|10    |LUT1                  |   401|
+|11    |LUT2                  |   528|
+|12    |LUT3                  |   992|
+|13    |LUT4                  |  1225|
+|14    |LUT5                  |  1683|
+|15    |LUT6                  |  2090|
 |17    |MMCME2_ADV            |     1|
 |18    |MUXCY                 |   131|
-|19    |MUXF7                 |    69|
+|19    |MUXF7                 |    68|
 |20    |ODDR                  |     5|
 |21    |OR2L                  |     2|
 |22    |OSERDESE2             |    41|
@@ -1371,14 +1371,14 @@ Report Cell Usage:
 |32    |PLLE2_ADV             |     1|
 |33    |RAM32M                |    92|
 |34    |RAM32X1D              |     4|
-|35    |SRL16E                |    18|
-|36    |SRLC32E               |   197|
+|35    |SRL16E                |    20|
+|36    |SRLC32E               |   199|
 |37    |XADC                  |     1|
 |38    |XORCY                 |    58|
 |39    |FDCE                  |     2|
 |40    |FDPE                  |    76|
-|41    |FDRE                  |  5107|
-|42    |FDSE                  |   112|
+|41    |FDRE                  |  5133|
+|42    |FDSE                  |   111|
 |43    |IBUFGDS               |     1|
 |44    |IOBUFDS_INTERMDISABLE |     2|
 |45    |IOBUF_INTERMDISABLE   |    16|
@@ -1387,18 +1387,18 @@ Report Cell Usage:
 |48    |OBUFT                 |     2|
 +------+----------------------+------+
 ---------------------------------------------------------------------------------
-Finished Writing Synthesis Report : Time (s): cpu = 00:02:48 ; elapsed = 00:03:04 . Memory (MB): peak = 1661.355 ; gain = 864.430
+Finished Writing Synthesis Report : Time (s): cpu = 00:02:39 ; elapsed = 00:02:50 . Memory (MB): peak = 1647.770 ; gain = 850.824
 ---------------------------------------------------------------------------------
 Synthesis finished with 0 errors, 0 critical warnings and 11 warnings.
-Synthesis Optimization Runtime : Time (s): cpu = 00:02:00 ; elapsed = 00:02:46 . Memory (MB): peak = 1661.355 ; gain = 753.242
-Synthesis Optimization Complete : Time (s): cpu = 00:02:48 ; elapsed = 00:03:04 . Memory (MB): peak = 1661.355 ; gain = 864.430
+Synthesis Optimization Runtime : Time (s): cpu = 00:01:56 ; elapsed = 00:02:34 . Memory (MB): peak = 1647.770 ; gain = 750.859
+Synthesis Optimization Complete : Time (s): cpu = 00:02:39 ; elapsed = 00:02:50 . Memory (MB): peak = 1647.770 ; gain = 850.824
 INFO: [Project 1-571] Translating synthesized netlist
-Netlist sorting complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.195 . Memory (MB): peak = 1661.355 ; gain = 0.000
-INFO: [Netlist 29-17] Analyzing 568 Unisim elements for replacement
-INFO: [Netlist 29-28] Unisim Transformation completed in 1 CPU seconds
+Netlist sorting complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.194 . Memory (MB): peak = 1647.770 ; gain = 0.000
+INFO: [Netlist 29-17] Analyzing 567 Unisim elements for replacement
+INFO: [Netlist 29-28] Unisim Transformation completed in 0 CPU seconds
 INFO: [Project 1-570] Preparing netlist for logic optimization
 INFO: [Opt 31-138] Pushed 2 inverter(s) to 16 load pin(s).
-Netlist sorting complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.005 . Memory (MB): peak = 1661.355 ; gain = 0.000
+Netlist sorting complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.003 . Memory (MB): peak = 1647.770 ; gain = 0.000
 INFO: [Project 1-111] Unisim Transformation Summary:
   A total of 181 instances were transformed.
   (MUXCY,XORCY) => CARRY4: 41 instances
@@ -1410,12 +1410,12 @@ INFO: [Project 1-111] Unisim Transformation Summary:
   RAM32M => RAM32M (RAMD32(x6), RAMS32(x2)): 92 instances
   RAM32X1D => RAM32X1D (RAMD32(x2)): 4 instances
 
-Synth Design complete, checksum: 1820b769
+Synth Design complete, checksum: 57f41e7d
 INFO: [Common 17-83] Releasing license: Synthesis
 254 Infos, 306 Warnings, 0 Critical Warnings and 0 Errors encountered.
 synth_design completed successfully
-synth_design: Time (s): cpu = 00:02:55 ; elapsed = 00:03:13 . Memory (MB): peak = 1661.355 ; gain = 1227.484
+synth_design: Time (s): cpu = 00:02:46 ; elapsed = 00:03:00 . Memory (MB): peak = 1647.770 ; gain = 1214.680
 INFO: [Coretcl 2-1174] Renamed 190 cell refs.
 INFO: [Common 17-1381] The checkpoint 'C:/Users/taise/Desktop/Homework/SEM_3/ECE_385/Image_Processor/Vivado/Image_Processor.runs/mb_block_mig_7series_0_0_synth_1/mb_block_mig_7series_0_0.dcp' has been generated.
 INFO: [runtcl-4] Executing : report_utilization -file mb_block_mig_7series_0_0_utilization_synth.rpt -pb mb_block_mig_7series_0_0_utilization_synth.pb
-INFO: [Common 17-206] Exiting Vivado at Mon Nov 23 18:09:49 2026...
+INFO: [Common 17-206] Exiting Vivado at Sat Nov 28 00:39:00 2026...

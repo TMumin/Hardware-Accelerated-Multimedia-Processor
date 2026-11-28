@@ -303,6 +303,44 @@ mb_block_xbar_1::mb_block_xbar_1(const sc_core::sc_module_name& nm) : mb_block_x
   mp_m_axi_rlast_converter_2 = NULL;
   mp_m_axi_rvalid_converter_2 = NULL;
   mp_m_axi_rready_converter_2 = NULL;
+  mp_S03_AXI_transactor = NULL;
+  mp_s_axi_awid_converter_3 = NULL;
+  mp_s_axi_awaddr_converter_3 = NULL;
+  mp_s_axi_awlen_converter_3 = NULL;
+  mp_s_axi_awsize_converter_3 = NULL;
+  mp_s_axi_awburst_converter_3 = NULL;
+  mp_s_axi_awlock_converter_3 = NULL;
+  mp_s_axi_awcache_converter_3 = NULL;
+  mp_s_axi_awprot_converter_3 = NULL;
+  mp_s_axi_awqos_converter_3 = NULL;
+  mp_s_axi_awvalid_converter_3 = NULL;
+  mp_s_axi_awready_converter_3 = NULL;
+  mp_s_axi_wdata_converter_3 = NULL;
+  mp_s_axi_wstrb_converter_3 = NULL;
+  mp_s_axi_wlast_converter_3 = NULL;
+  mp_s_axi_wvalid_converter_3 = NULL;
+  mp_s_axi_wready_converter_3 = NULL;
+  mp_s_axi_bid_converter_3 = NULL;
+  mp_s_axi_bresp_converter_3 = NULL;
+  mp_s_axi_bvalid_converter_3 = NULL;
+  mp_s_axi_bready_converter_3 = NULL;
+  mp_s_axi_arid_converter_3 = NULL;
+  mp_s_axi_araddr_converter_3 = NULL;
+  mp_s_axi_arlen_converter_3 = NULL;
+  mp_s_axi_arsize_converter_3 = NULL;
+  mp_s_axi_arburst_converter_3 = NULL;
+  mp_s_axi_arlock_converter_3 = NULL;
+  mp_s_axi_arcache_converter_3 = NULL;
+  mp_s_axi_arprot_converter_3 = NULL;
+  mp_s_axi_arqos_converter_3 = NULL;
+  mp_s_axi_arvalid_converter_3 = NULL;
+  mp_s_axi_arready_converter_3 = NULL;
+  mp_s_axi_rid_converter_3 = NULL;
+  mp_s_axi_rdata_converter_3 = NULL;
+  mp_s_axi_rresp_converter_3 = NULL;
+  mp_s_axi_rlast_converter_3 = NULL;
+  mp_s_axi_rvalid_converter_3 = NULL;
+  mp_s_axi_rready_converter_3 = NULL;
   mp_M03_AXI_transactor = NULL;
   mp_m_axi_awid_converter_3 = NULL;
   mp_m_axi_awaddr_converter_3 = NULL;
@@ -621,155 +659,155 @@ mb_block_xbar_1::mb_block_xbar_1(const sc_core::sc_module_name& nm) : mb_block_x
   mp_s_axi_split_wlast = NULL;
   mp_s_axi_split_wstrb = NULL;
   mp_s_axi_split_wvalid = NULL;
-  mp_s_axi_split_awid = new xsc::xsc_split<6, 3>("s_axi_split_awid");
+  mp_s_axi_split_awid = new xsc::xsc_split<16, 4>("s_axi_split_awid");
   mp_s_axi_split_awid->in_port(s_axi_awid);
   mp_s_axi_split_awid->out_port[0](s_axi_split_awid_out_0);
-    mp_s_axi_split_awid->add_mask(0,2,0);
-  mp_s_axi_split_awaddr = new xsc::xsc_split<96, 3>("s_axi_split_awaddr");
+    mp_s_axi_split_awid->add_mask(0,4,0);
+  mp_s_axi_split_awaddr = new xsc::xsc_split<128, 4>("s_axi_split_awaddr");
   mp_s_axi_split_awaddr->in_port(s_axi_awaddr);
   mp_s_axi_split_awaddr->out_port[0](s_axi_split_awaddr_out_0);
     mp_s_axi_split_awaddr->add_mask(0,32,0);
-  mp_s_axi_split_awlen = new xsc::xsc_split<24, 3>("s_axi_split_awlen");
+  mp_s_axi_split_awlen = new xsc::xsc_split<32, 4>("s_axi_split_awlen");
   mp_s_axi_split_awlen->in_port(s_axi_awlen);
   mp_s_axi_split_awlen->out_port[0](s_axi_split_awlen_out_0);
     mp_s_axi_split_awlen->add_mask(0,8,0);
-  mp_s_axi_split_awsize = new xsc::xsc_split<9, 3>("s_axi_split_awsize");
+  mp_s_axi_split_awsize = new xsc::xsc_split<12, 4>("s_axi_split_awsize");
   mp_s_axi_split_awsize->in_port(s_axi_awsize);
   mp_s_axi_split_awsize->out_port[0](s_axi_split_awsize_out_0);
     mp_s_axi_split_awsize->add_mask(0,3,0);
-  mp_s_axi_split_awburst = new xsc::xsc_split<6, 3>("s_axi_split_awburst");
+  mp_s_axi_split_awburst = new xsc::xsc_split<8, 4>("s_axi_split_awburst");
   mp_s_axi_split_awburst->in_port(s_axi_awburst);
   mp_s_axi_split_awburst->out_port[0](s_axi_split_awburst_out_0);
     mp_s_axi_split_awburst->add_mask(0,2,0);
-  mp_s_axi_split_awlock = new xsc::xsc_split<3, 3>("s_axi_split_awlock");
+  mp_s_axi_split_awlock = new xsc::xsc_split<4, 4>("s_axi_split_awlock");
   mp_s_axi_split_awlock->in_port(s_axi_awlock);
   mp_s_axi_split_awlock->out_port[0](s_axi_split_awlock_out_0);
     mp_s_axi_split_awlock->add_mask(0,1,0);
-  mp_s_axi_split_awcache = new xsc::xsc_split<12, 3>("s_axi_split_awcache");
+  mp_s_axi_split_awcache = new xsc::xsc_split<16, 4>("s_axi_split_awcache");
   mp_s_axi_split_awcache->in_port(s_axi_awcache);
   mp_s_axi_split_awcache->out_port[0](s_axi_split_awcache_out_0);
     mp_s_axi_split_awcache->add_mask(0,4,0);
-  mp_s_axi_split_awprot = new xsc::xsc_split<9, 3>("s_axi_split_awprot");
+  mp_s_axi_split_awprot = new xsc::xsc_split<12, 4>("s_axi_split_awprot");
   mp_s_axi_split_awprot->in_port(s_axi_awprot);
   mp_s_axi_split_awprot->out_port[0](s_axi_split_awprot_out_0);
     mp_s_axi_split_awprot->add_mask(0,3,0);
-  mp_s_axi_split_awqos = new xsc::xsc_split<12, 3>("s_axi_split_awqos");
+  mp_s_axi_split_awqos = new xsc::xsc_split<16, 4>("s_axi_split_awqos");
   mp_s_axi_split_awqos->in_port(s_axi_awqos);
   mp_s_axi_split_awqos->out_port[0](s_axi_split_awqos_out_0);
     mp_s_axi_split_awqos->add_mask(0,4,0);
-  mp_s_axi_split_awvalid = new xsc::xsc_split<3, 3>("s_axi_split_awvalid");
+  mp_s_axi_split_awvalid = new xsc::xsc_split<4, 4>("s_axi_split_awvalid");
   mp_s_axi_split_awvalid->in_port(s_axi_awvalid);
   mp_s_axi_split_awvalid->out_port[0](s_axi_split_awvalid_out_0);
     mp_s_axi_split_awvalid->add_mask(0,1,0);
-  mp_s_axi_concat_awready = new xsc::xsc_concatenator<3, 3>("s_axi_concat_awready");
+  mp_s_axi_concat_awready = new xsc::xsc_concatenator<4, 4>("s_axi_concat_awready");
   mp_s_axi_concat_awready->in_port[0](s_axi_concat_awready_out_0);
   mp_s_axi_concat_awready->out_port(s_axi_awready);
     mp_s_axi_concat_awready->offset_port(0, 0);
-  mp_s_axi_split_wdata = new xsc::xsc_split<96, 3>("s_axi_split_wdata");
+  mp_s_axi_split_wdata = new xsc::xsc_split<128, 4>("s_axi_split_wdata");
   mp_s_axi_split_wdata->in_port(s_axi_wdata);
   mp_s_axi_split_wdata->out_port[0](s_axi_split_wdata_out_0);
     mp_s_axi_split_wdata->add_mask(0,32,0);
-  mp_s_axi_split_wstrb = new xsc::xsc_split<12, 3>("s_axi_split_wstrb");
+  mp_s_axi_split_wstrb = new xsc::xsc_split<16, 4>("s_axi_split_wstrb");
   mp_s_axi_split_wstrb->in_port(s_axi_wstrb);
   mp_s_axi_split_wstrb->out_port[0](s_axi_split_wstrb_out_0);
     mp_s_axi_split_wstrb->add_mask(0,4,0);
-  mp_s_axi_split_wlast = new xsc::xsc_split<3, 3>("s_axi_split_wlast");
+  mp_s_axi_split_wlast = new xsc::xsc_split<4, 4>("s_axi_split_wlast");
   mp_s_axi_split_wlast->in_port(s_axi_wlast);
   mp_s_axi_split_wlast->out_port[0](s_axi_split_wlast_out_0);
     mp_s_axi_split_wlast->add_mask(0,1,0);
-  mp_s_axi_split_wvalid = new xsc::xsc_split<3, 3>("s_axi_split_wvalid");
+  mp_s_axi_split_wvalid = new xsc::xsc_split<4, 4>("s_axi_split_wvalid");
   mp_s_axi_split_wvalid->in_port(s_axi_wvalid);
   mp_s_axi_split_wvalid->out_port[0](s_axi_split_wvalid_out_0);
     mp_s_axi_split_wvalid->add_mask(0,1,0);
-  mp_s_axi_concat_wready = new xsc::xsc_concatenator<3, 3>("s_axi_concat_wready");
+  mp_s_axi_concat_wready = new xsc::xsc_concatenator<4, 4>("s_axi_concat_wready");
   mp_s_axi_concat_wready->in_port[0](s_axi_concat_wready_out_0);
   mp_s_axi_concat_wready->out_port(s_axi_wready);
     mp_s_axi_concat_wready->offset_port(0, 0);
-  mp_s_axi_concat_bid = new xsc::xsc_concatenator<6, 3>("s_axi_concat_bid");
+  mp_s_axi_concat_bid = new xsc::xsc_concatenator<16, 4>("s_axi_concat_bid");
   mp_s_axi_concat_bid->in_port[0](s_axi_concat_bid_out_0);
   mp_s_axi_concat_bid->out_port(s_axi_bid);
     mp_s_axi_concat_bid->offset_port(0, 0);
-  mp_s_axi_concat_bresp = new xsc::xsc_concatenator<6, 3>("s_axi_concat_bresp");
+  mp_s_axi_concat_bresp = new xsc::xsc_concatenator<8, 4>("s_axi_concat_bresp");
   mp_s_axi_concat_bresp->in_port[0](s_axi_concat_bresp_out_0);
   mp_s_axi_concat_bresp->out_port(s_axi_bresp);
     mp_s_axi_concat_bresp->offset_port(0, 0);
-  mp_s_axi_concat_bvalid = new xsc::xsc_concatenator<3, 3>("s_axi_concat_bvalid");
+  mp_s_axi_concat_bvalid = new xsc::xsc_concatenator<4, 4>("s_axi_concat_bvalid");
   mp_s_axi_concat_bvalid->in_port[0](s_axi_concat_bvalid_out_0);
   mp_s_axi_concat_bvalid->out_port(s_axi_bvalid);
     mp_s_axi_concat_bvalid->offset_port(0, 0);
-  mp_s_axi_split_bready = new xsc::xsc_split<3, 3>("s_axi_split_bready");
+  mp_s_axi_split_bready = new xsc::xsc_split<4, 4>("s_axi_split_bready");
   mp_s_axi_split_bready->in_port(s_axi_bready);
   mp_s_axi_split_bready->out_port[0](s_axi_split_bready_out_0);
     mp_s_axi_split_bready->add_mask(0,1,0);
-  mp_s_axi_split_arid = new xsc::xsc_split<6, 3>("s_axi_split_arid");
+  mp_s_axi_split_arid = new xsc::xsc_split<16, 4>("s_axi_split_arid");
   mp_s_axi_split_arid->in_port(s_axi_arid);
   mp_s_axi_split_arid->out_port[0](s_axi_split_arid_out_0);
-    mp_s_axi_split_arid->add_mask(0,2,0);
-  mp_s_axi_split_araddr = new xsc::xsc_split<96, 3>("s_axi_split_araddr");
+    mp_s_axi_split_arid->add_mask(0,4,0);
+  mp_s_axi_split_araddr = new xsc::xsc_split<128, 4>("s_axi_split_araddr");
   mp_s_axi_split_araddr->in_port(s_axi_araddr);
   mp_s_axi_split_araddr->out_port[0](s_axi_split_araddr_out_0);
     mp_s_axi_split_araddr->add_mask(0,32,0);
-  mp_s_axi_split_arlen = new xsc::xsc_split<24, 3>("s_axi_split_arlen");
+  mp_s_axi_split_arlen = new xsc::xsc_split<32, 4>("s_axi_split_arlen");
   mp_s_axi_split_arlen->in_port(s_axi_arlen);
   mp_s_axi_split_arlen->out_port[0](s_axi_split_arlen_out_0);
     mp_s_axi_split_arlen->add_mask(0,8,0);
-  mp_s_axi_split_arsize = new xsc::xsc_split<9, 3>("s_axi_split_arsize");
+  mp_s_axi_split_arsize = new xsc::xsc_split<12, 4>("s_axi_split_arsize");
   mp_s_axi_split_arsize->in_port(s_axi_arsize);
   mp_s_axi_split_arsize->out_port[0](s_axi_split_arsize_out_0);
     mp_s_axi_split_arsize->add_mask(0,3,0);
-  mp_s_axi_split_arburst = new xsc::xsc_split<6, 3>("s_axi_split_arburst");
+  mp_s_axi_split_arburst = new xsc::xsc_split<8, 4>("s_axi_split_arburst");
   mp_s_axi_split_arburst->in_port(s_axi_arburst);
   mp_s_axi_split_arburst->out_port[0](s_axi_split_arburst_out_0);
     mp_s_axi_split_arburst->add_mask(0,2,0);
-  mp_s_axi_split_arlock = new xsc::xsc_split<3, 3>("s_axi_split_arlock");
+  mp_s_axi_split_arlock = new xsc::xsc_split<4, 4>("s_axi_split_arlock");
   mp_s_axi_split_arlock->in_port(s_axi_arlock);
   mp_s_axi_split_arlock->out_port[0](s_axi_split_arlock_out_0);
     mp_s_axi_split_arlock->add_mask(0,1,0);
-  mp_s_axi_split_arcache = new xsc::xsc_split<12, 3>("s_axi_split_arcache");
+  mp_s_axi_split_arcache = new xsc::xsc_split<16, 4>("s_axi_split_arcache");
   mp_s_axi_split_arcache->in_port(s_axi_arcache);
   mp_s_axi_split_arcache->out_port[0](s_axi_split_arcache_out_0);
     mp_s_axi_split_arcache->add_mask(0,4,0);
-  mp_s_axi_split_arprot = new xsc::xsc_split<9, 3>("s_axi_split_arprot");
+  mp_s_axi_split_arprot = new xsc::xsc_split<12, 4>("s_axi_split_arprot");
   mp_s_axi_split_arprot->in_port(s_axi_arprot);
   mp_s_axi_split_arprot->out_port[0](s_axi_split_arprot_out_0);
     mp_s_axi_split_arprot->add_mask(0,3,0);
-  mp_s_axi_split_arqos = new xsc::xsc_split<12, 3>("s_axi_split_arqos");
+  mp_s_axi_split_arqos = new xsc::xsc_split<16, 4>("s_axi_split_arqos");
   mp_s_axi_split_arqos->in_port(s_axi_arqos);
   mp_s_axi_split_arqos->out_port[0](s_axi_split_arqos_out_0);
     mp_s_axi_split_arqos->add_mask(0,4,0);
-  mp_s_axi_split_arvalid = new xsc::xsc_split<3, 3>("s_axi_split_arvalid");
+  mp_s_axi_split_arvalid = new xsc::xsc_split<4, 4>("s_axi_split_arvalid");
   mp_s_axi_split_arvalid->in_port(s_axi_arvalid);
   mp_s_axi_split_arvalid->out_port[0](s_axi_split_arvalid_out_0);
     mp_s_axi_split_arvalid->add_mask(0,1,0);
-  mp_s_axi_concat_arready = new xsc::xsc_concatenator<3, 3>("s_axi_concat_arready");
+  mp_s_axi_concat_arready = new xsc::xsc_concatenator<4, 4>("s_axi_concat_arready");
   mp_s_axi_concat_arready->in_port[0](s_axi_concat_arready_out_0);
   mp_s_axi_concat_arready->out_port(s_axi_arready);
     mp_s_axi_concat_arready->offset_port(0, 0);
-  mp_s_axi_concat_rid = new xsc::xsc_concatenator<6, 3>("s_axi_concat_rid");
+  mp_s_axi_concat_rid = new xsc::xsc_concatenator<16, 4>("s_axi_concat_rid");
   mp_s_axi_concat_rid->in_port[0](s_axi_concat_rid_out_0);
   mp_s_axi_concat_rid->out_port(s_axi_rid);
     mp_s_axi_concat_rid->offset_port(0, 0);
-  mp_s_axi_concat_rdata = new xsc::xsc_concatenator<96, 3>("s_axi_concat_rdata");
+  mp_s_axi_concat_rdata = new xsc::xsc_concatenator<128, 4>("s_axi_concat_rdata");
   mp_s_axi_concat_rdata->in_port[0](s_axi_concat_rdata_out_0);
   mp_s_axi_concat_rdata->out_port(s_axi_rdata);
     mp_s_axi_concat_rdata->offset_port(0, 0);
-  mp_s_axi_concat_rresp = new xsc::xsc_concatenator<6, 3>("s_axi_concat_rresp");
+  mp_s_axi_concat_rresp = new xsc::xsc_concatenator<8, 4>("s_axi_concat_rresp");
   mp_s_axi_concat_rresp->in_port[0](s_axi_concat_rresp_out_0);
   mp_s_axi_concat_rresp->out_port(s_axi_rresp);
     mp_s_axi_concat_rresp->offset_port(0, 0);
-  mp_s_axi_concat_rlast = new xsc::xsc_concatenator<3, 3>("s_axi_concat_rlast");
+  mp_s_axi_concat_rlast = new xsc::xsc_concatenator<4, 4>("s_axi_concat_rlast");
   mp_s_axi_concat_rlast->in_port[0](s_axi_concat_rlast_out_0);
   mp_s_axi_concat_rlast->out_port(s_axi_rlast);
     mp_s_axi_concat_rlast->offset_port(0, 0);
-  mp_s_axi_concat_rvalid = new xsc::xsc_concatenator<3, 3>("s_axi_concat_rvalid");
+  mp_s_axi_concat_rvalid = new xsc::xsc_concatenator<4, 4>("s_axi_concat_rvalid");
   mp_s_axi_concat_rvalid->in_port[0](s_axi_concat_rvalid_out_0);
   mp_s_axi_concat_rvalid->out_port(s_axi_rvalid);
     mp_s_axi_concat_rvalid->offset_port(0, 0);
-  mp_s_axi_split_rready = new xsc::xsc_split<3, 3>("s_axi_split_rready");
+  mp_s_axi_split_rready = new xsc::xsc_split<4, 4>("s_axi_split_rready");
   mp_s_axi_split_rready->in_port(s_axi_rready);
   mp_s_axi_split_rready->out_port[0](s_axi_split_rready_out_0);
     mp_s_axi_split_rready->add_mask(0,1,0);
-  mp_m_axi_concat_awid = new xsc::xsc_concatenator<18, 9>("m_axi_concat_awid");
+  mp_m_axi_concat_awid = new xsc::xsc_concatenator<36, 9>("m_axi_concat_awid");
   mp_m_axi_concat_awid->in_port[0](m_axi_concat_awid_out_0);
   mp_m_axi_concat_awid->out_port(m_axi_awid);
     mp_m_axi_concat_awid->offset_port(0, 0);
@@ -837,10 +875,10 @@ mb_block_xbar_1::mb_block_xbar_1(const sc_core::sc_module_name& nm) : mb_block_x
   mp_m_axi_split_wready->in_port(m_axi_wready);
   mp_m_axi_split_wready->out_port[0](m_axi_split_wready_out_0);
     mp_m_axi_split_wready->add_mask(0,1,0);
-  mp_m_axi_split_bid = new xsc::xsc_split<18, 9>("m_axi_split_bid");
+  mp_m_axi_split_bid = new xsc::xsc_split<36, 9>("m_axi_split_bid");
   mp_m_axi_split_bid->in_port(m_axi_bid);
   mp_m_axi_split_bid->out_port[0](m_axi_split_bid_out_0);
-    mp_m_axi_split_bid->add_mask(0,2,0);
+    mp_m_axi_split_bid->add_mask(0,4,0);
   mp_m_axi_split_bresp = new xsc::xsc_split<18, 9>("m_axi_split_bresp");
   mp_m_axi_split_bresp->in_port(m_axi_bresp);
   mp_m_axi_split_bresp->out_port[0](m_axi_split_bresp_out_0);
@@ -853,7 +891,7 @@ mb_block_xbar_1::mb_block_xbar_1(const sc_core::sc_module_name& nm) : mb_block_x
   mp_m_axi_concat_bready->in_port[0](m_axi_concat_bready_out_0);
   mp_m_axi_concat_bready->out_port(m_axi_bready);
     mp_m_axi_concat_bready->offset_port(0, 0);
-  mp_m_axi_concat_arid = new xsc::xsc_concatenator<18, 9>("m_axi_concat_arid");
+  mp_m_axi_concat_arid = new xsc::xsc_concatenator<36, 9>("m_axi_concat_arid");
   mp_m_axi_concat_arid->in_port[0](m_axi_concat_arid_out_0);
   mp_m_axi_concat_arid->out_port(m_axi_arid);
     mp_m_axi_concat_arid->offset_port(0, 0);
@@ -901,10 +939,10 @@ mb_block_xbar_1::mb_block_xbar_1(const sc_core::sc_module_name& nm) : mb_block_x
   mp_m_axi_split_arready->in_port(m_axi_arready);
   mp_m_axi_split_arready->out_port[0](m_axi_split_arready_out_0);
     mp_m_axi_split_arready->add_mask(0,1,0);
-  mp_m_axi_split_rid = new xsc::xsc_split<18, 9>("m_axi_split_rid");
+  mp_m_axi_split_rid = new xsc::xsc_split<36, 9>("m_axi_split_rid");
   mp_m_axi_split_rid->in_port(m_axi_rid);
   mp_m_axi_split_rid->out_port[0](m_axi_split_rid_out_0);
-    mp_m_axi_split_rid->add_mask(0,2,0);
+    mp_m_axi_split_rid->add_mask(0,4,0);
   mp_m_axi_split_rdata = new xsc::xsc_split<288, 9>("m_axi_split_rdata");
   mp_m_axi_split_rdata->in_port(m_axi_rdata);
   mp_m_axi_split_rdata->out_port[0](m_axi_split_rdata_out_0);
@@ -927,7 +965,7 @@ mb_block_xbar_1::mb_block_xbar_1(const sc_core::sc_module_name& nm) : mb_block_x
     mp_m_axi_concat_rready->offset_port(0, 0);
   
   mp_s_axi_split_awid->out_port[1](s_axi_split_awid_out_1);
-    mp_s_axi_split_awid->add_mask(1,4,2);
+    mp_s_axi_split_awid->add_mask(1,8,4);
   
   mp_s_axi_split_awaddr->out_port[1](s_axi_split_awaddr_out_1);
     mp_s_axi_split_awaddr->add_mask(1,64,32);
@@ -972,7 +1010,7 @@ mb_block_xbar_1::mb_block_xbar_1(const sc_core::sc_module_name& nm) : mb_block_x
   mp_s_axi_concat_wready->in_port[1](s_axi_concat_wready_out_1);
   mp_s_axi_concat_wready->offset_port(1, 1);
   mp_s_axi_concat_bid->in_port[1](s_axi_concat_bid_out_1);
-  mp_s_axi_concat_bid->offset_port(1, 2);
+  mp_s_axi_concat_bid->offset_port(1, 4);
   mp_s_axi_concat_bresp->in_port[1](s_axi_concat_bresp_out_1);
   mp_s_axi_concat_bresp->offset_port(1, 2);
   mp_s_axi_concat_bvalid->in_port[1](s_axi_concat_bvalid_out_1);
@@ -982,7 +1020,7 @@ mb_block_xbar_1::mb_block_xbar_1(const sc_core::sc_module_name& nm) : mb_block_x
     mp_s_axi_split_bready->add_mask(1,2,1);
   
   mp_s_axi_split_arid->out_port[1](s_axi_split_arid_out_1);
-    mp_s_axi_split_arid->add_mask(1,4,2);
+    mp_s_axi_split_arid->add_mask(1,8,4);
   
   mp_s_axi_split_araddr->out_port[1](s_axi_split_araddr_out_1);
     mp_s_axi_split_araddr->add_mask(1,64,32);
@@ -1013,7 +1051,7 @@ mb_block_xbar_1::mb_block_xbar_1(const sc_core::sc_module_name& nm) : mb_block_x
   mp_s_axi_concat_arready->in_port[1](s_axi_concat_arready_out_1);
   mp_s_axi_concat_arready->offset_port(1, 1);
   mp_s_axi_concat_rid->in_port[1](s_axi_concat_rid_out_1);
-  mp_s_axi_concat_rid->offset_port(1, 2);
+  mp_s_axi_concat_rid->offset_port(1, 4);
   mp_s_axi_concat_rdata->in_port[1](s_axi_concat_rdata_out_1);
   mp_s_axi_concat_rdata->offset_port(1, 32);
   mp_s_axi_concat_rresp->in_port[1](s_axi_concat_rresp_out_1);
@@ -1026,7 +1064,7 @@ mb_block_xbar_1::mb_block_xbar_1(const sc_core::sc_module_name& nm) : mb_block_x
   mp_s_axi_split_rready->out_port[1](s_axi_split_rready_out_1);
     mp_s_axi_split_rready->add_mask(1,2,1);
   mp_m_axi_concat_awid->in_port[1](m_axi_concat_awid_out_1);
-  mp_m_axi_concat_awid->offset_port(1, 2);
+  mp_m_axi_concat_awid->offset_port(1, 4);
   mp_m_axi_concat_awaddr->in_port[1](m_axi_concat_awaddr_out_1);
   mp_m_axi_concat_awaddr->offset_port(1, 32);
   mp_m_axi_concat_awlen->in_port[1](m_axi_concat_awlen_out_1);
@@ -1063,7 +1101,7 @@ mb_block_xbar_1::mb_block_xbar_1(const sc_core::sc_module_name& nm) : mb_block_x
     mp_m_axi_split_wready->add_mask(1,2,1);
   
   mp_m_axi_split_bid->out_port[1](m_axi_split_bid_out_1);
-    mp_m_axi_split_bid->add_mask(1,4,2);
+    mp_m_axi_split_bid->add_mask(1,8,4);
   
   mp_m_axi_split_bresp->out_port[1](m_axi_split_bresp_out_1);
     mp_m_axi_split_bresp->add_mask(1,4,2);
@@ -1073,7 +1111,7 @@ mb_block_xbar_1::mb_block_xbar_1(const sc_core::sc_module_name& nm) : mb_block_x
   mp_m_axi_concat_bready->in_port[1](m_axi_concat_bready_out_1);
   mp_m_axi_concat_bready->offset_port(1, 1);
   mp_m_axi_concat_arid->in_port[1](m_axi_concat_arid_out_1);
-  mp_m_axi_concat_arid->offset_port(1, 2);
+  mp_m_axi_concat_arid->offset_port(1, 4);
   mp_m_axi_concat_araddr->in_port[1](m_axi_concat_araddr_out_1);
   mp_m_axi_concat_araddr->offset_port(1, 32);
   mp_m_axi_concat_arlen->in_port[1](m_axi_concat_arlen_out_1);
@@ -1099,7 +1137,7 @@ mb_block_xbar_1::mb_block_xbar_1(const sc_core::sc_module_name& nm) : mb_block_x
     mp_m_axi_split_arready->add_mask(1,2,1);
   
   mp_m_axi_split_rid->out_port[1](m_axi_split_rid_out_1);
-    mp_m_axi_split_rid->add_mask(1,4,2);
+    mp_m_axi_split_rid->add_mask(1,8,4);
   
   mp_m_axi_split_rdata->out_port[1](m_axi_split_rdata_out_1);
     mp_m_axi_split_rdata->add_mask(1,64,32);
@@ -1116,7 +1154,7 @@ mb_block_xbar_1::mb_block_xbar_1(const sc_core::sc_module_name& nm) : mb_block_x
   mp_m_axi_concat_rready->offset_port(1, 1);
   
   mp_s_axi_split_awid->out_port[2](s_axi_split_awid_out_2);
-    mp_s_axi_split_awid->add_mask(2,6,4);
+    mp_s_axi_split_awid->add_mask(2,12,8);
   
   mp_s_axi_split_awaddr->out_port[2](s_axi_split_awaddr_out_2);
     mp_s_axi_split_awaddr->add_mask(2,96,64);
@@ -1161,7 +1199,7 @@ mb_block_xbar_1::mb_block_xbar_1(const sc_core::sc_module_name& nm) : mb_block_x
   mp_s_axi_concat_wready->in_port[2](s_axi_concat_wready_out_2);
   mp_s_axi_concat_wready->offset_port(2, 2);
   mp_s_axi_concat_bid->in_port[2](s_axi_concat_bid_out_2);
-  mp_s_axi_concat_bid->offset_port(2, 4);
+  mp_s_axi_concat_bid->offset_port(2, 8);
   mp_s_axi_concat_bresp->in_port[2](s_axi_concat_bresp_out_2);
   mp_s_axi_concat_bresp->offset_port(2, 4);
   mp_s_axi_concat_bvalid->in_port[2](s_axi_concat_bvalid_out_2);
@@ -1171,7 +1209,7 @@ mb_block_xbar_1::mb_block_xbar_1(const sc_core::sc_module_name& nm) : mb_block_x
     mp_s_axi_split_bready->add_mask(2,3,2);
   
   mp_s_axi_split_arid->out_port[2](s_axi_split_arid_out_2);
-    mp_s_axi_split_arid->add_mask(2,6,4);
+    mp_s_axi_split_arid->add_mask(2,12,8);
   
   mp_s_axi_split_araddr->out_port[2](s_axi_split_araddr_out_2);
     mp_s_axi_split_araddr->add_mask(2,96,64);
@@ -1202,7 +1240,7 @@ mb_block_xbar_1::mb_block_xbar_1(const sc_core::sc_module_name& nm) : mb_block_x
   mp_s_axi_concat_arready->in_port[2](s_axi_concat_arready_out_2);
   mp_s_axi_concat_arready->offset_port(2, 2);
   mp_s_axi_concat_rid->in_port[2](s_axi_concat_rid_out_2);
-  mp_s_axi_concat_rid->offset_port(2, 4);
+  mp_s_axi_concat_rid->offset_port(2, 8);
   mp_s_axi_concat_rdata->in_port[2](s_axi_concat_rdata_out_2);
   mp_s_axi_concat_rdata->offset_port(2, 64);
   mp_s_axi_concat_rresp->in_port[2](s_axi_concat_rresp_out_2);
@@ -1215,7 +1253,7 @@ mb_block_xbar_1::mb_block_xbar_1(const sc_core::sc_module_name& nm) : mb_block_x
   mp_s_axi_split_rready->out_port[2](s_axi_split_rready_out_2);
     mp_s_axi_split_rready->add_mask(2,3,2);
   mp_m_axi_concat_awid->in_port[2](m_axi_concat_awid_out_2);
-  mp_m_axi_concat_awid->offset_port(2, 4);
+  mp_m_axi_concat_awid->offset_port(2, 8);
   mp_m_axi_concat_awaddr->in_port[2](m_axi_concat_awaddr_out_2);
   mp_m_axi_concat_awaddr->offset_port(2, 64);
   mp_m_axi_concat_awlen->in_port[2](m_axi_concat_awlen_out_2);
@@ -1252,7 +1290,7 @@ mb_block_xbar_1::mb_block_xbar_1(const sc_core::sc_module_name& nm) : mb_block_x
     mp_m_axi_split_wready->add_mask(2,3,2);
   
   mp_m_axi_split_bid->out_port[2](m_axi_split_bid_out_2);
-    mp_m_axi_split_bid->add_mask(2,6,4);
+    mp_m_axi_split_bid->add_mask(2,12,8);
   
   mp_m_axi_split_bresp->out_port[2](m_axi_split_bresp_out_2);
     mp_m_axi_split_bresp->add_mask(2,6,4);
@@ -1262,7 +1300,7 @@ mb_block_xbar_1::mb_block_xbar_1(const sc_core::sc_module_name& nm) : mb_block_x
   mp_m_axi_concat_bready->in_port[2](m_axi_concat_bready_out_2);
   mp_m_axi_concat_bready->offset_port(2, 2);
   mp_m_axi_concat_arid->in_port[2](m_axi_concat_arid_out_2);
-  mp_m_axi_concat_arid->offset_port(2, 4);
+  mp_m_axi_concat_arid->offset_port(2, 8);
   mp_m_axi_concat_araddr->in_port[2](m_axi_concat_araddr_out_2);
   mp_m_axi_concat_araddr->offset_port(2, 64);
   mp_m_axi_concat_arlen->in_port[2](m_axi_concat_arlen_out_2);
@@ -1288,7 +1326,7 @@ mb_block_xbar_1::mb_block_xbar_1(const sc_core::sc_module_name& nm) : mb_block_x
     mp_m_axi_split_arready->add_mask(2,3,2);
   
   mp_m_axi_split_rid->out_port[2](m_axi_split_rid_out_2);
-    mp_m_axi_split_rid->add_mask(2,6,4);
+    mp_m_axi_split_rid->add_mask(2,12,8);
   
   mp_m_axi_split_rdata->out_port[2](m_axi_split_rdata_out_2);
     mp_m_axi_split_rdata->add_mask(2,96,64);
@@ -1303,8 +1341,108 @@ mb_block_xbar_1::mb_block_xbar_1(const sc_core::sc_module_name& nm) : mb_block_x
     mp_m_axi_split_rvalid->add_mask(2,3,2);
   mp_m_axi_concat_rready->in_port[2](m_axi_concat_rready_out_2);
   mp_m_axi_concat_rready->offset_port(2, 2);
+  
+  mp_s_axi_split_awid->out_port[3](s_axi_split_awid_out_3);
+    mp_s_axi_split_awid->add_mask(3,16,12);
+  
+  mp_s_axi_split_awaddr->out_port[3](s_axi_split_awaddr_out_3);
+    mp_s_axi_split_awaddr->add_mask(3,128,96);
+  
+  mp_s_axi_split_awlen->out_port[3](s_axi_split_awlen_out_3);
+    mp_s_axi_split_awlen->add_mask(3,32,24);
+  
+  mp_s_axi_split_awsize->out_port[3](s_axi_split_awsize_out_3);
+    mp_s_axi_split_awsize->add_mask(3,12,9);
+  
+  mp_s_axi_split_awburst->out_port[3](s_axi_split_awburst_out_3);
+    mp_s_axi_split_awburst->add_mask(3,8,6);
+  
+  mp_s_axi_split_awlock->out_port[3](s_axi_split_awlock_out_3);
+    mp_s_axi_split_awlock->add_mask(3,4,3);
+  
+  mp_s_axi_split_awcache->out_port[3](s_axi_split_awcache_out_3);
+    mp_s_axi_split_awcache->add_mask(3,16,12);
+  
+  mp_s_axi_split_awprot->out_port[3](s_axi_split_awprot_out_3);
+    mp_s_axi_split_awprot->add_mask(3,12,9);
+  
+  mp_s_axi_split_awqos->out_port[3](s_axi_split_awqos_out_3);
+    mp_s_axi_split_awqos->add_mask(3,16,12);
+  
+  mp_s_axi_split_awvalid->out_port[3](s_axi_split_awvalid_out_3);
+    mp_s_axi_split_awvalid->add_mask(3,4,3);
+  mp_s_axi_concat_awready->in_port[3](s_axi_concat_awready_out_3);
+  mp_s_axi_concat_awready->offset_port(3, 3);
+  
+  mp_s_axi_split_wdata->out_port[3](s_axi_split_wdata_out_3);
+    mp_s_axi_split_wdata->add_mask(3,128,96);
+  
+  mp_s_axi_split_wstrb->out_port[3](s_axi_split_wstrb_out_3);
+    mp_s_axi_split_wstrb->add_mask(3,16,12);
+  
+  mp_s_axi_split_wlast->out_port[3](s_axi_split_wlast_out_3);
+    mp_s_axi_split_wlast->add_mask(3,4,3);
+  
+  mp_s_axi_split_wvalid->out_port[3](s_axi_split_wvalid_out_3);
+    mp_s_axi_split_wvalid->add_mask(3,4,3);
+  mp_s_axi_concat_wready->in_port[3](s_axi_concat_wready_out_3);
+  mp_s_axi_concat_wready->offset_port(3, 3);
+  mp_s_axi_concat_bid->in_port[3](s_axi_concat_bid_out_3);
+  mp_s_axi_concat_bid->offset_port(3, 12);
+  mp_s_axi_concat_bresp->in_port[3](s_axi_concat_bresp_out_3);
+  mp_s_axi_concat_bresp->offset_port(3, 6);
+  mp_s_axi_concat_bvalid->in_port[3](s_axi_concat_bvalid_out_3);
+  mp_s_axi_concat_bvalid->offset_port(3, 3);
+  
+  mp_s_axi_split_bready->out_port[3](s_axi_split_bready_out_3);
+    mp_s_axi_split_bready->add_mask(3,4,3);
+  
+  mp_s_axi_split_arid->out_port[3](s_axi_split_arid_out_3);
+    mp_s_axi_split_arid->add_mask(3,16,12);
+  
+  mp_s_axi_split_araddr->out_port[3](s_axi_split_araddr_out_3);
+    mp_s_axi_split_araddr->add_mask(3,128,96);
+  
+  mp_s_axi_split_arlen->out_port[3](s_axi_split_arlen_out_3);
+    mp_s_axi_split_arlen->add_mask(3,32,24);
+  
+  mp_s_axi_split_arsize->out_port[3](s_axi_split_arsize_out_3);
+    mp_s_axi_split_arsize->add_mask(3,12,9);
+  
+  mp_s_axi_split_arburst->out_port[3](s_axi_split_arburst_out_3);
+    mp_s_axi_split_arburst->add_mask(3,8,6);
+  
+  mp_s_axi_split_arlock->out_port[3](s_axi_split_arlock_out_3);
+    mp_s_axi_split_arlock->add_mask(3,4,3);
+  
+  mp_s_axi_split_arcache->out_port[3](s_axi_split_arcache_out_3);
+    mp_s_axi_split_arcache->add_mask(3,16,12);
+  
+  mp_s_axi_split_arprot->out_port[3](s_axi_split_arprot_out_3);
+    mp_s_axi_split_arprot->add_mask(3,12,9);
+  
+  mp_s_axi_split_arqos->out_port[3](s_axi_split_arqos_out_3);
+    mp_s_axi_split_arqos->add_mask(3,16,12);
+  
+  mp_s_axi_split_arvalid->out_port[3](s_axi_split_arvalid_out_3);
+    mp_s_axi_split_arvalid->add_mask(3,4,3);
+  mp_s_axi_concat_arready->in_port[3](s_axi_concat_arready_out_3);
+  mp_s_axi_concat_arready->offset_port(3, 3);
+  mp_s_axi_concat_rid->in_port[3](s_axi_concat_rid_out_3);
+  mp_s_axi_concat_rid->offset_port(3, 12);
+  mp_s_axi_concat_rdata->in_port[3](s_axi_concat_rdata_out_3);
+  mp_s_axi_concat_rdata->offset_port(3, 96);
+  mp_s_axi_concat_rresp->in_port[3](s_axi_concat_rresp_out_3);
+  mp_s_axi_concat_rresp->offset_port(3, 6);
+  mp_s_axi_concat_rlast->in_port[3](s_axi_concat_rlast_out_3);
+  mp_s_axi_concat_rlast->offset_port(3, 3);
+  mp_s_axi_concat_rvalid->in_port[3](s_axi_concat_rvalid_out_3);
+  mp_s_axi_concat_rvalid->offset_port(3, 3);
+  
+  mp_s_axi_split_rready->out_port[3](s_axi_split_rready_out_3);
+    mp_s_axi_split_rready->add_mask(3,4,3);
   mp_m_axi_concat_awid->in_port[3](m_axi_concat_awid_out_3);
-  mp_m_axi_concat_awid->offset_port(3, 6);
+  mp_m_axi_concat_awid->offset_port(3, 12);
   mp_m_axi_concat_awaddr->in_port[3](m_axi_concat_awaddr_out_3);
   mp_m_axi_concat_awaddr->offset_port(3, 96);
   mp_m_axi_concat_awlen->in_port[3](m_axi_concat_awlen_out_3);
@@ -1341,7 +1479,7 @@ mb_block_xbar_1::mb_block_xbar_1(const sc_core::sc_module_name& nm) : mb_block_x
     mp_m_axi_split_wready->add_mask(3,4,3);
   
   mp_m_axi_split_bid->out_port[3](m_axi_split_bid_out_3);
-    mp_m_axi_split_bid->add_mask(3,8,6);
+    mp_m_axi_split_bid->add_mask(3,16,12);
   
   mp_m_axi_split_bresp->out_port[3](m_axi_split_bresp_out_3);
     mp_m_axi_split_bresp->add_mask(3,8,6);
@@ -1351,7 +1489,7 @@ mb_block_xbar_1::mb_block_xbar_1(const sc_core::sc_module_name& nm) : mb_block_x
   mp_m_axi_concat_bready->in_port[3](m_axi_concat_bready_out_3);
   mp_m_axi_concat_bready->offset_port(3, 3);
   mp_m_axi_concat_arid->in_port[3](m_axi_concat_arid_out_3);
-  mp_m_axi_concat_arid->offset_port(3, 6);
+  mp_m_axi_concat_arid->offset_port(3, 12);
   mp_m_axi_concat_araddr->in_port[3](m_axi_concat_araddr_out_3);
   mp_m_axi_concat_araddr->offset_port(3, 96);
   mp_m_axi_concat_arlen->in_port[3](m_axi_concat_arlen_out_3);
@@ -1377,7 +1515,7 @@ mb_block_xbar_1::mb_block_xbar_1(const sc_core::sc_module_name& nm) : mb_block_x
     mp_m_axi_split_arready->add_mask(3,4,3);
   
   mp_m_axi_split_rid->out_port[3](m_axi_split_rid_out_3);
-    mp_m_axi_split_rid->add_mask(3,8,6);
+    mp_m_axi_split_rid->add_mask(3,16,12);
   
   mp_m_axi_split_rdata->out_port[3](m_axi_split_rdata_out_3);
     mp_m_axi_split_rdata->add_mask(3,128,96);
@@ -1393,7 +1531,7 @@ mb_block_xbar_1::mb_block_xbar_1(const sc_core::sc_module_name& nm) : mb_block_x
   mp_m_axi_concat_rready->in_port[3](m_axi_concat_rready_out_3);
   mp_m_axi_concat_rready->offset_port(3, 3);
   mp_m_axi_concat_awid->in_port[4](m_axi_concat_awid_out_4);
-  mp_m_axi_concat_awid->offset_port(4, 8);
+  mp_m_axi_concat_awid->offset_port(4, 16);
   mp_m_axi_concat_awaddr->in_port[4](m_axi_concat_awaddr_out_4);
   mp_m_axi_concat_awaddr->offset_port(4, 128);
   mp_m_axi_concat_awlen->in_port[4](m_axi_concat_awlen_out_4);
@@ -1430,7 +1568,7 @@ mb_block_xbar_1::mb_block_xbar_1(const sc_core::sc_module_name& nm) : mb_block_x
     mp_m_axi_split_wready->add_mask(4,5,4);
   
   mp_m_axi_split_bid->out_port[4](m_axi_split_bid_out_4);
-    mp_m_axi_split_bid->add_mask(4,10,8);
+    mp_m_axi_split_bid->add_mask(4,20,16);
   
   mp_m_axi_split_bresp->out_port[4](m_axi_split_bresp_out_4);
     mp_m_axi_split_bresp->add_mask(4,10,8);
@@ -1440,7 +1578,7 @@ mb_block_xbar_1::mb_block_xbar_1(const sc_core::sc_module_name& nm) : mb_block_x
   mp_m_axi_concat_bready->in_port[4](m_axi_concat_bready_out_4);
   mp_m_axi_concat_bready->offset_port(4, 4);
   mp_m_axi_concat_arid->in_port[4](m_axi_concat_arid_out_4);
-  mp_m_axi_concat_arid->offset_port(4, 8);
+  mp_m_axi_concat_arid->offset_port(4, 16);
   mp_m_axi_concat_araddr->in_port[4](m_axi_concat_araddr_out_4);
   mp_m_axi_concat_araddr->offset_port(4, 128);
   mp_m_axi_concat_arlen->in_port[4](m_axi_concat_arlen_out_4);
@@ -1466,7 +1604,7 @@ mb_block_xbar_1::mb_block_xbar_1(const sc_core::sc_module_name& nm) : mb_block_x
     mp_m_axi_split_arready->add_mask(4,5,4);
   
   mp_m_axi_split_rid->out_port[4](m_axi_split_rid_out_4);
-    mp_m_axi_split_rid->add_mask(4,10,8);
+    mp_m_axi_split_rid->add_mask(4,20,16);
   
   mp_m_axi_split_rdata->out_port[4](m_axi_split_rdata_out_4);
     mp_m_axi_split_rdata->add_mask(4,160,128);
@@ -1482,7 +1620,7 @@ mb_block_xbar_1::mb_block_xbar_1(const sc_core::sc_module_name& nm) : mb_block_x
   mp_m_axi_concat_rready->in_port[4](m_axi_concat_rready_out_4);
   mp_m_axi_concat_rready->offset_port(4, 4);
   mp_m_axi_concat_awid->in_port[5](m_axi_concat_awid_out_5);
-  mp_m_axi_concat_awid->offset_port(5, 10);
+  mp_m_axi_concat_awid->offset_port(5, 20);
   mp_m_axi_concat_awaddr->in_port[5](m_axi_concat_awaddr_out_5);
   mp_m_axi_concat_awaddr->offset_port(5, 160);
   mp_m_axi_concat_awlen->in_port[5](m_axi_concat_awlen_out_5);
@@ -1519,7 +1657,7 @@ mb_block_xbar_1::mb_block_xbar_1(const sc_core::sc_module_name& nm) : mb_block_x
     mp_m_axi_split_wready->add_mask(5,6,5);
   
   mp_m_axi_split_bid->out_port[5](m_axi_split_bid_out_5);
-    mp_m_axi_split_bid->add_mask(5,12,10);
+    mp_m_axi_split_bid->add_mask(5,24,20);
   
   mp_m_axi_split_bresp->out_port[5](m_axi_split_bresp_out_5);
     mp_m_axi_split_bresp->add_mask(5,12,10);
@@ -1529,7 +1667,7 @@ mb_block_xbar_1::mb_block_xbar_1(const sc_core::sc_module_name& nm) : mb_block_x
   mp_m_axi_concat_bready->in_port[5](m_axi_concat_bready_out_5);
   mp_m_axi_concat_bready->offset_port(5, 5);
   mp_m_axi_concat_arid->in_port[5](m_axi_concat_arid_out_5);
-  mp_m_axi_concat_arid->offset_port(5, 10);
+  mp_m_axi_concat_arid->offset_port(5, 20);
   mp_m_axi_concat_araddr->in_port[5](m_axi_concat_araddr_out_5);
   mp_m_axi_concat_araddr->offset_port(5, 160);
   mp_m_axi_concat_arlen->in_port[5](m_axi_concat_arlen_out_5);
@@ -1555,7 +1693,7 @@ mb_block_xbar_1::mb_block_xbar_1(const sc_core::sc_module_name& nm) : mb_block_x
     mp_m_axi_split_arready->add_mask(5,6,5);
   
   mp_m_axi_split_rid->out_port[5](m_axi_split_rid_out_5);
-    mp_m_axi_split_rid->add_mask(5,12,10);
+    mp_m_axi_split_rid->add_mask(5,24,20);
   
   mp_m_axi_split_rdata->out_port[5](m_axi_split_rdata_out_5);
     mp_m_axi_split_rdata->add_mask(5,192,160);
@@ -1571,7 +1709,7 @@ mb_block_xbar_1::mb_block_xbar_1(const sc_core::sc_module_name& nm) : mb_block_x
   mp_m_axi_concat_rready->in_port[5](m_axi_concat_rready_out_5);
   mp_m_axi_concat_rready->offset_port(5, 5);
   mp_m_axi_concat_awid->in_port[6](m_axi_concat_awid_out_6);
-  mp_m_axi_concat_awid->offset_port(6, 12);
+  mp_m_axi_concat_awid->offset_port(6, 24);
   mp_m_axi_concat_awaddr->in_port[6](m_axi_concat_awaddr_out_6);
   mp_m_axi_concat_awaddr->offset_port(6, 192);
   mp_m_axi_concat_awlen->in_port[6](m_axi_concat_awlen_out_6);
@@ -1608,7 +1746,7 @@ mb_block_xbar_1::mb_block_xbar_1(const sc_core::sc_module_name& nm) : mb_block_x
     mp_m_axi_split_wready->add_mask(6,7,6);
   
   mp_m_axi_split_bid->out_port[6](m_axi_split_bid_out_6);
-    mp_m_axi_split_bid->add_mask(6,14,12);
+    mp_m_axi_split_bid->add_mask(6,28,24);
   
   mp_m_axi_split_bresp->out_port[6](m_axi_split_bresp_out_6);
     mp_m_axi_split_bresp->add_mask(6,14,12);
@@ -1618,7 +1756,7 @@ mb_block_xbar_1::mb_block_xbar_1(const sc_core::sc_module_name& nm) : mb_block_x
   mp_m_axi_concat_bready->in_port[6](m_axi_concat_bready_out_6);
   mp_m_axi_concat_bready->offset_port(6, 6);
   mp_m_axi_concat_arid->in_port[6](m_axi_concat_arid_out_6);
-  mp_m_axi_concat_arid->offset_port(6, 12);
+  mp_m_axi_concat_arid->offset_port(6, 24);
   mp_m_axi_concat_araddr->in_port[6](m_axi_concat_araddr_out_6);
   mp_m_axi_concat_araddr->offset_port(6, 192);
   mp_m_axi_concat_arlen->in_port[6](m_axi_concat_arlen_out_6);
@@ -1644,7 +1782,7 @@ mb_block_xbar_1::mb_block_xbar_1(const sc_core::sc_module_name& nm) : mb_block_x
     mp_m_axi_split_arready->add_mask(6,7,6);
   
   mp_m_axi_split_rid->out_port[6](m_axi_split_rid_out_6);
-    mp_m_axi_split_rid->add_mask(6,14,12);
+    mp_m_axi_split_rid->add_mask(6,28,24);
   
   mp_m_axi_split_rdata->out_port[6](m_axi_split_rdata_out_6);
     mp_m_axi_split_rdata->add_mask(6,224,192);
@@ -1660,7 +1798,7 @@ mb_block_xbar_1::mb_block_xbar_1(const sc_core::sc_module_name& nm) : mb_block_x
   mp_m_axi_concat_rready->in_port[6](m_axi_concat_rready_out_6);
   mp_m_axi_concat_rready->offset_port(6, 6);
   mp_m_axi_concat_awid->in_port[7](m_axi_concat_awid_out_7);
-  mp_m_axi_concat_awid->offset_port(7, 14);
+  mp_m_axi_concat_awid->offset_port(7, 28);
   mp_m_axi_concat_awaddr->in_port[7](m_axi_concat_awaddr_out_7);
   mp_m_axi_concat_awaddr->offset_port(7, 224);
   mp_m_axi_concat_awlen->in_port[7](m_axi_concat_awlen_out_7);
@@ -1697,7 +1835,7 @@ mb_block_xbar_1::mb_block_xbar_1(const sc_core::sc_module_name& nm) : mb_block_x
     mp_m_axi_split_wready->add_mask(7,8,7);
   
   mp_m_axi_split_bid->out_port[7](m_axi_split_bid_out_7);
-    mp_m_axi_split_bid->add_mask(7,16,14);
+    mp_m_axi_split_bid->add_mask(7,32,28);
   
   mp_m_axi_split_bresp->out_port[7](m_axi_split_bresp_out_7);
     mp_m_axi_split_bresp->add_mask(7,16,14);
@@ -1707,7 +1845,7 @@ mb_block_xbar_1::mb_block_xbar_1(const sc_core::sc_module_name& nm) : mb_block_x
   mp_m_axi_concat_bready->in_port[7](m_axi_concat_bready_out_7);
   mp_m_axi_concat_bready->offset_port(7, 7);
   mp_m_axi_concat_arid->in_port[7](m_axi_concat_arid_out_7);
-  mp_m_axi_concat_arid->offset_port(7, 14);
+  mp_m_axi_concat_arid->offset_port(7, 28);
   mp_m_axi_concat_araddr->in_port[7](m_axi_concat_araddr_out_7);
   mp_m_axi_concat_araddr->offset_port(7, 224);
   mp_m_axi_concat_arlen->in_port[7](m_axi_concat_arlen_out_7);
@@ -1733,7 +1871,7 @@ mb_block_xbar_1::mb_block_xbar_1(const sc_core::sc_module_name& nm) : mb_block_x
     mp_m_axi_split_arready->add_mask(7,8,7);
   
   mp_m_axi_split_rid->out_port[7](m_axi_split_rid_out_7);
-    mp_m_axi_split_rid->add_mask(7,16,14);
+    mp_m_axi_split_rid->add_mask(7,32,28);
   
   mp_m_axi_split_rdata->out_port[7](m_axi_split_rdata_out_7);
     mp_m_axi_split_rdata->add_mask(7,256,224);
@@ -1749,7 +1887,7 @@ mb_block_xbar_1::mb_block_xbar_1(const sc_core::sc_module_name& nm) : mb_block_x
   mp_m_axi_concat_rready->in_port[7](m_axi_concat_rready_out_7);
   mp_m_axi_concat_rready->offset_port(7, 7);
   mp_m_axi_concat_awid->in_port[8](m_axi_concat_awid_out_8);
-  mp_m_axi_concat_awid->offset_port(8, 16);
+  mp_m_axi_concat_awid->offset_port(8, 32);
   mp_m_axi_concat_awaddr->in_port[8](m_axi_concat_awaddr_out_8);
   mp_m_axi_concat_awaddr->offset_port(8, 256);
   mp_m_axi_concat_awlen->in_port[8](m_axi_concat_awlen_out_8);
@@ -1786,7 +1924,7 @@ mb_block_xbar_1::mb_block_xbar_1(const sc_core::sc_module_name& nm) : mb_block_x
     mp_m_axi_split_wready->add_mask(8,9,8);
   
   mp_m_axi_split_bid->out_port[8](m_axi_split_bid_out_8);
-    mp_m_axi_split_bid->add_mask(8,18,16);
+    mp_m_axi_split_bid->add_mask(8,36,32);
   
   mp_m_axi_split_bresp->out_port[8](m_axi_split_bresp_out_8);
     mp_m_axi_split_bresp->add_mask(8,18,16);
@@ -1796,7 +1934,7 @@ mb_block_xbar_1::mb_block_xbar_1(const sc_core::sc_module_name& nm) : mb_block_x
   mp_m_axi_concat_bready->in_port[8](m_axi_concat_bready_out_8);
   mp_m_axi_concat_bready->offset_port(8, 8);
   mp_m_axi_concat_arid->in_port[8](m_axi_concat_arid_out_8);
-  mp_m_axi_concat_arid->offset_port(8, 16);
+  mp_m_axi_concat_arid->offset_port(8, 32);
   mp_m_axi_concat_araddr->in_port[8](m_axi_concat_araddr_out_8);
   mp_m_axi_concat_araddr->offset_port(8, 256);
   mp_m_axi_concat_arlen->in_port[8](m_axi_concat_arlen_out_8);
@@ -1822,7 +1960,7 @@ mb_block_xbar_1::mb_block_xbar_1(const sc_core::sc_module_name& nm) : mb_block_x
     mp_m_axi_split_arready->add_mask(8,9,8);
   
   mp_m_axi_split_rid->out_port[8](m_axi_split_rid_out_8);
-    mp_m_axi_split_rid->add_mask(8,18,16);
+    mp_m_axi_split_rid->add_mask(8,36,32);
   
   mp_m_axi_split_rdata->out_port[8](m_axi_split_rdata_out_8);
     mp_m_axi_split_rdata->add_mask(8,288,256);
@@ -1854,7 +1992,7 @@ void mb_block_xbar_1::before_end_of_elaboration()
     xsc::common_cpp::properties S00_AXI_transactor_param_props;
     S00_AXI_transactor_param_props.addLong("DATA_WIDTH", "32");
     S00_AXI_transactor_param_props.addLong("FREQ_HZ", "83333333");
-    S00_AXI_transactor_param_props.addLong("ID_WIDTH", "2");
+    S00_AXI_transactor_param_props.addLong("ID_WIDTH", "4");
     S00_AXI_transactor_param_props.addLong("ADDR_WIDTH", "32");
     S00_AXI_transactor_param_props.addLong("AWUSER_WIDTH", "0");
     S00_AXI_transactor_param_props.addLong("ARUSER_WIDTH", "0");
@@ -1885,155 +2023,155 @@ void mb_block_xbar_1::before_end_of_elaboration()
     S00_AXI_transactor_param_props.addString("READ_WRITE_MODE", "READ_WRITE");
     S00_AXI_transactor_param_props.addString("CLK_DOMAIN", "mb_block_mig_7series_0_0_ui_clk");
 
-    mp_S00_AXI_transactor = new xtlm::xaximm_pin2xtlm_t<32,32,2,1,1,1,1,1>("S00_AXI_transactor", S00_AXI_transactor_param_props);
+    mp_S00_AXI_transactor = new xtlm::xaximm_pin2xtlm_t<32,32,4,1,1,1,1,1>("S00_AXI_transactor", S00_AXI_transactor_param_props);
 
     // S00_AXI' transactor ports
 
-    mp_s_axi_awid_converter_0 = new xsc::common::vector2vector_converter<6,2>("s_axi_awid_converter_0");
+    mp_s_axi_awid_converter_0 = new xsc::common::vector2vector_converter<16,4>("s_axi_awid_converter_0");
     mp_s_axi_awid_converter_0->vector_in(s_axi_split_awid_out_0);
     mp_s_axi_awid_converter_0->vector_out(m_s_axi_awid_converter_0_signal);
     mp_S00_AXI_transactor->AWID(m_s_axi_awid_converter_0_signal);
-    mp_s_axi_awaddr_converter_0 = new xsc::common::vector2vector_converter<96,32>("s_axi_awaddr_converter_0");
+    mp_s_axi_awaddr_converter_0 = new xsc::common::vector2vector_converter<128,32>("s_axi_awaddr_converter_0");
     mp_s_axi_awaddr_converter_0->vector_in(s_axi_split_awaddr_out_0);
     mp_s_axi_awaddr_converter_0->vector_out(m_s_axi_awaddr_converter_0_signal);
     mp_S00_AXI_transactor->AWADDR(m_s_axi_awaddr_converter_0_signal);
-    mp_s_axi_awlen_converter_0 = new xsc::common::vector2vector_converter<24,8>("s_axi_awlen_converter_0");
+    mp_s_axi_awlen_converter_0 = new xsc::common::vector2vector_converter<32,8>("s_axi_awlen_converter_0");
     mp_s_axi_awlen_converter_0->vector_in(s_axi_split_awlen_out_0);
     mp_s_axi_awlen_converter_0->vector_out(m_s_axi_awlen_converter_0_signal);
     mp_S00_AXI_transactor->AWLEN(m_s_axi_awlen_converter_0_signal);
-    mp_s_axi_awsize_converter_0 = new xsc::common::vector2vector_converter<9,3>("s_axi_awsize_converter_0");
+    mp_s_axi_awsize_converter_0 = new xsc::common::vector2vector_converter<12,3>("s_axi_awsize_converter_0");
     mp_s_axi_awsize_converter_0->vector_in(s_axi_split_awsize_out_0);
     mp_s_axi_awsize_converter_0->vector_out(m_s_axi_awsize_converter_0_signal);
     mp_S00_AXI_transactor->AWSIZE(m_s_axi_awsize_converter_0_signal);
-    mp_s_axi_awburst_converter_0 = new xsc::common::vector2vector_converter<6,2>("s_axi_awburst_converter_0");
+    mp_s_axi_awburst_converter_0 = new xsc::common::vector2vector_converter<8,2>("s_axi_awburst_converter_0");
     mp_s_axi_awburst_converter_0->vector_in(s_axi_split_awburst_out_0);
     mp_s_axi_awburst_converter_0->vector_out(m_s_axi_awburst_converter_0_signal);
     mp_S00_AXI_transactor->AWBURST(m_s_axi_awburst_converter_0_signal);
-    mp_s_axi_awlock_converter_0 = new xsc::common::vectorN2scalar_converter<3>("s_axi_awlock_converter_0");
+    mp_s_axi_awlock_converter_0 = new xsc::common::vectorN2scalar_converter<4>("s_axi_awlock_converter_0");
     mp_s_axi_awlock_converter_0->vector_in(s_axi_split_awlock_out_0);
     mp_s_axi_awlock_converter_0->scalar_out(m_s_axi_awlock_converter_0_signal);
     mp_S00_AXI_transactor->AWLOCK(m_s_axi_awlock_converter_0_signal);
-    mp_s_axi_awcache_converter_0 = new xsc::common::vector2vector_converter<12,4>("s_axi_awcache_converter_0");
+    mp_s_axi_awcache_converter_0 = new xsc::common::vector2vector_converter<16,4>("s_axi_awcache_converter_0");
     mp_s_axi_awcache_converter_0->vector_in(s_axi_split_awcache_out_0);
     mp_s_axi_awcache_converter_0->vector_out(m_s_axi_awcache_converter_0_signal);
     mp_S00_AXI_transactor->AWCACHE(m_s_axi_awcache_converter_0_signal);
-    mp_s_axi_awprot_converter_0 = new xsc::common::vector2vector_converter<9,3>("s_axi_awprot_converter_0");
+    mp_s_axi_awprot_converter_0 = new xsc::common::vector2vector_converter<12,3>("s_axi_awprot_converter_0");
     mp_s_axi_awprot_converter_0->vector_in(s_axi_split_awprot_out_0);
     mp_s_axi_awprot_converter_0->vector_out(m_s_axi_awprot_converter_0_signal);
     mp_S00_AXI_transactor->AWPROT(m_s_axi_awprot_converter_0_signal);
-    mp_s_axi_awqos_converter_0 = new xsc::common::vector2vector_converter<12,4>("s_axi_awqos_converter_0");
+    mp_s_axi_awqos_converter_0 = new xsc::common::vector2vector_converter<16,4>("s_axi_awqos_converter_0");
     mp_s_axi_awqos_converter_0->vector_in(s_axi_split_awqos_out_0);
     mp_s_axi_awqos_converter_0->vector_out(m_s_axi_awqos_converter_0_signal);
     mp_S00_AXI_transactor->AWQOS(m_s_axi_awqos_converter_0_signal);
-    mp_s_axi_awvalid_converter_0 = new xsc::common::vectorN2scalar_converter<3>("s_axi_awvalid_converter_0");
+    mp_s_axi_awvalid_converter_0 = new xsc::common::vectorN2scalar_converter<4>("s_axi_awvalid_converter_0");
     mp_s_axi_awvalid_converter_0->vector_in(s_axi_split_awvalid_out_0);
     mp_s_axi_awvalid_converter_0->scalar_out(m_s_axi_awvalid_converter_0_signal);
     mp_S00_AXI_transactor->AWVALID(m_s_axi_awvalid_converter_0_signal);
-    mp_s_axi_awready_converter_0 = new xsc::common::scalar2vectorN_converter<3>("s_axi_awready_converter_0");
+    mp_s_axi_awready_converter_0 = new xsc::common::scalar2vectorN_converter<4>("s_axi_awready_converter_0");
     mp_s_axi_awready_converter_0->scalar_in(m_s_axi_awready_converter_0_signal);
     mp_s_axi_awready_converter_0->vector_out(s_axi_concat_awready_out_0);
     mp_S00_AXI_transactor->AWREADY(m_s_axi_awready_converter_0_signal);
-    mp_s_axi_wdata_converter_0 = new xsc::common::vector2vector_converter<96,32>("s_axi_wdata_converter_0");
+    mp_s_axi_wdata_converter_0 = new xsc::common::vector2vector_converter<128,32>("s_axi_wdata_converter_0");
     mp_s_axi_wdata_converter_0->vector_in(s_axi_split_wdata_out_0);
     mp_s_axi_wdata_converter_0->vector_out(m_s_axi_wdata_converter_0_signal);
     mp_S00_AXI_transactor->WDATA(m_s_axi_wdata_converter_0_signal);
-    mp_s_axi_wstrb_converter_0 = new xsc::common::vector2vector_converter<12,4>("s_axi_wstrb_converter_0");
+    mp_s_axi_wstrb_converter_0 = new xsc::common::vector2vector_converter<16,4>("s_axi_wstrb_converter_0");
     mp_s_axi_wstrb_converter_0->vector_in(s_axi_split_wstrb_out_0);
     mp_s_axi_wstrb_converter_0->vector_out(m_s_axi_wstrb_converter_0_signal);
     mp_S00_AXI_transactor->WSTRB(m_s_axi_wstrb_converter_0_signal);
-    mp_s_axi_wlast_converter_0 = new xsc::common::vectorN2scalar_converter<3>("s_axi_wlast_converter_0");
+    mp_s_axi_wlast_converter_0 = new xsc::common::vectorN2scalar_converter<4>("s_axi_wlast_converter_0");
     mp_s_axi_wlast_converter_0->vector_in(s_axi_split_wlast_out_0);
     mp_s_axi_wlast_converter_0->scalar_out(m_s_axi_wlast_converter_0_signal);
     mp_S00_AXI_transactor->WLAST(m_s_axi_wlast_converter_0_signal);
-    mp_s_axi_wvalid_converter_0 = new xsc::common::vectorN2scalar_converter<3>("s_axi_wvalid_converter_0");
+    mp_s_axi_wvalid_converter_0 = new xsc::common::vectorN2scalar_converter<4>("s_axi_wvalid_converter_0");
     mp_s_axi_wvalid_converter_0->vector_in(s_axi_split_wvalid_out_0);
     mp_s_axi_wvalid_converter_0->scalar_out(m_s_axi_wvalid_converter_0_signal);
     mp_S00_AXI_transactor->WVALID(m_s_axi_wvalid_converter_0_signal);
-    mp_s_axi_wready_converter_0 = new xsc::common::scalar2vectorN_converter<3>("s_axi_wready_converter_0");
+    mp_s_axi_wready_converter_0 = new xsc::common::scalar2vectorN_converter<4>("s_axi_wready_converter_0");
     mp_s_axi_wready_converter_0->scalar_in(m_s_axi_wready_converter_0_signal);
     mp_s_axi_wready_converter_0->vector_out(s_axi_concat_wready_out_0);
     mp_S00_AXI_transactor->WREADY(m_s_axi_wready_converter_0_signal);
-    mp_s_axi_bid_converter_0 = new xsc::common::vector2vector_converter<2,6>("s_axi_bid_converter_0");
+    mp_s_axi_bid_converter_0 = new xsc::common::vector2vector_converter<4,16>("s_axi_bid_converter_0");
     mp_s_axi_bid_converter_0->vector_in(m_s_axi_bid_converter_0_signal);
     mp_s_axi_bid_converter_0->vector_out(s_axi_concat_bid_out_0);
     mp_S00_AXI_transactor->BID(m_s_axi_bid_converter_0_signal);
-    mp_s_axi_bresp_converter_0 = new xsc::common::vector2vector_converter<2,6>("s_axi_bresp_converter_0");
+    mp_s_axi_bresp_converter_0 = new xsc::common::vector2vector_converter<2,8>("s_axi_bresp_converter_0");
     mp_s_axi_bresp_converter_0->vector_in(m_s_axi_bresp_converter_0_signal);
     mp_s_axi_bresp_converter_0->vector_out(s_axi_concat_bresp_out_0);
     mp_S00_AXI_transactor->BRESP(m_s_axi_bresp_converter_0_signal);
-    mp_s_axi_bvalid_converter_0 = new xsc::common::scalar2vectorN_converter<3>("s_axi_bvalid_converter_0");
+    mp_s_axi_bvalid_converter_0 = new xsc::common::scalar2vectorN_converter<4>("s_axi_bvalid_converter_0");
     mp_s_axi_bvalid_converter_0->scalar_in(m_s_axi_bvalid_converter_0_signal);
     mp_s_axi_bvalid_converter_0->vector_out(s_axi_concat_bvalid_out_0);
     mp_S00_AXI_transactor->BVALID(m_s_axi_bvalid_converter_0_signal);
-    mp_s_axi_bready_converter_0 = new xsc::common::vectorN2scalar_converter<3>("s_axi_bready_converter_0");
+    mp_s_axi_bready_converter_0 = new xsc::common::vectorN2scalar_converter<4>("s_axi_bready_converter_0");
     mp_s_axi_bready_converter_0->vector_in(s_axi_split_bready_out_0);
     mp_s_axi_bready_converter_0->scalar_out(m_s_axi_bready_converter_0_signal);
     mp_S00_AXI_transactor->BREADY(m_s_axi_bready_converter_0_signal);
-    mp_s_axi_arid_converter_0 = new xsc::common::vector2vector_converter<6,2>("s_axi_arid_converter_0");
+    mp_s_axi_arid_converter_0 = new xsc::common::vector2vector_converter<16,4>("s_axi_arid_converter_0");
     mp_s_axi_arid_converter_0->vector_in(s_axi_split_arid_out_0);
     mp_s_axi_arid_converter_0->vector_out(m_s_axi_arid_converter_0_signal);
     mp_S00_AXI_transactor->ARID(m_s_axi_arid_converter_0_signal);
-    mp_s_axi_araddr_converter_0 = new xsc::common::vector2vector_converter<96,32>("s_axi_araddr_converter_0");
+    mp_s_axi_araddr_converter_0 = new xsc::common::vector2vector_converter<128,32>("s_axi_araddr_converter_0");
     mp_s_axi_araddr_converter_0->vector_in(s_axi_split_araddr_out_0);
     mp_s_axi_araddr_converter_0->vector_out(m_s_axi_araddr_converter_0_signal);
     mp_S00_AXI_transactor->ARADDR(m_s_axi_araddr_converter_0_signal);
-    mp_s_axi_arlen_converter_0 = new xsc::common::vector2vector_converter<24,8>("s_axi_arlen_converter_0");
+    mp_s_axi_arlen_converter_0 = new xsc::common::vector2vector_converter<32,8>("s_axi_arlen_converter_0");
     mp_s_axi_arlen_converter_0->vector_in(s_axi_split_arlen_out_0);
     mp_s_axi_arlen_converter_0->vector_out(m_s_axi_arlen_converter_0_signal);
     mp_S00_AXI_transactor->ARLEN(m_s_axi_arlen_converter_0_signal);
-    mp_s_axi_arsize_converter_0 = new xsc::common::vector2vector_converter<9,3>("s_axi_arsize_converter_0");
+    mp_s_axi_arsize_converter_0 = new xsc::common::vector2vector_converter<12,3>("s_axi_arsize_converter_0");
     mp_s_axi_arsize_converter_0->vector_in(s_axi_split_arsize_out_0);
     mp_s_axi_arsize_converter_0->vector_out(m_s_axi_arsize_converter_0_signal);
     mp_S00_AXI_transactor->ARSIZE(m_s_axi_arsize_converter_0_signal);
-    mp_s_axi_arburst_converter_0 = new xsc::common::vector2vector_converter<6,2>("s_axi_arburst_converter_0");
+    mp_s_axi_arburst_converter_0 = new xsc::common::vector2vector_converter<8,2>("s_axi_arburst_converter_0");
     mp_s_axi_arburst_converter_0->vector_in(s_axi_split_arburst_out_0);
     mp_s_axi_arburst_converter_0->vector_out(m_s_axi_arburst_converter_0_signal);
     mp_S00_AXI_transactor->ARBURST(m_s_axi_arburst_converter_0_signal);
-    mp_s_axi_arlock_converter_0 = new xsc::common::vectorN2scalar_converter<3>("s_axi_arlock_converter_0");
+    mp_s_axi_arlock_converter_0 = new xsc::common::vectorN2scalar_converter<4>("s_axi_arlock_converter_0");
     mp_s_axi_arlock_converter_0->vector_in(s_axi_split_arlock_out_0);
     mp_s_axi_arlock_converter_0->scalar_out(m_s_axi_arlock_converter_0_signal);
     mp_S00_AXI_transactor->ARLOCK(m_s_axi_arlock_converter_0_signal);
-    mp_s_axi_arcache_converter_0 = new xsc::common::vector2vector_converter<12,4>("s_axi_arcache_converter_0");
+    mp_s_axi_arcache_converter_0 = new xsc::common::vector2vector_converter<16,4>("s_axi_arcache_converter_0");
     mp_s_axi_arcache_converter_0->vector_in(s_axi_split_arcache_out_0);
     mp_s_axi_arcache_converter_0->vector_out(m_s_axi_arcache_converter_0_signal);
     mp_S00_AXI_transactor->ARCACHE(m_s_axi_arcache_converter_0_signal);
-    mp_s_axi_arprot_converter_0 = new xsc::common::vector2vector_converter<9,3>("s_axi_arprot_converter_0");
+    mp_s_axi_arprot_converter_0 = new xsc::common::vector2vector_converter<12,3>("s_axi_arprot_converter_0");
     mp_s_axi_arprot_converter_0->vector_in(s_axi_split_arprot_out_0);
     mp_s_axi_arprot_converter_0->vector_out(m_s_axi_arprot_converter_0_signal);
     mp_S00_AXI_transactor->ARPROT(m_s_axi_arprot_converter_0_signal);
-    mp_s_axi_arqos_converter_0 = new xsc::common::vector2vector_converter<12,4>("s_axi_arqos_converter_0");
+    mp_s_axi_arqos_converter_0 = new xsc::common::vector2vector_converter<16,4>("s_axi_arqos_converter_0");
     mp_s_axi_arqos_converter_0->vector_in(s_axi_split_arqos_out_0);
     mp_s_axi_arqos_converter_0->vector_out(m_s_axi_arqos_converter_0_signal);
     mp_S00_AXI_transactor->ARQOS(m_s_axi_arqos_converter_0_signal);
-    mp_s_axi_arvalid_converter_0 = new xsc::common::vectorN2scalar_converter<3>("s_axi_arvalid_converter_0");
+    mp_s_axi_arvalid_converter_0 = new xsc::common::vectorN2scalar_converter<4>("s_axi_arvalid_converter_0");
     mp_s_axi_arvalid_converter_0->vector_in(s_axi_split_arvalid_out_0);
     mp_s_axi_arvalid_converter_0->scalar_out(m_s_axi_arvalid_converter_0_signal);
     mp_S00_AXI_transactor->ARVALID(m_s_axi_arvalid_converter_0_signal);
-    mp_s_axi_arready_converter_0 = new xsc::common::scalar2vectorN_converter<3>("s_axi_arready_converter_0");
+    mp_s_axi_arready_converter_0 = new xsc::common::scalar2vectorN_converter<4>("s_axi_arready_converter_0");
     mp_s_axi_arready_converter_0->scalar_in(m_s_axi_arready_converter_0_signal);
     mp_s_axi_arready_converter_0->vector_out(s_axi_concat_arready_out_0);
     mp_S00_AXI_transactor->ARREADY(m_s_axi_arready_converter_0_signal);
-    mp_s_axi_rid_converter_0 = new xsc::common::vector2vector_converter<2,6>("s_axi_rid_converter_0");
+    mp_s_axi_rid_converter_0 = new xsc::common::vector2vector_converter<4,16>("s_axi_rid_converter_0");
     mp_s_axi_rid_converter_0->vector_in(m_s_axi_rid_converter_0_signal);
     mp_s_axi_rid_converter_0->vector_out(s_axi_concat_rid_out_0);
     mp_S00_AXI_transactor->RID(m_s_axi_rid_converter_0_signal);
-    mp_s_axi_rdata_converter_0 = new xsc::common::vector2vector_converter<32,96>("s_axi_rdata_converter_0");
+    mp_s_axi_rdata_converter_0 = new xsc::common::vector2vector_converter<32,128>("s_axi_rdata_converter_0");
     mp_s_axi_rdata_converter_0->vector_in(m_s_axi_rdata_converter_0_signal);
     mp_s_axi_rdata_converter_0->vector_out(s_axi_concat_rdata_out_0);
     mp_S00_AXI_transactor->RDATA(m_s_axi_rdata_converter_0_signal);
-    mp_s_axi_rresp_converter_0 = new xsc::common::vector2vector_converter<2,6>("s_axi_rresp_converter_0");
+    mp_s_axi_rresp_converter_0 = new xsc::common::vector2vector_converter<2,8>("s_axi_rresp_converter_0");
     mp_s_axi_rresp_converter_0->vector_in(m_s_axi_rresp_converter_0_signal);
     mp_s_axi_rresp_converter_0->vector_out(s_axi_concat_rresp_out_0);
     mp_S00_AXI_transactor->RRESP(m_s_axi_rresp_converter_0_signal);
-    mp_s_axi_rlast_converter_0 = new xsc::common::scalar2vectorN_converter<3>("s_axi_rlast_converter_0");
+    mp_s_axi_rlast_converter_0 = new xsc::common::scalar2vectorN_converter<4>("s_axi_rlast_converter_0");
     mp_s_axi_rlast_converter_0->scalar_in(m_s_axi_rlast_converter_0_signal);
     mp_s_axi_rlast_converter_0->vector_out(s_axi_concat_rlast_out_0);
     mp_S00_AXI_transactor->RLAST(m_s_axi_rlast_converter_0_signal);
-    mp_s_axi_rvalid_converter_0 = new xsc::common::scalar2vectorN_converter<3>("s_axi_rvalid_converter_0");
+    mp_s_axi_rvalid_converter_0 = new xsc::common::scalar2vectorN_converter<4>("s_axi_rvalid_converter_0");
     mp_s_axi_rvalid_converter_0->scalar_in(m_s_axi_rvalid_converter_0_signal);
     mp_s_axi_rvalid_converter_0->vector_out(s_axi_concat_rvalid_out_0);
     mp_S00_AXI_transactor->RVALID(m_s_axi_rvalid_converter_0_signal);
-    mp_s_axi_rready_converter_0 = new xsc::common::vectorN2scalar_converter<3>("s_axi_rready_converter_0");
+    mp_s_axi_rready_converter_0 = new xsc::common::vectorN2scalar_converter<4>("s_axi_rready_converter_0");
     mp_s_axi_rready_converter_0->vector_in(s_axi_split_rready_out_0);
     mp_s_axi_rready_converter_0->scalar_out(m_s_axi_rready_converter_0_signal);
     mp_S00_AXI_transactor->RREADY(m_s_axi_rready_converter_0_signal);
@@ -2059,7 +2197,7 @@ void mb_block_xbar_1::before_end_of_elaboration()
     xsc::common_cpp::properties M00_AXI_transactor_param_props;
     M00_AXI_transactor_param_props.addLong("DATA_WIDTH", "32");
     M00_AXI_transactor_param_props.addLong("FREQ_HZ", "83333333");
-    M00_AXI_transactor_param_props.addLong("ID_WIDTH", "2");
+    M00_AXI_transactor_param_props.addLong("ID_WIDTH", "4");
     M00_AXI_transactor_param_props.addLong("ADDR_WIDTH", "32");
     M00_AXI_transactor_param_props.addLong("AWUSER_WIDTH", "0");
     M00_AXI_transactor_param_props.addLong("ARUSER_WIDTH", "0");
@@ -2075,10 +2213,10 @@ void mb_block_xbar_1::before_end_of_elaboration()
     M00_AXI_transactor_param_props.addLong("HAS_WSTRB", "1");
     M00_AXI_transactor_param_props.addLong("HAS_BRESP", "1");
     M00_AXI_transactor_param_props.addLong("HAS_RRESP", "1");
-    M00_AXI_transactor_param_props.addLong("SUPPORTS_NARROW_BURST", "0");
+    M00_AXI_transactor_param_props.addLong("SUPPORTS_NARROW_BURST", "1");
     M00_AXI_transactor_param_props.addLong("NUM_READ_OUTSTANDING", "8");
     M00_AXI_transactor_param_props.addLong("NUM_WRITE_OUTSTANDING", "32");
-    M00_AXI_transactor_param_props.addLong("MAX_BURST_LENGTH", "8");
+    M00_AXI_transactor_param_props.addLong("MAX_BURST_LENGTH", "256");
     M00_AXI_transactor_param_props.addLong("NUM_READ_THREADS", "1");
     M00_AXI_transactor_param_props.addLong("NUM_WRITE_THREADS", "1");
     M00_AXI_transactor_param_props.addLong("RUSER_BITS_PER_BYTE", "0");
@@ -2090,11 +2228,11 @@ void mb_block_xbar_1::before_end_of_elaboration()
     M00_AXI_transactor_param_props.addString("READ_WRITE_MODE", "READ_WRITE");
     M00_AXI_transactor_param_props.addString("CLK_DOMAIN", "mb_block_mig_7series_0_0_ui_clk");
 
-    mp_M00_AXI_transactor = new xtlm::xaximm_xtlm2pin_t<32,32,2,1,1,1,1,1>("M00_AXI_transactor", M00_AXI_transactor_param_props);
+    mp_M00_AXI_transactor = new xtlm::xaximm_xtlm2pin_t<32,32,4,1,1,1,1,1>("M00_AXI_transactor", M00_AXI_transactor_param_props);
 
     // M00_AXI' transactor ports
 
-    mp_m_axi_awid_converter_0 = new xsc::common::vector2vector_converter<2,18>("m_axi_awid_converter_0");
+    mp_m_axi_awid_converter_0 = new xsc::common::vector2vector_converter<4,36>("m_axi_awid_converter_0");
     mp_m_axi_awid_converter_0->vector_in(m_m_axi_awid_converter_0_signal);
     mp_m_axi_awid_converter_0->vector_out(m_axi_concat_awid_out_0);
     mp_M00_AXI_transactor->AWID(m_m_axi_awid_converter_0_signal);
@@ -2162,7 +2300,7 @@ void mb_block_xbar_1::before_end_of_elaboration()
     mp_m_axi_wready_converter_0->vector_in(m_axi_split_wready_out_0);
     mp_m_axi_wready_converter_0->scalar_out(m_m_axi_wready_converter_0_signal);
     mp_M00_AXI_transactor->WREADY(m_m_axi_wready_converter_0_signal);
-    mp_m_axi_bid_converter_0 = new xsc::common::vector2vector_converter<18,2>("m_axi_bid_converter_0");
+    mp_m_axi_bid_converter_0 = new xsc::common::vector2vector_converter<36,4>("m_axi_bid_converter_0");
     mp_m_axi_bid_converter_0->vector_in(m_axi_split_bid_out_0);
     mp_m_axi_bid_converter_0->vector_out(m_m_axi_bid_converter_0_signal);
     mp_M00_AXI_transactor->BID(m_m_axi_bid_converter_0_signal);
@@ -2178,7 +2316,7 @@ void mb_block_xbar_1::before_end_of_elaboration()
     mp_m_axi_bready_converter_0->scalar_in(m_m_axi_bready_converter_0_signal);
     mp_m_axi_bready_converter_0->vector_out(m_axi_concat_bready_out_0);
     mp_M00_AXI_transactor->BREADY(m_m_axi_bready_converter_0_signal);
-    mp_m_axi_arid_converter_0 = new xsc::common::vector2vector_converter<2,18>("m_axi_arid_converter_0");
+    mp_m_axi_arid_converter_0 = new xsc::common::vector2vector_converter<4,36>("m_axi_arid_converter_0");
     mp_m_axi_arid_converter_0->vector_in(m_m_axi_arid_converter_0_signal);
     mp_m_axi_arid_converter_0->vector_out(m_axi_concat_arid_out_0);
     mp_M00_AXI_transactor->ARID(m_m_axi_arid_converter_0_signal);
@@ -2226,7 +2364,7 @@ void mb_block_xbar_1::before_end_of_elaboration()
     mp_m_axi_arready_converter_0->vector_in(m_axi_split_arready_out_0);
     mp_m_axi_arready_converter_0->scalar_out(m_m_axi_arready_converter_0_signal);
     mp_M00_AXI_transactor->ARREADY(m_m_axi_arready_converter_0_signal);
-    mp_m_axi_rid_converter_0 = new xsc::common::vector2vector_converter<18,2>("m_axi_rid_converter_0");
+    mp_m_axi_rid_converter_0 = new xsc::common::vector2vector_converter<36,4>("m_axi_rid_converter_0");
     mp_m_axi_rid_converter_0->vector_in(m_axi_split_rid_out_0);
     mp_m_axi_rid_converter_0->vector_out(m_m_axi_rid_converter_0_signal);
     mp_M00_AXI_transactor->RID(m_m_axi_rid_converter_0_signal);
@@ -2272,7 +2410,7 @@ void mb_block_xbar_1::before_end_of_elaboration()
     xsc::common_cpp::properties S01_AXI_transactor_param_props;
     S01_AXI_transactor_param_props.addLong("DATA_WIDTH", "32");
     S01_AXI_transactor_param_props.addLong("FREQ_HZ", "83333333");
-    S01_AXI_transactor_param_props.addLong("ID_WIDTH", "2");
+    S01_AXI_transactor_param_props.addLong("ID_WIDTH", "4");
     S01_AXI_transactor_param_props.addLong("ADDR_WIDTH", "32");
     S01_AXI_transactor_param_props.addLong("AWUSER_WIDTH", "0");
     S01_AXI_transactor_param_props.addLong("ARUSER_WIDTH", "0");
@@ -2303,155 +2441,155 @@ void mb_block_xbar_1::before_end_of_elaboration()
     S01_AXI_transactor_param_props.addString("READ_WRITE_MODE", "READ_WRITE");
     S01_AXI_transactor_param_props.addString("CLK_DOMAIN", "mb_block_mig_7series_0_0_ui_clk");
 
-    mp_S01_AXI_transactor = new xtlm::xaximm_pin2xtlm_t<32,32,2,1,1,1,1,1>("S01_AXI_transactor", S01_AXI_transactor_param_props);
+    mp_S01_AXI_transactor = new xtlm::xaximm_pin2xtlm_t<32,32,4,1,1,1,1,1>("S01_AXI_transactor", S01_AXI_transactor_param_props);
 
     // S01_AXI' transactor ports
 
-    mp_s_axi_awid_converter_1 = new xsc::common::vector2vector_converter<6,2>("s_axi_awid_converter_1");
+    mp_s_axi_awid_converter_1 = new xsc::common::vector2vector_converter<16,4>("s_axi_awid_converter_1");
     mp_s_axi_awid_converter_1->vector_in(s_axi_split_awid_out_1);
     mp_s_axi_awid_converter_1->vector_out(m_s_axi_awid_converter_1_signal);
     mp_S01_AXI_transactor->AWID(m_s_axi_awid_converter_1_signal);
-    mp_s_axi_awaddr_converter_1 = new xsc::common::vector2vector_converter<96,32>("s_axi_awaddr_converter_1");
+    mp_s_axi_awaddr_converter_1 = new xsc::common::vector2vector_converter<128,32>("s_axi_awaddr_converter_1");
     mp_s_axi_awaddr_converter_1->vector_in(s_axi_split_awaddr_out_1);
     mp_s_axi_awaddr_converter_1->vector_out(m_s_axi_awaddr_converter_1_signal);
     mp_S01_AXI_transactor->AWADDR(m_s_axi_awaddr_converter_1_signal);
-    mp_s_axi_awlen_converter_1 = new xsc::common::vector2vector_converter<24,8>("s_axi_awlen_converter_1");
+    mp_s_axi_awlen_converter_1 = new xsc::common::vector2vector_converter<32,8>("s_axi_awlen_converter_1");
     mp_s_axi_awlen_converter_1->vector_in(s_axi_split_awlen_out_1);
     mp_s_axi_awlen_converter_1->vector_out(m_s_axi_awlen_converter_1_signal);
     mp_S01_AXI_transactor->AWLEN(m_s_axi_awlen_converter_1_signal);
-    mp_s_axi_awsize_converter_1 = new xsc::common::vector2vector_converter<9,3>("s_axi_awsize_converter_1");
+    mp_s_axi_awsize_converter_1 = new xsc::common::vector2vector_converter<12,3>("s_axi_awsize_converter_1");
     mp_s_axi_awsize_converter_1->vector_in(s_axi_split_awsize_out_1);
     mp_s_axi_awsize_converter_1->vector_out(m_s_axi_awsize_converter_1_signal);
     mp_S01_AXI_transactor->AWSIZE(m_s_axi_awsize_converter_1_signal);
-    mp_s_axi_awburst_converter_1 = new xsc::common::vector2vector_converter<6,2>("s_axi_awburst_converter_1");
+    mp_s_axi_awburst_converter_1 = new xsc::common::vector2vector_converter<8,2>("s_axi_awburst_converter_1");
     mp_s_axi_awburst_converter_1->vector_in(s_axi_split_awburst_out_1);
     mp_s_axi_awburst_converter_1->vector_out(m_s_axi_awburst_converter_1_signal);
     mp_S01_AXI_transactor->AWBURST(m_s_axi_awburst_converter_1_signal);
-    mp_s_axi_awlock_converter_1 = new xsc::common::vectorN2scalar_converter<3>("s_axi_awlock_converter_1");
+    mp_s_axi_awlock_converter_1 = new xsc::common::vectorN2scalar_converter<4>("s_axi_awlock_converter_1");
     mp_s_axi_awlock_converter_1->vector_in(s_axi_split_awlock_out_1);
     mp_s_axi_awlock_converter_1->scalar_out(m_s_axi_awlock_converter_1_signal);
     mp_S01_AXI_transactor->AWLOCK(m_s_axi_awlock_converter_1_signal);
-    mp_s_axi_awcache_converter_1 = new xsc::common::vector2vector_converter<12,4>("s_axi_awcache_converter_1");
+    mp_s_axi_awcache_converter_1 = new xsc::common::vector2vector_converter<16,4>("s_axi_awcache_converter_1");
     mp_s_axi_awcache_converter_1->vector_in(s_axi_split_awcache_out_1);
     mp_s_axi_awcache_converter_1->vector_out(m_s_axi_awcache_converter_1_signal);
     mp_S01_AXI_transactor->AWCACHE(m_s_axi_awcache_converter_1_signal);
-    mp_s_axi_awprot_converter_1 = new xsc::common::vector2vector_converter<9,3>("s_axi_awprot_converter_1");
+    mp_s_axi_awprot_converter_1 = new xsc::common::vector2vector_converter<12,3>("s_axi_awprot_converter_1");
     mp_s_axi_awprot_converter_1->vector_in(s_axi_split_awprot_out_1);
     mp_s_axi_awprot_converter_1->vector_out(m_s_axi_awprot_converter_1_signal);
     mp_S01_AXI_transactor->AWPROT(m_s_axi_awprot_converter_1_signal);
-    mp_s_axi_awqos_converter_1 = new xsc::common::vector2vector_converter<12,4>("s_axi_awqos_converter_1");
+    mp_s_axi_awqos_converter_1 = new xsc::common::vector2vector_converter<16,4>("s_axi_awqos_converter_1");
     mp_s_axi_awqos_converter_1->vector_in(s_axi_split_awqos_out_1);
     mp_s_axi_awqos_converter_1->vector_out(m_s_axi_awqos_converter_1_signal);
     mp_S01_AXI_transactor->AWQOS(m_s_axi_awqos_converter_1_signal);
-    mp_s_axi_awvalid_converter_1 = new xsc::common::vectorN2scalar_converter<3>("s_axi_awvalid_converter_1");
+    mp_s_axi_awvalid_converter_1 = new xsc::common::vectorN2scalar_converter<4>("s_axi_awvalid_converter_1");
     mp_s_axi_awvalid_converter_1->vector_in(s_axi_split_awvalid_out_1);
     mp_s_axi_awvalid_converter_1->scalar_out(m_s_axi_awvalid_converter_1_signal);
     mp_S01_AXI_transactor->AWVALID(m_s_axi_awvalid_converter_1_signal);
-    mp_s_axi_awready_converter_1 = new xsc::common::scalar2vectorN_converter<3>("s_axi_awready_converter_1");
+    mp_s_axi_awready_converter_1 = new xsc::common::scalar2vectorN_converter<4>("s_axi_awready_converter_1");
     mp_s_axi_awready_converter_1->scalar_in(m_s_axi_awready_converter_1_signal);
     mp_s_axi_awready_converter_1->vector_out(s_axi_concat_awready_out_1);
     mp_S01_AXI_transactor->AWREADY(m_s_axi_awready_converter_1_signal);
-    mp_s_axi_wdata_converter_1 = new xsc::common::vector2vector_converter<96,32>("s_axi_wdata_converter_1");
+    mp_s_axi_wdata_converter_1 = new xsc::common::vector2vector_converter<128,32>("s_axi_wdata_converter_1");
     mp_s_axi_wdata_converter_1->vector_in(s_axi_split_wdata_out_1);
     mp_s_axi_wdata_converter_1->vector_out(m_s_axi_wdata_converter_1_signal);
     mp_S01_AXI_transactor->WDATA(m_s_axi_wdata_converter_1_signal);
-    mp_s_axi_wstrb_converter_1 = new xsc::common::vector2vector_converter<12,4>("s_axi_wstrb_converter_1");
+    mp_s_axi_wstrb_converter_1 = new xsc::common::vector2vector_converter<16,4>("s_axi_wstrb_converter_1");
     mp_s_axi_wstrb_converter_1->vector_in(s_axi_split_wstrb_out_1);
     mp_s_axi_wstrb_converter_1->vector_out(m_s_axi_wstrb_converter_1_signal);
     mp_S01_AXI_transactor->WSTRB(m_s_axi_wstrb_converter_1_signal);
-    mp_s_axi_wlast_converter_1 = new xsc::common::vectorN2scalar_converter<3>("s_axi_wlast_converter_1");
+    mp_s_axi_wlast_converter_1 = new xsc::common::vectorN2scalar_converter<4>("s_axi_wlast_converter_1");
     mp_s_axi_wlast_converter_1->vector_in(s_axi_split_wlast_out_1);
     mp_s_axi_wlast_converter_1->scalar_out(m_s_axi_wlast_converter_1_signal);
     mp_S01_AXI_transactor->WLAST(m_s_axi_wlast_converter_1_signal);
-    mp_s_axi_wvalid_converter_1 = new xsc::common::vectorN2scalar_converter<3>("s_axi_wvalid_converter_1");
+    mp_s_axi_wvalid_converter_1 = new xsc::common::vectorN2scalar_converter<4>("s_axi_wvalid_converter_1");
     mp_s_axi_wvalid_converter_1->vector_in(s_axi_split_wvalid_out_1);
     mp_s_axi_wvalid_converter_1->scalar_out(m_s_axi_wvalid_converter_1_signal);
     mp_S01_AXI_transactor->WVALID(m_s_axi_wvalid_converter_1_signal);
-    mp_s_axi_wready_converter_1 = new xsc::common::scalar2vectorN_converter<3>("s_axi_wready_converter_1");
+    mp_s_axi_wready_converter_1 = new xsc::common::scalar2vectorN_converter<4>("s_axi_wready_converter_1");
     mp_s_axi_wready_converter_1->scalar_in(m_s_axi_wready_converter_1_signal);
     mp_s_axi_wready_converter_1->vector_out(s_axi_concat_wready_out_1);
     mp_S01_AXI_transactor->WREADY(m_s_axi_wready_converter_1_signal);
-    mp_s_axi_bid_converter_1 = new xsc::common::vector2vector_converter<2,6>("s_axi_bid_converter_1");
+    mp_s_axi_bid_converter_1 = new xsc::common::vector2vector_converter<4,16>("s_axi_bid_converter_1");
     mp_s_axi_bid_converter_1->vector_in(m_s_axi_bid_converter_1_signal);
     mp_s_axi_bid_converter_1->vector_out(s_axi_concat_bid_out_1);
     mp_S01_AXI_transactor->BID(m_s_axi_bid_converter_1_signal);
-    mp_s_axi_bresp_converter_1 = new xsc::common::vector2vector_converter<2,6>("s_axi_bresp_converter_1");
+    mp_s_axi_bresp_converter_1 = new xsc::common::vector2vector_converter<2,8>("s_axi_bresp_converter_1");
     mp_s_axi_bresp_converter_1->vector_in(m_s_axi_bresp_converter_1_signal);
     mp_s_axi_bresp_converter_1->vector_out(s_axi_concat_bresp_out_1);
     mp_S01_AXI_transactor->BRESP(m_s_axi_bresp_converter_1_signal);
-    mp_s_axi_bvalid_converter_1 = new xsc::common::scalar2vectorN_converter<3>("s_axi_bvalid_converter_1");
+    mp_s_axi_bvalid_converter_1 = new xsc::common::scalar2vectorN_converter<4>("s_axi_bvalid_converter_1");
     mp_s_axi_bvalid_converter_1->scalar_in(m_s_axi_bvalid_converter_1_signal);
     mp_s_axi_bvalid_converter_1->vector_out(s_axi_concat_bvalid_out_1);
     mp_S01_AXI_transactor->BVALID(m_s_axi_bvalid_converter_1_signal);
-    mp_s_axi_bready_converter_1 = new xsc::common::vectorN2scalar_converter<3>("s_axi_bready_converter_1");
+    mp_s_axi_bready_converter_1 = new xsc::common::vectorN2scalar_converter<4>("s_axi_bready_converter_1");
     mp_s_axi_bready_converter_1->vector_in(s_axi_split_bready_out_1);
     mp_s_axi_bready_converter_1->scalar_out(m_s_axi_bready_converter_1_signal);
     mp_S01_AXI_transactor->BREADY(m_s_axi_bready_converter_1_signal);
-    mp_s_axi_arid_converter_1 = new xsc::common::vector2vector_converter<6,2>("s_axi_arid_converter_1");
+    mp_s_axi_arid_converter_1 = new xsc::common::vector2vector_converter<16,4>("s_axi_arid_converter_1");
     mp_s_axi_arid_converter_1->vector_in(s_axi_split_arid_out_1);
     mp_s_axi_arid_converter_1->vector_out(m_s_axi_arid_converter_1_signal);
     mp_S01_AXI_transactor->ARID(m_s_axi_arid_converter_1_signal);
-    mp_s_axi_araddr_converter_1 = new xsc::common::vector2vector_converter<96,32>("s_axi_araddr_converter_1");
+    mp_s_axi_araddr_converter_1 = new xsc::common::vector2vector_converter<128,32>("s_axi_araddr_converter_1");
     mp_s_axi_araddr_converter_1->vector_in(s_axi_split_araddr_out_1);
     mp_s_axi_araddr_converter_1->vector_out(m_s_axi_araddr_converter_1_signal);
     mp_S01_AXI_transactor->ARADDR(m_s_axi_araddr_converter_1_signal);
-    mp_s_axi_arlen_converter_1 = new xsc::common::vector2vector_converter<24,8>("s_axi_arlen_converter_1");
+    mp_s_axi_arlen_converter_1 = new xsc::common::vector2vector_converter<32,8>("s_axi_arlen_converter_1");
     mp_s_axi_arlen_converter_1->vector_in(s_axi_split_arlen_out_1);
     mp_s_axi_arlen_converter_1->vector_out(m_s_axi_arlen_converter_1_signal);
     mp_S01_AXI_transactor->ARLEN(m_s_axi_arlen_converter_1_signal);
-    mp_s_axi_arsize_converter_1 = new xsc::common::vector2vector_converter<9,3>("s_axi_arsize_converter_1");
+    mp_s_axi_arsize_converter_1 = new xsc::common::vector2vector_converter<12,3>("s_axi_arsize_converter_1");
     mp_s_axi_arsize_converter_1->vector_in(s_axi_split_arsize_out_1);
     mp_s_axi_arsize_converter_1->vector_out(m_s_axi_arsize_converter_1_signal);
     mp_S01_AXI_transactor->ARSIZE(m_s_axi_arsize_converter_1_signal);
-    mp_s_axi_arburst_converter_1 = new xsc::common::vector2vector_converter<6,2>("s_axi_arburst_converter_1");
+    mp_s_axi_arburst_converter_1 = new xsc::common::vector2vector_converter<8,2>("s_axi_arburst_converter_1");
     mp_s_axi_arburst_converter_1->vector_in(s_axi_split_arburst_out_1);
     mp_s_axi_arburst_converter_1->vector_out(m_s_axi_arburst_converter_1_signal);
     mp_S01_AXI_transactor->ARBURST(m_s_axi_arburst_converter_1_signal);
-    mp_s_axi_arlock_converter_1 = new xsc::common::vectorN2scalar_converter<3>("s_axi_arlock_converter_1");
+    mp_s_axi_arlock_converter_1 = new xsc::common::vectorN2scalar_converter<4>("s_axi_arlock_converter_1");
     mp_s_axi_arlock_converter_1->vector_in(s_axi_split_arlock_out_1);
     mp_s_axi_arlock_converter_1->scalar_out(m_s_axi_arlock_converter_1_signal);
     mp_S01_AXI_transactor->ARLOCK(m_s_axi_arlock_converter_1_signal);
-    mp_s_axi_arcache_converter_1 = new xsc::common::vector2vector_converter<12,4>("s_axi_arcache_converter_1");
+    mp_s_axi_arcache_converter_1 = new xsc::common::vector2vector_converter<16,4>("s_axi_arcache_converter_1");
     mp_s_axi_arcache_converter_1->vector_in(s_axi_split_arcache_out_1);
     mp_s_axi_arcache_converter_1->vector_out(m_s_axi_arcache_converter_1_signal);
     mp_S01_AXI_transactor->ARCACHE(m_s_axi_arcache_converter_1_signal);
-    mp_s_axi_arprot_converter_1 = new xsc::common::vector2vector_converter<9,3>("s_axi_arprot_converter_1");
+    mp_s_axi_arprot_converter_1 = new xsc::common::vector2vector_converter<12,3>("s_axi_arprot_converter_1");
     mp_s_axi_arprot_converter_1->vector_in(s_axi_split_arprot_out_1);
     mp_s_axi_arprot_converter_1->vector_out(m_s_axi_arprot_converter_1_signal);
     mp_S01_AXI_transactor->ARPROT(m_s_axi_arprot_converter_1_signal);
-    mp_s_axi_arqos_converter_1 = new xsc::common::vector2vector_converter<12,4>("s_axi_arqos_converter_1");
+    mp_s_axi_arqos_converter_1 = new xsc::common::vector2vector_converter<16,4>("s_axi_arqos_converter_1");
     mp_s_axi_arqos_converter_1->vector_in(s_axi_split_arqos_out_1);
     mp_s_axi_arqos_converter_1->vector_out(m_s_axi_arqos_converter_1_signal);
     mp_S01_AXI_transactor->ARQOS(m_s_axi_arqos_converter_1_signal);
-    mp_s_axi_arvalid_converter_1 = new xsc::common::vectorN2scalar_converter<3>("s_axi_arvalid_converter_1");
+    mp_s_axi_arvalid_converter_1 = new xsc::common::vectorN2scalar_converter<4>("s_axi_arvalid_converter_1");
     mp_s_axi_arvalid_converter_1->vector_in(s_axi_split_arvalid_out_1);
     mp_s_axi_arvalid_converter_1->scalar_out(m_s_axi_arvalid_converter_1_signal);
     mp_S01_AXI_transactor->ARVALID(m_s_axi_arvalid_converter_1_signal);
-    mp_s_axi_arready_converter_1 = new xsc::common::scalar2vectorN_converter<3>("s_axi_arready_converter_1");
+    mp_s_axi_arready_converter_1 = new xsc::common::scalar2vectorN_converter<4>("s_axi_arready_converter_1");
     mp_s_axi_arready_converter_1->scalar_in(m_s_axi_arready_converter_1_signal);
     mp_s_axi_arready_converter_1->vector_out(s_axi_concat_arready_out_1);
     mp_S01_AXI_transactor->ARREADY(m_s_axi_arready_converter_1_signal);
-    mp_s_axi_rid_converter_1 = new xsc::common::vector2vector_converter<2,6>("s_axi_rid_converter_1");
+    mp_s_axi_rid_converter_1 = new xsc::common::vector2vector_converter<4,16>("s_axi_rid_converter_1");
     mp_s_axi_rid_converter_1->vector_in(m_s_axi_rid_converter_1_signal);
     mp_s_axi_rid_converter_1->vector_out(s_axi_concat_rid_out_1);
     mp_S01_AXI_transactor->RID(m_s_axi_rid_converter_1_signal);
-    mp_s_axi_rdata_converter_1 = new xsc::common::vector2vector_converter<32,96>("s_axi_rdata_converter_1");
+    mp_s_axi_rdata_converter_1 = new xsc::common::vector2vector_converter<32,128>("s_axi_rdata_converter_1");
     mp_s_axi_rdata_converter_1->vector_in(m_s_axi_rdata_converter_1_signal);
     mp_s_axi_rdata_converter_1->vector_out(s_axi_concat_rdata_out_1);
     mp_S01_AXI_transactor->RDATA(m_s_axi_rdata_converter_1_signal);
-    mp_s_axi_rresp_converter_1 = new xsc::common::vector2vector_converter<2,6>("s_axi_rresp_converter_1");
+    mp_s_axi_rresp_converter_1 = new xsc::common::vector2vector_converter<2,8>("s_axi_rresp_converter_1");
     mp_s_axi_rresp_converter_1->vector_in(m_s_axi_rresp_converter_1_signal);
     mp_s_axi_rresp_converter_1->vector_out(s_axi_concat_rresp_out_1);
     mp_S01_AXI_transactor->RRESP(m_s_axi_rresp_converter_1_signal);
-    mp_s_axi_rlast_converter_1 = new xsc::common::scalar2vectorN_converter<3>("s_axi_rlast_converter_1");
+    mp_s_axi_rlast_converter_1 = new xsc::common::scalar2vectorN_converter<4>("s_axi_rlast_converter_1");
     mp_s_axi_rlast_converter_1->scalar_in(m_s_axi_rlast_converter_1_signal);
     mp_s_axi_rlast_converter_1->vector_out(s_axi_concat_rlast_out_1);
     mp_S01_AXI_transactor->RLAST(m_s_axi_rlast_converter_1_signal);
-    mp_s_axi_rvalid_converter_1 = new xsc::common::scalar2vectorN_converter<3>("s_axi_rvalid_converter_1");
+    mp_s_axi_rvalid_converter_1 = new xsc::common::scalar2vectorN_converter<4>("s_axi_rvalid_converter_1");
     mp_s_axi_rvalid_converter_1->scalar_in(m_s_axi_rvalid_converter_1_signal);
     mp_s_axi_rvalid_converter_1->vector_out(s_axi_concat_rvalid_out_1);
     mp_S01_AXI_transactor->RVALID(m_s_axi_rvalid_converter_1_signal);
-    mp_s_axi_rready_converter_1 = new xsc::common::vectorN2scalar_converter<3>("s_axi_rready_converter_1");
+    mp_s_axi_rready_converter_1 = new xsc::common::vectorN2scalar_converter<4>("s_axi_rready_converter_1");
     mp_s_axi_rready_converter_1->vector_in(s_axi_split_rready_out_1);
     mp_s_axi_rready_converter_1->scalar_out(m_s_axi_rready_converter_1_signal);
     mp_S01_AXI_transactor->RREADY(m_s_axi_rready_converter_1_signal);
@@ -2477,7 +2615,7 @@ void mb_block_xbar_1::before_end_of_elaboration()
     xsc::common_cpp::properties M01_AXI_transactor_param_props;
     M01_AXI_transactor_param_props.addLong("DATA_WIDTH", "32");
     M01_AXI_transactor_param_props.addLong("FREQ_HZ", "83333333");
-    M01_AXI_transactor_param_props.addLong("ID_WIDTH", "2");
+    M01_AXI_transactor_param_props.addLong("ID_WIDTH", "4");
     M01_AXI_transactor_param_props.addLong("ADDR_WIDTH", "32");
     M01_AXI_transactor_param_props.addLong("AWUSER_WIDTH", "0");
     M01_AXI_transactor_param_props.addLong("ARUSER_WIDTH", "0");
@@ -2493,10 +2631,10 @@ void mb_block_xbar_1::before_end_of_elaboration()
     M01_AXI_transactor_param_props.addLong("HAS_WSTRB", "1");
     M01_AXI_transactor_param_props.addLong("HAS_BRESP", "1");
     M01_AXI_transactor_param_props.addLong("HAS_RRESP", "1");
-    M01_AXI_transactor_param_props.addLong("SUPPORTS_NARROW_BURST", "0");
+    M01_AXI_transactor_param_props.addLong("SUPPORTS_NARROW_BURST", "1");
     M01_AXI_transactor_param_props.addLong("NUM_READ_OUTSTANDING", "8");
     M01_AXI_transactor_param_props.addLong("NUM_WRITE_OUTSTANDING", "32");
-    M01_AXI_transactor_param_props.addLong("MAX_BURST_LENGTH", "8");
+    M01_AXI_transactor_param_props.addLong("MAX_BURST_LENGTH", "256");
     M01_AXI_transactor_param_props.addLong("NUM_READ_THREADS", "1");
     M01_AXI_transactor_param_props.addLong("NUM_WRITE_THREADS", "1");
     M01_AXI_transactor_param_props.addLong("RUSER_BITS_PER_BYTE", "0");
@@ -2508,11 +2646,11 @@ void mb_block_xbar_1::before_end_of_elaboration()
     M01_AXI_transactor_param_props.addString("READ_WRITE_MODE", "READ_WRITE");
     M01_AXI_transactor_param_props.addString("CLK_DOMAIN", "mb_block_mig_7series_0_0_ui_clk");
 
-    mp_M01_AXI_transactor = new xtlm::xaximm_xtlm2pin_t<32,32,2,1,1,1,1,1>("M01_AXI_transactor", M01_AXI_transactor_param_props);
+    mp_M01_AXI_transactor = new xtlm::xaximm_xtlm2pin_t<32,32,4,1,1,1,1,1>("M01_AXI_transactor", M01_AXI_transactor_param_props);
 
     // M01_AXI' transactor ports
 
-    mp_m_axi_awid_converter_1 = new xsc::common::vector2vector_converter<2,18>("m_axi_awid_converter_1");
+    mp_m_axi_awid_converter_1 = new xsc::common::vector2vector_converter<4,36>("m_axi_awid_converter_1");
     mp_m_axi_awid_converter_1->vector_in(m_m_axi_awid_converter_1_signal);
     mp_m_axi_awid_converter_1->vector_out(m_axi_concat_awid_out_1);
     mp_M01_AXI_transactor->AWID(m_m_axi_awid_converter_1_signal);
@@ -2580,7 +2718,7 @@ void mb_block_xbar_1::before_end_of_elaboration()
     mp_m_axi_wready_converter_1->vector_in(m_axi_split_wready_out_1);
     mp_m_axi_wready_converter_1->scalar_out(m_m_axi_wready_converter_1_signal);
     mp_M01_AXI_transactor->WREADY(m_m_axi_wready_converter_1_signal);
-    mp_m_axi_bid_converter_1 = new xsc::common::vector2vector_converter<18,2>("m_axi_bid_converter_1");
+    mp_m_axi_bid_converter_1 = new xsc::common::vector2vector_converter<36,4>("m_axi_bid_converter_1");
     mp_m_axi_bid_converter_1->vector_in(m_axi_split_bid_out_1);
     mp_m_axi_bid_converter_1->vector_out(m_m_axi_bid_converter_1_signal);
     mp_M01_AXI_transactor->BID(m_m_axi_bid_converter_1_signal);
@@ -2596,7 +2734,7 @@ void mb_block_xbar_1::before_end_of_elaboration()
     mp_m_axi_bready_converter_1->scalar_in(m_m_axi_bready_converter_1_signal);
     mp_m_axi_bready_converter_1->vector_out(m_axi_concat_bready_out_1);
     mp_M01_AXI_transactor->BREADY(m_m_axi_bready_converter_1_signal);
-    mp_m_axi_arid_converter_1 = new xsc::common::vector2vector_converter<2,18>("m_axi_arid_converter_1");
+    mp_m_axi_arid_converter_1 = new xsc::common::vector2vector_converter<4,36>("m_axi_arid_converter_1");
     mp_m_axi_arid_converter_1->vector_in(m_m_axi_arid_converter_1_signal);
     mp_m_axi_arid_converter_1->vector_out(m_axi_concat_arid_out_1);
     mp_M01_AXI_transactor->ARID(m_m_axi_arid_converter_1_signal);
@@ -2644,7 +2782,7 @@ void mb_block_xbar_1::before_end_of_elaboration()
     mp_m_axi_arready_converter_1->vector_in(m_axi_split_arready_out_1);
     mp_m_axi_arready_converter_1->scalar_out(m_m_axi_arready_converter_1_signal);
     mp_M01_AXI_transactor->ARREADY(m_m_axi_arready_converter_1_signal);
-    mp_m_axi_rid_converter_1 = new xsc::common::vector2vector_converter<18,2>("m_axi_rid_converter_1");
+    mp_m_axi_rid_converter_1 = new xsc::common::vector2vector_converter<36,4>("m_axi_rid_converter_1");
     mp_m_axi_rid_converter_1->vector_in(m_axi_split_rid_out_1);
     mp_m_axi_rid_converter_1->vector_out(m_m_axi_rid_converter_1_signal);
     mp_M01_AXI_transactor->RID(m_m_axi_rid_converter_1_signal);
@@ -2690,7 +2828,7 @@ void mb_block_xbar_1::before_end_of_elaboration()
     xsc::common_cpp::properties S02_AXI_transactor_param_props;
     S02_AXI_transactor_param_props.addLong("DATA_WIDTH", "32");
     S02_AXI_transactor_param_props.addLong("FREQ_HZ", "83333333");
-    S02_AXI_transactor_param_props.addLong("ID_WIDTH", "2");
+    S02_AXI_transactor_param_props.addLong("ID_WIDTH", "4");
     S02_AXI_transactor_param_props.addLong("ADDR_WIDTH", "32");
     S02_AXI_transactor_param_props.addLong("AWUSER_WIDTH", "0");
     S02_AXI_transactor_param_props.addLong("ARUSER_WIDTH", "0");
@@ -2721,155 +2859,155 @@ void mb_block_xbar_1::before_end_of_elaboration()
     S02_AXI_transactor_param_props.addString("READ_WRITE_MODE", "READ_WRITE");
     S02_AXI_transactor_param_props.addString("CLK_DOMAIN", "mb_block_mig_7series_0_0_ui_clk");
 
-    mp_S02_AXI_transactor = new xtlm::xaximm_pin2xtlm_t<32,32,2,1,1,1,1,1>("S02_AXI_transactor", S02_AXI_transactor_param_props);
+    mp_S02_AXI_transactor = new xtlm::xaximm_pin2xtlm_t<32,32,4,1,1,1,1,1>("S02_AXI_transactor", S02_AXI_transactor_param_props);
 
     // S02_AXI' transactor ports
 
-    mp_s_axi_awid_converter_2 = new xsc::common::vector2vector_converter<6,2>("s_axi_awid_converter_2");
+    mp_s_axi_awid_converter_2 = new xsc::common::vector2vector_converter<16,4>("s_axi_awid_converter_2");
     mp_s_axi_awid_converter_2->vector_in(s_axi_split_awid_out_2);
     mp_s_axi_awid_converter_2->vector_out(m_s_axi_awid_converter_2_signal);
     mp_S02_AXI_transactor->AWID(m_s_axi_awid_converter_2_signal);
-    mp_s_axi_awaddr_converter_2 = new xsc::common::vector2vector_converter<96,32>("s_axi_awaddr_converter_2");
+    mp_s_axi_awaddr_converter_2 = new xsc::common::vector2vector_converter<128,32>("s_axi_awaddr_converter_2");
     mp_s_axi_awaddr_converter_2->vector_in(s_axi_split_awaddr_out_2);
     mp_s_axi_awaddr_converter_2->vector_out(m_s_axi_awaddr_converter_2_signal);
     mp_S02_AXI_transactor->AWADDR(m_s_axi_awaddr_converter_2_signal);
-    mp_s_axi_awlen_converter_2 = new xsc::common::vector2vector_converter<24,8>("s_axi_awlen_converter_2");
+    mp_s_axi_awlen_converter_2 = new xsc::common::vector2vector_converter<32,8>("s_axi_awlen_converter_2");
     mp_s_axi_awlen_converter_2->vector_in(s_axi_split_awlen_out_2);
     mp_s_axi_awlen_converter_2->vector_out(m_s_axi_awlen_converter_2_signal);
     mp_S02_AXI_transactor->AWLEN(m_s_axi_awlen_converter_2_signal);
-    mp_s_axi_awsize_converter_2 = new xsc::common::vector2vector_converter<9,3>("s_axi_awsize_converter_2");
+    mp_s_axi_awsize_converter_2 = new xsc::common::vector2vector_converter<12,3>("s_axi_awsize_converter_2");
     mp_s_axi_awsize_converter_2->vector_in(s_axi_split_awsize_out_2);
     mp_s_axi_awsize_converter_2->vector_out(m_s_axi_awsize_converter_2_signal);
     mp_S02_AXI_transactor->AWSIZE(m_s_axi_awsize_converter_2_signal);
-    mp_s_axi_awburst_converter_2 = new xsc::common::vector2vector_converter<6,2>("s_axi_awburst_converter_2");
+    mp_s_axi_awburst_converter_2 = new xsc::common::vector2vector_converter<8,2>("s_axi_awburst_converter_2");
     mp_s_axi_awburst_converter_2->vector_in(s_axi_split_awburst_out_2);
     mp_s_axi_awburst_converter_2->vector_out(m_s_axi_awburst_converter_2_signal);
     mp_S02_AXI_transactor->AWBURST(m_s_axi_awburst_converter_2_signal);
-    mp_s_axi_awlock_converter_2 = new xsc::common::vectorN2scalar_converter<3>("s_axi_awlock_converter_2");
+    mp_s_axi_awlock_converter_2 = new xsc::common::vectorN2scalar_converter<4>("s_axi_awlock_converter_2");
     mp_s_axi_awlock_converter_2->vector_in(s_axi_split_awlock_out_2);
     mp_s_axi_awlock_converter_2->scalar_out(m_s_axi_awlock_converter_2_signal);
     mp_S02_AXI_transactor->AWLOCK(m_s_axi_awlock_converter_2_signal);
-    mp_s_axi_awcache_converter_2 = new xsc::common::vector2vector_converter<12,4>("s_axi_awcache_converter_2");
+    mp_s_axi_awcache_converter_2 = new xsc::common::vector2vector_converter<16,4>("s_axi_awcache_converter_2");
     mp_s_axi_awcache_converter_2->vector_in(s_axi_split_awcache_out_2);
     mp_s_axi_awcache_converter_2->vector_out(m_s_axi_awcache_converter_2_signal);
     mp_S02_AXI_transactor->AWCACHE(m_s_axi_awcache_converter_2_signal);
-    mp_s_axi_awprot_converter_2 = new xsc::common::vector2vector_converter<9,3>("s_axi_awprot_converter_2");
+    mp_s_axi_awprot_converter_2 = new xsc::common::vector2vector_converter<12,3>("s_axi_awprot_converter_2");
     mp_s_axi_awprot_converter_2->vector_in(s_axi_split_awprot_out_2);
     mp_s_axi_awprot_converter_2->vector_out(m_s_axi_awprot_converter_2_signal);
     mp_S02_AXI_transactor->AWPROT(m_s_axi_awprot_converter_2_signal);
-    mp_s_axi_awqos_converter_2 = new xsc::common::vector2vector_converter<12,4>("s_axi_awqos_converter_2");
+    mp_s_axi_awqos_converter_2 = new xsc::common::vector2vector_converter<16,4>("s_axi_awqos_converter_2");
     mp_s_axi_awqos_converter_2->vector_in(s_axi_split_awqos_out_2);
     mp_s_axi_awqos_converter_2->vector_out(m_s_axi_awqos_converter_2_signal);
     mp_S02_AXI_transactor->AWQOS(m_s_axi_awqos_converter_2_signal);
-    mp_s_axi_awvalid_converter_2 = new xsc::common::vectorN2scalar_converter<3>("s_axi_awvalid_converter_2");
+    mp_s_axi_awvalid_converter_2 = new xsc::common::vectorN2scalar_converter<4>("s_axi_awvalid_converter_2");
     mp_s_axi_awvalid_converter_2->vector_in(s_axi_split_awvalid_out_2);
     mp_s_axi_awvalid_converter_2->scalar_out(m_s_axi_awvalid_converter_2_signal);
     mp_S02_AXI_transactor->AWVALID(m_s_axi_awvalid_converter_2_signal);
-    mp_s_axi_awready_converter_2 = new xsc::common::scalar2vectorN_converter<3>("s_axi_awready_converter_2");
+    mp_s_axi_awready_converter_2 = new xsc::common::scalar2vectorN_converter<4>("s_axi_awready_converter_2");
     mp_s_axi_awready_converter_2->scalar_in(m_s_axi_awready_converter_2_signal);
     mp_s_axi_awready_converter_2->vector_out(s_axi_concat_awready_out_2);
     mp_S02_AXI_transactor->AWREADY(m_s_axi_awready_converter_2_signal);
-    mp_s_axi_wdata_converter_2 = new xsc::common::vector2vector_converter<96,32>("s_axi_wdata_converter_2");
+    mp_s_axi_wdata_converter_2 = new xsc::common::vector2vector_converter<128,32>("s_axi_wdata_converter_2");
     mp_s_axi_wdata_converter_2->vector_in(s_axi_split_wdata_out_2);
     mp_s_axi_wdata_converter_2->vector_out(m_s_axi_wdata_converter_2_signal);
     mp_S02_AXI_transactor->WDATA(m_s_axi_wdata_converter_2_signal);
-    mp_s_axi_wstrb_converter_2 = new xsc::common::vector2vector_converter<12,4>("s_axi_wstrb_converter_2");
+    mp_s_axi_wstrb_converter_2 = new xsc::common::vector2vector_converter<16,4>("s_axi_wstrb_converter_2");
     mp_s_axi_wstrb_converter_2->vector_in(s_axi_split_wstrb_out_2);
     mp_s_axi_wstrb_converter_2->vector_out(m_s_axi_wstrb_converter_2_signal);
     mp_S02_AXI_transactor->WSTRB(m_s_axi_wstrb_converter_2_signal);
-    mp_s_axi_wlast_converter_2 = new xsc::common::vectorN2scalar_converter<3>("s_axi_wlast_converter_2");
+    mp_s_axi_wlast_converter_2 = new xsc::common::vectorN2scalar_converter<4>("s_axi_wlast_converter_2");
     mp_s_axi_wlast_converter_2->vector_in(s_axi_split_wlast_out_2);
     mp_s_axi_wlast_converter_2->scalar_out(m_s_axi_wlast_converter_2_signal);
     mp_S02_AXI_transactor->WLAST(m_s_axi_wlast_converter_2_signal);
-    mp_s_axi_wvalid_converter_2 = new xsc::common::vectorN2scalar_converter<3>("s_axi_wvalid_converter_2");
+    mp_s_axi_wvalid_converter_2 = new xsc::common::vectorN2scalar_converter<4>("s_axi_wvalid_converter_2");
     mp_s_axi_wvalid_converter_2->vector_in(s_axi_split_wvalid_out_2);
     mp_s_axi_wvalid_converter_2->scalar_out(m_s_axi_wvalid_converter_2_signal);
     mp_S02_AXI_transactor->WVALID(m_s_axi_wvalid_converter_2_signal);
-    mp_s_axi_wready_converter_2 = new xsc::common::scalar2vectorN_converter<3>("s_axi_wready_converter_2");
+    mp_s_axi_wready_converter_2 = new xsc::common::scalar2vectorN_converter<4>("s_axi_wready_converter_2");
     mp_s_axi_wready_converter_2->scalar_in(m_s_axi_wready_converter_2_signal);
     mp_s_axi_wready_converter_2->vector_out(s_axi_concat_wready_out_2);
     mp_S02_AXI_transactor->WREADY(m_s_axi_wready_converter_2_signal);
-    mp_s_axi_bid_converter_2 = new xsc::common::vector2vector_converter<2,6>("s_axi_bid_converter_2");
+    mp_s_axi_bid_converter_2 = new xsc::common::vector2vector_converter<4,16>("s_axi_bid_converter_2");
     mp_s_axi_bid_converter_2->vector_in(m_s_axi_bid_converter_2_signal);
     mp_s_axi_bid_converter_2->vector_out(s_axi_concat_bid_out_2);
     mp_S02_AXI_transactor->BID(m_s_axi_bid_converter_2_signal);
-    mp_s_axi_bresp_converter_2 = new xsc::common::vector2vector_converter<2,6>("s_axi_bresp_converter_2");
+    mp_s_axi_bresp_converter_2 = new xsc::common::vector2vector_converter<2,8>("s_axi_bresp_converter_2");
     mp_s_axi_bresp_converter_2->vector_in(m_s_axi_bresp_converter_2_signal);
     mp_s_axi_bresp_converter_2->vector_out(s_axi_concat_bresp_out_2);
     mp_S02_AXI_transactor->BRESP(m_s_axi_bresp_converter_2_signal);
-    mp_s_axi_bvalid_converter_2 = new xsc::common::scalar2vectorN_converter<3>("s_axi_bvalid_converter_2");
+    mp_s_axi_bvalid_converter_2 = new xsc::common::scalar2vectorN_converter<4>("s_axi_bvalid_converter_2");
     mp_s_axi_bvalid_converter_2->scalar_in(m_s_axi_bvalid_converter_2_signal);
     mp_s_axi_bvalid_converter_2->vector_out(s_axi_concat_bvalid_out_2);
     mp_S02_AXI_transactor->BVALID(m_s_axi_bvalid_converter_2_signal);
-    mp_s_axi_bready_converter_2 = new xsc::common::vectorN2scalar_converter<3>("s_axi_bready_converter_2");
+    mp_s_axi_bready_converter_2 = new xsc::common::vectorN2scalar_converter<4>("s_axi_bready_converter_2");
     mp_s_axi_bready_converter_2->vector_in(s_axi_split_bready_out_2);
     mp_s_axi_bready_converter_2->scalar_out(m_s_axi_bready_converter_2_signal);
     mp_S02_AXI_transactor->BREADY(m_s_axi_bready_converter_2_signal);
-    mp_s_axi_arid_converter_2 = new xsc::common::vector2vector_converter<6,2>("s_axi_arid_converter_2");
+    mp_s_axi_arid_converter_2 = new xsc::common::vector2vector_converter<16,4>("s_axi_arid_converter_2");
     mp_s_axi_arid_converter_2->vector_in(s_axi_split_arid_out_2);
     mp_s_axi_arid_converter_2->vector_out(m_s_axi_arid_converter_2_signal);
     mp_S02_AXI_transactor->ARID(m_s_axi_arid_converter_2_signal);
-    mp_s_axi_araddr_converter_2 = new xsc::common::vector2vector_converter<96,32>("s_axi_araddr_converter_2");
+    mp_s_axi_araddr_converter_2 = new xsc::common::vector2vector_converter<128,32>("s_axi_araddr_converter_2");
     mp_s_axi_araddr_converter_2->vector_in(s_axi_split_araddr_out_2);
     mp_s_axi_araddr_converter_2->vector_out(m_s_axi_araddr_converter_2_signal);
     mp_S02_AXI_transactor->ARADDR(m_s_axi_araddr_converter_2_signal);
-    mp_s_axi_arlen_converter_2 = new xsc::common::vector2vector_converter<24,8>("s_axi_arlen_converter_2");
+    mp_s_axi_arlen_converter_2 = new xsc::common::vector2vector_converter<32,8>("s_axi_arlen_converter_2");
     mp_s_axi_arlen_converter_2->vector_in(s_axi_split_arlen_out_2);
     mp_s_axi_arlen_converter_2->vector_out(m_s_axi_arlen_converter_2_signal);
     mp_S02_AXI_transactor->ARLEN(m_s_axi_arlen_converter_2_signal);
-    mp_s_axi_arsize_converter_2 = new xsc::common::vector2vector_converter<9,3>("s_axi_arsize_converter_2");
+    mp_s_axi_arsize_converter_2 = new xsc::common::vector2vector_converter<12,3>("s_axi_arsize_converter_2");
     mp_s_axi_arsize_converter_2->vector_in(s_axi_split_arsize_out_2);
     mp_s_axi_arsize_converter_2->vector_out(m_s_axi_arsize_converter_2_signal);
     mp_S02_AXI_transactor->ARSIZE(m_s_axi_arsize_converter_2_signal);
-    mp_s_axi_arburst_converter_2 = new xsc::common::vector2vector_converter<6,2>("s_axi_arburst_converter_2");
+    mp_s_axi_arburst_converter_2 = new xsc::common::vector2vector_converter<8,2>("s_axi_arburst_converter_2");
     mp_s_axi_arburst_converter_2->vector_in(s_axi_split_arburst_out_2);
     mp_s_axi_arburst_converter_2->vector_out(m_s_axi_arburst_converter_2_signal);
     mp_S02_AXI_transactor->ARBURST(m_s_axi_arburst_converter_2_signal);
-    mp_s_axi_arlock_converter_2 = new xsc::common::vectorN2scalar_converter<3>("s_axi_arlock_converter_2");
+    mp_s_axi_arlock_converter_2 = new xsc::common::vectorN2scalar_converter<4>("s_axi_arlock_converter_2");
     mp_s_axi_arlock_converter_2->vector_in(s_axi_split_arlock_out_2);
     mp_s_axi_arlock_converter_2->scalar_out(m_s_axi_arlock_converter_2_signal);
     mp_S02_AXI_transactor->ARLOCK(m_s_axi_arlock_converter_2_signal);
-    mp_s_axi_arcache_converter_2 = new xsc::common::vector2vector_converter<12,4>("s_axi_arcache_converter_2");
+    mp_s_axi_arcache_converter_2 = new xsc::common::vector2vector_converter<16,4>("s_axi_arcache_converter_2");
     mp_s_axi_arcache_converter_2->vector_in(s_axi_split_arcache_out_2);
     mp_s_axi_arcache_converter_2->vector_out(m_s_axi_arcache_converter_2_signal);
     mp_S02_AXI_transactor->ARCACHE(m_s_axi_arcache_converter_2_signal);
-    mp_s_axi_arprot_converter_2 = new xsc::common::vector2vector_converter<9,3>("s_axi_arprot_converter_2");
+    mp_s_axi_arprot_converter_2 = new xsc::common::vector2vector_converter<12,3>("s_axi_arprot_converter_2");
     mp_s_axi_arprot_converter_2->vector_in(s_axi_split_arprot_out_2);
     mp_s_axi_arprot_converter_2->vector_out(m_s_axi_arprot_converter_2_signal);
     mp_S02_AXI_transactor->ARPROT(m_s_axi_arprot_converter_2_signal);
-    mp_s_axi_arqos_converter_2 = new xsc::common::vector2vector_converter<12,4>("s_axi_arqos_converter_2");
+    mp_s_axi_arqos_converter_2 = new xsc::common::vector2vector_converter<16,4>("s_axi_arqos_converter_2");
     mp_s_axi_arqos_converter_2->vector_in(s_axi_split_arqos_out_2);
     mp_s_axi_arqos_converter_2->vector_out(m_s_axi_arqos_converter_2_signal);
     mp_S02_AXI_transactor->ARQOS(m_s_axi_arqos_converter_2_signal);
-    mp_s_axi_arvalid_converter_2 = new xsc::common::vectorN2scalar_converter<3>("s_axi_arvalid_converter_2");
+    mp_s_axi_arvalid_converter_2 = new xsc::common::vectorN2scalar_converter<4>("s_axi_arvalid_converter_2");
     mp_s_axi_arvalid_converter_2->vector_in(s_axi_split_arvalid_out_2);
     mp_s_axi_arvalid_converter_2->scalar_out(m_s_axi_arvalid_converter_2_signal);
     mp_S02_AXI_transactor->ARVALID(m_s_axi_arvalid_converter_2_signal);
-    mp_s_axi_arready_converter_2 = new xsc::common::scalar2vectorN_converter<3>("s_axi_arready_converter_2");
+    mp_s_axi_arready_converter_2 = new xsc::common::scalar2vectorN_converter<4>("s_axi_arready_converter_2");
     mp_s_axi_arready_converter_2->scalar_in(m_s_axi_arready_converter_2_signal);
     mp_s_axi_arready_converter_2->vector_out(s_axi_concat_arready_out_2);
     mp_S02_AXI_transactor->ARREADY(m_s_axi_arready_converter_2_signal);
-    mp_s_axi_rid_converter_2 = new xsc::common::vector2vector_converter<2,6>("s_axi_rid_converter_2");
+    mp_s_axi_rid_converter_2 = new xsc::common::vector2vector_converter<4,16>("s_axi_rid_converter_2");
     mp_s_axi_rid_converter_2->vector_in(m_s_axi_rid_converter_2_signal);
     mp_s_axi_rid_converter_2->vector_out(s_axi_concat_rid_out_2);
     mp_S02_AXI_transactor->RID(m_s_axi_rid_converter_2_signal);
-    mp_s_axi_rdata_converter_2 = new xsc::common::vector2vector_converter<32,96>("s_axi_rdata_converter_2");
+    mp_s_axi_rdata_converter_2 = new xsc::common::vector2vector_converter<32,128>("s_axi_rdata_converter_2");
     mp_s_axi_rdata_converter_2->vector_in(m_s_axi_rdata_converter_2_signal);
     mp_s_axi_rdata_converter_2->vector_out(s_axi_concat_rdata_out_2);
     mp_S02_AXI_transactor->RDATA(m_s_axi_rdata_converter_2_signal);
-    mp_s_axi_rresp_converter_2 = new xsc::common::vector2vector_converter<2,6>("s_axi_rresp_converter_2");
+    mp_s_axi_rresp_converter_2 = new xsc::common::vector2vector_converter<2,8>("s_axi_rresp_converter_2");
     mp_s_axi_rresp_converter_2->vector_in(m_s_axi_rresp_converter_2_signal);
     mp_s_axi_rresp_converter_2->vector_out(s_axi_concat_rresp_out_2);
     mp_S02_AXI_transactor->RRESP(m_s_axi_rresp_converter_2_signal);
-    mp_s_axi_rlast_converter_2 = new xsc::common::scalar2vectorN_converter<3>("s_axi_rlast_converter_2");
+    mp_s_axi_rlast_converter_2 = new xsc::common::scalar2vectorN_converter<4>("s_axi_rlast_converter_2");
     mp_s_axi_rlast_converter_2->scalar_in(m_s_axi_rlast_converter_2_signal);
     mp_s_axi_rlast_converter_2->vector_out(s_axi_concat_rlast_out_2);
     mp_S02_AXI_transactor->RLAST(m_s_axi_rlast_converter_2_signal);
-    mp_s_axi_rvalid_converter_2 = new xsc::common::scalar2vectorN_converter<3>("s_axi_rvalid_converter_2");
+    mp_s_axi_rvalid_converter_2 = new xsc::common::scalar2vectorN_converter<4>("s_axi_rvalid_converter_2");
     mp_s_axi_rvalid_converter_2->scalar_in(m_s_axi_rvalid_converter_2_signal);
     mp_s_axi_rvalid_converter_2->vector_out(s_axi_concat_rvalid_out_2);
     mp_S02_AXI_transactor->RVALID(m_s_axi_rvalid_converter_2_signal);
-    mp_s_axi_rready_converter_2 = new xsc::common::vectorN2scalar_converter<3>("s_axi_rready_converter_2");
+    mp_s_axi_rready_converter_2 = new xsc::common::vectorN2scalar_converter<4>("s_axi_rready_converter_2");
     mp_s_axi_rready_converter_2->vector_in(s_axi_split_rready_out_2);
     mp_s_axi_rready_converter_2->scalar_out(m_s_axi_rready_converter_2_signal);
     mp_S02_AXI_transactor->RREADY(m_s_axi_rready_converter_2_signal);
@@ -2895,7 +3033,7 @@ void mb_block_xbar_1::before_end_of_elaboration()
     xsc::common_cpp::properties M02_AXI_transactor_param_props;
     M02_AXI_transactor_param_props.addLong("DATA_WIDTH", "32");
     M02_AXI_transactor_param_props.addLong("FREQ_HZ", "83333333");
-    M02_AXI_transactor_param_props.addLong("ID_WIDTH", "2");
+    M02_AXI_transactor_param_props.addLong("ID_WIDTH", "4");
     M02_AXI_transactor_param_props.addLong("ADDR_WIDTH", "32");
     M02_AXI_transactor_param_props.addLong("AWUSER_WIDTH", "0");
     M02_AXI_transactor_param_props.addLong("ARUSER_WIDTH", "0");
@@ -2911,10 +3049,10 @@ void mb_block_xbar_1::before_end_of_elaboration()
     M02_AXI_transactor_param_props.addLong("HAS_WSTRB", "1");
     M02_AXI_transactor_param_props.addLong("HAS_BRESP", "1");
     M02_AXI_transactor_param_props.addLong("HAS_RRESP", "1");
-    M02_AXI_transactor_param_props.addLong("SUPPORTS_NARROW_BURST", "0");
+    M02_AXI_transactor_param_props.addLong("SUPPORTS_NARROW_BURST", "1");
     M02_AXI_transactor_param_props.addLong("NUM_READ_OUTSTANDING", "8");
     M02_AXI_transactor_param_props.addLong("NUM_WRITE_OUTSTANDING", "32");
-    M02_AXI_transactor_param_props.addLong("MAX_BURST_LENGTH", "8");
+    M02_AXI_transactor_param_props.addLong("MAX_BURST_LENGTH", "256");
     M02_AXI_transactor_param_props.addLong("NUM_READ_THREADS", "1");
     M02_AXI_transactor_param_props.addLong("NUM_WRITE_THREADS", "1");
     M02_AXI_transactor_param_props.addLong("RUSER_BITS_PER_BYTE", "0");
@@ -2926,11 +3064,11 @@ void mb_block_xbar_1::before_end_of_elaboration()
     M02_AXI_transactor_param_props.addString("READ_WRITE_MODE", "READ_WRITE");
     M02_AXI_transactor_param_props.addString("CLK_DOMAIN", "mb_block_mig_7series_0_0_ui_clk");
 
-    mp_M02_AXI_transactor = new xtlm::xaximm_xtlm2pin_t<32,32,2,1,1,1,1,1>("M02_AXI_transactor", M02_AXI_transactor_param_props);
+    mp_M02_AXI_transactor = new xtlm::xaximm_xtlm2pin_t<32,32,4,1,1,1,1,1>("M02_AXI_transactor", M02_AXI_transactor_param_props);
 
     // M02_AXI' transactor ports
 
-    mp_m_axi_awid_converter_2 = new xsc::common::vector2vector_converter<2,18>("m_axi_awid_converter_2");
+    mp_m_axi_awid_converter_2 = new xsc::common::vector2vector_converter<4,36>("m_axi_awid_converter_2");
     mp_m_axi_awid_converter_2->vector_in(m_m_axi_awid_converter_2_signal);
     mp_m_axi_awid_converter_2->vector_out(m_axi_concat_awid_out_2);
     mp_M02_AXI_transactor->AWID(m_m_axi_awid_converter_2_signal);
@@ -2998,7 +3136,7 @@ void mb_block_xbar_1::before_end_of_elaboration()
     mp_m_axi_wready_converter_2->vector_in(m_axi_split_wready_out_2);
     mp_m_axi_wready_converter_2->scalar_out(m_m_axi_wready_converter_2_signal);
     mp_M02_AXI_transactor->WREADY(m_m_axi_wready_converter_2_signal);
-    mp_m_axi_bid_converter_2 = new xsc::common::vector2vector_converter<18,2>("m_axi_bid_converter_2");
+    mp_m_axi_bid_converter_2 = new xsc::common::vector2vector_converter<36,4>("m_axi_bid_converter_2");
     mp_m_axi_bid_converter_2->vector_in(m_axi_split_bid_out_2);
     mp_m_axi_bid_converter_2->vector_out(m_m_axi_bid_converter_2_signal);
     mp_M02_AXI_transactor->BID(m_m_axi_bid_converter_2_signal);
@@ -3014,7 +3152,7 @@ void mb_block_xbar_1::before_end_of_elaboration()
     mp_m_axi_bready_converter_2->scalar_in(m_m_axi_bready_converter_2_signal);
     mp_m_axi_bready_converter_2->vector_out(m_axi_concat_bready_out_2);
     mp_M02_AXI_transactor->BREADY(m_m_axi_bready_converter_2_signal);
-    mp_m_axi_arid_converter_2 = new xsc::common::vector2vector_converter<2,18>("m_axi_arid_converter_2");
+    mp_m_axi_arid_converter_2 = new xsc::common::vector2vector_converter<4,36>("m_axi_arid_converter_2");
     mp_m_axi_arid_converter_2->vector_in(m_m_axi_arid_converter_2_signal);
     mp_m_axi_arid_converter_2->vector_out(m_axi_concat_arid_out_2);
     mp_M02_AXI_transactor->ARID(m_m_axi_arid_converter_2_signal);
@@ -3062,7 +3200,7 @@ void mb_block_xbar_1::before_end_of_elaboration()
     mp_m_axi_arready_converter_2->vector_in(m_axi_split_arready_out_2);
     mp_m_axi_arready_converter_2->scalar_out(m_m_axi_arready_converter_2_signal);
     mp_M02_AXI_transactor->ARREADY(m_m_axi_arready_converter_2_signal);
-    mp_m_axi_rid_converter_2 = new xsc::common::vector2vector_converter<18,2>("m_axi_rid_converter_2");
+    mp_m_axi_rid_converter_2 = new xsc::common::vector2vector_converter<36,4>("m_axi_rid_converter_2");
     mp_m_axi_rid_converter_2->vector_in(m_axi_split_rid_out_2);
     mp_m_axi_rid_converter_2->vector_out(m_m_axi_rid_converter_2_signal);
     mp_M02_AXI_transactor->RID(m_m_axi_rid_converter_2_signal);
@@ -3098,6 +3236,211 @@ void mb_block_xbar_1::before_end_of_elaboration()
   {
   }
 
+  // configure 'S03_AXI' transactor
+
+  if (xsc::utils::xsc_sim_manager::getInstanceParameterInt("mb_block_xbar_1", "S03_AXI_TLM_MODE") != 1)
+  {
+    // Instantiate Socket Stubs
+
+  // 'S03_AXI' transactor parameters
+    xsc::common_cpp::properties S03_AXI_transactor_param_props;
+    S03_AXI_transactor_param_props.addLong("DATA_WIDTH", "32");
+    S03_AXI_transactor_param_props.addLong("FREQ_HZ", "83333333");
+    S03_AXI_transactor_param_props.addLong("ID_WIDTH", "4");
+    S03_AXI_transactor_param_props.addLong("ADDR_WIDTH", "32");
+    S03_AXI_transactor_param_props.addLong("AWUSER_WIDTH", "0");
+    S03_AXI_transactor_param_props.addLong("ARUSER_WIDTH", "0");
+    S03_AXI_transactor_param_props.addLong("WUSER_WIDTH", "0");
+    S03_AXI_transactor_param_props.addLong("RUSER_WIDTH", "0");
+    S03_AXI_transactor_param_props.addLong("BUSER_WIDTH", "0");
+    S03_AXI_transactor_param_props.addLong("HAS_BURST", "1");
+    S03_AXI_transactor_param_props.addLong("HAS_LOCK", "1");
+    S03_AXI_transactor_param_props.addLong("HAS_PROT", "1");
+    S03_AXI_transactor_param_props.addLong("HAS_CACHE", "1");
+    S03_AXI_transactor_param_props.addLong("HAS_QOS", "1");
+    S03_AXI_transactor_param_props.addLong("HAS_REGION", "0");
+    S03_AXI_transactor_param_props.addLong("HAS_WSTRB", "1");
+    S03_AXI_transactor_param_props.addLong("HAS_BRESP", "1");
+    S03_AXI_transactor_param_props.addLong("HAS_RRESP", "1");
+    S03_AXI_transactor_param_props.addLong("SUPPORTS_NARROW_BURST", "1");
+    S03_AXI_transactor_param_props.addLong("NUM_READ_OUTSTANDING", "2");
+    S03_AXI_transactor_param_props.addLong("NUM_WRITE_OUTSTANDING", "2");
+    S03_AXI_transactor_param_props.addLong("MAX_BURST_LENGTH", "256");
+    S03_AXI_transactor_param_props.addLong("NUM_READ_THREADS", "1");
+    S03_AXI_transactor_param_props.addLong("NUM_WRITE_THREADS", "1");
+    S03_AXI_transactor_param_props.addLong("RUSER_BITS_PER_BYTE", "0");
+    S03_AXI_transactor_param_props.addLong("WUSER_BITS_PER_BYTE", "0");
+    S03_AXI_transactor_param_props.addLong("HAS_SIZE", "1");
+    S03_AXI_transactor_param_props.addLong("HAS_RESET", "1");
+    S03_AXI_transactor_param_props.addFloat("PHASE", "0");
+    S03_AXI_transactor_param_props.addString("PROTOCOL", "AXI4");
+    S03_AXI_transactor_param_props.addString("READ_WRITE_MODE", "READ_WRITE");
+    S03_AXI_transactor_param_props.addString("CLK_DOMAIN", "mb_block_mig_7series_0_0_ui_clk");
+
+    mp_S03_AXI_transactor = new xtlm::xaximm_pin2xtlm_t<32,32,4,1,1,1,1,1>("S03_AXI_transactor", S03_AXI_transactor_param_props);
+
+    // S03_AXI' transactor ports
+
+    mp_s_axi_awid_converter_3 = new xsc::common::vector2vector_converter<16,4>("s_axi_awid_converter_3");
+    mp_s_axi_awid_converter_3->vector_in(s_axi_split_awid_out_3);
+    mp_s_axi_awid_converter_3->vector_out(m_s_axi_awid_converter_3_signal);
+    mp_S03_AXI_transactor->AWID(m_s_axi_awid_converter_3_signal);
+    mp_s_axi_awaddr_converter_3 = new xsc::common::vector2vector_converter<128,32>("s_axi_awaddr_converter_3");
+    mp_s_axi_awaddr_converter_3->vector_in(s_axi_split_awaddr_out_3);
+    mp_s_axi_awaddr_converter_3->vector_out(m_s_axi_awaddr_converter_3_signal);
+    mp_S03_AXI_transactor->AWADDR(m_s_axi_awaddr_converter_3_signal);
+    mp_s_axi_awlen_converter_3 = new xsc::common::vector2vector_converter<32,8>("s_axi_awlen_converter_3");
+    mp_s_axi_awlen_converter_3->vector_in(s_axi_split_awlen_out_3);
+    mp_s_axi_awlen_converter_3->vector_out(m_s_axi_awlen_converter_3_signal);
+    mp_S03_AXI_transactor->AWLEN(m_s_axi_awlen_converter_3_signal);
+    mp_s_axi_awsize_converter_3 = new xsc::common::vector2vector_converter<12,3>("s_axi_awsize_converter_3");
+    mp_s_axi_awsize_converter_3->vector_in(s_axi_split_awsize_out_3);
+    mp_s_axi_awsize_converter_3->vector_out(m_s_axi_awsize_converter_3_signal);
+    mp_S03_AXI_transactor->AWSIZE(m_s_axi_awsize_converter_3_signal);
+    mp_s_axi_awburst_converter_3 = new xsc::common::vector2vector_converter<8,2>("s_axi_awburst_converter_3");
+    mp_s_axi_awburst_converter_3->vector_in(s_axi_split_awburst_out_3);
+    mp_s_axi_awburst_converter_3->vector_out(m_s_axi_awburst_converter_3_signal);
+    mp_S03_AXI_transactor->AWBURST(m_s_axi_awburst_converter_3_signal);
+    mp_s_axi_awlock_converter_3 = new xsc::common::vectorN2scalar_converter<4>("s_axi_awlock_converter_3");
+    mp_s_axi_awlock_converter_3->vector_in(s_axi_split_awlock_out_3);
+    mp_s_axi_awlock_converter_3->scalar_out(m_s_axi_awlock_converter_3_signal);
+    mp_S03_AXI_transactor->AWLOCK(m_s_axi_awlock_converter_3_signal);
+    mp_s_axi_awcache_converter_3 = new xsc::common::vector2vector_converter<16,4>("s_axi_awcache_converter_3");
+    mp_s_axi_awcache_converter_3->vector_in(s_axi_split_awcache_out_3);
+    mp_s_axi_awcache_converter_3->vector_out(m_s_axi_awcache_converter_3_signal);
+    mp_S03_AXI_transactor->AWCACHE(m_s_axi_awcache_converter_3_signal);
+    mp_s_axi_awprot_converter_3 = new xsc::common::vector2vector_converter<12,3>("s_axi_awprot_converter_3");
+    mp_s_axi_awprot_converter_3->vector_in(s_axi_split_awprot_out_3);
+    mp_s_axi_awprot_converter_3->vector_out(m_s_axi_awprot_converter_3_signal);
+    mp_S03_AXI_transactor->AWPROT(m_s_axi_awprot_converter_3_signal);
+    mp_s_axi_awqos_converter_3 = new xsc::common::vector2vector_converter<16,4>("s_axi_awqos_converter_3");
+    mp_s_axi_awqos_converter_3->vector_in(s_axi_split_awqos_out_3);
+    mp_s_axi_awqos_converter_3->vector_out(m_s_axi_awqos_converter_3_signal);
+    mp_S03_AXI_transactor->AWQOS(m_s_axi_awqos_converter_3_signal);
+    mp_s_axi_awvalid_converter_3 = new xsc::common::vectorN2scalar_converter<4>("s_axi_awvalid_converter_3");
+    mp_s_axi_awvalid_converter_3->vector_in(s_axi_split_awvalid_out_3);
+    mp_s_axi_awvalid_converter_3->scalar_out(m_s_axi_awvalid_converter_3_signal);
+    mp_S03_AXI_transactor->AWVALID(m_s_axi_awvalid_converter_3_signal);
+    mp_s_axi_awready_converter_3 = new xsc::common::scalar2vectorN_converter<4>("s_axi_awready_converter_3");
+    mp_s_axi_awready_converter_3->scalar_in(m_s_axi_awready_converter_3_signal);
+    mp_s_axi_awready_converter_3->vector_out(s_axi_concat_awready_out_3);
+    mp_S03_AXI_transactor->AWREADY(m_s_axi_awready_converter_3_signal);
+    mp_s_axi_wdata_converter_3 = new xsc::common::vector2vector_converter<128,32>("s_axi_wdata_converter_3");
+    mp_s_axi_wdata_converter_3->vector_in(s_axi_split_wdata_out_3);
+    mp_s_axi_wdata_converter_3->vector_out(m_s_axi_wdata_converter_3_signal);
+    mp_S03_AXI_transactor->WDATA(m_s_axi_wdata_converter_3_signal);
+    mp_s_axi_wstrb_converter_3 = new xsc::common::vector2vector_converter<16,4>("s_axi_wstrb_converter_3");
+    mp_s_axi_wstrb_converter_3->vector_in(s_axi_split_wstrb_out_3);
+    mp_s_axi_wstrb_converter_3->vector_out(m_s_axi_wstrb_converter_3_signal);
+    mp_S03_AXI_transactor->WSTRB(m_s_axi_wstrb_converter_3_signal);
+    mp_s_axi_wlast_converter_3 = new xsc::common::vectorN2scalar_converter<4>("s_axi_wlast_converter_3");
+    mp_s_axi_wlast_converter_3->vector_in(s_axi_split_wlast_out_3);
+    mp_s_axi_wlast_converter_3->scalar_out(m_s_axi_wlast_converter_3_signal);
+    mp_S03_AXI_transactor->WLAST(m_s_axi_wlast_converter_3_signal);
+    mp_s_axi_wvalid_converter_3 = new xsc::common::vectorN2scalar_converter<4>("s_axi_wvalid_converter_3");
+    mp_s_axi_wvalid_converter_3->vector_in(s_axi_split_wvalid_out_3);
+    mp_s_axi_wvalid_converter_3->scalar_out(m_s_axi_wvalid_converter_3_signal);
+    mp_S03_AXI_transactor->WVALID(m_s_axi_wvalid_converter_3_signal);
+    mp_s_axi_wready_converter_3 = new xsc::common::scalar2vectorN_converter<4>("s_axi_wready_converter_3");
+    mp_s_axi_wready_converter_3->scalar_in(m_s_axi_wready_converter_3_signal);
+    mp_s_axi_wready_converter_3->vector_out(s_axi_concat_wready_out_3);
+    mp_S03_AXI_transactor->WREADY(m_s_axi_wready_converter_3_signal);
+    mp_s_axi_bid_converter_3 = new xsc::common::vector2vector_converter<4,16>("s_axi_bid_converter_3");
+    mp_s_axi_bid_converter_3->vector_in(m_s_axi_bid_converter_3_signal);
+    mp_s_axi_bid_converter_3->vector_out(s_axi_concat_bid_out_3);
+    mp_S03_AXI_transactor->BID(m_s_axi_bid_converter_3_signal);
+    mp_s_axi_bresp_converter_3 = new xsc::common::vector2vector_converter<2,8>("s_axi_bresp_converter_3");
+    mp_s_axi_bresp_converter_3->vector_in(m_s_axi_bresp_converter_3_signal);
+    mp_s_axi_bresp_converter_3->vector_out(s_axi_concat_bresp_out_3);
+    mp_S03_AXI_transactor->BRESP(m_s_axi_bresp_converter_3_signal);
+    mp_s_axi_bvalid_converter_3 = new xsc::common::scalar2vectorN_converter<4>("s_axi_bvalid_converter_3");
+    mp_s_axi_bvalid_converter_3->scalar_in(m_s_axi_bvalid_converter_3_signal);
+    mp_s_axi_bvalid_converter_3->vector_out(s_axi_concat_bvalid_out_3);
+    mp_S03_AXI_transactor->BVALID(m_s_axi_bvalid_converter_3_signal);
+    mp_s_axi_bready_converter_3 = new xsc::common::vectorN2scalar_converter<4>("s_axi_bready_converter_3");
+    mp_s_axi_bready_converter_3->vector_in(s_axi_split_bready_out_3);
+    mp_s_axi_bready_converter_3->scalar_out(m_s_axi_bready_converter_3_signal);
+    mp_S03_AXI_transactor->BREADY(m_s_axi_bready_converter_3_signal);
+    mp_s_axi_arid_converter_3 = new xsc::common::vector2vector_converter<16,4>("s_axi_arid_converter_3");
+    mp_s_axi_arid_converter_3->vector_in(s_axi_split_arid_out_3);
+    mp_s_axi_arid_converter_3->vector_out(m_s_axi_arid_converter_3_signal);
+    mp_S03_AXI_transactor->ARID(m_s_axi_arid_converter_3_signal);
+    mp_s_axi_araddr_converter_3 = new xsc::common::vector2vector_converter<128,32>("s_axi_araddr_converter_3");
+    mp_s_axi_araddr_converter_3->vector_in(s_axi_split_araddr_out_3);
+    mp_s_axi_araddr_converter_3->vector_out(m_s_axi_araddr_converter_3_signal);
+    mp_S03_AXI_transactor->ARADDR(m_s_axi_araddr_converter_3_signal);
+    mp_s_axi_arlen_converter_3 = new xsc::common::vector2vector_converter<32,8>("s_axi_arlen_converter_3");
+    mp_s_axi_arlen_converter_3->vector_in(s_axi_split_arlen_out_3);
+    mp_s_axi_arlen_converter_3->vector_out(m_s_axi_arlen_converter_3_signal);
+    mp_S03_AXI_transactor->ARLEN(m_s_axi_arlen_converter_3_signal);
+    mp_s_axi_arsize_converter_3 = new xsc::common::vector2vector_converter<12,3>("s_axi_arsize_converter_3");
+    mp_s_axi_arsize_converter_3->vector_in(s_axi_split_arsize_out_3);
+    mp_s_axi_arsize_converter_3->vector_out(m_s_axi_arsize_converter_3_signal);
+    mp_S03_AXI_transactor->ARSIZE(m_s_axi_arsize_converter_3_signal);
+    mp_s_axi_arburst_converter_3 = new xsc::common::vector2vector_converter<8,2>("s_axi_arburst_converter_3");
+    mp_s_axi_arburst_converter_3->vector_in(s_axi_split_arburst_out_3);
+    mp_s_axi_arburst_converter_3->vector_out(m_s_axi_arburst_converter_3_signal);
+    mp_S03_AXI_transactor->ARBURST(m_s_axi_arburst_converter_3_signal);
+    mp_s_axi_arlock_converter_3 = new xsc::common::vectorN2scalar_converter<4>("s_axi_arlock_converter_3");
+    mp_s_axi_arlock_converter_3->vector_in(s_axi_split_arlock_out_3);
+    mp_s_axi_arlock_converter_3->scalar_out(m_s_axi_arlock_converter_3_signal);
+    mp_S03_AXI_transactor->ARLOCK(m_s_axi_arlock_converter_3_signal);
+    mp_s_axi_arcache_converter_3 = new xsc::common::vector2vector_converter<16,4>("s_axi_arcache_converter_3");
+    mp_s_axi_arcache_converter_3->vector_in(s_axi_split_arcache_out_3);
+    mp_s_axi_arcache_converter_3->vector_out(m_s_axi_arcache_converter_3_signal);
+    mp_S03_AXI_transactor->ARCACHE(m_s_axi_arcache_converter_3_signal);
+    mp_s_axi_arprot_converter_3 = new xsc::common::vector2vector_converter<12,3>("s_axi_arprot_converter_3");
+    mp_s_axi_arprot_converter_3->vector_in(s_axi_split_arprot_out_3);
+    mp_s_axi_arprot_converter_3->vector_out(m_s_axi_arprot_converter_3_signal);
+    mp_S03_AXI_transactor->ARPROT(m_s_axi_arprot_converter_3_signal);
+    mp_s_axi_arqos_converter_3 = new xsc::common::vector2vector_converter<16,4>("s_axi_arqos_converter_3");
+    mp_s_axi_arqos_converter_3->vector_in(s_axi_split_arqos_out_3);
+    mp_s_axi_arqos_converter_3->vector_out(m_s_axi_arqos_converter_3_signal);
+    mp_S03_AXI_transactor->ARQOS(m_s_axi_arqos_converter_3_signal);
+    mp_s_axi_arvalid_converter_3 = new xsc::common::vectorN2scalar_converter<4>("s_axi_arvalid_converter_3");
+    mp_s_axi_arvalid_converter_3->vector_in(s_axi_split_arvalid_out_3);
+    mp_s_axi_arvalid_converter_3->scalar_out(m_s_axi_arvalid_converter_3_signal);
+    mp_S03_AXI_transactor->ARVALID(m_s_axi_arvalid_converter_3_signal);
+    mp_s_axi_arready_converter_3 = new xsc::common::scalar2vectorN_converter<4>("s_axi_arready_converter_3");
+    mp_s_axi_arready_converter_3->scalar_in(m_s_axi_arready_converter_3_signal);
+    mp_s_axi_arready_converter_3->vector_out(s_axi_concat_arready_out_3);
+    mp_S03_AXI_transactor->ARREADY(m_s_axi_arready_converter_3_signal);
+    mp_s_axi_rid_converter_3 = new xsc::common::vector2vector_converter<4,16>("s_axi_rid_converter_3");
+    mp_s_axi_rid_converter_3->vector_in(m_s_axi_rid_converter_3_signal);
+    mp_s_axi_rid_converter_3->vector_out(s_axi_concat_rid_out_3);
+    mp_S03_AXI_transactor->RID(m_s_axi_rid_converter_3_signal);
+    mp_s_axi_rdata_converter_3 = new xsc::common::vector2vector_converter<32,128>("s_axi_rdata_converter_3");
+    mp_s_axi_rdata_converter_3->vector_in(m_s_axi_rdata_converter_3_signal);
+    mp_s_axi_rdata_converter_3->vector_out(s_axi_concat_rdata_out_3);
+    mp_S03_AXI_transactor->RDATA(m_s_axi_rdata_converter_3_signal);
+    mp_s_axi_rresp_converter_3 = new xsc::common::vector2vector_converter<2,8>("s_axi_rresp_converter_3");
+    mp_s_axi_rresp_converter_3->vector_in(m_s_axi_rresp_converter_3_signal);
+    mp_s_axi_rresp_converter_3->vector_out(s_axi_concat_rresp_out_3);
+    mp_S03_AXI_transactor->RRESP(m_s_axi_rresp_converter_3_signal);
+    mp_s_axi_rlast_converter_3 = new xsc::common::scalar2vectorN_converter<4>("s_axi_rlast_converter_3");
+    mp_s_axi_rlast_converter_3->scalar_in(m_s_axi_rlast_converter_3_signal);
+    mp_s_axi_rlast_converter_3->vector_out(s_axi_concat_rlast_out_3);
+    mp_S03_AXI_transactor->RLAST(m_s_axi_rlast_converter_3_signal);
+    mp_s_axi_rvalid_converter_3 = new xsc::common::scalar2vectorN_converter<4>("s_axi_rvalid_converter_3");
+    mp_s_axi_rvalid_converter_3->scalar_in(m_s_axi_rvalid_converter_3_signal);
+    mp_s_axi_rvalid_converter_3->vector_out(s_axi_concat_rvalid_out_3);
+    mp_S03_AXI_transactor->RVALID(m_s_axi_rvalid_converter_3_signal);
+    mp_s_axi_rready_converter_3 = new xsc::common::vectorN2scalar_converter<4>("s_axi_rready_converter_3");
+    mp_s_axi_rready_converter_3->vector_in(s_axi_split_rready_out_3);
+    mp_s_axi_rready_converter_3->scalar_out(m_s_axi_rready_converter_3_signal);
+    mp_S03_AXI_transactor->RREADY(m_s_axi_rready_converter_3_signal);
+    mp_S03_AXI_transactor->CLK(aclk);
+    mp_S03_AXI_transactor->RST(aresetn);
+
+    // S03_AXI' transactor sockets
+
+    mp_impl->target_3_rd_socket->bind(*(mp_S03_AXI_transactor->rd_socket));
+    mp_impl->target_3_wr_socket->bind(*(mp_S03_AXI_transactor->wr_socket));
+  }
+  else
+  {
+  }
+
   // configure 'M03_AXI' transactor
 
   if (xsc::utils::xsc_sim_manager::getInstanceParameterInt("mb_block_xbar_1", "M03_AXI_TLM_MODE") != 1)
@@ -3108,7 +3451,7 @@ void mb_block_xbar_1::before_end_of_elaboration()
     xsc::common_cpp::properties M03_AXI_transactor_param_props;
     M03_AXI_transactor_param_props.addLong("DATA_WIDTH", "32");
     M03_AXI_transactor_param_props.addLong("FREQ_HZ", "83333333");
-    M03_AXI_transactor_param_props.addLong("ID_WIDTH", "2");
+    M03_AXI_transactor_param_props.addLong("ID_WIDTH", "4");
     M03_AXI_transactor_param_props.addLong("ADDR_WIDTH", "32");
     M03_AXI_transactor_param_props.addLong("AWUSER_WIDTH", "0");
     M03_AXI_transactor_param_props.addLong("ARUSER_WIDTH", "0");
@@ -3124,10 +3467,10 @@ void mb_block_xbar_1::before_end_of_elaboration()
     M03_AXI_transactor_param_props.addLong("HAS_WSTRB", "1");
     M03_AXI_transactor_param_props.addLong("HAS_BRESP", "1");
     M03_AXI_transactor_param_props.addLong("HAS_RRESP", "1");
-    M03_AXI_transactor_param_props.addLong("SUPPORTS_NARROW_BURST", "0");
+    M03_AXI_transactor_param_props.addLong("SUPPORTS_NARROW_BURST", "1");
     M03_AXI_transactor_param_props.addLong("NUM_READ_OUTSTANDING", "8");
     M03_AXI_transactor_param_props.addLong("NUM_WRITE_OUTSTANDING", "32");
-    M03_AXI_transactor_param_props.addLong("MAX_BURST_LENGTH", "8");
+    M03_AXI_transactor_param_props.addLong("MAX_BURST_LENGTH", "256");
     M03_AXI_transactor_param_props.addLong("NUM_READ_THREADS", "1");
     M03_AXI_transactor_param_props.addLong("NUM_WRITE_THREADS", "1");
     M03_AXI_transactor_param_props.addLong("RUSER_BITS_PER_BYTE", "0");
@@ -3139,11 +3482,11 @@ void mb_block_xbar_1::before_end_of_elaboration()
     M03_AXI_transactor_param_props.addString("READ_WRITE_MODE", "READ_WRITE");
     M03_AXI_transactor_param_props.addString("CLK_DOMAIN", "mb_block_mig_7series_0_0_ui_clk");
 
-    mp_M03_AXI_transactor = new xtlm::xaximm_xtlm2pin_t<32,32,2,1,1,1,1,1>("M03_AXI_transactor", M03_AXI_transactor_param_props);
+    mp_M03_AXI_transactor = new xtlm::xaximm_xtlm2pin_t<32,32,4,1,1,1,1,1>("M03_AXI_transactor", M03_AXI_transactor_param_props);
 
     // M03_AXI' transactor ports
 
-    mp_m_axi_awid_converter_3 = new xsc::common::vector2vector_converter<2,18>("m_axi_awid_converter_3");
+    mp_m_axi_awid_converter_3 = new xsc::common::vector2vector_converter<4,36>("m_axi_awid_converter_3");
     mp_m_axi_awid_converter_3->vector_in(m_m_axi_awid_converter_3_signal);
     mp_m_axi_awid_converter_3->vector_out(m_axi_concat_awid_out_3);
     mp_M03_AXI_transactor->AWID(m_m_axi_awid_converter_3_signal);
@@ -3211,7 +3554,7 @@ void mb_block_xbar_1::before_end_of_elaboration()
     mp_m_axi_wready_converter_3->vector_in(m_axi_split_wready_out_3);
     mp_m_axi_wready_converter_3->scalar_out(m_m_axi_wready_converter_3_signal);
     mp_M03_AXI_transactor->WREADY(m_m_axi_wready_converter_3_signal);
-    mp_m_axi_bid_converter_3 = new xsc::common::vector2vector_converter<18,2>("m_axi_bid_converter_3");
+    mp_m_axi_bid_converter_3 = new xsc::common::vector2vector_converter<36,4>("m_axi_bid_converter_3");
     mp_m_axi_bid_converter_3->vector_in(m_axi_split_bid_out_3);
     mp_m_axi_bid_converter_3->vector_out(m_m_axi_bid_converter_3_signal);
     mp_M03_AXI_transactor->BID(m_m_axi_bid_converter_3_signal);
@@ -3227,7 +3570,7 @@ void mb_block_xbar_1::before_end_of_elaboration()
     mp_m_axi_bready_converter_3->scalar_in(m_m_axi_bready_converter_3_signal);
     mp_m_axi_bready_converter_3->vector_out(m_axi_concat_bready_out_3);
     mp_M03_AXI_transactor->BREADY(m_m_axi_bready_converter_3_signal);
-    mp_m_axi_arid_converter_3 = new xsc::common::vector2vector_converter<2,18>("m_axi_arid_converter_3");
+    mp_m_axi_arid_converter_3 = new xsc::common::vector2vector_converter<4,36>("m_axi_arid_converter_3");
     mp_m_axi_arid_converter_3->vector_in(m_m_axi_arid_converter_3_signal);
     mp_m_axi_arid_converter_3->vector_out(m_axi_concat_arid_out_3);
     mp_M03_AXI_transactor->ARID(m_m_axi_arid_converter_3_signal);
@@ -3275,7 +3618,7 @@ void mb_block_xbar_1::before_end_of_elaboration()
     mp_m_axi_arready_converter_3->vector_in(m_axi_split_arready_out_3);
     mp_m_axi_arready_converter_3->scalar_out(m_m_axi_arready_converter_3_signal);
     mp_M03_AXI_transactor->ARREADY(m_m_axi_arready_converter_3_signal);
-    mp_m_axi_rid_converter_3 = new xsc::common::vector2vector_converter<18,2>("m_axi_rid_converter_3");
+    mp_m_axi_rid_converter_3 = new xsc::common::vector2vector_converter<36,4>("m_axi_rid_converter_3");
     mp_m_axi_rid_converter_3->vector_in(m_axi_split_rid_out_3);
     mp_m_axi_rid_converter_3->vector_out(m_m_axi_rid_converter_3_signal);
     mp_M03_AXI_transactor->RID(m_m_axi_rid_converter_3_signal);
@@ -3321,7 +3664,7 @@ void mb_block_xbar_1::before_end_of_elaboration()
     xsc::common_cpp::properties M04_AXI_transactor_param_props;
     M04_AXI_transactor_param_props.addLong("DATA_WIDTH", "32");
     M04_AXI_transactor_param_props.addLong("FREQ_HZ", "83333333");
-    M04_AXI_transactor_param_props.addLong("ID_WIDTH", "2");
+    M04_AXI_transactor_param_props.addLong("ID_WIDTH", "4");
     M04_AXI_transactor_param_props.addLong("ADDR_WIDTH", "32");
     M04_AXI_transactor_param_props.addLong("AWUSER_WIDTH", "0");
     M04_AXI_transactor_param_props.addLong("ARUSER_WIDTH", "0");
@@ -3337,10 +3680,10 @@ void mb_block_xbar_1::before_end_of_elaboration()
     M04_AXI_transactor_param_props.addLong("HAS_WSTRB", "1");
     M04_AXI_transactor_param_props.addLong("HAS_BRESP", "1");
     M04_AXI_transactor_param_props.addLong("HAS_RRESP", "1");
-    M04_AXI_transactor_param_props.addLong("SUPPORTS_NARROW_BURST", "0");
+    M04_AXI_transactor_param_props.addLong("SUPPORTS_NARROW_BURST", "1");
     M04_AXI_transactor_param_props.addLong("NUM_READ_OUTSTANDING", "8");
     M04_AXI_transactor_param_props.addLong("NUM_WRITE_OUTSTANDING", "32");
-    M04_AXI_transactor_param_props.addLong("MAX_BURST_LENGTH", "8");
+    M04_AXI_transactor_param_props.addLong("MAX_BURST_LENGTH", "256");
     M04_AXI_transactor_param_props.addLong("NUM_READ_THREADS", "1");
     M04_AXI_transactor_param_props.addLong("NUM_WRITE_THREADS", "1");
     M04_AXI_transactor_param_props.addLong("RUSER_BITS_PER_BYTE", "0");
@@ -3352,11 +3695,11 @@ void mb_block_xbar_1::before_end_of_elaboration()
     M04_AXI_transactor_param_props.addString("READ_WRITE_MODE", "READ_WRITE");
     M04_AXI_transactor_param_props.addString("CLK_DOMAIN", "mb_block_mig_7series_0_0_ui_clk");
 
-    mp_M04_AXI_transactor = new xtlm::xaximm_xtlm2pin_t<32,32,2,1,1,1,1,1>("M04_AXI_transactor", M04_AXI_transactor_param_props);
+    mp_M04_AXI_transactor = new xtlm::xaximm_xtlm2pin_t<32,32,4,1,1,1,1,1>("M04_AXI_transactor", M04_AXI_transactor_param_props);
 
     // M04_AXI' transactor ports
 
-    mp_m_axi_awid_converter_4 = new xsc::common::vector2vector_converter<2,18>("m_axi_awid_converter_4");
+    mp_m_axi_awid_converter_4 = new xsc::common::vector2vector_converter<4,36>("m_axi_awid_converter_4");
     mp_m_axi_awid_converter_4->vector_in(m_m_axi_awid_converter_4_signal);
     mp_m_axi_awid_converter_4->vector_out(m_axi_concat_awid_out_4);
     mp_M04_AXI_transactor->AWID(m_m_axi_awid_converter_4_signal);
@@ -3424,7 +3767,7 @@ void mb_block_xbar_1::before_end_of_elaboration()
     mp_m_axi_wready_converter_4->vector_in(m_axi_split_wready_out_4);
     mp_m_axi_wready_converter_4->scalar_out(m_m_axi_wready_converter_4_signal);
     mp_M04_AXI_transactor->WREADY(m_m_axi_wready_converter_4_signal);
-    mp_m_axi_bid_converter_4 = new xsc::common::vector2vector_converter<18,2>("m_axi_bid_converter_4");
+    mp_m_axi_bid_converter_4 = new xsc::common::vector2vector_converter<36,4>("m_axi_bid_converter_4");
     mp_m_axi_bid_converter_4->vector_in(m_axi_split_bid_out_4);
     mp_m_axi_bid_converter_4->vector_out(m_m_axi_bid_converter_4_signal);
     mp_M04_AXI_transactor->BID(m_m_axi_bid_converter_4_signal);
@@ -3440,7 +3783,7 @@ void mb_block_xbar_1::before_end_of_elaboration()
     mp_m_axi_bready_converter_4->scalar_in(m_m_axi_bready_converter_4_signal);
     mp_m_axi_bready_converter_4->vector_out(m_axi_concat_bready_out_4);
     mp_M04_AXI_transactor->BREADY(m_m_axi_bready_converter_4_signal);
-    mp_m_axi_arid_converter_4 = new xsc::common::vector2vector_converter<2,18>("m_axi_arid_converter_4");
+    mp_m_axi_arid_converter_4 = new xsc::common::vector2vector_converter<4,36>("m_axi_arid_converter_4");
     mp_m_axi_arid_converter_4->vector_in(m_m_axi_arid_converter_4_signal);
     mp_m_axi_arid_converter_4->vector_out(m_axi_concat_arid_out_4);
     mp_M04_AXI_transactor->ARID(m_m_axi_arid_converter_4_signal);
@@ -3488,7 +3831,7 @@ void mb_block_xbar_1::before_end_of_elaboration()
     mp_m_axi_arready_converter_4->vector_in(m_axi_split_arready_out_4);
     mp_m_axi_arready_converter_4->scalar_out(m_m_axi_arready_converter_4_signal);
     mp_M04_AXI_transactor->ARREADY(m_m_axi_arready_converter_4_signal);
-    mp_m_axi_rid_converter_4 = new xsc::common::vector2vector_converter<18,2>("m_axi_rid_converter_4");
+    mp_m_axi_rid_converter_4 = new xsc::common::vector2vector_converter<36,4>("m_axi_rid_converter_4");
     mp_m_axi_rid_converter_4->vector_in(m_axi_split_rid_out_4);
     mp_m_axi_rid_converter_4->vector_out(m_m_axi_rid_converter_4_signal);
     mp_M04_AXI_transactor->RID(m_m_axi_rid_converter_4_signal);
@@ -3534,7 +3877,7 @@ void mb_block_xbar_1::before_end_of_elaboration()
     xsc::common_cpp::properties M05_AXI_transactor_param_props;
     M05_AXI_transactor_param_props.addLong("DATA_WIDTH", "32");
     M05_AXI_transactor_param_props.addLong("FREQ_HZ", "83333333");
-    M05_AXI_transactor_param_props.addLong("ID_WIDTH", "2");
+    M05_AXI_transactor_param_props.addLong("ID_WIDTH", "4");
     M05_AXI_transactor_param_props.addLong("ADDR_WIDTH", "32");
     M05_AXI_transactor_param_props.addLong("AWUSER_WIDTH", "0");
     M05_AXI_transactor_param_props.addLong("ARUSER_WIDTH", "0");
@@ -3550,10 +3893,10 @@ void mb_block_xbar_1::before_end_of_elaboration()
     M05_AXI_transactor_param_props.addLong("HAS_WSTRB", "1");
     M05_AXI_transactor_param_props.addLong("HAS_BRESP", "1");
     M05_AXI_transactor_param_props.addLong("HAS_RRESP", "1");
-    M05_AXI_transactor_param_props.addLong("SUPPORTS_NARROW_BURST", "0");
+    M05_AXI_transactor_param_props.addLong("SUPPORTS_NARROW_BURST", "1");
     M05_AXI_transactor_param_props.addLong("NUM_READ_OUTSTANDING", "8");
     M05_AXI_transactor_param_props.addLong("NUM_WRITE_OUTSTANDING", "8");
-    M05_AXI_transactor_param_props.addLong("MAX_BURST_LENGTH", "8");
+    M05_AXI_transactor_param_props.addLong("MAX_BURST_LENGTH", "256");
     M05_AXI_transactor_param_props.addLong("NUM_READ_THREADS", "1");
     M05_AXI_transactor_param_props.addLong("NUM_WRITE_THREADS", "1");
     M05_AXI_transactor_param_props.addLong("RUSER_BITS_PER_BYTE", "0");
@@ -3565,11 +3908,11 @@ void mb_block_xbar_1::before_end_of_elaboration()
     M05_AXI_transactor_param_props.addString("READ_WRITE_MODE", "READ_WRITE");
     M05_AXI_transactor_param_props.addString("CLK_DOMAIN", "mb_block_mig_7series_0_0_ui_clk");
 
-    mp_M05_AXI_transactor = new xtlm::xaximm_xtlm2pin_t<32,32,2,1,1,1,1,1>("M05_AXI_transactor", M05_AXI_transactor_param_props);
+    mp_M05_AXI_transactor = new xtlm::xaximm_xtlm2pin_t<32,32,4,1,1,1,1,1>("M05_AXI_transactor", M05_AXI_transactor_param_props);
 
     // M05_AXI' transactor ports
 
-    mp_m_axi_awid_converter_5 = new xsc::common::vector2vector_converter<2,18>("m_axi_awid_converter_5");
+    mp_m_axi_awid_converter_5 = new xsc::common::vector2vector_converter<4,36>("m_axi_awid_converter_5");
     mp_m_axi_awid_converter_5->vector_in(m_m_axi_awid_converter_5_signal);
     mp_m_axi_awid_converter_5->vector_out(m_axi_concat_awid_out_5);
     mp_M05_AXI_transactor->AWID(m_m_axi_awid_converter_5_signal);
@@ -3637,7 +3980,7 @@ void mb_block_xbar_1::before_end_of_elaboration()
     mp_m_axi_wready_converter_5->vector_in(m_axi_split_wready_out_5);
     mp_m_axi_wready_converter_5->scalar_out(m_m_axi_wready_converter_5_signal);
     mp_M05_AXI_transactor->WREADY(m_m_axi_wready_converter_5_signal);
-    mp_m_axi_bid_converter_5 = new xsc::common::vector2vector_converter<18,2>("m_axi_bid_converter_5");
+    mp_m_axi_bid_converter_5 = new xsc::common::vector2vector_converter<36,4>("m_axi_bid_converter_5");
     mp_m_axi_bid_converter_5->vector_in(m_axi_split_bid_out_5);
     mp_m_axi_bid_converter_5->vector_out(m_m_axi_bid_converter_5_signal);
     mp_M05_AXI_transactor->BID(m_m_axi_bid_converter_5_signal);
@@ -3653,7 +3996,7 @@ void mb_block_xbar_1::before_end_of_elaboration()
     mp_m_axi_bready_converter_5->scalar_in(m_m_axi_bready_converter_5_signal);
     mp_m_axi_bready_converter_5->vector_out(m_axi_concat_bready_out_5);
     mp_M05_AXI_transactor->BREADY(m_m_axi_bready_converter_5_signal);
-    mp_m_axi_arid_converter_5 = new xsc::common::vector2vector_converter<2,18>("m_axi_arid_converter_5");
+    mp_m_axi_arid_converter_5 = new xsc::common::vector2vector_converter<4,36>("m_axi_arid_converter_5");
     mp_m_axi_arid_converter_5->vector_in(m_m_axi_arid_converter_5_signal);
     mp_m_axi_arid_converter_5->vector_out(m_axi_concat_arid_out_5);
     mp_M05_AXI_transactor->ARID(m_m_axi_arid_converter_5_signal);
@@ -3701,7 +4044,7 @@ void mb_block_xbar_1::before_end_of_elaboration()
     mp_m_axi_arready_converter_5->vector_in(m_axi_split_arready_out_5);
     mp_m_axi_arready_converter_5->scalar_out(m_m_axi_arready_converter_5_signal);
     mp_M05_AXI_transactor->ARREADY(m_m_axi_arready_converter_5_signal);
-    mp_m_axi_rid_converter_5 = new xsc::common::vector2vector_converter<18,2>("m_axi_rid_converter_5");
+    mp_m_axi_rid_converter_5 = new xsc::common::vector2vector_converter<36,4>("m_axi_rid_converter_5");
     mp_m_axi_rid_converter_5->vector_in(m_axi_split_rid_out_5);
     mp_m_axi_rid_converter_5->vector_out(m_m_axi_rid_converter_5_signal);
     mp_M05_AXI_transactor->RID(m_m_axi_rid_converter_5_signal);
@@ -3747,7 +4090,7 @@ void mb_block_xbar_1::before_end_of_elaboration()
     xsc::common_cpp::properties M06_AXI_transactor_param_props;
     M06_AXI_transactor_param_props.addLong("DATA_WIDTH", "32");
     M06_AXI_transactor_param_props.addLong("FREQ_HZ", "83333333");
-    M06_AXI_transactor_param_props.addLong("ID_WIDTH", "2");
+    M06_AXI_transactor_param_props.addLong("ID_WIDTH", "4");
     M06_AXI_transactor_param_props.addLong("ADDR_WIDTH", "32");
     M06_AXI_transactor_param_props.addLong("AWUSER_WIDTH", "0");
     M06_AXI_transactor_param_props.addLong("ARUSER_WIDTH", "0");
@@ -3763,10 +4106,10 @@ void mb_block_xbar_1::before_end_of_elaboration()
     M06_AXI_transactor_param_props.addLong("HAS_WSTRB", "1");
     M06_AXI_transactor_param_props.addLong("HAS_BRESP", "1");
     M06_AXI_transactor_param_props.addLong("HAS_RRESP", "1");
-    M06_AXI_transactor_param_props.addLong("SUPPORTS_NARROW_BURST", "0");
+    M06_AXI_transactor_param_props.addLong("SUPPORTS_NARROW_BURST", "1");
     M06_AXI_transactor_param_props.addLong("NUM_READ_OUTSTANDING", "8");
     M06_AXI_transactor_param_props.addLong("NUM_WRITE_OUTSTANDING", "32");
-    M06_AXI_transactor_param_props.addLong("MAX_BURST_LENGTH", "8");
+    M06_AXI_transactor_param_props.addLong("MAX_BURST_LENGTH", "256");
     M06_AXI_transactor_param_props.addLong("NUM_READ_THREADS", "1");
     M06_AXI_transactor_param_props.addLong("NUM_WRITE_THREADS", "1");
     M06_AXI_transactor_param_props.addLong("RUSER_BITS_PER_BYTE", "0");
@@ -3778,11 +4121,11 @@ void mb_block_xbar_1::before_end_of_elaboration()
     M06_AXI_transactor_param_props.addString("READ_WRITE_MODE", "READ_WRITE");
     M06_AXI_transactor_param_props.addString("CLK_DOMAIN", "mb_block_mig_7series_0_0_ui_clk");
 
-    mp_M06_AXI_transactor = new xtlm::xaximm_xtlm2pin_t<32,32,2,1,1,1,1,1>("M06_AXI_transactor", M06_AXI_transactor_param_props);
+    mp_M06_AXI_transactor = new xtlm::xaximm_xtlm2pin_t<32,32,4,1,1,1,1,1>("M06_AXI_transactor", M06_AXI_transactor_param_props);
 
     // M06_AXI' transactor ports
 
-    mp_m_axi_awid_converter_6 = new xsc::common::vector2vector_converter<2,18>("m_axi_awid_converter_6");
+    mp_m_axi_awid_converter_6 = new xsc::common::vector2vector_converter<4,36>("m_axi_awid_converter_6");
     mp_m_axi_awid_converter_6->vector_in(m_m_axi_awid_converter_6_signal);
     mp_m_axi_awid_converter_6->vector_out(m_axi_concat_awid_out_6);
     mp_M06_AXI_transactor->AWID(m_m_axi_awid_converter_6_signal);
@@ -3850,7 +4193,7 @@ void mb_block_xbar_1::before_end_of_elaboration()
     mp_m_axi_wready_converter_6->vector_in(m_axi_split_wready_out_6);
     mp_m_axi_wready_converter_6->scalar_out(m_m_axi_wready_converter_6_signal);
     mp_M06_AXI_transactor->WREADY(m_m_axi_wready_converter_6_signal);
-    mp_m_axi_bid_converter_6 = new xsc::common::vector2vector_converter<18,2>("m_axi_bid_converter_6");
+    mp_m_axi_bid_converter_6 = new xsc::common::vector2vector_converter<36,4>("m_axi_bid_converter_6");
     mp_m_axi_bid_converter_6->vector_in(m_axi_split_bid_out_6);
     mp_m_axi_bid_converter_6->vector_out(m_m_axi_bid_converter_6_signal);
     mp_M06_AXI_transactor->BID(m_m_axi_bid_converter_6_signal);
@@ -3866,7 +4209,7 @@ void mb_block_xbar_1::before_end_of_elaboration()
     mp_m_axi_bready_converter_6->scalar_in(m_m_axi_bready_converter_6_signal);
     mp_m_axi_bready_converter_6->vector_out(m_axi_concat_bready_out_6);
     mp_M06_AXI_transactor->BREADY(m_m_axi_bready_converter_6_signal);
-    mp_m_axi_arid_converter_6 = new xsc::common::vector2vector_converter<2,18>("m_axi_arid_converter_6");
+    mp_m_axi_arid_converter_6 = new xsc::common::vector2vector_converter<4,36>("m_axi_arid_converter_6");
     mp_m_axi_arid_converter_6->vector_in(m_m_axi_arid_converter_6_signal);
     mp_m_axi_arid_converter_6->vector_out(m_axi_concat_arid_out_6);
     mp_M06_AXI_transactor->ARID(m_m_axi_arid_converter_6_signal);
@@ -3914,7 +4257,7 @@ void mb_block_xbar_1::before_end_of_elaboration()
     mp_m_axi_arready_converter_6->vector_in(m_axi_split_arready_out_6);
     mp_m_axi_arready_converter_6->scalar_out(m_m_axi_arready_converter_6_signal);
     mp_M06_AXI_transactor->ARREADY(m_m_axi_arready_converter_6_signal);
-    mp_m_axi_rid_converter_6 = new xsc::common::vector2vector_converter<18,2>("m_axi_rid_converter_6");
+    mp_m_axi_rid_converter_6 = new xsc::common::vector2vector_converter<36,4>("m_axi_rid_converter_6");
     mp_m_axi_rid_converter_6->vector_in(m_axi_split_rid_out_6);
     mp_m_axi_rid_converter_6->vector_out(m_m_axi_rid_converter_6_signal);
     mp_M06_AXI_transactor->RID(m_m_axi_rid_converter_6_signal);
@@ -3960,7 +4303,7 @@ void mb_block_xbar_1::before_end_of_elaboration()
     xsc::common_cpp::properties M07_AXI_transactor_param_props;
     M07_AXI_transactor_param_props.addLong("DATA_WIDTH", "32");
     M07_AXI_transactor_param_props.addLong("FREQ_HZ", "83333333");
-    M07_AXI_transactor_param_props.addLong("ID_WIDTH", "2");
+    M07_AXI_transactor_param_props.addLong("ID_WIDTH", "4");
     M07_AXI_transactor_param_props.addLong("ADDR_WIDTH", "32");
     M07_AXI_transactor_param_props.addLong("AWUSER_WIDTH", "0");
     M07_AXI_transactor_param_props.addLong("ARUSER_WIDTH", "0");
@@ -3976,10 +4319,10 @@ void mb_block_xbar_1::before_end_of_elaboration()
     M07_AXI_transactor_param_props.addLong("HAS_WSTRB", "1");
     M07_AXI_transactor_param_props.addLong("HAS_BRESP", "1");
     M07_AXI_transactor_param_props.addLong("HAS_RRESP", "1");
-    M07_AXI_transactor_param_props.addLong("SUPPORTS_NARROW_BURST", "0");
+    M07_AXI_transactor_param_props.addLong("SUPPORTS_NARROW_BURST", "1");
     M07_AXI_transactor_param_props.addLong("NUM_READ_OUTSTANDING", "8");
     M07_AXI_transactor_param_props.addLong("NUM_WRITE_OUTSTANDING", "32");
-    M07_AXI_transactor_param_props.addLong("MAX_BURST_LENGTH", "8");
+    M07_AXI_transactor_param_props.addLong("MAX_BURST_LENGTH", "256");
     M07_AXI_transactor_param_props.addLong("NUM_READ_THREADS", "1");
     M07_AXI_transactor_param_props.addLong("NUM_WRITE_THREADS", "1");
     M07_AXI_transactor_param_props.addLong("RUSER_BITS_PER_BYTE", "0");
@@ -3991,11 +4334,11 @@ void mb_block_xbar_1::before_end_of_elaboration()
     M07_AXI_transactor_param_props.addString("READ_WRITE_MODE", "READ_WRITE");
     M07_AXI_transactor_param_props.addString("CLK_DOMAIN", "mb_block_mig_7series_0_0_ui_clk");
 
-    mp_M07_AXI_transactor = new xtlm::xaximm_xtlm2pin_t<32,32,2,1,1,1,1,1>("M07_AXI_transactor", M07_AXI_transactor_param_props);
+    mp_M07_AXI_transactor = new xtlm::xaximm_xtlm2pin_t<32,32,4,1,1,1,1,1>("M07_AXI_transactor", M07_AXI_transactor_param_props);
 
     // M07_AXI' transactor ports
 
-    mp_m_axi_awid_converter_7 = new xsc::common::vector2vector_converter<2,18>("m_axi_awid_converter_7");
+    mp_m_axi_awid_converter_7 = new xsc::common::vector2vector_converter<4,36>("m_axi_awid_converter_7");
     mp_m_axi_awid_converter_7->vector_in(m_m_axi_awid_converter_7_signal);
     mp_m_axi_awid_converter_7->vector_out(m_axi_concat_awid_out_7);
     mp_M07_AXI_transactor->AWID(m_m_axi_awid_converter_7_signal);
@@ -4063,7 +4406,7 @@ void mb_block_xbar_1::before_end_of_elaboration()
     mp_m_axi_wready_converter_7->vector_in(m_axi_split_wready_out_7);
     mp_m_axi_wready_converter_7->scalar_out(m_m_axi_wready_converter_7_signal);
     mp_M07_AXI_transactor->WREADY(m_m_axi_wready_converter_7_signal);
-    mp_m_axi_bid_converter_7 = new xsc::common::vector2vector_converter<18,2>("m_axi_bid_converter_7");
+    mp_m_axi_bid_converter_7 = new xsc::common::vector2vector_converter<36,4>("m_axi_bid_converter_7");
     mp_m_axi_bid_converter_7->vector_in(m_axi_split_bid_out_7);
     mp_m_axi_bid_converter_7->vector_out(m_m_axi_bid_converter_7_signal);
     mp_M07_AXI_transactor->BID(m_m_axi_bid_converter_7_signal);
@@ -4079,7 +4422,7 @@ void mb_block_xbar_1::before_end_of_elaboration()
     mp_m_axi_bready_converter_7->scalar_in(m_m_axi_bready_converter_7_signal);
     mp_m_axi_bready_converter_7->vector_out(m_axi_concat_bready_out_7);
     mp_M07_AXI_transactor->BREADY(m_m_axi_bready_converter_7_signal);
-    mp_m_axi_arid_converter_7 = new xsc::common::vector2vector_converter<2,18>("m_axi_arid_converter_7");
+    mp_m_axi_arid_converter_7 = new xsc::common::vector2vector_converter<4,36>("m_axi_arid_converter_7");
     mp_m_axi_arid_converter_7->vector_in(m_m_axi_arid_converter_7_signal);
     mp_m_axi_arid_converter_7->vector_out(m_axi_concat_arid_out_7);
     mp_M07_AXI_transactor->ARID(m_m_axi_arid_converter_7_signal);
@@ -4127,7 +4470,7 @@ void mb_block_xbar_1::before_end_of_elaboration()
     mp_m_axi_arready_converter_7->vector_in(m_axi_split_arready_out_7);
     mp_m_axi_arready_converter_7->scalar_out(m_m_axi_arready_converter_7_signal);
     mp_M07_AXI_transactor->ARREADY(m_m_axi_arready_converter_7_signal);
-    mp_m_axi_rid_converter_7 = new xsc::common::vector2vector_converter<18,2>("m_axi_rid_converter_7");
+    mp_m_axi_rid_converter_7 = new xsc::common::vector2vector_converter<36,4>("m_axi_rid_converter_7");
     mp_m_axi_rid_converter_7->vector_in(m_axi_split_rid_out_7);
     mp_m_axi_rid_converter_7->vector_out(m_m_axi_rid_converter_7_signal);
     mp_M07_AXI_transactor->RID(m_m_axi_rid_converter_7_signal);
@@ -4173,7 +4516,7 @@ void mb_block_xbar_1::before_end_of_elaboration()
     xsc::common_cpp::properties M08_AXI_transactor_param_props;
     M08_AXI_transactor_param_props.addLong("DATA_WIDTH", "32");
     M08_AXI_transactor_param_props.addLong("FREQ_HZ", "83333333");
-    M08_AXI_transactor_param_props.addLong("ID_WIDTH", "2");
+    M08_AXI_transactor_param_props.addLong("ID_WIDTH", "4");
     M08_AXI_transactor_param_props.addLong("ADDR_WIDTH", "32");
     M08_AXI_transactor_param_props.addLong("AWUSER_WIDTH", "0");
     M08_AXI_transactor_param_props.addLong("ARUSER_WIDTH", "0");
@@ -4189,10 +4532,10 @@ void mb_block_xbar_1::before_end_of_elaboration()
     M08_AXI_transactor_param_props.addLong("HAS_WSTRB", "1");
     M08_AXI_transactor_param_props.addLong("HAS_BRESP", "1");
     M08_AXI_transactor_param_props.addLong("HAS_RRESP", "1");
-    M08_AXI_transactor_param_props.addLong("SUPPORTS_NARROW_BURST", "0");
+    M08_AXI_transactor_param_props.addLong("SUPPORTS_NARROW_BURST", "1");
     M08_AXI_transactor_param_props.addLong("NUM_READ_OUTSTANDING", "8");
     M08_AXI_transactor_param_props.addLong("NUM_WRITE_OUTSTANDING", "32");
-    M08_AXI_transactor_param_props.addLong("MAX_BURST_LENGTH", "8");
+    M08_AXI_transactor_param_props.addLong("MAX_BURST_LENGTH", "256");
     M08_AXI_transactor_param_props.addLong("NUM_READ_THREADS", "1");
     M08_AXI_transactor_param_props.addLong("NUM_WRITE_THREADS", "1");
     M08_AXI_transactor_param_props.addLong("RUSER_BITS_PER_BYTE", "0");
@@ -4204,11 +4547,11 @@ void mb_block_xbar_1::before_end_of_elaboration()
     M08_AXI_transactor_param_props.addString("READ_WRITE_MODE", "READ_WRITE");
     M08_AXI_transactor_param_props.addString("CLK_DOMAIN", "mb_block_mig_7series_0_0_ui_clk");
 
-    mp_M08_AXI_transactor = new xtlm::xaximm_xtlm2pin_t<32,32,2,1,1,1,1,1>("M08_AXI_transactor", M08_AXI_transactor_param_props);
+    mp_M08_AXI_transactor = new xtlm::xaximm_xtlm2pin_t<32,32,4,1,1,1,1,1>("M08_AXI_transactor", M08_AXI_transactor_param_props);
 
     // M08_AXI' transactor ports
 
-    mp_m_axi_awid_converter_8 = new xsc::common::vector2vector_converter<2,18>("m_axi_awid_converter_8");
+    mp_m_axi_awid_converter_8 = new xsc::common::vector2vector_converter<4,36>("m_axi_awid_converter_8");
     mp_m_axi_awid_converter_8->vector_in(m_m_axi_awid_converter_8_signal);
     mp_m_axi_awid_converter_8->vector_out(m_axi_concat_awid_out_8);
     mp_M08_AXI_transactor->AWID(m_m_axi_awid_converter_8_signal);
@@ -4276,7 +4619,7 @@ void mb_block_xbar_1::before_end_of_elaboration()
     mp_m_axi_wready_converter_8->vector_in(m_axi_split_wready_out_8);
     mp_m_axi_wready_converter_8->scalar_out(m_m_axi_wready_converter_8_signal);
     mp_M08_AXI_transactor->WREADY(m_m_axi_wready_converter_8_signal);
-    mp_m_axi_bid_converter_8 = new xsc::common::vector2vector_converter<18,2>("m_axi_bid_converter_8");
+    mp_m_axi_bid_converter_8 = new xsc::common::vector2vector_converter<36,4>("m_axi_bid_converter_8");
     mp_m_axi_bid_converter_8->vector_in(m_axi_split_bid_out_8);
     mp_m_axi_bid_converter_8->vector_out(m_m_axi_bid_converter_8_signal);
     mp_M08_AXI_transactor->BID(m_m_axi_bid_converter_8_signal);
@@ -4292,7 +4635,7 @@ void mb_block_xbar_1::before_end_of_elaboration()
     mp_m_axi_bready_converter_8->scalar_in(m_m_axi_bready_converter_8_signal);
     mp_m_axi_bready_converter_8->vector_out(m_axi_concat_bready_out_8);
     mp_M08_AXI_transactor->BREADY(m_m_axi_bready_converter_8_signal);
-    mp_m_axi_arid_converter_8 = new xsc::common::vector2vector_converter<2,18>("m_axi_arid_converter_8");
+    mp_m_axi_arid_converter_8 = new xsc::common::vector2vector_converter<4,36>("m_axi_arid_converter_8");
     mp_m_axi_arid_converter_8->vector_in(m_m_axi_arid_converter_8_signal);
     mp_m_axi_arid_converter_8->vector_out(m_axi_concat_arid_out_8);
     mp_M08_AXI_transactor->ARID(m_m_axi_arid_converter_8_signal);
@@ -4340,7 +4683,7 @@ void mb_block_xbar_1::before_end_of_elaboration()
     mp_m_axi_arready_converter_8->vector_in(m_axi_split_arready_out_8);
     mp_m_axi_arready_converter_8->scalar_out(m_m_axi_arready_converter_8_signal);
     mp_M08_AXI_transactor->ARREADY(m_m_axi_arready_converter_8_signal);
-    mp_m_axi_rid_converter_8 = new xsc::common::vector2vector_converter<18,2>("m_axi_rid_converter_8");
+    mp_m_axi_rid_converter_8 = new xsc::common::vector2vector_converter<36,4>("m_axi_rid_converter_8");
     mp_m_axi_rid_converter_8->vector_in(m_axi_split_rid_out_8);
     mp_m_axi_rid_converter_8->vector_out(m_m_axi_rid_converter_8_signal);
     mp_M08_AXI_transactor->RID(m_m_axi_rid_converter_8_signal);
@@ -4626,6 +4969,44 @@ mb_block_xbar_1::mb_block_xbar_1(const sc_core::sc_module_name& nm) : mb_block_x
   mp_m_axi_rlast_converter_2 = NULL;
   mp_m_axi_rvalid_converter_2 = NULL;
   mp_m_axi_rready_converter_2 = NULL;
+  mp_S03_AXI_transactor = NULL;
+  mp_s_axi_awid_converter_3 = NULL;
+  mp_s_axi_awaddr_converter_3 = NULL;
+  mp_s_axi_awlen_converter_3 = NULL;
+  mp_s_axi_awsize_converter_3 = NULL;
+  mp_s_axi_awburst_converter_3 = NULL;
+  mp_s_axi_awlock_converter_3 = NULL;
+  mp_s_axi_awcache_converter_3 = NULL;
+  mp_s_axi_awprot_converter_3 = NULL;
+  mp_s_axi_awqos_converter_3 = NULL;
+  mp_s_axi_awvalid_converter_3 = NULL;
+  mp_s_axi_awready_converter_3 = NULL;
+  mp_s_axi_wdata_converter_3 = NULL;
+  mp_s_axi_wstrb_converter_3 = NULL;
+  mp_s_axi_wlast_converter_3 = NULL;
+  mp_s_axi_wvalid_converter_3 = NULL;
+  mp_s_axi_wready_converter_3 = NULL;
+  mp_s_axi_bid_converter_3 = NULL;
+  mp_s_axi_bresp_converter_3 = NULL;
+  mp_s_axi_bvalid_converter_3 = NULL;
+  mp_s_axi_bready_converter_3 = NULL;
+  mp_s_axi_arid_converter_3 = NULL;
+  mp_s_axi_araddr_converter_3 = NULL;
+  mp_s_axi_arlen_converter_3 = NULL;
+  mp_s_axi_arsize_converter_3 = NULL;
+  mp_s_axi_arburst_converter_3 = NULL;
+  mp_s_axi_arlock_converter_3 = NULL;
+  mp_s_axi_arcache_converter_3 = NULL;
+  mp_s_axi_arprot_converter_3 = NULL;
+  mp_s_axi_arqos_converter_3 = NULL;
+  mp_s_axi_arvalid_converter_3 = NULL;
+  mp_s_axi_arready_converter_3 = NULL;
+  mp_s_axi_rid_converter_3 = NULL;
+  mp_s_axi_rdata_converter_3 = NULL;
+  mp_s_axi_rresp_converter_3 = NULL;
+  mp_s_axi_rlast_converter_3 = NULL;
+  mp_s_axi_rvalid_converter_3 = NULL;
+  mp_s_axi_rready_converter_3 = NULL;
   mp_M03_AXI_transactor = NULL;
   mp_m_axi_awid_converter_3 = NULL;
   mp_m_axi_awaddr_converter_3 = NULL;
@@ -4944,155 +5325,155 @@ mb_block_xbar_1::mb_block_xbar_1(const sc_core::sc_module_name& nm) : mb_block_x
   mp_s_axi_split_wlast = NULL;
   mp_s_axi_split_wstrb = NULL;
   mp_s_axi_split_wvalid = NULL;
-  mp_s_axi_split_awid = new xsc::xsc_split<6, 3>("s_axi_split_awid");
+  mp_s_axi_split_awid = new xsc::xsc_split<16, 4>("s_axi_split_awid");
   mp_s_axi_split_awid->in_port(s_axi_awid);
   mp_s_axi_split_awid->out_port[0](s_axi_split_awid_out_0);
-    mp_s_axi_split_awid->add_mask(0,2,0);
-  mp_s_axi_split_awaddr = new xsc::xsc_split<96, 3>("s_axi_split_awaddr");
+    mp_s_axi_split_awid->add_mask(0,4,0);
+  mp_s_axi_split_awaddr = new xsc::xsc_split<128, 4>("s_axi_split_awaddr");
   mp_s_axi_split_awaddr->in_port(s_axi_awaddr);
   mp_s_axi_split_awaddr->out_port[0](s_axi_split_awaddr_out_0);
     mp_s_axi_split_awaddr->add_mask(0,32,0);
-  mp_s_axi_split_awlen = new xsc::xsc_split<24, 3>("s_axi_split_awlen");
+  mp_s_axi_split_awlen = new xsc::xsc_split<32, 4>("s_axi_split_awlen");
   mp_s_axi_split_awlen->in_port(s_axi_awlen);
   mp_s_axi_split_awlen->out_port[0](s_axi_split_awlen_out_0);
     mp_s_axi_split_awlen->add_mask(0,8,0);
-  mp_s_axi_split_awsize = new xsc::xsc_split<9, 3>("s_axi_split_awsize");
+  mp_s_axi_split_awsize = new xsc::xsc_split<12, 4>("s_axi_split_awsize");
   mp_s_axi_split_awsize->in_port(s_axi_awsize);
   mp_s_axi_split_awsize->out_port[0](s_axi_split_awsize_out_0);
     mp_s_axi_split_awsize->add_mask(0,3,0);
-  mp_s_axi_split_awburst = new xsc::xsc_split<6, 3>("s_axi_split_awburst");
+  mp_s_axi_split_awburst = new xsc::xsc_split<8, 4>("s_axi_split_awburst");
   mp_s_axi_split_awburst->in_port(s_axi_awburst);
   mp_s_axi_split_awburst->out_port[0](s_axi_split_awburst_out_0);
     mp_s_axi_split_awburst->add_mask(0,2,0);
-  mp_s_axi_split_awlock = new xsc::xsc_split<3, 3>("s_axi_split_awlock");
+  mp_s_axi_split_awlock = new xsc::xsc_split<4, 4>("s_axi_split_awlock");
   mp_s_axi_split_awlock->in_port(s_axi_awlock);
   mp_s_axi_split_awlock->out_port[0](s_axi_split_awlock_out_0);
     mp_s_axi_split_awlock->add_mask(0,1,0);
-  mp_s_axi_split_awcache = new xsc::xsc_split<12, 3>("s_axi_split_awcache");
+  mp_s_axi_split_awcache = new xsc::xsc_split<16, 4>("s_axi_split_awcache");
   mp_s_axi_split_awcache->in_port(s_axi_awcache);
   mp_s_axi_split_awcache->out_port[0](s_axi_split_awcache_out_0);
     mp_s_axi_split_awcache->add_mask(0,4,0);
-  mp_s_axi_split_awprot = new xsc::xsc_split<9, 3>("s_axi_split_awprot");
+  mp_s_axi_split_awprot = new xsc::xsc_split<12, 4>("s_axi_split_awprot");
   mp_s_axi_split_awprot->in_port(s_axi_awprot);
   mp_s_axi_split_awprot->out_port[0](s_axi_split_awprot_out_0);
     mp_s_axi_split_awprot->add_mask(0,3,0);
-  mp_s_axi_split_awqos = new xsc::xsc_split<12, 3>("s_axi_split_awqos");
+  mp_s_axi_split_awqos = new xsc::xsc_split<16, 4>("s_axi_split_awqos");
   mp_s_axi_split_awqos->in_port(s_axi_awqos);
   mp_s_axi_split_awqos->out_port[0](s_axi_split_awqos_out_0);
     mp_s_axi_split_awqos->add_mask(0,4,0);
-  mp_s_axi_split_awvalid = new xsc::xsc_split<3, 3>("s_axi_split_awvalid");
+  mp_s_axi_split_awvalid = new xsc::xsc_split<4, 4>("s_axi_split_awvalid");
   mp_s_axi_split_awvalid->in_port(s_axi_awvalid);
   mp_s_axi_split_awvalid->out_port[0](s_axi_split_awvalid_out_0);
     mp_s_axi_split_awvalid->add_mask(0,1,0);
-  mp_s_axi_concat_awready = new xsc::xsc_concatenator<3, 3>("s_axi_concat_awready");
+  mp_s_axi_concat_awready = new xsc::xsc_concatenator<4, 4>("s_axi_concat_awready");
   mp_s_axi_concat_awready->in_port[0](s_axi_concat_awready_out_0);
   mp_s_axi_concat_awready->out_port(s_axi_awready);
     mp_s_axi_concat_awready->offset_port(0, 0);
-  mp_s_axi_split_wdata = new xsc::xsc_split<96, 3>("s_axi_split_wdata");
+  mp_s_axi_split_wdata = new xsc::xsc_split<128, 4>("s_axi_split_wdata");
   mp_s_axi_split_wdata->in_port(s_axi_wdata);
   mp_s_axi_split_wdata->out_port[0](s_axi_split_wdata_out_0);
     mp_s_axi_split_wdata->add_mask(0,32,0);
-  mp_s_axi_split_wstrb = new xsc::xsc_split<12, 3>("s_axi_split_wstrb");
+  mp_s_axi_split_wstrb = new xsc::xsc_split<16, 4>("s_axi_split_wstrb");
   mp_s_axi_split_wstrb->in_port(s_axi_wstrb);
   mp_s_axi_split_wstrb->out_port[0](s_axi_split_wstrb_out_0);
     mp_s_axi_split_wstrb->add_mask(0,4,0);
-  mp_s_axi_split_wlast = new xsc::xsc_split<3, 3>("s_axi_split_wlast");
+  mp_s_axi_split_wlast = new xsc::xsc_split<4, 4>("s_axi_split_wlast");
   mp_s_axi_split_wlast->in_port(s_axi_wlast);
   mp_s_axi_split_wlast->out_port[0](s_axi_split_wlast_out_0);
     mp_s_axi_split_wlast->add_mask(0,1,0);
-  mp_s_axi_split_wvalid = new xsc::xsc_split<3, 3>("s_axi_split_wvalid");
+  mp_s_axi_split_wvalid = new xsc::xsc_split<4, 4>("s_axi_split_wvalid");
   mp_s_axi_split_wvalid->in_port(s_axi_wvalid);
   mp_s_axi_split_wvalid->out_port[0](s_axi_split_wvalid_out_0);
     mp_s_axi_split_wvalid->add_mask(0,1,0);
-  mp_s_axi_concat_wready = new xsc::xsc_concatenator<3, 3>("s_axi_concat_wready");
+  mp_s_axi_concat_wready = new xsc::xsc_concatenator<4, 4>("s_axi_concat_wready");
   mp_s_axi_concat_wready->in_port[0](s_axi_concat_wready_out_0);
   mp_s_axi_concat_wready->out_port(s_axi_wready);
     mp_s_axi_concat_wready->offset_port(0, 0);
-  mp_s_axi_concat_bid = new xsc::xsc_concatenator<6, 3>("s_axi_concat_bid");
+  mp_s_axi_concat_bid = new xsc::xsc_concatenator<16, 4>("s_axi_concat_bid");
   mp_s_axi_concat_bid->in_port[0](s_axi_concat_bid_out_0);
   mp_s_axi_concat_bid->out_port(s_axi_bid);
     mp_s_axi_concat_bid->offset_port(0, 0);
-  mp_s_axi_concat_bresp = new xsc::xsc_concatenator<6, 3>("s_axi_concat_bresp");
+  mp_s_axi_concat_bresp = new xsc::xsc_concatenator<8, 4>("s_axi_concat_bresp");
   mp_s_axi_concat_bresp->in_port[0](s_axi_concat_bresp_out_0);
   mp_s_axi_concat_bresp->out_port(s_axi_bresp);
     mp_s_axi_concat_bresp->offset_port(0, 0);
-  mp_s_axi_concat_bvalid = new xsc::xsc_concatenator<3, 3>("s_axi_concat_bvalid");
+  mp_s_axi_concat_bvalid = new xsc::xsc_concatenator<4, 4>("s_axi_concat_bvalid");
   mp_s_axi_concat_bvalid->in_port[0](s_axi_concat_bvalid_out_0);
   mp_s_axi_concat_bvalid->out_port(s_axi_bvalid);
     mp_s_axi_concat_bvalid->offset_port(0, 0);
-  mp_s_axi_split_bready = new xsc::xsc_split<3, 3>("s_axi_split_bready");
+  mp_s_axi_split_bready = new xsc::xsc_split<4, 4>("s_axi_split_bready");
   mp_s_axi_split_bready->in_port(s_axi_bready);
   mp_s_axi_split_bready->out_port[0](s_axi_split_bready_out_0);
     mp_s_axi_split_bready->add_mask(0,1,0);
-  mp_s_axi_split_arid = new xsc::xsc_split<6, 3>("s_axi_split_arid");
+  mp_s_axi_split_arid = new xsc::xsc_split<16, 4>("s_axi_split_arid");
   mp_s_axi_split_arid->in_port(s_axi_arid);
   mp_s_axi_split_arid->out_port[0](s_axi_split_arid_out_0);
-    mp_s_axi_split_arid->add_mask(0,2,0);
-  mp_s_axi_split_araddr = new xsc::xsc_split<96, 3>("s_axi_split_araddr");
+    mp_s_axi_split_arid->add_mask(0,4,0);
+  mp_s_axi_split_araddr = new xsc::xsc_split<128, 4>("s_axi_split_araddr");
   mp_s_axi_split_araddr->in_port(s_axi_araddr);
   mp_s_axi_split_araddr->out_port[0](s_axi_split_araddr_out_0);
     mp_s_axi_split_araddr->add_mask(0,32,0);
-  mp_s_axi_split_arlen = new xsc::xsc_split<24, 3>("s_axi_split_arlen");
+  mp_s_axi_split_arlen = new xsc::xsc_split<32, 4>("s_axi_split_arlen");
   mp_s_axi_split_arlen->in_port(s_axi_arlen);
   mp_s_axi_split_arlen->out_port[0](s_axi_split_arlen_out_0);
     mp_s_axi_split_arlen->add_mask(0,8,0);
-  mp_s_axi_split_arsize = new xsc::xsc_split<9, 3>("s_axi_split_arsize");
+  mp_s_axi_split_arsize = new xsc::xsc_split<12, 4>("s_axi_split_arsize");
   mp_s_axi_split_arsize->in_port(s_axi_arsize);
   mp_s_axi_split_arsize->out_port[0](s_axi_split_arsize_out_0);
     mp_s_axi_split_arsize->add_mask(0,3,0);
-  mp_s_axi_split_arburst = new xsc::xsc_split<6, 3>("s_axi_split_arburst");
+  mp_s_axi_split_arburst = new xsc::xsc_split<8, 4>("s_axi_split_arburst");
   mp_s_axi_split_arburst->in_port(s_axi_arburst);
   mp_s_axi_split_arburst->out_port[0](s_axi_split_arburst_out_0);
     mp_s_axi_split_arburst->add_mask(0,2,0);
-  mp_s_axi_split_arlock = new xsc::xsc_split<3, 3>("s_axi_split_arlock");
+  mp_s_axi_split_arlock = new xsc::xsc_split<4, 4>("s_axi_split_arlock");
   mp_s_axi_split_arlock->in_port(s_axi_arlock);
   mp_s_axi_split_arlock->out_port[0](s_axi_split_arlock_out_0);
     mp_s_axi_split_arlock->add_mask(0,1,0);
-  mp_s_axi_split_arcache = new xsc::xsc_split<12, 3>("s_axi_split_arcache");
+  mp_s_axi_split_arcache = new xsc::xsc_split<16, 4>("s_axi_split_arcache");
   mp_s_axi_split_arcache->in_port(s_axi_arcache);
   mp_s_axi_split_arcache->out_port[0](s_axi_split_arcache_out_0);
     mp_s_axi_split_arcache->add_mask(0,4,0);
-  mp_s_axi_split_arprot = new xsc::xsc_split<9, 3>("s_axi_split_arprot");
+  mp_s_axi_split_arprot = new xsc::xsc_split<12, 4>("s_axi_split_arprot");
   mp_s_axi_split_arprot->in_port(s_axi_arprot);
   mp_s_axi_split_arprot->out_port[0](s_axi_split_arprot_out_0);
     mp_s_axi_split_arprot->add_mask(0,3,0);
-  mp_s_axi_split_arqos = new xsc::xsc_split<12, 3>("s_axi_split_arqos");
+  mp_s_axi_split_arqos = new xsc::xsc_split<16, 4>("s_axi_split_arqos");
   mp_s_axi_split_arqos->in_port(s_axi_arqos);
   mp_s_axi_split_arqos->out_port[0](s_axi_split_arqos_out_0);
     mp_s_axi_split_arqos->add_mask(0,4,0);
-  mp_s_axi_split_arvalid = new xsc::xsc_split<3, 3>("s_axi_split_arvalid");
+  mp_s_axi_split_arvalid = new xsc::xsc_split<4, 4>("s_axi_split_arvalid");
   mp_s_axi_split_arvalid->in_port(s_axi_arvalid);
   mp_s_axi_split_arvalid->out_port[0](s_axi_split_arvalid_out_0);
     mp_s_axi_split_arvalid->add_mask(0,1,0);
-  mp_s_axi_concat_arready = new xsc::xsc_concatenator<3, 3>("s_axi_concat_arready");
+  mp_s_axi_concat_arready = new xsc::xsc_concatenator<4, 4>("s_axi_concat_arready");
   mp_s_axi_concat_arready->in_port[0](s_axi_concat_arready_out_0);
   mp_s_axi_concat_arready->out_port(s_axi_arready);
     mp_s_axi_concat_arready->offset_port(0, 0);
-  mp_s_axi_concat_rid = new xsc::xsc_concatenator<6, 3>("s_axi_concat_rid");
+  mp_s_axi_concat_rid = new xsc::xsc_concatenator<16, 4>("s_axi_concat_rid");
   mp_s_axi_concat_rid->in_port[0](s_axi_concat_rid_out_0);
   mp_s_axi_concat_rid->out_port(s_axi_rid);
     mp_s_axi_concat_rid->offset_port(0, 0);
-  mp_s_axi_concat_rdata = new xsc::xsc_concatenator<96, 3>("s_axi_concat_rdata");
+  mp_s_axi_concat_rdata = new xsc::xsc_concatenator<128, 4>("s_axi_concat_rdata");
   mp_s_axi_concat_rdata->in_port[0](s_axi_concat_rdata_out_0);
   mp_s_axi_concat_rdata->out_port(s_axi_rdata);
     mp_s_axi_concat_rdata->offset_port(0, 0);
-  mp_s_axi_concat_rresp = new xsc::xsc_concatenator<6, 3>("s_axi_concat_rresp");
+  mp_s_axi_concat_rresp = new xsc::xsc_concatenator<8, 4>("s_axi_concat_rresp");
   mp_s_axi_concat_rresp->in_port[0](s_axi_concat_rresp_out_0);
   mp_s_axi_concat_rresp->out_port(s_axi_rresp);
     mp_s_axi_concat_rresp->offset_port(0, 0);
-  mp_s_axi_concat_rlast = new xsc::xsc_concatenator<3, 3>("s_axi_concat_rlast");
+  mp_s_axi_concat_rlast = new xsc::xsc_concatenator<4, 4>("s_axi_concat_rlast");
   mp_s_axi_concat_rlast->in_port[0](s_axi_concat_rlast_out_0);
   mp_s_axi_concat_rlast->out_port(s_axi_rlast);
     mp_s_axi_concat_rlast->offset_port(0, 0);
-  mp_s_axi_concat_rvalid = new xsc::xsc_concatenator<3, 3>("s_axi_concat_rvalid");
+  mp_s_axi_concat_rvalid = new xsc::xsc_concatenator<4, 4>("s_axi_concat_rvalid");
   mp_s_axi_concat_rvalid->in_port[0](s_axi_concat_rvalid_out_0);
   mp_s_axi_concat_rvalid->out_port(s_axi_rvalid);
     mp_s_axi_concat_rvalid->offset_port(0, 0);
-  mp_s_axi_split_rready = new xsc::xsc_split<3, 3>("s_axi_split_rready");
+  mp_s_axi_split_rready = new xsc::xsc_split<4, 4>("s_axi_split_rready");
   mp_s_axi_split_rready->in_port(s_axi_rready);
   mp_s_axi_split_rready->out_port[0](s_axi_split_rready_out_0);
     mp_s_axi_split_rready->add_mask(0,1,0);
-  mp_m_axi_concat_awid = new xsc::xsc_concatenator<18, 9>("m_axi_concat_awid");
+  mp_m_axi_concat_awid = new xsc::xsc_concatenator<36, 9>("m_axi_concat_awid");
   mp_m_axi_concat_awid->in_port[0](m_axi_concat_awid_out_0);
   mp_m_axi_concat_awid->out_port(m_axi_awid);
     mp_m_axi_concat_awid->offset_port(0, 0);
@@ -5160,10 +5541,10 @@ mb_block_xbar_1::mb_block_xbar_1(const sc_core::sc_module_name& nm) : mb_block_x
   mp_m_axi_split_wready->in_port(m_axi_wready);
   mp_m_axi_split_wready->out_port[0](m_axi_split_wready_out_0);
     mp_m_axi_split_wready->add_mask(0,1,0);
-  mp_m_axi_split_bid = new xsc::xsc_split<18, 9>("m_axi_split_bid");
+  mp_m_axi_split_bid = new xsc::xsc_split<36, 9>("m_axi_split_bid");
   mp_m_axi_split_bid->in_port(m_axi_bid);
   mp_m_axi_split_bid->out_port[0](m_axi_split_bid_out_0);
-    mp_m_axi_split_bid->add_mask(0,2,0);
+    mp_m_axi_split_bid->add_mask(0,4,0);
   mp_m_axi_split_bresp = new xsc::xsc_split<18, 9>("m_axi_split_bresp");
   mp_m_axi_split_bresp->in_port(m_axi_bresp);
   mp_m_axi_split_bresp->out_port[0](m_axi_split_bresp_out_0);
@@ -5176,7 +5557,7 @@ mb_block_xbar_1::mb_block_xbar_1(const sc_core::sc_module_name& nm) : mb_block_x
   mp_m_axi_concat_bready->in_port[0](m_axi_concat_bready_out_0);
   mp_m_axi_concat_bready->out_port(m_axi_bready);
     mp_m_axi_concat_bready->offset_port(0, 0);
-  mp_m_axi_concat_arid = new xsc::xsc_concatenator<18, 9>("m_axi_concat_arid");
+  mp_m_axi_concat_arid = new xsc::xsc_concatenator<36, 9>("m_axi_concat_arid");
   mp_m_axi_concat_arid->in_port[0](m_axi_concat_arid_out_0);
   mp_m_axi_concat_arid->out_port(m_axi_arid);
     mp_m_axi_concat_arid->offset_port(0, 0);
@@ -5224,10 +5605,10 @@ mb_block_xbar_1::mb_block_xbar_1(const sc_core::sc_module_name& nm) : mb_block_x
   mp_m_axi_split_arready->in_port(m_axi_arready);
   mp_m_axi_split_arready->out_port[0](m_axi_split_arready_out_0);
     mp_m_axi_split_arready->add_mask(0,1,0);
-  mp_m_axi_split_rid = new xsc::xsc_split<18, 9>("m_axi_split_rid");
+  mp_m_axi_split_rid = new xsc::xsc_split<36, 9>("m_axi_split_rid");
   mp_m_axi_split_rid->in_port(m_axi_rid);
   mp_m_axi_split_rid->out_port[0](m_axi_split_rid_out_0);
-    mp_m_axi_split_rid->add_mask(0,2,0);
+    mp_m_axi_split_rid->add_mask(0,4,0);
   mp_m_axi_split_rdata = new xsc::xsc_split<288, 9>("m_axi_split_rdata");
   mp_m_axi_split_rdata->in_port(m_axi_rdata);
   mp_m_axi_split_rdata->out_port[0](m_axi_split_rdata_out_0);
@@ -5250,7 +5631,7 @@ mb_block_xbar_1::mb_block_xbar_1(const sc_core::sc_module_name& nm) : mb_block_x
     mp_m_axi_concat_rready->offset_port(0, 0);
   
   mp_s_axi_split_awid->out_port[1](s_axi_split_awid_out_1);
-    mp_s_axi_split_awid->add_mask(1,4,2);
+    mp_s_axi_split_awid->add_mask(1,8,4);
   
   mp_s_axi_split_awaddr->out_port[1](s_axi_split_awaddr_out_1);
     mp_s_axi_split_awaddr->add_mask(1,64,32);
@@ -5295,7 +5676,7 @@ mb_block_xbar_1::mb_block_xbar_1(const sc_core::sc_module_name& nm) : mb_block_x
   mp_s_axi_concat_wready->in_port[1](s_axi_concat_wready_out_1);
   mp_s_axi_concat_wready->offset_port(1, 1);
   mp_s_axi_concat_bid->in_port[1](s_axi_concat_bid_out_1);
-  mp_s_axi_concat_bid->offset_port(1, 2);
+  mp_s_axi_concat_bid->offset_port(1, 4);
   mp_s_axi_concat_bresp->in_port[1](s_axi_concat_bresp_out_1);
   mp_s_axi_concat_bresp->offset_port(1, 2);
   mp_s_axi_concat_bvalid->in_port[1](s_axi_concat_bvalid_out_1);
@@ -5305,7 +5686,7 @@ mb_block_xbar_1::mb_block_xbar_1(const sc_core::sc_module_name& nm) : mb_block_x
     mp_s_axi_split_bready->add_mask(1,2,1);
   
   mp_s_axi_split_arid->out_port[1](s_axi_split_arid_out_1);
-    mp_s_axi_split_arid->add_mask(1,4,2);
+    mp_s_axi_split_arid->add_mask(1,8,4);
   
   mp_s_axi_split_araddr->out_port[1](s_axi_split_araddr_out_1);
     mp_s_axi_split_araddr->add_mask(1,64,32);
@@ -5336,7 +5717,7 @@ mb_block_xbar_1::mb_block_xbar_1(const sc_core::sc_module_name& nm) : mb_block_x
   mp_s_axi_concat_arready->in_port[1](s_axi_concat_arready_out_1);
   mp_s_axi_concat_arready->offset_port(1, 1);
   mp_s_axi_concat_rid->in_port[1](s_axi_concat_rid_out_1);
-  mp_s_axi_concat_rid->offset_port(1, 2);
+  mp_s_axi_concat_rid->offset_port(1, 4);
   mp_s_axi_concat_rdata->in_port[1](s_axi_concat_rdata_out_1);
   mp_s_axi_concat_rdata->offset_port(1, 32);
   mp_s_axi_concat_rresp->in_port[1](s_axi_concat_rresp_out_1);
@@ -5349,7 +5730,7 @@ mb_block_xbar_1::mb_block_xbar_1(const sc_core::sc_module_name& nm) : mb_block_x
   mp_s_axi_split_rready->out_port[1](s_axi_split_rready_out_1);
     mp_s_axi_split_rready->add_mask(1,2,1);
   mp_m_axi_concat_awid->in_port[1](m_axi_concat_awid_out_1);
-  mp_m_axi_concat_awid->offset_port(1, 2);
+  mp_m_axi_concat_awid->offset_port(1, 4);
   mp_m_axi_concat_awaddr->in_port[1](m_axi_concat_awaddr_out_1);
   mp_m_axi_concat_awaddr->offset_port(1, 32);
   mp_m_axi_concat_awlen->in_port[1](m_axi_concat_awlen_out_1);
@@ -5386,7 +5767,7 @@ mb_block_xbar_1::mb_block_xbar_1(const sc_core::sc_module_name& nm) : mb_block_x
     mp_m_axi_split_wready->add_mask(1,2,1);
   
   mp_m_axi_split_bid->out_port[1](m_axi_split_bid_out_1);
-    mp_m_axi_split_bid->add_mask(1,4,2);
+    mp_m_axi_split_bid->add_mask(1,8,4);
   
   mp_m_axi_split_bresp->out_port[1](m_axi_split_bresp_out_1);
     mp_m_axi_split_bresp->add_mask(1,4,2);
@@ -5396,7 +5777,7 @@ mb_block_xbar_1::mb_block_xbar_1(const sc_core::sc_module_name& nm) : mb_block_x
   mp_m_axi_concat_bready->in_port[1](m_axi_concat_bready_out_1);
   mp_m_axi_concat_bready->offset_port(1, 1);
   mp_m_axi_concat_arid->in_port[1](m_axi_concat_arid_out_1);
-  mp_m_axi_concat_arid->offset_port(1, 2);
+  mp_m_axi_concat_arid->offset_port(1, 4);
   mp_m_axi_concat_araddr->in_port[1](m_axi_concat_araddr_out_1);
   mp_m_axi_concat_araddr->offset_port(1, 32);
   mp_m_axi_concat_arlen->in_port[1](m_axi_concat_arlen_out_1);
@@ -5422,7 +5803,7 @@ mb_block_xbar_1::mb_block_xbar_1(const sc_core::sc_module_name& nm) : mb_block_x
     mp_m_axi_split_arready->add_mask(1,2,1);
   
   mp_m_axi_split_rid->out_port[1](m_axi_split_rid_out_1);
-    mp_m_axi_split_rid->add_mask(1,4,2);
+    mp_m_axi_split_rid->add_mask(1,8,4);
   
   mp_m_axi_split_rdata->out_port[1](m_axi_split_rdata_out_1);
     mp_m_axi_split_rdata->add_mask(1,64,32);
@@ -5439,7 +5820,7 @@ mb_block_xbar_1::mb_block_xbar_1(const sc_core::sc_module_name& nm) : mb_block_x
   mp_m_axi_concat_rready->offset_port(1, 1);
   
   mp_s_axi_split_awid->out_port[2](s_axi_split_awid_out_2);
-    mp_s_axi_split_awid->add_mask(2,6,4);
+    mp_s_axi_split_awid->add_mask(2,12,8);
   
   mp_s_axi_split_awaddr->out_port[2](s_axi_split_awaddr_out_2);
     mp_s_axi_split_awaddr->add_mask(2,96,64);
@@ -5484,7 +5865,7 @@ mb_block_xbar_1::mb_block_xbar_1(const sc_core::sc_module_name& nm) : mb_block_x
   mp_s_axi_concat_wready->in_port[2](s_axi_concat_wready_out_2);
   mp_s_axi_concat_wready->offset_port(2, 2);
   mp_s_axi_concat_bid->in_port[2](s_axi_concat_bid_out_2);
-  mp_s_axi_concat_bid->offset_port(2, 4);
+  mp_s_axi_concat_bid->offset_port(2, 8);
   mp_s_axi_concat_bresp->in_port[2](s_axi_concat_bresp_out_2);
   mp_s_axi_concat_bresp->offset_port(2, 4);
   mp_s_axi_concat_bvalid->in_port[2](s_axi_concat_bvalid_out_2);
@@ -5494,7 +5875,7 @@ mb_block_xbar_1::mb_block_xbar_1(const sc_core::sc_module_name& nm) : mb_block_x
     mp_s_axi_split_bready->add_mask(2,3,2);
   
   mp_s_axi_split_arid->out_port[2](s_axi_split_arid_out_2);
-    mp_s_axi_split_arid->add_mask(2,6,4);
+    mp_s_axi_split_arid->add_mask(2,12,8);
   
   mp_s_axi_split_araddr->out_port[2](s_axi_split_araddr_out_2);
     mp_s_axi_split_araddr->add_mask(2,96,64);
@@ -5525,7 +5906,7 @@ mb_block_xbar_1::mb_block_xbar_1(const sc_core::sc_module_name& nm) : mb_block_x
   mp_s_axi_concat_arready->in_port[2](s_axi_concat_arready_out_2);
   mp_s_axi_concat_arready->offset_port(2, 2);
   mp_s_axi_concat_rid->in_port[2](s_axi_concat_rid_out_2);
-  mp_s_axi_concat_rid->offset_port(2, 4);
+  mp_s_axi_concat_rid->offset_port(2, 8);
   mp_s_axi_concat_rdata->in_port[2](s_axi_concat_rdata_out_2);
   mp_s_axi_concat_rdata->offset_port(2, 64);
   mp_s_axi_concat_rresp->in_port[2](s_axi_concat_rresp_out_2);
@@ -5538,7 +5919,7 @@ mb_block_xbar_1::mb_block_xbar_1(const sc_core::sc_module_name& nm) : mb_block_x
   mp_s_axi_split_rready->out_port[2](s_axi_split_rready_out_2);
     mp_s_axi_split_rready->add_mask(2,3,2);
   mp_m_axi_concat_awid->in_port[2](m_axi_concat_awid_out_2);
-  mp_m_axi_concat_awid->offset_port(2, 4);
+  mp_m_axi_concat_awid->offset_port(2, 8);
   mp_m_axi_concat_awaddr->in_port[2](m_axi_concat_awaddr_out_2);
   mp_m_axi_concat_awaddr->offset_port(2, 64);
   mp_m_axi_concat_awlen->in_port[2](m_axi_concat_awlen_out_2);
@@ -5575,7 +5956,7 @@ mb_block_xbar_1::mb_block_xbar_1(const sc_core::sc_module_name& nm) : mb_block_x
     mp_m_axi_split_wready->add_mask(2,3,2);
   
   mp_m_axi_split_bid->out_port[2](m_axi_split_bid_out_2);
-    mp_m_axi_split_bid->add_mask(2,6,4);
+    mp_m_axi_split_bid->add_mask(2,12,8);
   
   mp_m_axi_split_bresp->out_port[2](m_axi_split_bresp_out_2);
     mp_m_axi_split_bresp->add_mask(2,6,4);
@@ -5585,7 +5966,7 @@ mb_block_xbar_1::mb_block_xbar_1(const sc_core::sc_module_name& nm) : mb_block_x
   mp_m_axi_concat_bready->in_port[2](m_axi_concat_bready_out_2);
   mp_m_axi_concat_bready->offset_port(2, 2);
   mp_m_axi_concat_arid->in_port[2](m_axi_concat_arid_out_2);
-  mp_m_axi_concat_arid->offset_port(2, 4);
+  mp_m_axi_concat_arid->offset_port(2, 8);
   mp_m_axi_concat_araddr->in_port[2](m_axi_concat_araddr_out_2);
   mp_m_axi_concat_araddr->offset_port(2, 64);
   mp_m_axi_concat_arlen->in_port[2](m_axi_concat_arlen_out_2);
@@ -5611,7 +5992,7 @@ mb_block_xbar_1::mb_block_xbar_1(const sc_core::sc_module_name& nm) : mb_block_x
     mp_m_axi_split_arready->add_mask(2,3,2);
   
   mp_m_axi_split_rid->out_port[2](m_axi_split_rid_out_2);
-    mp_m_axi_split_rid->add_mask(2,6,4);
+    mp_m_axi_split_rid->add_mask(2,12,8);
   
   mp_m_axi_split_rdata->out_port[2](m_axi_split_rdata_out_2);
     mp_m_axi_split_rdata->add_mask(2,96,64);
@@ -5626,8 +6007,108 @@ mb_block_xbar_1::mb_block_xbar_1(const sc_core::sc_module_name& nm) : mb_block_x
     mp_m_axi_split_rvalid->add_mask(2,3,2);
   mp_m_axi_concat_rready->in_port[2](m_axi_concat_rready_out_2);
   mp_m_axi_concat_rready->offset_port(2, 2);
+  
+  mp_s_axi_split_awid->out_port[3](s_axi_split_awid_out_3);
+    mp_s_axi_split_awid->add_mask(3,16,12);
+  
+  mp_s_axi_split_awaddr->out_port[3](s_axi_split_awaddr_out_3);
+    mp_s_axi_split_awaddr->add_mask(3,128,96);
+  
+  mp_s_axi_split_awlen->out_port[3](s_axi_split_awlen_out_3);
+    mp_s_axi_split_awlen->add_mask(3,32,24);
+  
+  mp_s_axi_split_awsize->out_port[3](s_axi_split_awsize_out_3);
+    mp_s_axi_split_awsize->add_mask(3,12,9);
+  
+  mp_s_axi_split_awburst->out_port[3](s_axi_split_awburst_out_3);
+    mp_s_axi_split_awburst->add_mask(3,8,6);
+  
+  mp_s_axi_split_awlock->out_port[3](s_axi_split_awlock_out_3);
+    mp_s_axi_split_awlock->add_mask(3,4,3);
+  
+  mp_s_axi_split_awcache->out_port[3](s_axi_split_awcache_out_3);
+    mp_s_axi_split_awcache->add_mask(3,16,12);
+  
+  mp_s_axi_split_awprot->out_port[3](s_axi_split_awprot_out_3);
+    mp_s_axi_split_awprot->add_mask(3,12,9);
+  
+  mp_s_axi_split_awqos->out_port[3](s_axi_split_awqos_out_3);
+    mp_s_axi_split_awqos->add_mask(3,16,12);
+  
+  mp_s_axi_split_awvalid->out_port[3](s_axi_split_awvalid_out_3);
+    mp_s_axi_split_awvalid->add_mask(3,4,3);
+  mp_s_axi_concat_awready->in_port[3](s_axi_concat_awready_out_3);
+  mp_s_axi_concat_awready->offset_port(3, 3);
+  
+  mp_s_axi_split_wdata->out_port[3](s_axi_split_wdata_out_3);
+    mp_s_axi_split_wdata->add_mask(3,128,96);
+  
+  mp_s_axi_split_wstrb->out_port[3](s_axi_split_wstrb_out_3);
+    mp_s_axi_split_wstrb->add_mask(3,16,12);
+  
+  mp_s_axi_split_wlast->out_port[3](s_axi_split_wlast_out_3);
+    mp_s_axi_split_wlast->add_mask(3,4,3);
+  
+  mp_s_axi_split_wvalid->out_port[3](s_axi_split_wvalid_out_3);
+    mp_s_axi_split_wvalid->add_mask(3,4,3);
+  mp_s_axi_concat_wready->in_port[3](s_axi_concat_wready_out_3);
+  mp_s_axi_concat_wready->offset_port(3, 3);
+  mp_s_axi_concat_bid->in_port[3](s_axi_concat_bid_out_3);
+  mp_s_axi_concat_bid->offset_port(3, 12);
+  mp_s_axi_concat_bresp->in_port[3](s_axi_concat_bresp_out_3);
+  mp_s_axi_concat_bresp->offset_port(3, 6);
+  mp_s_axi_concat_bvalid->in_port[3](s_axi_concat_bvalid_out_3);
+  mp_s_axi_concat_bvalid->offset_port(3, 3);
+  
+  mp_s_axi_split_bready->out_port[3](s_axi_split_bready_out_3);
+    mp_s_axi_split_bready->add_mask(3,4,3);
+  
+  mp_s_axi_split_arid->out_port[3](s_axi_split_arid_out_3);
+    mp_s_axi_split_arid->add_mask(3,16,12);
+  
+  mp_s_axi_split_araddr->out_port[3](s_axi_split_araddr_out_3);
+    mp_s_axi_split_araddr->add_mask(3,128,96);
+  
+  mp_s_axi_split_arlen->out_port[3](s_axi_split_arlen_out_3);
+    mp_s_axi_split_arlen->add_mask(3,32,24);
+  
+  mp_s_axi_split_arsize->out_port[3](s_axi_split_arsize_out_3);
+    mp_s_axi_split_arsize->add_mask(3,12,9);
+  
+  mp_s_axi_split_arburst->out_port[3](s_axi_split_arburst_out_3);
+    mp_s_axi_split_arburst->add_mask(3,8,6);
+  
+  mp_s_axi_split_arlock->out_port[3](s_axi_split_arlock_out_3);
+    mp_s_axi_split_arlock->add_mask(3,4,3);
+  
+  mp_s_axi_split_arcache->out_port[3](s_axi_split_arcache_out_3);
+    mp_s_axi_split_arcache->add_mask(3,16,12);
+  
+  mp_s_axi_split_arprot->out_port[3](s_axi_split_arprot_out_3);
+    mp_s_axi_split_arprot->add_mask(3,12,9);
+  
+  mp_s_axi_split_arqos->out_port[3](s_axi_split_arqos_out_3);
+    mp_s_axi_split_arqos->add_mask(3,16,12);
+  
+  mp_s_axi_split_arvalid->out_port[3](s_axi_split_arvalid_out_3);
+    mp_s_axi_split_arvalid->add_mask(3,4,3);
+  mp_s_axi_concat_arready->in_port[3](s_axi_concat_arready_out_3);
+  mp_s_axi_concat_arready->offset_port(3, 3);
+  mp_s_axi_concat_rid->in_port[3](s_axi_concat_rid_out_3);
+  mp_s_axi_concat_rid->offset_port(3, 12);
+  mp_s_axi_concat_rdata->in_port[3](s_axi_concat_rdata_out_3);
+  mp_s_axi_concat_rdata->offset_port(3, 96);
+  mp_s_axi_concat_rresp->in_port[3](s_axi_concat_rresp_out_3);
+  mp_s_axi_concat_rresp->offset_port(3, 6);
+  mp_s_axi_concat_rlast->in_port[3](s_axi_concat_rlast_out_3);
+  mp_s_axi_concat_rlast->offset_port(3, 3);
+  mp_s_axi_concat_rvalid->in_port[3](s_axi_concat_rvalid_out_3);
+  mp_s_axi_concat_rvalid->offset_port(3, 3);
+  
+  mp_s_axi_split_rready->out_port[3](s_axi_split_rready_out_3);
+    mp_s_axi_split_rready->add_mask(3,4,3);
   mp_m_axi_concat_awid->in_port[3](m_axi_concat_awid_out_3);
-  mp_m_axi_concat_awid->offset_port(3, 6);
+  mp_m_axi_concat_awid->offset_port(3, 12);
   mp_m_axi_concat_awaddr->in_port[3](m_axi_concat_awaddr_out_3);
   mp_m_axi_concat_awaddr->offset_port(3, 96);
   mp_m_axi_concat_awlen->in_port[3](m_axi_concat_awlen_out_3);
@@ -5664,7 +6145,7 @@ mb_block_xbar_1::mb_block_xbar_1(const sc_core::sc_module_name& nm) : mb_block_x
     mp_m_axi_split_wready->add_mask(3,4,3);
   
   mp_m_axi_split_bid->out_port[3](m_axi_split_bid_out_3);
-    mp_m_axi_split_bid->add_mask(3,8,6);
+    mp_m_axi_split_bid->add_mask(3,16,12);
   
   mp_m_axi_split_bresp->out_port[3](m_axi_split_bresp_out_3);
     mp_m_axi_split_bresp->add_mask(3,8,6);
@@ -5674,7 +6155,7 @@ mb_block_xbar_1::mb_block_xbar_1(const sc_core::sc_module_name& nm) : mb_block_x
   mp_m_axi_concat_bready->in_port[3](m_axi_concat_bready_out_3);
   mp_m_axi_concat_bready->offset_port(3, 3);
   mp_m_axi_concat_arid->in_port[3](m_axi_concat_arid_out_3);
-  mp_m_axi_concat_arid->offset_port(3, 6);
+  mp_m_axi_concat_arid->offset_port(3, 12);
   mp_m_axi_concat_araddr->in_port[3](m_axi_concat_araddr_out_3);
   mp_m_axi_concat_araddr->offset_port(3, 96);
   mp_m_axi_concat_arlen->in_port[3](m_axi_concat_arlen_out_3);
@@ -5700,7 +6181,7 @@ mb_block_xbar_1::mb_block_xbar_1(const sc_core::sc_module_name& nm) : mb_block_x
     mp_m_axi_split_arready->add_mask(3,4,3);
   
   mp_m_axi_split_rid->out_port[3](m_axi_split_rid_out_3);
-    mp_m_axi_split_rid->add_mask(3,8,6);
+    mp_m_axi_split_rid->add_mask(3,16,12);
   
   mp_m_axi_split_rdata->out_port[3](m_axi_split_rdata_out_3);
     mp_m_axi_split_rdata->add_mask(3,128,96);
@@ -5716,7 +6197,7 @@ mb_block_xbar_1::mb_block_xbar_1(const sc_core::sc_module_name& nm) : mb_block_x
   mp_m_axi_concat_rready->in_port[3](m_axi_concat_rready_out_3);
   mp_m_axi_concat_rready->offset_port(3, 3);
   mp_m_axi_concat_awid->in_port[4](m_axi_concat_awid_out_4);
-  mp_m_axi_concat_awid->offset_port(4, 8);
+  mp_m_axi_concat_awid->offset_port(4, 16);
   mp_m_axi_concat_awaddr->in_port[4](m_axi_concat_awaddr_out_4);
   mp_m_axi_concat_awaddr->offset_port(4, 128);
   mp_m_axi_concat_awlen->in_port[4](m_axi_concat_awlen_out_4);
@@ -5753,7 +6234,7 @@ mb_block_xbar_1::mb_block_xbar_1(const sc_core::sc_module_name& nm) : mb_block_x
     mp_m_axi_split_wready->add_mask(4,5,4);
   
   mp_m_axi_split_bid->out_port[4](m_axi_split_bid_out_4);
-    mp_m_axi_split_bid->add_mask(4,10,8);
+    mp_m_axi_split_bid->add_mask(4,20,16);
   
   mp_m_axi_split_bresp->out_port[4](m_axi_split_bresp_out_4);
     mp_m_axi_split_bresp->add_mask(4,10,8);
@@ -5763,7 +6244,7 @@ mb_block_xbar_1::mb_block_xbar_1(const sc_core::sc_module_name& nm) : mb_block_x
   mp_m_axi_concat_bready->in_port[4](m_axi_concat_bready_out_4);
   mp_m_axi_concat_bready->offset_port(4, 4);
   mp_m_axi_concat_arid->in_port[4](m_axi_concat_arid_out_4);
-  mp_m_axi_concat_arid->offset_port(4, 8);
+  mp_m_axi_concat_arid->offset_port(4, 16);
   mp_m_axi_concat_araddr->in_port[4](m_axi_concat_araddr_out_4);
   mp_m_axi_concat_araddr->offset_port(4, 128);
   mp_m_axi_concat_arlen->in_port[4](m_axi_concat_arlen_out_4);
@@ -5789,7 +6270,7 @@ mb_block_xbar_1::mb_block_xbar_1(const sc_core::sc_module_name& nm) : mb_block_x
     mp_m_axi_split_arready->add_mask(4,5,4);
   
   mp_m_axi_split_rid->out_port[4](m_axi_split_rid_out_4);
-    mp_m_axi_split_rid->add_mask(4,10,8);
+    mp_m_axi_split_rid->add_mask(4,20,16);
   
   mp_m_axi_split_rdata->out_port[4](m_axi_split_rdata_out_4);
     mp_m_axi_split_rdata->add_mask(4,160,128);
@@ -5805,7 +6286,7 @@ mb_block_xbar_1::mb_block_xbar_1(const sc_core::sc_module_name& nm) : mb_block_x
   mp_m_axi_concat_rready->in_port[4](m_axi_concat_rready_out_4);
   mp_m_axi_concat_rready->offset_port(4, 4);
   mp_m_axi_concat_awid->in_port[5](m_axi_concat_awid_out_5);
-  mp_m_axi_concat_awid->offset_port(5, 10);
+  mp_m_axi_concat_awid->offset_port(5, 20);
   mp_m_axi_concat_awaddr->in_port[5](m_axi_concat_awaddr_out_5);
   mp_m_axi_concat_awaddr->offset_port(5, 160);
   mp_m_axi_concat_awlen->in_port[5](m_axi_concat_awlen_out_5);
@@ -5842,7 +6323,7 @@ mb_block_xbar_1::mb_block_xbar_1(const sc_core::sc_module_name& nm) : mb_block_x
     mp_m_axi_split_wready->add_mask(5,6,5);
   
   mp_m_axi_split_bid->out_port[5](m_axi_split_bid_out_5);
-    mp_m_axi_split_bid->add_mask(5,12,10);
+    mp_m_axi_split_bid->add_mask(5,24,20);
   
   mp_m_axi_split_bresp->out_port[5](m_axi_split_bresp_out_5);
     mp_m_axi_split_bresp->add_mask(5,12,10);
@@ -5852,7 +6333,7 @@ mb_block_xbar_1::mb_block_xbar_1(const sc_core::sc_module_name& nm) : mb_block_x
   mp_m_axi_concat_bready->in_port[5](m_axi_concat_bready_out_5);
   mp_m_axi_concat_bready->offset_port(5, 5);
   mp_m_axi_concat_arid->in_port[5](m_axi_concat_arid_out_5);
-  mp_m_axi_concat_arid->offset_port(5, 10);
+  mp_m_axi_concat_arid->offset_port(5, 20);
   mp_m_axi_concat_araddr->in_port[5](m_axi_concat_araddr_out_5);
   mp_m_axi_concat_araddr->offset_port(5, 160);
   mp_m_axi_concat_arlen->in_port[5](m_axi_concat_arlen_out_5);
@@ -5878,7 +6359,7 @@ mb_block_xbar_1::mb_block_xbar_1(const sc_core::sc_module_name& nm) : mb_block_x
     mp_m_axi_split_arready->add_mask(5,6,5);
   
   mp_m_axi_split_rid->out_port[5](m_axi_split_rid_out_5);
-    mp_m_axi_split_rid->add_mask(5,12,10);
+    mp_m_axi_split_rid->add_mask(5,24,20);
   
   mp_m_axi_split_rdata->out_port[5](m_axi_split_rdata_out_5);
     mp_m_axi_split_rdata->add_mask(5,192,160);
@@ -5894,7 +6375,7 @@ mb_block_xbar_1::mb_block_xbar_1(const sc_core::sc_module_name& nm) : mb_block_x
   mp_m_axi_concat_rready->in_port[5](m_axi_concat_rready_out_5);
   mp_m_axi_concat_rready->offset_port(5, 5);
   mp_m_axi_concat_awid->in_port[6](m_axi_concat_awid_out_6);
-  mp_m_axi_concat_awid->offset_port(6, 12);
+  mp_m_axi_concat_awid->offset_port(6, 24);
   mp_m_axi_concat_awaddr->in_port[6](m_axi_concat_awaddr_out_6);
   mp_m_axi_concat_awaddr->offset_port(6, 192);
   mp_m_axi_concat_awlen->in_port[6](m_axi_concat_awlen_out_6);
@@ -5931,7 +6412,7 @@ mb_block_xbar_1::mb_block_xbar_1(const sc_core::sc_module_name& nm) : mb_block_x
     mp_m_axi_split_wready->add_mask(6,7,6);
   
   mp_m_axi_split_bid->out_port[6](m_axi_split_bid_out_6);
-    mp_m_axi_split_bid->add_mask(6,14,12);
+    mp_m_axi_split_bid->add_mask(6,28,24);
   
   mp_m_axi_split_bresp->out_port[6](m_axi_split_bresp_out_6);
     mp_m_axi_split_bresp->add_mask(6,14,12);
@@ -5941,7 +6422,7 @@ mb_block_xbar_1::mb_block_xbar_1(const sc_core::sc_module_name& nm) : mb_block_x
   mp_m_axi_concat_bready->in_port[6](m_axi_concat_bready_out_6);
   mp_m_axi_concat_bready->offset_port(6, 6);
   mp_m_axi_concat_arid->in_port[6](m_axi_concat_arid_out_6);
-  mp_m_axi_concat_arid->offset_port(6, 12);
+  mp_m_axi_concat_arid->offset_port(6, 24);
   mp_m_axi_concat_araddr->in_port[6](m_axi_concat_araddr_out_6);
   mp_m_axi_concat_araddr->offset_port(6, 192);
   mp_m_axi_concat_arlen->in_port[6](m_axi_concat_arlen_out_6);
@@ -5967,7 +6448,7 @@ mb_block_xbar_1::mb_block_xbar_1(const sc_core::sc_module_name& nm) : mb_block_x
     mp_m_axi_split_arready->add_mask(6,7,6);
   
   mp_m_axi_split_rid->out_port[6](m_axi_split_rid_out_6);
-    mp_m_axi_split_rid->add_mask(6,14,12);
+    mp_m_axi_split_rid->add_mask(6,28,24);
   
   mp_m_axi_split_rdata->out_port[6](m_axi_split_rdata_out_6);
     mp_m_axi_split_rdata->add_mask(6,224,192);
@@ -5983,7 +6464,7 @@ mb_block_xbar_1::mb_block_xbar_1(const sc_core::sc_module_name& nm) : mb_block_x
   mp_m_axi_concat_rready->in_port[6](m_axi_concat_rready_out_6);
   mp_m_axi_concat_rready->offset_port(6, 6);
   mp_m_axi_concat_awid->in_port[7](m_axi_concat_awid_out_7);
-  mp_m_axi_concat_awid->offset_port(7, 14);
+  mp_m_axi_concat_awid->offset_port(7, 28);
   mp_m_axi_concat_awaddr->in_port[7](m_axi_concat_awaddr_out_7);
   mp_m_axi_concat_awaddr->offset_port(7, 224);
   mp_m_axi_concat_awlen->in_port[7](m_axi_concat_awlen_out_7);
@@ -6020,7 +6501,7 @@ mb_block_xbar_1::mb_block_xbar_1(const sc_core::sc_module_name& nm) : mb_block_x
     mp_m_axi_split_wready->add_mask(7,8,7);
   
   mp_m_axi_split_bid->out_port[7](m_axi_split_bid_out_7);
-    mp_m_axi_split_bid->add_mask(7,16,14);
+    mp_m_axi_split_bid->add_mask(7,32,28);
   
   mp_m_axi_split_bresp->out_port[7](m_axi_split_bresp_out_7);
     mp_m_axi_split_bresp->add_mask(7,16,14);
@@ -6030,7 +6511,7 @@ mb_block_xbar_1::mb_block_xbar_1(const sc_core::sc_module_name& nm) : mb_block_x
   mp_m_axi_concat_bready->in_port[7](m_axi_concat_bready_out_7);
   mp_m_axi_concat_bready->offset_port(7, 7);
   mp_m_axi_concat_arid->in_port[7](m_axi_concat_arid_out_7);
-  mp_m_axi_concat_arid->offset_port(7, 14);
+  mp_m_axi_concat_arid->offset_port(7, 28);
   mp_m_axi_concat_araddr->in_port[7](m_axi_concat_araddr_out_7);
   mp_m_axi_concat_araddr->offset_port(7, 224);
   mp_m_axi_concat_arlen->in_port[7](m_axi_concat_arlen_out_7);
@@ -6056,7 +6537,7 @@ mb_block_xbar_1::mb_block_xbar_1(const sc_core::sc_module_name& nm) : mb_block_x
     mp_m_axi_split_arready->add_mask(7,8,7);
   
   mp_m_axi_split_rid->out_port[7](m_axi_split_rid_out_7);
-    mp_m_axi_split_rid->add_mask(7,16,14);
+    mp_m_axi_split_rid->add_mask(7,32,28);
   
   mp_m_axi_split_rdata->out_port[7](m_axi_split_rdata_out_7);
     mp_m_axi_split_rdata->add_mask(7,256,224);
@@ -6072,7 +6553,7 @@ mb_block_xbar_1::mb_block_xbar_1(const sc_core::sc_module_name& nm) : mb_block_x
   mp_m_axi_concat_rready->in_port[7](m_axi_concat_rready_out_7);
   mp_m_axi_concat_rready->offset_port(7, 7);
   mp_m_axi_concat_awid->in_port[8](m_axi_concat_awid_out_8);
-  mp_m_axi_concat_awid->offset_port(8, 16);
+  mp_m_axi_concat_awid->offset_port(8, 32);
   mp_m_axi_concat_awaddr->in_port[8](m_axi_concat_awaddr_out_8);
   mp_m_axi_concat_awaddr->offset_port(8, 256);
   mp_m_axi_concat_awlen->in_port[8](m_axi_concat_awlen_out_8);
@@ -6109,7 +6590,7 @@ mb_block_xbar_1::mb_block_xbar_1(const sc_core::sc_module_name& nm) : mb_block_x
     mp_m_axi_split_wready->add_mask(8,9,8);
   
   mp_m_axi_split_bid->out_port[8](m_axi_split_bid_out_8);
-    mp_m_axi_split_bid->add_mask(8,18,16);
+    mp_m_axi_split_bid->add_mask(8,36,32);
   
   mp_m_axi_split_bresp->out_port[8](m_axi_split_bresp_out_8);
     mp_m_axi_split_bresp->add_mask(8,18,16);
@@ -6119,7 +6600,7 @@ mb_block_xbar_1::mb_block_xbar_1(const sc_core::sc_module_name& nm) : mb_block_x
   mp_m_axi_concat_bready->in_port[8](m_axi_concat_bready_out_8);
   mp_m_axi_concat_bready->offset_port(8, 8);
   mp_m_axi_concat_arid->in_port[8](m_axi_concat_arid_out_8);
-  mp_m_axi_concat_arid->offset_port(8, 16);
+  mp_m_axi_concat_arid->offset_port(8, 32);
   mp_m_axi_concat_araddr->in_port[8](m_axi_concat_araddr_out_8);
   mp_m_axi_concat_araddr->offset_port(8, 256);
   mp_m_axi_concat_arlen->in_port[8](m_axi_concat_arlen_out_8);
@@ -6145,7 +6626,7 @@ mb_block_xbar_1::mb_block_xbar_1(const sc_core::sc_module_name& nm) : mb_block_x
     mp_m_axi_split_arready->add_mask(8,9,8);
   
   mp_m_axi_split_rid->out_port[8](m_axi_split_rid_out_8);
-    mp_m_axi_split_rid->add_mask(8,18,16);
+    mp_m_axi_split_rid->add_mask(8,36,32);
   
   mp_m_axi_split_rdata->out_port[8](m_axi_split_rdata_out_8);
     mp_m_axi_split_rdata->add_mask(8,288,256);
@@ -6177,7 +6658,7 @@ void mb_block_xbar_1::before_end_of_elaboration()
     xsc::common_cpp::properties S00_AXI_transactor_param_props;
     S00_AXI_transactor_param_props.addLong("DATA_WIDTH", "32");
     S00_AXI_transactor_param_props.addLong("FREQ_HZ", "83333333");
-    S00_AXI_transactor_param_props.addLong("ID_WIDTH", "2");
+    S00_AXI_transactor_param_props.addLong("ID_WIDTH", "4");
     S00_AXI_transactor_param_props.addLong("ADDR_WIDTH", "32");
     S00_AXI_transactor_param_props.addLong("AWUSER_WIDTH", "0");
     S00_AXI_transactor_param_props.addLong("ARUSER_WIDTH", "0");
@@ -6208,155 +6689,155 @@ void mb_block_xbar_1::before_end_of_elaboration()
     S00_AXI_transactor_param_props.addString("READ_WRITE_MODE", "READ_WRITE");
     S00_AXI_transactor_param_props.addString("CLK_DOMAIN", "mb_block_mig_7series_0_0_ui_clk");
 
-    mp_S00_AXI_transactor = new xtlm::xaximm_pin2xtlm_t<32,32,2,1,1,1,1,1>("S00_AXI_transactor", S00_AXI_transactor_param_props);
+    mp_S00_AXI_transactor = new xtlm::xaximm_pin2xtlm_t<32,32,4,1,1,1,1,1>("S00_AXI_transactor", S00_AXI_transactor_param_props);
 
     // S00_AXI' transactor ports
 
-    mp_s_axi_awid_converter_0 = new xsc::common::vector2vector_converter<6,2>("s_axi_awid_converter_0");
+    mp_s_axi_awid_converter_0 = new xsc::common::vector2vector_converter<16,4>("s_axi_awid_converter_0");
     mp_s_axi_awid_converter_0->vector_in(s_axi_split_awid_out_0);
     mp_s_axi_awid_converter_0->vector_out(m_s_axi_awid_converter_0_signal);
     mp_S00_AXI_transactor->AWID(m_s_axi_awid_converter_0_signal);
-    mp_s_axi_awaddr_converter_0 = new xsc::common::vector2vector_converter<96,32>("s_axi_awaddr_converter_0");
+    mp_s_axi_awaddr_converter_0 = new xsc::common::vector2vector_converter<128,32>("s_axi_awaddr_converter_0");
     mp_s_axi_awaddr_converter_0->vector_in(s_axi_split_awaddr_out_0);
     mp_s_axi_awaddr_converter_0->vector_out(m_s_axi_awaddr_converter_0_signal);
     mp_S00_AXI_transactor->AWADDR(m_s_axi_awaddr_converter_0_signal);
-    mp_s_axi_awlen_converter_0 = new xsc::common::vector2vector_converter<24,8>("s_axi_awlen_converter_0");
+    mp_s_axi_awlen_converter_0 = new xsc::common::vector2vector_converter<32,8>("s_axi_awlen_converter_0");
     mp_s_axi_awlen_converter_0->vector_in(s_axi_split_awlen_out_0);
     mp_s_axi_awlen_converter_0->vector_out(m_s_axi_awlen_converter_0_signal);
     mp_S00_AXI_transactor->AWLEN(m_s_axi_awlen_converter_0_signal);
-    mp_s_axi_awsize_converter_0 = new xsc::common::vector2vector_converter<9,3>("s_axi_awsize_converter_0");
+    mp_s_axi_awsize_converter_0 = new xsc::common::vector2vector_converter<12,3>("s_axi_awsize_converter_0");
     mp_s_axi_awsize_converter_0->vector_in(s_axi_split_awsize_out_0);
     mp_s_axi_awsize_converter_0->vector_out(m_s_axi_awsize_converter_0_signal);
     mp_S00_AXI_transactor->AWSIZE(m_s_axi_awsize_converter_0_signal);
-    mp_s_axi_awburst_converter_0 = new xsc::common::vector2vector_converter<6,2>("s_axi_awburst_converter_0");
+    mp_s_axi_awburst_converter_0 = new xsc::common::vector2vector_converter<8,2>("s_axi_awburst_converter_0");
     mp_s_axi_awburst_converter_0->vector_in(s_axi_split_awburst_out_0);
     mp_s_axi_awburst_converter_0->vector_out(m_s_axi_awburst_converter_0_signal);
     mp_S00_AXI_transactor->AWBURST(m_s_axi_awburst_converter_0_signal);
-    mp_s_axi_awlock_converter_0 = new xsc::common::vectorN2scalar_converter<3>("s_axi_awlock_converter_0");
+    mp_s_axi_awlock_converter_0 = new xsc::common::vectorN2scalar_converter<4>("s_axi_awlock_converter_0");
     mp_s_axi_awlock_converter_0->vector_in(s_axi_split_awlock_out_0);
     mp_s_axi_awlock_converter_0->scalar_out(m_s_axi_awlock_converter_0_signal);
     mp_S00_AXI_transactor->AWLOCK(m_s_axi_awlock_converter_0_signal);
-    mp_s_axi_awcache_converter_0 = new xsc::common::vector2vector_converter<12,4>("s_axi_awcache_converter_0");
+    mp_s_axi_awcache_converter_0 = new xsc::common::vector2vector_converter<16,4>("s_axi_awcache_converter_0");
     mp_s_axi_awcache_converter_0->vector_in(s_axi_split_awcache_out_0);
     mp_s_axi_awcache_converter_0->vector_out(m_s_axi_awcache_converter_0_signal);
     mp_S00_AXI_transactor->AWCACHE(m_s_axi_awcache_converter_0_signal);
-    mp_s_axi_awprot_converter_0 = new xsc::common::vector2vector_converter<9,3>("s_axi_awprot_converter_0");
+    mp_s_axi_awprot_converter_0 = new xsc::common::vector2vector_converter<12,3>("s_axi_awprot_converter_0");
     mp_s_axi_awprot_converter_0->vector_in(s_axi_split_awprot_out_0);
     mp_s_axi_awprot_converter_0->vector_out(m_s_axi_awprot_converter_0_signal);
     mp_S00_AXI_transactor->AWPROT(m_s_axi_awprot_converter_0_signal);
-    mp_s_axi_awqos_converter_0 = new xsc::common::vector2vector_converter<12,4>("s_axi_awqos_converter_0");
+    mp_s_axi_awqos_converter_0 = new xsc::common::vector2vector_converter<16,4>("s_axi_awqos_converter_0");
     mp_s_axi_awqos_converter_0->vector_in(s_axi_split_awqos_out_0);
     mp_s_axi_awqos_converter_0->vector_out(m_s_axi_awqos_converter_0_signal);
     mp_S00_AXI_transactor->AWQOS(m_s_axi_awqos_converter_0_signal);
-    mp_s_axi_awvalid_converter_0 = new xsc::common::vectorN2scalar_converter<3>("s_axi_awvalid_converter_0");
+    mp_s_axi_awvalid_converter_0 = new xsc::common::vectorN2scalar_converter<4>("s_axi_awvalid_converter_0");
     mp_s_axi_awvalid_converter_0->vector_in(s_axi_split_awvalid_out_0);
     mp_s_axi_awvalid_converter_0->scalar_out(m_s_axi_awvalid_converter_0_signal);
     mp_S00_AXI_transactor->AWVALID(m_s_axi_awvalid_converter_0_signal);
-    mp_s_axi_awready_converter_0 = new xsc::common::scalar2vectorN_converter<3>("s_axi_awready_converter_0");
+    mp_s_axi_awready_converter_0 = new xsc::common::scalar2vectorN_converter<4>("s_axi_awready_converter_0");
     mp_s_axi_awready_converter_0->scalar_in(m_s_axi_awready_converter_0_signal);
     mp_s_axi_awready_converter_0->vector_out(s_axi_concat_awready_out_0);
     mp_S00_AXI_transactor->AWREADY(m_s_axi_awready_converter_0_signal);
-    mp_s_axi_wdata_converter_0 = new xsc::common::vector2vector_converter<96,32>("s_axi_wdata_converter_0");
+    mp_s_axi_wdata_converter_0 = new xsc::common::vector2vector_converter<128,32>("s_axi_wdata_converter_0");
     mp_s_axi_wdata_converter_0->vector_in(s_axi_split_wdata_out_0);
     mp_s_axi_wdata_converter_0->vector_out(m_s_axi_wdata_converter_0_signal);
     mp_S00_AXI_transactor->WDATA(m_s_axi_wdata_converter_0_signal);
-    mp_s_axi_wstrb_converter_0 = new xsc::common::vector2vector_converter<12,4>("s_axi_wstrb_converter_0");
+    mp_s_axi_wstrb_converter_0 = new xsc::common::vector2vector_converter<16,4>("s_axi_wstrb_converter_0");
     mp_s_axi_wstrb_converter_0->vector_in(s_axi_split_wstrb_out_0);
     mp_s_axi_wstrb_converter_0->vector_out(m_s_axi_wstrb_converter_0_signal);
     mp_S00_AXI_transactor->WSTRB(m_s_axi_wstrb_converter_0_signal);
-    mp_s_axi_wlast_converter_0 = new xsc::common::vectorN2scalar_converter<3>("s_axi_wlast_converter_0");
+    mp_s_axi_wlast_converter_0 = new xsc::common::vectorN2scalar_converter<4>("s_axi_wlast_converter_0");
     mp_s_axi_wlast_converter_0->vector_in(s_axi_split_wlast_out_0);
     mp_s_axi_wlast_converter_0->scalar_out(m_s_axi_wlast_converter_0_signal);
     mp_S00_AXI_transactor->WLAST(m_s_axi_wlast_converter_0_signal);
-    mp_s_axi_wvalid_converter_0 = new xsc::common::vectorN2scalar_converter<3>("s_axi_wvalid_converter_0");
+    mp_s_axi_wvalid_converter_0 = new xsc::common::vectorN2scalar_converter<4>("s_axi_wvalid_converter_0");
     mp_s_axi_wvalid_converter_0->vector_in(s_axi_split_wvalid_out_0);
     mp_s_axi_wvalid_converter_0->scalar_out(m_s_axi_wvalid_converter_0_signal);
     mp_S00_AXI_transactor->WVALID(m_s_axi_wvalid_converter_0_signal);
-    mp_s_axi_wready_converter_0 = new xsc::common::scalar2vectorN_converter<3>("s_axi_wready_converter_0");
+    mp_s_axi_wready_converter_0 = new xsc::common::scalar2vectorN_converter<4>("s_axi_wready_converter_0");
     mp_s_axi_wready_converter_0->scalar_in(m_s_axi_wready_converter_0_signal);
     mp_s_axi_wready_converter_0->vector_out(s_axi_concat_wready_out_0);
     mp_S00_AXI_transactor->WREADY(m_s_axi_wready_converter_0_signal);
-    mp_s_axi_bid_converter_0 = new xsc::common::vector2vector_converter<2,6>("s_axi_bid_converter_0");
+    mp_s_axi_bid_converter_0 = new xsc::common::vector2vector_converter<4,16>("s_axi_bid_converter_0");
     mp_s_axi_bid_converter_0->vector_in(m_s_axi_bid_converter_0_signal);
     mp_s_axi_bid_converter_0->vector_out(s_axi_concat_bid_out_0);
     mp_S00_AXI_transactor->BID(m_s_axi_bid_converter_0_signal);
-    mp_s_axi_bresp_converter_0 = new xsc::common::vector2vector_converter<2,6>("s_axi_bresp_converter_0");
+    mp_s_axi_bresp_converter_0 = new xsc::common::vector2vector_converter<2,8>("s_axi_bresp_converter_0");
     mp_s_axi_bresp_converter_0->vector_in(m_s_axi_bresp_converter_0_signal);
     mp_s_axi_bresp_converter_0->vector_out(s_axi_concat_bresp_out_0);
     mp_S00_AXI_transactor->BRESP(m_s_axi_bresp_converter_0_signal);
-    mp_s_axi_bvalid_converter_0 = new xsc::common::scalar2vectorN_converter<3>("s_axi_bvalid_converter_0");
+    mp_s_axi_bvalid_converter_0 = new xsc::common::scalar2vectorN_converter<4>("s_axi_bvalid_converter_0");
     mp_s_axi_bvalid_converter_0->scalar_in(m_s_axi_bvalid_converter_0_signal);
     mp_s_axi_bvalid_converter_0->vector_out(s_axi_concat_bvalid_out_0);
     mp_S00_AXI_transactor->BVALID(m_s_axi_bvalid_converter_0_signal);
-    mp_s_axi_bready_converter_0 = new xsc::common::vectorN2scalar_converter<3>("s_axi_bready_converter_0");
+    mp_s_axi_bready_converter_0 = new xsc::common::vectorN2scalar_converter<4>("s_axi_bready_converter_0");
     mp_s_axi_bready_converter_0->vector_in(s_axi_split_bready_out_0);
     mp_s_axi_bready_converter_0->scalar_out(m_s_axi_bready_converter_0_signal);
     mp_S00_AXI_transactor->BREADY(m_s_axi_bready_converter_0_signal);
-    mp_s_axi_arid_converter_0 = new xsc::common::vector2vector_converter<6,2>("s_axi_arid_converter_0");
+    mp_s_axi_arid_converter_0 = new xsc::common::vector2vector_converter<16,4>("s_axi_arid_converter_0");
     mp_s_axi_arid_converter_0->vector_in(s_axi_split_arid_out_0);
     mp_s_axi_arid_converter_0->vector_out(m_s_axi_arid_converter_0_signal);
     mp_S00_AXI_transactor->ARID(m_s_axi_arid_converter_0_signal);
-    mp_s_axi_araddr_converter_0 = new xsc::common::vector2vector_converter<96,32>("s_axi_araddr_converter_0");
+    mp_s_axi_araddr_converter_0 = new xsc::common::vector2vector_converter<128,32>("s_axi_araddr_converter_0");
     mp_s_axi_araddr_converter_0->vector_in(s_axi_split_araddr_out_0);
     mp_s_axi_araddr_converter_0->vector_out(m_s_axi_araddr_converter_0_signal);
     mp_S00_AXI_transactor->ARADDR(m_s_axi_araddr_converter_0_signal);
-    mp_s_axi_arlen_converter_0 = new xsc::common::vector2vector_converter<24,8>("s_axi_arlen_converter_0");
+    mp_s_axi_arlen_converter_0 = new xsc::common::vector2vector_converter<32,8>("s_axi_arlen_converter_0");
     mp_s_axi_arlen_converter_0->vector_in(s_axi_split_arlen_out_0);
     mp_s_axi_arlen_converter_0->vector_out(m_s_axi_arlen_converter_0_signal);
     mp_S00_AXI_transactor->ARLEN(m_s_axi_arlen_converter_0_signal);
-    mp_s_axi_arsize_converter_0 = new xsc::common::vector2vector_converter<9,3>("s_axi_arsize_converter_0");
+    mp_s_axi_arsize_converter_0 = new xsc::common::vector2vector_converter<12,3>("s_axi_arsize_converter_0");
     mp_s_axi_arsize_converter_0->vector_in(s_axi_split_arsize_out_0);
     mp_s_axi_arsize_converter_0->vector_out(m_s_axi_arsize_converter_0_signal);
     mp_S00_AXI_transactor->ARSIZE(m_s_axi_arsize_converter_0_signal);
-    mp_s_axi_arburst_converter_0 = new xsc::common::vector2vector_converter<6,2>("s_axi_arburst_converter_0");
+    mp_s_axi_arburst_converter_0 = new xsc::common::vector2vector_converter<8,2>("s_axi_arburst_converter_0");
     mp_s_axi_arburst_converter_0->vector_in(s_axi_split_arburst_out_0);
     mp_s_axi_arburst_converter_0->vector_out(m_s_axi_arburst_converter_0_signal);
     mp_S00_AXI_transactor->ARBURST(m_s_axi_arburst_converter_0_signal);
-    mp_s_axi_arlock_converter_0 = new xsc::common::vectorN2scalar_converter<3>("s_axi_arlock_converter_0");
+    mp_s_axi_arlock_converter_0 = new xsc::common::vectorN2scalar_converter<4>("s_axi_arlock_converter_0");
     mp_s_axi_arlock_converter_0->vector_in(s_axi_split_arlock_out_0);
     mp_s_axi_arlock_converter_0->scalar_out(m_s_axi_arlock_converter_0_signal);
     mp_S00_AXI_transactor->ARLOCK(m_s_axi_arlock_converter_0_signal);
-    mp_s_axi_arcache_converter_0 = new xsc::common::vector2vector_converter<12,4>("s_axi_arcache_converter_0");
+    mp_s_axi_arcache_converter_0 = new xsc::common::vector2vector_converter<16,4>("s_axi_arcache_converter_0");
     mp_s_axi_arcache_converter_0->vector_in(s_axi_split_arcache_out_0);
     mp_s_axi_arcache_converter_0->vector_out(m_s_axi_arcache_converter_0_signal);
     mp_S00_AXI_transactor->ARCACHE(m_s_axi_arcache_converter_0_signal);
-    mp_s_axi_arprot_converter_0 = new xsc::common::vector2vector_converter<9,3>("s_axi_arprot_converter_0");
+    mp_s_axi_arprot_converter_0 = new xsc::common::vector2vector_converter<12,3>("s_axi_arprot_converter_0");
     mp_s_axi_arprot_converter_0->vector_in(s_axi_split_arprot_out_0);
     mp_s_axi_arprot_converter_0->vector_out(m_s_axi_arprot_converter_0_signal);
     mp_S00_AXI_transactor->ARPROT(m_s_axi_arprot_converter_0_signal);
-    mp_s_axi_arqos_converter_0 = new xsc::common::vector2vector_converter<12,4>("s_axi_arqos_converter_0");
+    mp_s_axi_arqos_converter_0 = new xsc::common::vector2vector_converter<16,4>("s_axi_arqos_converter_0");
     mp_s_axi_arqos_converter_0->vector_in(s_axi_split_arqos_out_0);
     mp_s_axi_arqos_converter_0->vector_out(m_s_axi_arqos_converter_0_signal);
     mp_S00_AXI_transactor->ARQOS(m_s_axi_arqos_converter_0_signal);
-    mp_s_axi_arvalid_converter_0 = new xsc::common::vectorN2scalar_converter<3>("s_axi_arvalid_converter_0");
+    mp_s_axi_arvalid_converter_0 = new xsc::common::vectorN2scalar_converter<4>("s_axi_arvalid_converter_0");
     mp_s_axi_arvalid_converter_0->vector_in(s_axi_split_arvalid_out_0);
     mp_s_axi_arvalid_converter_0->scalar_out(m_s_axi_arvalid_converter_0_signal);
     mp_S00_AXI_transactor->ARVALID(m_s_axi_arvalid_converter_0_signal);
-    mp_s_axi_arready_converter_0 = new xsc::common::scalar2vectorN_converter<3>("s_axi_arready_converter_0");
+    mp_s_axi_arready_converter_0 = new xsc::common::scalar2vectorN_converter<4>("s_axi_arready_converter_0");
     mp_s_axi_arready_converter_0->scalar_in(m_s_axi_arready_converter_0_signal);
     mp_s_axi_arready_converter_0->vector_out(s_axi_concat_arready_out_0);
     mp_S00_AXI_transactor->ARREADY(m_s_axi_arready_converter_0_signal);
-    mp_s_axi_rid_converter_0 = new xsc::common::vector2vector_converter<2,6>("s_axi_rid_converter_0");
+    mp_s_axi_rid_converter_0 = new xsc::common::vector2vector_converter<4,16>("s_axi_rid_converter_0");
     mp_s_axi_rid_converter_0->vector_in(m_s_axi_rid_converter_0_signal);
     mp_s_axi_rid_converter_0->vector_out(s_axi_concat_rid_out_0);
     mp_S00_AXI_transactor->RID(m_s_axi_rid_converter_0_signal);
-    mp_s_axi_rdata_converter_0 = new xsc::common::vector2vector_converter<32,96>("s_axi_rdata_converter_0");
+    mp_s_axi_rdata_converter_0 = new xsc::common::vector2vector_converter<32,128>("s_axi_rdata_converter_0");
     mp_s_axi_rdata_converter_0->vector_in(m_s_axi_rdata_converter_0_signal);
     mp_s_axi_rdata_converter_0->vector_out(s_axi_concat_rdata_out_0);
     mp_S00_AXI_transactor->RDATA(m_s_axi_rdata_converter_0_signal);
-    mp_s_axi_rresp_converter_0 = new xsc::common::vector2vector_converter<2,6>("s_axi_rresp_converter_0");
+    mp_s_axi_rresp_converter_0 = new xsc::common::vector2vector_converter<2,8>("s_axi_rresp_converter_0");
     mp_s_axi_rresp_converter_0->vector_in(m_s_axi_rresp_converter_0_signal);
     mp_s_axi_rresp_converter_0->vector_out(s_axi_concat_rresp_out_0);
     mp_S00_AXI_transactor->RRESP(m_s_axi_rresp_converter_0_signal);
-    mp_s_axi_rlast_converter_0 = new xsc::common::scalar2vectorN_converter<3>("s_axi_rlast_converter_0");
+    mp_s_axi_rlast_converter_0 = new xsc::common::scalar2vectorN_converter<4>("s_axi_rlast_converter_0");
     mp_s_axi_rlast_converter_0->scalar_in(m_s_axi_rlast_converter_0_signal);
     mp_s_axi_rlast_converter_0->vector_out(s_axi_concat_rlast_out_0);
     mp_S00_AXI_transactor->RLAST(m_s_axi_rlast_converter_0_signal);
-    mp_s_axi_rvalid_converter_0 = new xsc::common::scalar2vectorN_converter<3>("s_axi_rvalid_converter_0");
+    mp_s_axi_rvalid_converter_0 = new xsc::common::scalar2vectorN_converter<4>("s_axi_rvalid_converter_0");
     mp_s_axi_rvalid_converter_0->scalar_in(m_s_axi_rvalid_converter_0_signal);
     mp_s_axi_rvalid_converter_0->vector_out(s_axi_concat_rvalid_out_0);
     mp_S00_AXI_transactor->RVALID(m_s_axi_rvalid_converter_0_signal);
-    mp_s_axi_rready_converter_0 = new xsc::common::vectorN2scalar_converter<3>("s_axi_rready_converter_0");
+    mp_s_axi_rready_converter_0 = new xsc::common::vectorN2scalar_converter<4>("s_axi_rready_converter_0");
     mp_s_axi_rready_converter_0->vector_in(s_axi_split_rready_out_0);
     mp_s_axi_rready_converter_0->scalar_out(m_s_axi_rready_converter_0_signal);
     mp_S00_AXI_transactor->RREADY(m_s_axi_rready_converter_0_signal);
@@ -6382,7 +6863,7 @@ void mb_block_xbar_1::before_end_of_elaboration()
     xsc::common_cpp::properties M00_AXI_transactor_param_props;
     M00_AXI_transactor_param_props.addLong("DATA_WIDTH", "32");
     M00_AXI_transactor_param_props.addLong("FREQ_HZ", "83333333");
-    M00_AXI_transactor_param_props.addLong("ID_WIDTH", "2");
+    M00_AXI_transactor_param_props.addLong("ID_WIDTH", "4");
     M00_AXI_transactor_param_props.addLong("ADDR_WIDTH", "32");
     M00_AXI_transactor_param_props.addLong("AWUSER_WIDTH", "0");
     M00_AXI_transactor_param_props.addLong("ARUSER_WIDTH", "0");
@@ -6398,10 +6879,10 @@ void mb_block_xbar_1::before_end_of_elaboration()
     M00_AXI_transactor_param_props.addLong("HAS_WSTRB", "1");
     M00_AXI_transactor_param_props.addLong("HAS_BRESP", "1");
     M00_AXI_transactor_param_props.addLong("HAS_RRESP", "1");
-    M00_AXI_transactor_param_props.addLong("SUPPORTS_NARROW_BURST", "0");
+    M00_AXI_transactor_param_props.addLong("SUPPORTS_NARROW_BURST", "1");
     M00_AXI_transactor_param_props.addLong("NUM_READ_OUTSTANDING", "8");
     M00_AXI_transactor_param_props.addLong("NUM_WRITE_OUTSTANDING", "32");
-    M00_AXI_transactor_param_props.addLong("MAX_BURST_LENGTH", "8");
+    M00_AXI_transactor_param_props.addLong("MAX_BURST_LENGTH", "256");
     M00_AXI_transactor_param_props.addLong("NUM_READ_THREADS", "1");
     M00_AXI_transactor_param_props.addLong("NUM_WRITE_THREADS", "1");
     M00_AXI_transactor_param_props.addLong("RUSER_BITS_PER_BYTE", "0");
@@ -6413,11 +6894,11 @@ void mb_block_xbar_1::before_end_of_elaboration()
     M00_AXI_transactor_param_props.addString("READ_WRITE_MODE", "READ_WRITE");
     M00_AXI_transactor_param_props.addString("CLK_DOMAIN", "mb_block_mig_7series_0_0_ui_clk");
 
-    mp_M00_AXI_transactor = new xtlm::xaximm_xtlm2pin_t<32,32,2,1,1,1,1,1>("M00_AXI_transactor", M00_AXI_transactor_param_props);
+    mp_M00_AXI_transactor = new xtlm::xaximm_xtlm2pin_t<32,32,4,1,1,1,1,1>("M00_AXI_transactor", M00_AXI_transactor_param_props);
 
     // M00_AXI' transactor ports
 
-    mp_m_axi_awid_converter_0 = new xsc::common::vector2vector_converter<2,18>("m_axi_awid_converter_0");
+    mp_m_axi_awid_converter_0 = new xsc::common::vector2vector_converter<4,36>("m_axi_awid_converter_0");
     mp_m_axi_awid_converter_0->vector_in(m_m_axi_awid_converter_0_signal);
     mp_m_axi_awid_converter_0->vector_out(m_axi_concat_awid_out_0);
     mp_M00_AXI_transactor->AWID(m_m_axi_awid_converter_0_signal);
@@ -6485,7 +6966,7 @@ void mb_block_xbar_1::before_end_of_elaboration()
     mp_m_axi_wready_converter_0->vector_in(m_axi_split_wready_out_0);
     mp_m_axi_wready_converter_0->scalar_out(m_m_axi_wready_converter_0_signal);
     mp_M00_AXI_transactor->WREADY(m_m_axi_wready_converter_0_signal);
-    mp_m_axi_bid_converter_0 = new xsc::common::vector2vector_converter<18,2>("m_axi_bid_converter_0");
+    mp_m_axi_bid_converter_0 = new xsc::common::vector2vector_converter<36,4>("m_axi_bid_converter_0");
     mp_m_axi_bid_converter_0->vector_in(m_axi_split_bid_out_0);
     mp_m_axi_bid_converter_0->vector_out(m_m_axi_bid_converter_0_signal);
     mp_M00_AXI_transactor->BID(m_m_axi_bid_converter_0_signal);
@@ -6501,7 +6982,7 @@ void mb_block_xbar_1::before_end_of_elaboration()
     mp_m_axi_bready_converter_0->scalar_in(m_m_axi_bready_converter_0_signal);
     mp_m_axi_bready_converter_0->vector_out(m_axi_concat_bready_out_0);
     mp_M00_AXI_transactor->BREADY(m_m_axi_bready_converter_0_signal);
-    mp_m_axi_arid_converter_0 = new xsc::common::vector2vector_converter<2,18>("m_axi_arid_converter_0");
+    mp_m_axi_arid_converter_0 = new xsc::common::vector2vector_converter<4,36>("m_axi_arid_converter_0");
     mp_m_axi_arid_converter_0->vector_in(m_m_axi_arid_converter_0_signal);
     mp_m_axi_arid_converter_0->vector_out(m_axi_concat_arid_out_0);
     mp_M00_AXI_transactor->ARID(m_m_axi_arid_converter_0_signal);
@@ -6549,7 +7030,7 @@ void mb_block_xbar_1::before_end_of_elaboration()
     mp_m_axi_arready_converter_0->vector_in(m_axi_split_arready_out_0);
     mp_m_axi_arready_converter_0->scalar_out(m_m_axi_arready_converter_0_signal);
     mp_M00_AXI_transactor->ARREADY(m_m_axi_arready_converter_0_signal);
-    mp_m_axi_rid_converter_0 = new xsc::common::vector2vector_converter<18,2>("m_axi_rid_converter_0");
+    mp_m_axi_rid_converter_0 = new xsc::common::vector2vector_converter<36,4>("m_axi_rid_converter_0");
     mp_m_axi_rid_converter_0->vector_in(m_axi_split_rid_out_0);
     mp_m_axi_rid_converter_0->vector_out(m_m_axi_rid_converter_0_signal);
     mp_M00_AXI_transactor->RID(m_m_axi_rid_converter_0_signal);
@@ -6595,7 +7076,7 @@ void mb_block_xbar_1::before_end_of_elaboration()
     xsc::common_cpp::properties S01_AXI_transactor_param_props;
     S01_AXI_transactor_param_props.addLong("DATA_WIDTH", "32");
     S01_AXI_transactor_param_props.addLong("FREQ_HZ", "83333333");
-    S01_AXI_transactor_param_props.addLong("ID_WIDTH", "2");
+    S01_AXI_transactor_param_props.addLong("ID_WIDTH", "4");
     S01_AXI_transactor_param_props.addLong("ADDR_WIDTH", "32");
     S01_AXI_transactor_param_props.addLong("AWUSER_WIDTH", "0");
     S01_AXI_transactor_param_props.addLong("ARUSER_WIDTH", "0");
@@ -6626,155 +7107,155 @@ void mb_block_xbar_1::before_end_of_elaboration()
     S01_AXI_transactor_param_props.addString("READ_WRITE_MODE", "READ_WRITE");
     S01_AXI_transactor_param_props.addString("CLK_DOMAIN", "mb_block_mig_7series_0_0_ui_clk");
 
-    mp_S01_AXI_transactor = new xtlm::xaximm_pin2xtlm_t<32,32,2,1,1,1,1,1>("S01_AXI_transactor", S01_AXI_transactor_param_props);
+    mp_S01_AXI_transactor = new xtlm::xaximm_pin2xtlm_t<32,32,4,1,1,1,1,1>("S01_AXI_transactor", S01_AXI_transactor_param_props);
 
     // S01_AXI' transactor ports
 
-    mp_s_axi_awid_converter_1 = new xsc::common::vector2vector_converter<6,2>("s_axi_awid_converter_1");
+    mp_s_axi_awid_converter_1 = new xsc::common::vector2vector_converter<16,4>("s_axi_awid_converter_1");
     mp_s_axi_awid_converter_1->vector_in(s_axi_split_awid_out_1);
     mp_s_axi_awid_converter_1->vector_out(m_s_axi_awid_converter_1_signal);
     mp_S01_AXI_transactor->AWID(m_s_axi_awid_converter_1_signal);
-    mp_s_axi_awaddr_converter_1 = new xsc::common::vector2vector_converter<96,32>("s_axi_awaddr_converter_1");
+    mp_s_axi_awaddr_converter_1 = new xsc::common::vector2vector_converter<128,32>("s_axi_awaddr_converter_1");
     mp_s_axi_awaddr_converter_1->vector_in(s_axi_split_awaddr_out_1);
     mp_s_axi_awaddr_converter_1->vector_out(m_s_axi_awaddr_converter_1_signal);
     mp_S01_AXI_transactor->AWADDR(m_s_axi_awaddr_converter_1_signal);
-    mp_s_axi_awlen_converter_1 = new xsc::common::vector2vector_converter<24,8>("s_axi_awlen_converter_1");
+    mp_s_axi_awlen_converter_1 = new xsc::common::vector2vector_converter<32,8>("s_axi_awlen_converter_1");
     mp_s_axi_awlen_converter_1->vector_in(s_axi_split_awlen_out_1);
     mp_s_axi_awlen_converter_1->vector_out(m_s_axi_awlen_converter_1_signal);
     mp_S01_AXI_transactor->AWLEN(m_s_axi_awlen_converter_1_signal);
-    mp_s_axi_awsize_converter_1 = new xsc::common::vector2vector_converter<9,3>("s_axi_awsize_converter_1");
+    mp_s_axi_awsize_converter_1 = new xsc::common::vector2vector_converter<12,3>("s_axi_awsize_converter_1");
     mp_s_axi_awsize_converter_1->vector_in(s_axi_split_awsize_out_1);
     mp_s_axi_awsize_converter_1->vector_out(m_s_axi_awsize_converter_1_signal);
     mp_S01_AXI_transactor->AWSIZE(m_s_axi_awsize_converter_1_signal);
-    mp_s_axi_awburst_converter_1 = new xsc::common::vector2vector_converter<6,2>("s_axi_awburst_converter_1");
+    mp_s_axi_awburst_converter_1 = new xsc::common::vector2vector_converter<8,2>("s_axi_awburst_converter_1");
     mp_s_axi_awburst_converter_1->vector_in(s_axi_split_awburst_out_1);
     mp_s_axi_awburst_converter_1->vector_out(m_s_axi_awburst_converter_1_signal);
     mp_S01_AXI_transactor->AWBURST(m_s_axi_awburst_converter_1_signal);
-    mp_s_axi_awlock_converter_1 = new xsc::common::vectorN2scalar_converter<3>("s_axi_awlock_converter_1");
+    mp_s_axi_awlock_converter_1 = new xsc::common::vectorN2scalar_converter<4>("s_axi_awlock_converter_1");
     mp_s_axi_awlock_converter_1->vector_in(s_axi_split_awlock_out_1);
     mp_s_axi_awlock_converter_1->scalar_out(m_s_axi_awlock_converter_1_signal);
     mp_S01_AXI_transactor->AWLOCK(m_s_axi_awlock_converter_1_signal);
-    mp_s_axi_awcache_converter_1 = new xsc::common::vector2vector_converter<12,4>("s_axi_awcache_converter_1");
+    mp_s_axi_awcache_converter_1 = new xsc::common::vector2vector_converter<16,4>("s_axi_awcache_converter_1");
     mp_s_axi_awcache_converter_1->vector_in(s_axi_split_awcache_out_1);
     mp_s_axi_awcache_converter_1->vector_out(m_s_axi_awcache_converter_1_signal);
     mp_S01_AXI_transactor->AWCACHE(m_s_axi_awcache_converter_1_signal);
-    mp_s_axi_awprot_converter_1 = new xsc::common::vector2vector_converter<9,3>("s_axi_awprot_converter_1");
+    mp_s_axi_awprot_converter_1 = new xsc::common::vector2vector_converter<12,3>("s_axi_awprot_converter_1");
     mp_s_axi_awprot_converter_1->vector_in(s_axi_split_awprot_out_1);
     mp_s_axi_awprot_converter_1->vector_out(m_s_axi_awprot_converter_1_signal);
     mp_S01_AXI_transactor->AWPROT(m_s_axi_awprot_converter_1_signal);
-    mp_s_axi_awqos_converter_1 = new xsc::common::vector2vector_converter<12,4>("s_axi_awqos_converter_1");
+    mp_s_axi_awqos_converter_1 = new xsc::common::vector2vector_converter<16,4>("s_axi_awqos_converter_1");
     mp_s_axi_awqos_converter_1->vector_in(s_axi_split_awqos_out_1);
     mp_s_axi_awqos_converter_1->vector_out(m_s_axi_awqos_converter_1_signal);
     mp_S01_AXI_transactor->AWQOS(m_s_axi_awqos_converter_1_signal);
-    mp_s_axi_awvalid_converter_1 = new xsc::common::vectorN2scalar_converter<3>("s_axi_awvalid_converter_1");
+    mp_s_axi_awvalid_converter_1 = new xsc::common::vectorN2scalar_converter<4>("s_axi_awvalid_converter_1");
     mp_s_axi_awvalid_converter_1->vector_in(s_axi_split_awvalid_out_1);
     mp_s_axi_awvalid_converter_1->scalar_out(m_s_axi_awvalid_converter_1_signal);
     mp_S01_AXI_transactor->AWVALID(m_s_axi_awvalid_converter_1_signal);
-    mp_s_axi_awready_converter_1 = new xsc::common::scalar2vectorN_converter<3>("s_axi_awready_converter_1");
+    mp_s_axi_awready_converter_1 = new xsc::common::scalar2vectorN_converter<4>("s_axi_awready_converter_1");
     mp_s_axi_awready_converter_1->scalar_in(m_s_axi_awready_converter_1_signal);
     mp_s_axi_awready_converter_1->vector_out(s_axi_concat_awready_out_1);
     mp_S01_AXI_transactor->AWREADY(m_s_axi_awready_converter_1_signal);
-    mp_s_axi_wdata_converter_1 = new xsc::common::vector2vector_converter<96,32>("s_axi_wdata_converter_1");
+    mp_s_axi_wdata_converter_1 = new xsc::common::vector2vector_converter<128,32>("s_axi_wdata_converter_1");
     mp_s_axi_wdata_converter_1->vector_in(s_axi_split_wdata_out_1);
     mp_s_axi_wdata_converter_1->vector_out(m_s_axi_wdata_converter_1_signal);
     mp_S01_AXI_transactor->WDATA(m_s_axi_wdata_converter_1_signal);
-    mp_s_axi_wstrb_converter_1 = new xsc::common::vector2vector_converter<12,4>("s_axi_wstrb_converter_1");
+    mp_s_axi_wstrb_converter_1 = new xsc::common::vector2vector_converter<16,4>("s_axi_wstrb_converter_1");
     mp_s_axi_wstrb_converter_1->vector_in(s_axi_split_wstrb_out_1);
     mp_s_axi_wstrb_converter_1->vector_out(m_s_axi_wstrb_converter_1_signal);
     mp_S01_AXI_transactor->WSTRB(m_s_axi_wstrb_converter_1_signal);
-    mp_s_axi_wlast_converter_1 = new xsc::common::vectorN2scalar_converter<3>("s_axi_wlast_converter_1");
+    mp_s_axi_wlast_converter_1 = new xsc::common::vectorN2scalar_converter<4>("s_axi_wlast_converter_1");
     mp_s_axi_wlast_converter_1->vector_in(s_axi_split_wlast_out_1);
     mp_s_axi_wlast_converter_1->scalar_out(m_s_axi_wlast_converter_1_signal);
     mp_S01_AXI_transactor->WLAST(m_s_axi_wlast_converter_1_signal);
-    mp_s_axi_wvalid_converter_1 = new xsc::common::vectorN2scalar_converter<3>("s_axi_wvalid_converter_1");
+    mp_s_axi_wvalid_converter_1 = new xsc::common::vectorN2scalar_converter<4>("s_axi_wvalid_converter_1");
     mp_s_axi_wvalid_converter_1->vector_in(s_axi_split_wvalid_out_1);
     mp_s_axi_wvalid_converter_1->scalar_out(m_s_axi_wvalid_converter_1_signal);
     mp_S01_AXI_transactor->WVALID(m_s_axi_wvalid_converter_1_signal);
-    mp_s_axi_wready_converter_1 = new xsc::common::scalar2vectorN_converter<3>("s_axi_wready_converter_1");
+    mp_s_axi_wready_converter_1 = new xsc::common::scalar2vectorN_converter<4>("s_axi_wready_converter_1");
     mp_s_axi_wready_converter_1->scalar_in(m_s_axi_wready_converter_1_signal);
     mp_s_axi_wready_converter_1->vector_out(s_axi_concat_wready_out_1);
     mp_S01_AXI_transactor->WREADY(m_s_axi_wready_converter_1_signal);
-    mp_s_axi_bid_converter_1 = new xsc::common::vector2vector_converter<2,6>("s_axi_bid_converter_1");
+    mp_s_axi_bid_converter_1 = new xsc::common::vector2vector_converter<4,16>("s_axi_bid_converter_1");
     mp_s_axi_bid_converter_1->vector_in(m_s_axi_bid_converter_1_signal);
     mp_s_axi_bid_converter_1->vector_out(s_axi_concat_bid_out_1);
     mp_S01_AXI_transactor->BID(m_s_axi_bid_converter_1_signal);
-    mp_s_axi_bresp_converter_1 = new xsc::common::vector2vector_converter<2,6>("s_axi_bresp_converter_1");
+    mp_s_axi_bresp_converter_1 = new xsc::common::vector2vector_converter<2,8>("s_axi_bresp_converter_1");
     mp_s_axi_bresp_converter_1->vector_in(m_s_axi_bresp_converter_1_signal);
     mp_s_axi_bresp_converter_1->vector_out(s_axi_concat_bresp_out_1);
     mp_S01_AXI_transactor->BRESP(m_s_axi_bresp_converter_1_signal);
-    mp_s_axi_bvalid_converter_1 = new xsc::common::scalar2vectorN_converter<3>("s_axi_bvalid_converter_1");
+    mp_s_axi_bvalid_converter_1 = new xsc::common::scalar2vectorN_converter<4>("s_axi_bvalid_converter_1");
     mp_s_axi_bvalid_converter_1->scalar_in(m_s_axi_bvalid_converter_1_signal);
     mp_s_axi_bvalid_converter_1->vector_out(s_axi_concat_bvalid_out_1);
     mp_S01_AXI_transactor->BVALID(m_s_axi_bvalid_converter_1_signal);
-    mp_s_axi_bready_converter_1 = new xsc::common::vectorN2scalar_converter<3>("s_axi_bready_converter_1");
+    mp_s_axi_bready_converter_1 = new xsc::common::vectorN2scalar_converter<4>("s_axi_bready_converter_1");
     mp_s_axi_bready_converter_1->vector_in(s_axi_split_bready_out_1);
     mp_s_axi_bready_converter_1->scalar_out(m_s_axi_bready_converter_1_signal);
     mp_S01_AXI_transactor->BREADY(m_s_axi_bready_converter_1_signal);
-    mp_s_axi_arid_converter_1 = new xsc::common::vector2vector_converter<6,2>("s_axi_arid_converter_1");
+    mp_s_axi_arid_converter_1 = new xsc::common::vector2vector_converter<16,4>("s_axi_arid_converter_1");
     mp_s_axi_arid_converter_1->vector_in(s_axi_split_arid_out_1);
     mp_s_axi_arid_converter_1->vector_out(m_s_axi_arid_converter_1_signal);
     mp_S01_AXI_transactor->ARID(m_s_axi_arid_converter_1_signal);
-    mp_s_axi_araddr_converter_1 = new xsc::common::vector2vector_converter<96,32>("s_axi_araddr_converter_1");
+    mp_s_axi_araddr_converter_1 = new xsc::common::vector2vector_converter<128,32>("s_axi_araddr_converter_1");
     mp_s_axi_araddr_converter_1->vector_in(s_axi_split_araddr_out_1);
     mp_s_axi_araddr_converter_1->vector_out(m_s_axi_araddr_converter_1_signal);
     mp_S01_AXI_transactor->ARADDR(m_s_axi_araddr_converter_1_signal);
-    mp_s_axi_arlen_converter_1 = new xsc::common::vector2vector_converter<24,8>("s_axi_arlen_converter_1");
+    mp_s_axi_arlen_converter_1 = new xsc::common::vector2vector_converter<32,8>("s_axi_arlen_converter_1");
     mp_s_axi_arlen_converter_1->vector_in(s_axi_split_arlen_out_1);
     mp_s_axi_arlen_converter_1->vector_out(m_s_axi_arlen_converter_1_signal);
     mp_S01_AXI_transactor->ARLEN(m_s_axi_arlen_converter_1_signal);
-    mp_s_axi_arsize_converter_1 = new xsc::common::vector2vector_converter<9,3>("s_axi_arsize_converter_1");
+    mp_s_axi_arsize_converter_1 = new xsc::common::vector2vector_converter<12,3>("s_axi_arsize_converter_1");
     mp_s_axi_arsize_converter_1->vector_in(s_axi_split_arsize_out_1);
     mp_s_axi_arsize_converter_1->vector_out(m_s_axi_arsize_converter_1_signal);
     mp_S01_AXI_transactor->ARSIZE(m_s_axi_arsize_converter_1_signal);
-    mp_s_axi_arburst_converter_1 = new xsc::common::vector2vector_converter<6,2>("s_axi_arburst_converter_1");
+    mp_s_axi_arburst_converter_1 = new xsc::common::vector2vector_converter<8,2>("s_axi_arburst_converter_1");
     mp_s_axi_arburst_converter_1->vector_in(s_axi_split_arburst_out_1);
     mp_s_axi_arburst_converter_1->vector_out(m_s_axi_arburst_converter_1_signal);
     mp_S01_AXI_transactor->ARBURST(m_s_axi_arburst_converter_1_signal);
-    mp_s_axi_arlock_converter_1 = new xsc::common::vectorN2scalar_converter<3>("s_axi_arlock_converter_1");
+    mp_s_axi_arlock_converter_1 = new xsc::common::vectorN2scalar_converter<4>("s_axi_arlock_converter_1");
     mp_s_axi_arlock_converter_1->vector_in(s_axi_split_arlock_out_1);
     mp_s_axi_arlock_converter_1->scalar_out(m_s_axi_arlock_converter_1_signal);
     mp_S01_AXI_transactor->ARLOCK(m_s_axi_arlock_converter_1_signal);
-    mp_s_axi_arcache_converter_1 = new xsc::common::vector2vector_converter<12,4>("s_axi_arcache_converter_1");
+    mp_s_axi_arcache_converter_1 = new xsc::common::vector2vector_converter<16,4>("s_axi_arcache_converter_1");
     mp_s_axi_arcache_converter_1->vector_in(s_axi_split_arcache_out_1);
     mp_s_axi_arcache_converter_1->vector_out(m_s_axi_arcache_converter_1_signal);
     mp_S01_AXI_transactor->ARCACHE(m_s_axi_arcache_converter_1_signal);
-    mp_s_axi_arprot_converter_1 = new xsc::common::vector2vector_converter<9,3>("s_axi_arprot_converter_1");
+    mp_s_axi_arprot_converter_1 = new xsc::common::vector2vector_converter<12,3>("s_axi_arprot_converter_1");
     mp_s_axi_arprot_converter_1->vector_in(s_axi_split_arprot_out_1);
     mp_s_axi_arprot_converter_1->vector_out(m_s_axi_arprot_converter_1_signal);
     mp_S01_AXI_transactor->ARPROT(m_s_axi_arprot_converter_1_signal);
-    mp_s_axi_arqos_converter_1 = new xsc::common::vector2vector_converter<12,4>("s_axi_arqos_converter_1");
+    mp_s_axi_arqos_converter_1 = new xsc::common::vector2vector_converter<16,4>("s_axi_arqos_converter_1");
     mp_s_axi_arqos_converter_1->vector_in(s_axi_split_arqos_out_1);
     mp_s_axi_arqos_converter_1->vector_out(m_s_axi_arqos_converter_1_signal);
     mp_S01_AXI_transactor->ARQOS(m_s_axi_arqos_converter_1_signal);
-    mp_s_axi_arvalid_converter_1 = new xsc::common::vectorN2scalar_converter<3>("s_axi_arvalid_converter_1");
+    mp_s_axi_arvalid_converter_1 = new xsc::common::vectorN2scalar_converter<4>("s_axi_arvalid_converter_1");
     mp_s_axi_arvalid_converter_1->vector_in(s_axi_split_arvalid_out_1);
     mp_s_axi_arvalid_converter_1->scalar_out(m_s_axi_arvalid_converter_1_signal);
     mp_S01_AXI_transactor->ARVALID(m_s_axi_arvalid_converter_1_signal);
-    mp_s_axi_arready_converter_1 = new xsc::common::scalar2vectorN_converter<3>("s_axi_arready_converter_1");
+    mp_s_axi_arready_converter_1 = new xsc::common::scalar2vectorN_converter<4>("s_axi_arready_converter_1");
     mp_s_axi_arready_converter_1->scalar_in(m_s_axi_arready_converter_1_signal);
     mp_s_axi_arready_converter_1->vector_out(s_axi_concat_arready_out_1);
     mp_S01_AXI_transactor->ARREADY(m_s_axi_arready_converter_1_signal);
-    mp_s_axi_rid_converter_1 = new xsc::common::vector2vector_converter<2,6>("s_axi_rid_converter_1");
+    mp_s_axi_rid_converter_1 = new xsc::common::vector2vector_converter<4,16>("s_axi_rid_converter_1");
     mp_s_axi_rid_converter_1->vector_in(m_s_axi_rid_converter_1_signal);
     mp_s_axi_rid_converter_1->vector_out(s_axi_concat_rid_out_1);
     mp_S01_AXI_transactor->RID(m_s_axi_rid_converter_1_signal);
-    mp_s_axi_rdata_converter_1 = new xsc::common::vector2vector_converter<32,96>("s_axi_rdata_converter_1");
+    mp_s_axi_rdata_converter_1 = new xsc::common::vector2vector_converter<32,128>("s_axi_rdata_converter_1");
     mp_s_axi_rdata_converter_1->vector_in(m_s_axi_rdata_converter_1_signal);
     mp_s_axi_rdata_converter_1->vector_out(s_axi_concat_rdata_out_1);
     mp_S01_AXI_transactor->RDATA(m_s_axi_rdata_converter_1_signal);
-    mp_s_axi_rresp_converter_1 = new xsc::common::vector2vector_converter<2,6>("s_axi_rresp_converter_1");
+    mp_s_axi_rresp_converter_1 = new xsc::common::vector2vector_converter<2,8>("s_axi_rresp_converter_1");
     mp_s_axi_rresp_converter_1->vector_in(m_s_axi_rresp_converter_1_signal);
     mp_s_axi_rresp_converter_1->vector_out(s_axi_concat_rresp_out_1);
     mp_S01_AXI_transactor->RRESP(m_s_axi_rresp_converter_1_signal);
-    mp_s_axi_rlast_converter_1 = new xsc::common::scalar2vectorN_converter<3>("s_axi_rlast_converter_1");
+    mp_s_axi_rlast_converter_1 = new xsc::common::scalar2vectorN_converter<4>("s_axi_rlast_converter_1");
     mp_s_axi_rlast_converter_1->scalar_in(m_s_axi_rlast_converter_1_signal);
     mp_s_axi_rlast_converter_1->vector_out(s_axi_concat_rlast_out_1);
     mp_S01_AXI_transactor->RLAST(m_s_axi_rlast_converter_1_signal);
-    mp_s_axi_rvalid_converter_1 = new xsc::common::scalar2vectorN_converter<3>("s_axi_rvalid_converter_1");
+    mp_s_axi_rvalid_converter_1 = new xsc::common::scalar2vectorN_converter<4>("s_axi_rvalid_converter_1");
     mp_s_axi_rvalid_converter_1->scalar_in(m_s_axi_rvalid_converter_1_signal);
     mp_s_axi_rvalid_converter_1->vector_out(s_axi_concat_rvalid_out_1);
     mp_S01_AXI_transactor->RVALID(m_s_axi_rvalid_converter_1_signal);
-    mp_s_axi_rready_converter_1 = new xsc::common::vectorN2scalar_converter<3>("s_axi_rready_converter_1");
+    mp_s_axi_rready_converter_1 = new xsc::common::vectorN2scalar_converter<4>("s_axi_rready_converter_1");
     mp_s_axi_rready_converter_1->vector_in(s_axi_split_rready_out_1);
     mp_s_axi_rready_converter_1->scalar_out(m_s_axi_rready_converter_1_signal);
     mp_S01_AXI_transactor->RREADY(m_s_axi_rready_converter_1_signal);
@@ -6800,7 +7281,7 @@ void mb_block_xbar_1::before_end_of_elaboration()
     xsc::common_cpp::properties M01_AXI_transactor_param_props;
     M01_AXI_transactor_param_props.addLong("DATA_WIDTH", "32");
     M01_AXI_transactor_param_props.addLong("FREQ_HZ", "83333333");
-    M01_AXI_transactor_param_props.addLong("ID_WIDTH", "2");
+    M01_AXI_transactor_param_props.addLong("ID_WIDTH", "4");
     M01_AXI_transactor_param_props.addLong("ADDR_WIDTH", "32");
     M01_AXI_transactor_param_props.addLong("AWUSER_WIDTH", "0");
     M01_AXI_transactor_param_props.addLong("ARUSER_WIDTH", "0");
@@ -6816,10 +7297,10 @@ void mb_block_xbar_1::before_end_of_elaboration()
     M01_AXI_transactor_param_props.addLong("HAS_WSTRB", "1");
     M01_AXI_transactor_param_props.addLong("HAS_BRESP", "1");
     M01_AXI_transactor_param_props.addLong("HAS_RRESP", "1");
-    M01_AXI_transactor_param_props.addLong("SUPPORTS_NARROW_BURST", "0");
+    M01_AXI_transactor_param_props.addLong("SUPPORTS_NARROW_BURST", "1");
     M01_AXI_transactor_param_props.addLong("NUM_READ_OUTSTANDING", "8");
     M01_AXI_transactor_param_props.addLong("NUM_WRITE_OUTSTANDING", "32");
-    M01_AXI_transactor_param_props.addLong("MAX_BURST_LENGTH", "8");
+    M01_AXI_transactor_param_props.addLong("MAX_BURST_LENGTH", "256");
     M01_AXI_transactor_param_props.addLong("NUM_READ_THREADS", "1");
     M01_AXI_transactor_param_props.addLong("NUM_WRITE_THREADS", "1");
     M01_AXI_transactor_param_props.addLong("RUSER_BITS_PER_BYTE", "0");
@@ -6831,11 +7312,11 @@ void mb_block_xbar_1::before_end_of_elaboration()
     M01_AXI_transactor_param_props.addString("READ_WRITE_MODE", "READ_WRITE");
     M01_AXI_transactor_param_props.addString("CLK_DOMAIN", "mb_block_mig_7series_0_0_ui_clk");
 
-    mp_M01_AXI_transactor = new xtlm::xaximm_xtlm2pin_t<32,32,2,1,1,1,1,1>("M01_AXI_transactor", M01_AXI_transactor_param_props);
+    mp_M01_AXI_transactor = new xtlm::xaximm_xtlm2pin_t<32,32,4,1,1,1,1,1>("M01_AXI_transactor", M01_AXI_transactor_param_props);
 
     // M01_AXI' transactor ports
 
-    mp_m_axi_awid_converter_1 = new xsc::common::vector2vector_converter<2,18>("m_axi_awid_converter_1");
+    mp_m_axi_awid_converter_1 = new xsc::common::vector2vector_converter<4,36>("m_axi_awid_converter_1");
     mp_m_axi_awid_converter_1->vector_in(m_m_axi_awid_converter_1_signal);
     mp_m_axi_awid_converter_1->vector_out(m_axi_concat_awid_out_1);
     mp_M01_AXI_transactor->AWID(m_m_axi_awid_converter_1_signal);
@@ -6903,7 +7384,7 @@ void mb_block_xbar_1::before_end_of_elaboration()
     mp_m_axi_wready_converter_1->vector_in(m_axi_split_wready_out_1);
     mp_m_axi_wready_converter_1->scalar_out(m_m_axi_wready_converter_1_signal);
     mp_M01_AXI_transactor->WREADY(m_m_axi_wready_converter_1_signal);
-    mp_m_axi_bid_converter_1 = new xsc::common::vector2vector_converter<18,2>("m_axi_bid_converter_1");
+    mp_m_axi_bid_converter_1 = new xsc::common::vector2vector_converter<36,4>("m_axi_bid_converter_1");
     mp_m_axi_bid_converter_1->vector_in(m_axi_split_bid_out_1);
     mp_m_axi_bid_converter_1->vector_out(m_m_axi_bid_converter_1_signal);
     mp_M01_AXI_transactor->BID(m_m_axi_bid_converter_1_signal);
@@ -6919,7 +7400,7 @@ void mb_block_xbar_1::before_end_of_elaboration()
     mp_m_axi_bready_converter_1->scalar_in(m_m_axi_bready_converter_1_signal);
     mp_m_axi_bready_converter_1->vector_out(m_axi_concat_bready_out_1);
     mp_M01_AXI_transactor->BREADY(m_m_axi_bready_converter_1_signal);
-    mp_m_axi_arid_converter_1 = new xsc::common::vector2vector_converter<2,18>("m_axi_arid_converter_1");
+    mp_m_axi_arid_converter_1 = new xsc::common::vector2vector_converter<4,36>("m_axi_arid_converter_1");
     mp_m_axi_arid_converter_1->vector_in(m_m_axi_arid_converter_1_signal);
     mp_m_axi_arid_converter_1->vector_out(m_axi_concat_arid_out_1);
     mp_M01_AXI_transactor->ARID(m_m_axi_arid_converter_1_signal);
@@ -6967,7 +7448,7 @@ void mb_block_xbar_1::before_end_of_elaboration()
     mp_m_axi_arready_converter_1->vector_in(m_axi_split_arready_out_1);
     mp_m_axi_arready_converter_1->scalar_out(m_m_axi_arready_converter_1_signal);
     mp_M01_AXI_transactor->ARREADY(m_m_axi_arready_converter_1_signal);
-    mp_m_axi_rid_converter_1 = new xsc::common::vector2vector_converter<18,2>("m_axi_rid_converter_1");
+    mp_m_axi_rid_converter_1 = new xsc::common::vector2vector_converter<36,4>("m_axi_rid_converter_1");
     mp_m_axi_rid_converter_1->vector_in(m_axi_split_rid_out_1);
     mp_m_axi_rid_converter_1->vector_out(m_m_axi_rid_converter_1_signal);
     mp_M01_AXI_transactor->RID(m_m_axi_rid_converter_1_signal);
@@ -7013,7 +7494,7 @@ void mb_block_xbar_1::before_end_of_elaboration()
     xsc::common_cpp::properties S02_AXI_transactor_param_props;
     S02_AXI_transactor_param_props.addLong("DATA_WIDTH", "32");
     S02_AXI_transactor_param_props.addLong("FREQ_HZ", "83333333");
-    S02_AXI_transactor_param_props.addLong("ID_WIDTH", "2");
+    S02_AXI_transactor_param_props.addLong("ID_WIDTH", "4");
     S02_AXI_transactor_param_props.addLong("ADDR_WIDTH", "32");
     S02_AXI_transactor_param_props.addLong("AWUSER_WIDTH", "0");
     S02_AXI_transactor_param_props.addLong("ARUSER_WIDTH", "0");
@@ -7044,155 +7525,155 @@ void mb_block_xbar_1::before_end_of_elaboration()
     S02_AXI_transactor_param_props.addString("READ_WRITE_MODE", "READ_WRITE");
     S02_AXI_transactor_param_props.addString("CLK_DOMAIN", "mb_block_mig_7series_0_0_ui_clk");
 
-    mp_S02_AXI_transactor = new xtlm::xaximm_pin2xtlm_t<32,32,2,1,1,1,1,1>("S02_AXI_transactor", S02_AXI_transactor_param_props);
+    mp_S02_AXI_transactor = new xtlm::xaximm_pin2xtlm_t<32,32,4,1,1,1,1,1>("S02_AXI_transactor", S02_AXI_transactor_param_props);
 
     // S02_AXI' transactor ports
 
-    mp_s_axi_awid_converter_2 = new xsc::common::vector2vector_converter<6,2>("s_axi_awid_converter_2");
+    mp_s_axi_awid_converter_2 = new xsc::common::vector2vector_converter<16,4>("s_axi_awid_converter_2");
     mp_s_axi_awid_converter_2->vector_in(s_axi_split_awid_out_2);
     mp_s_axi_awid_converter_2->vector_out(m_s_axi_awid_converter_2_signal);
     mp_S02_AXI_transactor->AWID(m_s_axi_awid_converter_2_signal);
-    mp_s_axi_awaddr_converter_2 = new xsc::common::vector2vector_converter<96,32>("s_axi_awaddr_converter_2");
+    mp_s_axi_awaddr_converter_2 = new xsc::common::vector2vector_converter<128,32>("s_axi_awaddr_converter_2");
     mp_s_axi_awaddr_converter_2->vector_in(s_axi_split_awaddr_out_2);
     mp_s_axi_awaddr_converter_2->vector_out(m_s_axi_awaddr_converter_2_signal);
     mp_S02_AXI_transactor->AWADDR(m_s_axi_awaddr_converter_2_signal);
-    mp_s_axi_awlen_converter_2 = new xsc::common::vector2vector_converter<24,8>("s_axi_awlen_converter_2");
+    mp_s_axi_awlen_converter_2 = new xsc::common::vector2vector_converter<32,8>("s_axi_awlen_converter_2");
     mp_s_axi_awlen_converter_2->vector_in(s_axi_split_awlen_out_2);
     mp_s_axi_awlen_converter_2->vector_out(m_s_axi_awlen_converter_2_signal);
     mp_S02_AXI_transactor->AWLEN(m_s_axi_awlen_converter_2_signal);
-    mp_s_axi_awsize_converter_2 = new xsc::common::vector2vector_converter<9,3>("s_axi_awsize_converter_2");
+    mp_s_axi_awsize_converter_2 = new xsc::common::vector2vector_converter<12,3>("s_axi_awsize_converter_2");
     mp_s_axi_awsize_converter_2->vector_in(s_axi_split_awsize_out_2);
     mp_s_axi_awsize_converter_2->vector_out(m_s_axi_awsize_converter_2_signal);
     mp_S02_AXI_transactor->AWSIZE(m_s_axi_awsize_converter_2_signal);
-    mp_s_axi_awburst_converter_2 = new xsc::common::vector2vector_converter<6,2>("s_axi_awburst_converter_2");
+    mp_s_axi_awburst_converter_2 = new xsc::common::vector2vector_converter<8,2>("s_axi_awburst_converter_2");
     mp_s_axi_awburst_converter_2->vector_in(s_axi_split_awburst_out_2);
     mp_s_axi_awburst_converter_2->vector_out(m_s_axi_awburst_converter_2_signal);
     mp_S02_AXI_transactor->AWBURST(m_s_axi_awburst_converter_2_signal);
-    mp_s_axi_awlock_converter_2 = new xsc::common::vectorN2scalar_converter<3>("s_axi_awlock_converter_2");
+    mp_s_axi_awlock_converter_2 = new xsc::common::vectorN2scalar_converter<4>("s_axi_awlock_converter_2");
     mp_s_axi_awlock_converter_2->vector_in(s_axi_split_awlock_out_2);
     mp_s_axi_awlock_converter_2->scalar_out(m_s_axi_awlock_converter_2_signal);
     mp_S02_AXI_transactor->AWLOCK(m_s_axi_awlock_converter_2_signal);
-    mp_s_axi_awcache_converter_2 = new xsc::common::vector2vector_converter<12,4>("s_axi_awcache_converter_2");
+    mp_s_axi_awcache_converter_2 = new xsc::common::vector2vector_converter<16,4>("s_axi_awcache_converter_2");
     mp_s_axi_awcache_converter_2->vector_in(s_axi_split_awcache_out_2);
     mp_s_axi_awcache_converter_2->vector_out(m_s_axi_awcache_converter_2_signal);
     mp_S02_AXI_transactor->AWCACHE(m_s_axi_awcache_converter_2_signal);
-    mp_s_axi_awprot_converter_2 = new xsc::common::vector2vector_converter<9,3>("s_axi_awprot_converter_2");
+    mp_s_axi_awprot_converter_2 = new xsc::common::vector2vector_converter<12,3>("s_axi_awprot_converter_2");
     mp_s_axi_awprot_converter_2->vector_in(s_axi_split_awprot_out_2);
     mp_s_axi_awprot_converter_2->vector_out(m_s_axi_awprot_converter_2_signal);
     mp_S02_AXI_transactor->AWPROT(m_s_axi_awprot_converter_2_signal);
-    mp_s_axi_awqos_converter_2 = new xsc::common::vector2vector_converter<12,4>("s_axi_awqos_converter_2");
+    mp_s_axi_awqos_converter_2 = new xsc::common::vector2vector_converter<16,4>("s_axi_awqos_converter_2");
     mp_s_axi_awqos_converter_2->vector_in(s_axi_split_awqos_out_2);
     mp_s_axi_awqos_converter_2->vector_out(m_s_axi_awqos_converter_2_signal);
     mp_S02_AXI_transactor->AWQOS(m_s_axi_awqos_converter_2_signal);
-    mp_s_axi_awvalid_converter_2 = new xsc::common::vectorN2scalar_converter<3>("s_axi_awvalid_converter_2");
+    mp_s_axi_awvalid_converter_2 = new xsc::common::vectorN2scalar_converter<4>("s_axi_awvalid_converter_2");
     mp_s_axi_awvalid_converter_2->vector_in(s_axi_split_awvalid_out_2);
     mp_s_axi_awvalid_converter_2->scalar_out(m_s_axi_awvalid_converter_2_signal);
     mp_S02_AXI_transactor->AWVALID(m_s_axi_awvalid_converter_2_signal);
-    mp_s_axi_awready_converter_2 = new xsc::common::scalar2vectorN_converter<3>("s_axi_awready_converter_2");
+    mp_s_axi_awready_converter_2 = new xsc::common::scalar2vectorN_converter<4>("s_axi_awready_converter_2");
     mp_s_axi_awready_converter_2->scalar_in(m_s_axi_awready_converter_2_signal);
     mp_s_axi_awready_converter_2->vector_out(s_axi_concat_awready_out_2);
     mp_S02_AXI_transactor->AWREADY(m_s_axi_awready_converter_2_signal);
-    mp_s_axi_wdata_converter_2 = new xsc::common::vector2vector_converter<96,32>("s_axi_wdata_converter_2");
+    mp_s_axi_wdata_converter_2 = new xsc::common::vector2vector_converter<128,32>("s_axi_wdata_converter_2");
     mp_s_axi_wdata_converter_2->vector_in(s_axi_split_wdata_out_2);
     mp_s_axi_wdata_converter_2->vector_out(m_s_axi_wdata_converter_2_signal);
     mp_S02_AXI_transactor->WDATA(m_s_axi_wdata_converter_2_signal);
-    mp_s_axi_wstrb_converter_2 = new xsc::common::vector2vector_converter<12,4>("s_axi_wstrb_converter_2");
+    mp_s_axi_wstrb_converter_2 = new xsc::common::vector2vector_converter<16,4>("s_axi_wstrb_converter_2");
     mp_s_axi_wstrb_converter_2->vector_in(s_axi_split_wstrb_out_2);
     mp_s_axi_wstrb_converter_2->vector_out(m_s_axi_wstrb_converter_2_signal);
     mp_S02_AXI_transactor->WSTRB(m_s_axi_wstrb_converter_2_signal);
-    mp_s_axi_wlast_converter_2 = new xsc::common::vectorN2scalar_converter<3>("s_axi_wlast_converter_2");
+    mp_s_axi_wlast_converter_2 = new xsc::common::vectorN2scalar_converter<4>("s_axi_wlast_converter_2");
     mp_s_axi_wlast_converter_2->vector_in(s_axi_split_wlast_out_2);
     mp_s_axi_wlast_converter_2->scalar_out(m_s_axi_wlast_converter_2_signal);
     mp_S02_AXI_transactor->WLAST(m_s_axi_wlast_converter_2_signal);
-    mp_s_axi_wvalid_converter_2 = new xsc::common::vectorN2scalar_converter<3>("s_axi_wvalid_converter_2");
+    mp_s_axi_wvalid_converter_2 = new xsc::common::vectorN2scalar_converter<4>("s_axi_wvalid_converter_2");
     mp_s_axi_wvalid_converter_2->vector_in(s_axi_split_wvalid_out_2);
     mp_s_axi_wvalid_converter_2->scalar_out(m_s_axi_wvalid_converter_2_signal);
     mp_S02_AXI_transactor->WVALID(m_s_axi_wvalid_converter_2_signal);
-    mp_s_axi_wready_converter_2 = new xsc::common::scalar2vectorN_converter<3>("s_axi_wready_converter_2");
+    mp_s_axi_wready_converter_2 = new xsc::common::scalar2vectorN_converter<4>("s_axi_wready_converter_2");
     mp_s_axi_wready_converter_2->scalar_in(m_s_axi_wready_converter_2_signal);
     mp_s_axi_wready_converter_2->vector_out(s_axi_concat_wready_out_2);
     mp_S02_AXI_transactor->WREADY(m_s_axi_wready_converter_2_signal);
-    mp_s_axi_bid_converter_2 = new xsc::common::vector2vector_converter<2,6>("s_axi_bid_converter_2");
+    mp_s_axi_bid_converter_2 = new xsc::common::vector2vector_converter<4,16>("s_axi_bid_converter_2");
     mp_s_axi_bid_converter_2->vector_in(m_s_axi_bid_converter_2_signal);
     mp_s_axi_bid_converter_2->vector_out(s_axi_concat_bid_out_2);
     mp_S02_AXI_transactor->BID(m_s_axi_bid_converter_2_signal);
-    mp_s_axi_bresp_converter_2 = new xsc::common::vector2vector_converter<2,6>("s_axi_bresp_converter_2");
+    mp_s_axi_bresp_converter_2 = new xsc::common::vector2vector_converter<2,8>("s_axi_bresp_converter_2");
     mp_s_axi_bresp_converter_2->vector_in(m_s_axi_bresp_converter_2_signal);
     mp_s_axi_bresp_converter_2->vector_out(s_axi_concat_bresp_out_2);
     mp_S02_AXI_transactor->BRESP(m_s_axi_bresp_converter_2_signal);
-    mp_s_axi_bvalid_converter_2 = new xsc::common::scalar2vectorN_converter<3>("s_axi_bvalid_converter_2");
+    mp_s_axi_bvalid_converter_2 = new xsc::common::scalar2vectorN_converter<4>("s_axi_bvalid_converter_2");
     mp_s_axi_bvalid_converter_2->scalar_in(m_s_axi_bvalid_converter_2_signal);
     mp_s_axi_bvalid_converter_2->vector_out(s_axi_concat_bvalid_out_2);
     mp_S02_AXI_transactor->BVALID(m_s_axi_bvalid_converter_2_signal);
-    mp_s_axi_bready_converter_2 = new xsc::common::vectorN2scalar_converter<3>("s_axi_bready_converter_2");
+    mp_s_axi_bready_converter_2 = new xsc::common::vectorN2scalar_converter<4>("s_axi_bready_converter_2");
     mp_s_axi_bready_converter_2->vector_in(s_axi_split_bready_out_2);
     mp_s_axi_bready_converter_2->scalar_out(m_s_axi_bready_converter_2_signal);
     mp_S02_AXI_transactor->BREADY(m_s_axi_bready_converter_2_signal);
-    mp_s_axi_arid_converter_2 = new xsc::common::vector2vector_converter<6,2>("s_axi_arid_converter_2");
+    mp_s_axi_arid_converter_2 = new xsc::common::vector2vector_converter<16,4>("s_axi_arid_converter_2");
     mp_s_axi_arid_converter_2->vector_in(s_axi_split_arid_out_2);
     mp_s_axi_arid_converter_2->vector_out(m_s_axi_arid_converter_2_signal);
     mp_S02_AXI_transactor->ARID(m_s_axi_arid_converter_2_signal);
-    mp_s_axi_araddr_converter_2 = new xsc::common::vector2vector_converter<96,32>("s_axi_araddr_converter_2");
+    mp_s_axi_araddr_converter_2 = new xsc::common::vector2vector_converter<128,32>("s_axi_araddr_converter_2");
     mp_s_axi_araddr_converter_2->vector_in(s_axi_split_araddr_out_2);
     mp_s_axi_araddr_converter_2->vector_out(m_s_axi_araddr_converter_2_signal);
     mp_S02_AXI_transactor->ARADDR(m_s_axi_araddr_converter_2_signal);
-    mp_s_axi_arlen_converter_2 = new xsc::common::vector2vector_converter<24,8>("s_axi_arlen_converter_2");
+    mp_s_axi_arlen_converter_2 = new xsc::common::vector2vector_converter<32,8>("s_axi_arlen_converter_2");
     mp_s_axi_arlen_converter_2->vector_in(s_axi_split_arlen_out_2);
     mp_s_axi_arlen_converter_2->vector_out(m_s_axi_arlen_converter_2_signal);
     mp_S02_AXI_transactor->ARLEN(m_s_axi_arlen_converter_2_signal);
-    mp_s_axi_arsize_converter_2 = new xsc::common::vector2vector_converter<9,3>("s_axi_arsize_converter_2");
+    mp_s_axi_arsize_converter_2 = new xsc::common::vector2vector_converter<12,3>("s_axi_arsize_converter_2");
     mp_s_axi_arsize_converter_2->vector_in(s_axi_split_arsize_out_2);
     mp_s_axi_arsize_converter_2->vector_out(m_s_axi_arsize_converter_2_signal);
     mp_S02_AXI_transactor->ARSIZE(m_s_axi_arsize_converter_2_signal);
-    mp_s_axi_arburst_converter_2 = new xsc::common::vector2vector_converter<6,2>("s_axi_arburst_converter_2");
+    mp_s_axi_arburst_converter_2 = new xsc::common::vector2vector_converter<8,2>("s_axi_arburst_converter_2");
     mp_s_axi_arburst_converter_2->vector_in(s_axi_split_arburst_out_2);
     mp_s_axi_arburst_converter_2->vector_out(m_s_axi_arburst_converter_2_signal);
     mp_S02_AXI_transactor->ARBURST(m_s_axi_arburst_converter_2_signal);
-    mp_s_axi_arlock_converter_2 = new xsc::common::vectorN2scalar_converter<3>("s_axi_arlock_converter_2");
+    mp_s_axi_arlock_converter_2 = new xsc::common::vectorN2scalar_converter<4>("s_axi_arlock_converter_2");
     mp_s_axi_arlock_converter_2->vector_in(s_axi_split_arlock_out_2);
     mp_s_axi_arlock_converter_2->scalar_out(m_s_axi_arlock_converter_2_signal);
     mp_S02_AXI_transactor->ARLOCK(m_s_axi_arlock_converter_2_signal);
-    mp_s_axi_arcache_converter_2 = new xsc::common::vector2vector_converter<12,4>("s_axi_arcache_converter_2");
+    mp_s_axi_arcache_converter_2 = new xsc::common::vector2vector_converter<16,4>("s_axi_arcache_converter_2");
     mp_s_axi_arcache_converter_2->vector_in(s_axi_split_arcache_out_2);
     mp_s_axi_arcache_converter_2->vector_out(m_s_axi_arcache_converter_2_signal);
     mp_S02_AXI_transactor->ARCACHE(m_s_axi_arcache_converter_2_signal);
-    mp_s_axi_arprot_converter_2 = new xsc::common::vector2vector_converter<9,3>("s_axi_arprot_converter_2");
+    mp_s_axi_arprot_converter_2 = new xsc::common::vector2vector_converter<12,3>("s_axi_arprot_converter_2");
     mp_s_axi_arprot_converter_2->vector_in(s_axi_split_arprot_out_2);
     mp_s_axi_arprot_converter_2->vector_out(m_s_axi_arprot_converter_2_signal);
     mp_S02_AXI_transactor->ARPROT(m_s_axi_arprot_converter_2_signal);
-    mp_s_axi_arqos_converter_2 = new xsc::common::vector2vector_converter<12,4>("s_axi_arqos_converter_2");
+    mp_s_axi_arqos_converter_2 = new xsc::common::vector2vector_converter<16,4>("s_axi_arqos_converter_2");
     mp_s_axi_arqos_converter_2->vector_in(s_axi_split_arqos_out_2);
     mp_s_axi_arqos_converter_2->vector_out(m_s_axi_arqos_converter_2_signal);
     mp_S02_AXI_transactor->ARQOS(m_s_axi_arqos_converter_2_signal);
-    mp_s_axi_arvalid_converter_2 = new xsc::common::vectorN2scalar_converter<3>("s_axi_arvalid_converter_2");
+    mp_s_axi_arvalid_converter_2 = new xsc::common::vectorN2scalar_converter<4>("s_axi_arvalid_converter_2");
     mp_s_axi_arvalid_converter_2->vector_in(s_axi_split_arvalid_out_2);
     mp_s_axi_arvalid_converter_2->scalar_out(m_s_axi_arvalid_converter_2_signal);
     mp_S02_AXI_transactor->ARVALID(m_s_axi_arvalid_converter_2_signal);
-    mp_s_axi_arready_converter_2 = new xsc::common::scalar2vectorN_converter<3>("s_axi_arready_converter_2");
+    mp_s_axi_arready_converter_2 = new xsc::common::scalar2vectorN_converter<4>("s_axi_arready_converter_2");
     mp_s_axi_arready_converter_2->scalar_in(m_s_axi_arready_converter_2_signal);
     mp_s_axi_arready_converter_2->vector_out(s_axi_concat_arready_out_2);
     mp_S02_AXI_transactor->ARREADY(m_s_axi_arready_converter_2_signal);
-    mp_s_axi_rid_converter_2 = new xsc::common::vector2vector_converter<2,6>("s_axi_rid_converter_2");
+    mp_s_axi_rid_converter_2 = new xsc::common::vector2vector_converter<4,16>("s_axi_rid_converter_2");
     mp_s_axi_rid_converter_2->vector_in(m_s_axi_rid_converter_2_signal);
     mp_s_axi_rid_converter_2->vector_out(s_axi_concat_rid_out_2);
     mp_S02_AXI_transactor->RID(m_s_axi_rid_converter_2_signal);
-    mp_s_axi_rdata_converter_2 = new xsc::common::vector2vector_converter<32,96>("s_axi_rdata_converter_2");
+    mp_s_axi_rdata_converter_2 = new xsc::common::vector2vector_converter<32,128>("s_axi_rdata_converter_2");
     mp_s_axi_rdata_converter_2->vector_in(m_s_axi_rdata_converter_2_signal);
     mp_s_axi_rdata_converter_2->vector_out(s_axi_concat_rdata_out_2);
     mp_S02_AXI_transactor->RDATA(m_s_axi_rdata_converter_2_signal);
-    mp_s_axi_rresp_converter_2 = new xsc::common::vector2vector_converter<2,6>("s_axi_rresp_converter_2");
+    mp_s_axi_rresp_converter_2 = new xsc::common::vector2vector_converter<2,8>("s_axi_rresp_converter_2");
     mp_s_axi_rresp_converter_2->vector_in(m_s_axi_rresp_converter_2_signal);
     mp_s_axi_rresp_converter_2->vector_out(s_axi_concat_rresp_out_2);
     mp_S02_AXI_transactor->RRESP(m_s_axi_rresp_converter_2_signal);
-    mp_s_axi_rlast_converter_2 = new xsc::common::scalar2vectorN_converter<3>("s_axi_rlast_converter_2");
+    mp_s_axi_rlast_converter_2 = new xsc::common::scalar2vectorN_converter<4>("s_axi_rlast_converter_2");
     mp_s_axi_rlast_converter_2->scalar_in(m_s_axi_rlast_converter_2_signal);
     mp_s_axi_rlast_converter_2->vector_out(s_axi_concat_rlast_out_2);
     mp_S02_AXI_transactor->RLAST(m_s_axi_rlast_converter_2_signal);
-    mp_s_axi_rvalid_converter_2 = new xsc::common::scalar2vectorN_converter<3>("s_axi_rvalid_converter_2");
+    mp_s_axi_rvalid_converter_2 = new xsc::common::scalar2vectorN_converter<4>("s_axi_rvalid_converter_2");
     mp_s_axi_rvalid_converter_2->scalar_in(m_s_axi_rvalid_converter_2_signal);
     mp_s_axi_rvalid_converter_2->vector_out(s_axi_concat_rvalid_out_2);
     mp_S02_AXI_transactor->RVALID(m_s_axi_rvalid_converter_2_signal);
-    mp_s_axi_rready_converter_2 = new xsc::common::vectorN2scalar_converter<3>("s_axi_rready_converter_2");
+    mp_s_axi_rready_converter_2 = new xsc::common::vectorN2scalar_converter<4>("s_axi_rready_converter_2");
     mp_s_axi_rready_converter_2->vector_in(s_axi_split_rready_out_2);
     mp_s_axi_rready_converter_2->scalar_out(m_s_axi_rready_converter_2_signal);
     mp_S02_AXI_transactor->RREADY(m_s_axi_rready_converter_2_signal);
@@ -7218,7 +7699,7 @@ void mb_block_xbar_1::before_end_of_elaboration()
     xsc::common_cpp::properties M02_AXI_transactor_param_props;
     M02_AXI_transactor_param_props.addLong("DATA_WIDTH", "32");
     M02_AXI_transactor_param_props.addLong("FREQ_HZ", "83333333");
-    M02_AXI_transactor_param_props.addLong("ID_WIDTH", "2");
+    M02_AXI_transactor_param_props.addLong("ID_WIDTH", "4");
     M02_AXI_transactor_param_props.addLong("ADDR_WIDTH", "32");
     M02_AXI_transactor_param_props.addLong("AWUSER_WIDTH", "0");
     M02_AXI_transactor_param_props.addLong("ARUSER_WIDTH", "0");
@@ -7234,10 +7715,10 @@ void mb_block_xbar_1::before_end_of_elaboration()
     M02_AXI_transactor_param_props.addLong("HAS_WSTRB", "1");
     M02_AXI_transactor_param_props.addLong("HAS_BRESP", "1");
     M02_AXI_transactor_param_props.addLong("HAS_RRESP", "1");
-    M02_AXI_transactor_param_props.addLong("SUPPORTS_NARROW_BURST", "0");
+    M02_AXI_transactor_param_props.addLong("SUPPORTS_NARROW_BURST", "1");
     M02_AXI_transactor_param_props.addLong("NUM_READ_OUTSTANDING", "8");
     M02_AXI_transactor_param_props.addLong("NUM_WRITE_OUTSTANDING", "32");
-    M02_AXI_transactor_param_props.addLong("MAX_BURST_LENGTH", "8");
+    M02_AXI_transactor_param_props.addLong("MAX_BURST_LENGTH", "256");
     M02_AXI_transactor_param_props.addLong("NUM_READ_THREADS", "1");
     M02_AXI_transactor_param_props.addLong("NUM_WRITE_THREADS", "1");
     M02_AXI_transactor_param_props.addLong("RUSER_BITS_PER_BYTE", "0");
@@ -7249,11 +7730,11 @@ void mb_block_xbar_1::before_end_of_elaboration()
     M02_AXI_transactor_param_props.addString("READ_WRITE_MODE", "READ_WRITE");
     M02_AXI_transactor_param_props.addString("CLK_DOMAIN", "mb_block_mig_7series_0_0_ui_clk");
 
-    mp_M02_AXI_transactor = new xtlm::xaximm_xtlm2pin_t<32,32,2,1,1,1,1,1>("M02_AXI_transactor", M02_AXI_transactor_param_props);
+    mp_M02_AXI_transactor = new xtlm::xaximm_xtlm2pin_t<32,32,4,1,1,1,1,1>("M02_AXI_transactor", M02_AXI_transactor_param_props);
 
     // M02_AXI' transactor ports
 
-    mp_m_axi_awid_converter_2 = new xsc::common::vector2vector_converter<2,18>("m_axi_awid_converter_2");
+    mp_m_axi_awid_converter_2 = new xsc::common::vector2vector_converter<4,36>("m_axi_awid_converter_2");
     mp_m_axi_awid_converter_2->vector_in(m_m_axi_awid_converter_2_signal);
     mp_m_axi_awid_converter_2->vector_out(m_axi_concat_awid_out_2);
     mp_M02_AXI_transactor->AWID(m_m_axi_awid_converter_2_signal);
@@ -7321,7 +7802,7 @@ void mb_block_xbar_1::before_end_of_elaboration()
     mp_m_axi_wready_converter_2->vector_in(m_axi_split_wready_out_2);
     mp_m_axi_wready_converter_2->scalar_out(m_m_axi_wready_converter_2_signal);
     mp_M02_AXI_transactor->WREADY(m_m_axi_wready_converter_2_signal);
-    mp_m_axi_bid_converter_2 = new xsc::common::vector2vector_converter<18,2>("m_axi_bid_converter_2");
+    mp_m_axi_bid_converter_2 = new xsc::common::vector2vector_converter<36,4>("m_axi_bid_converter_2");
     mp_m_axi_bid_converter_2->vector_in(m_axi_split_bid_out_2);
     mp_m_axi_bid_converter_2->vector_out(m_m_axi_bid_converter_2_signal);
     mp_M02_AXI_transactor->BID(m_m_axi_bid_converter_2_signal);
@@ -7337,7 +7818,7 @@ void mb_block_xbar_1::before_end_of_elaboration()
     mp_m_axi_bready_converter_2->scalar_in(m_m_axi_bready_converter_2_signal);
     mp_m_axi_bready_converter_2->vector_out(m_axi_concat_bready_out_2);
     mp_M02_AXI_transactor->BREADY(m_m_axi_bready_converter_2_signal);
-    mp_m_axi_arid_converter_2 = new xsc::common::vector2vector_converter<2,18>("m_axi_arid_converter_2");
+    mp_m_axi_arid_converter_2 = new xsc::common::vector2vector_converter<4,36>("m_axi_arid_converter_2");
     mp_m_axi_arid_converter_2->vector_in(m_m_axi_arid_converter_2_signal);
     mp_m_axi_arid_converter_2->vector_out(m_axi_concat_arid_out_2);
     mp_M02_AXI_transactor->ARID(m_m_axi_arid_converter_2_signal);
@@ -7385,7 +7866,7 @@ void mb_block_xbar_1::before_end_of_elaboration()
     mp_m_axi_arready_converter_2->vector_in(m_axi_split_arready_out_2);
     mp_m_axi_arready_converter_2->scalar_out(m_m_axi_arready_converter_2_signal);
     mp_M02_AXI_transactor->ARREADY(m_m_axi_arready_converter_2_signal);
-    mp_m_axi_rid_converter_2 = new xsc::common::vector2vector_converter<18,2>("m_axi_rid_converter_2");
+    mp_m_axi_rid_converter_2 = new xsc::common::vector2vector_converter<36,4>("m_axi_rid_converter_2");
     mp_m_axi_rid_converter_2->vector_in(m_axi_split_rid_out_2);
     mp_m_axi_rid_converter_2->vector_out(m_m_axi_rid_converter_2_signal);
     mp_M02_AXI_transactor->RID(m_m_axi_rid_converter_2_signal);
@@ -7421,6 +7902,211 @@ void mb_block_xbar_1::before_end_of_elaboration()
   {
   }
 
+  // configure 'S03_AXI' transactor
+
+  if (xsc::utils::xsc_sim_manager::getInstanceParameterInt("mb_block_xbar_1", "S03_AXI_TLM_MODE") != 1)
+  {
+    // Instantiate Socket Stubs
+
+  // 'S03_AXI' transactor parameters
+    xsc::common_cpp::properties S03_AXI_transactor_param_props;
+    S03_AXI_transactor_param_props.addLong("DATA_WIDTH", "32");
+    S03_AXI_transactor_param_props.addLong("FREQ_HZ", "83333333");
+    S03_AXI_transactor_param_props.addLong("ID_WIDTH", "4");
+    S03_AXI_transactor_param_props.addLong("ADDR_WIDTH", "32");
+    S03_AXI_transactor_param_props.addLong("AWUSER_WIDTH", "0");
+    S03_AXI_transactor_param_props.addLong("ARUSER_WIDTH", "0");
+    S03_AXI_transactor_param_props.addLong("WUSER_WIDTH", "0");
+    S03_AXI_transactor_param_props.addLong("RUSER_WIDTH", "0");
+    S03_AXI_transactor_param_props.addLong("BUSER_WIDTH", "0");
+    S03_AXI_transactor_param_props.addLong("HAS_BURST", "1");
+    S03_AXI_transactor_param_props.addLong("HAS_LOCK", "1");
+    S03_AXI_transactor_param_props.addLong("HAS_PROT", "1");
+    S03_AXI_transactor_param_props.addLong("HAS_CACHE", "1");
+    S03_AXI_transactor_param_props.addLong("HAS_QOS", "1");
+    S03_AXI_transactor_param_props.addLong("HAS_REGION", "0");
+    S03_AXI_transactor_param_props.addLong("HAS_WSTRB", "1");
+    S03_AXI_transactor_param_props.addLong("HAS_BRESP", "1");
+    S03_AXI_transactor_param_props.addLong("HAS_RRESP", "1");
+    S03_AXI_transactor_param_props.addLong("SUPPORTS_NARROW_BURST", "1");
+    S03_AXI_transactor_param_props.addLong("NUM_READ_OUTSTANDING", "2");
+    S03_AXI_transactor_param_props.addLong("NUM_WRITE_OUTSTANDING", "2");
+    S03_AXI_transactor_param_props.addLong("MAX_BURST_LENGTH", "256");
+    S03_AXI_transactor_param_props.addLong("NUM_READ_THREADS", "1");
+    S03_AXI_transactor_param_props.addLong("NUM_WRITE_THREADS", "1");
+    S03_AXI_transactor_param_props.addLong("RUSER_BITS_PER_BYTE", "0");
+    S03_AXI_transactor_param_props.addLong("WUSER_BITS_PER_BYTE", "0");
+    S03_AXI_transactor_param_props.addLong("HAS_SIZE", "1");
+    S03_AXI_transactor_param_props.addLong("HAS_RESET", "1");
+    S03_AXI_transactor_param_props.addFloat("PHASE", "0");
+    S03_AXI_transactor_param_props.addString("PROTOCOL", "AXI4");
+    S03_AXI_transactor_param_props.addString("READ_WRITE_MODE", "READ_WRITE");
+    S03_AXI_transactor_param_props.addString("CLK_DOMAIN", "mb_block_mig_7series_0_0_ui_clk");
+
+    mp_S03_AXI_transactor = new xtlm::xaximm_pin2xtlm_t<32,32,4,1,1,1,1,1>("S03_AXI_transactor", S03_AXI_transactor_param_props);
+
+    // S03_AXI' transactor ports
+
+    mp_s_axi_awid_converter_3 = new xsc::common::vector2vector_converter<16,4>("s_axi_awid_converter_3");
+    mp_s_axi_awid_converter_3->vector_in(s_axi_split_awid_out_3);
+    mp_s_axi_awid_converter_3->vector_out(m_s_axi_awid_converter_3_signal);
+    mp_S03_AXI_transactor->AWID(m_s_axi_awid_converter_3_signal);
+    mp_s_axi_awaddr_converter_3 = new xsc::common::vector2vector_converter<128,32>("s_axi_awaddr_converter_3");
+    mp_s_axi_awaddr_converter_3->vector_in(s_axi_split_awaddr_out_3);
+    mp_s_axi_awaddr_converter_3->vector_out(m_s_axi_awaddr_converter_3_signal);
+    mp_S03_AXI_transactor->AWADDR(m_s_axi_awaddr_converter_3_signal);
+    mp_s_axi_awlen_converter_3 = new xsc::common::vector2vector_converter<32,8>("s_axi_awlen_converter_3");
+    mp_s_axi_awlen_converter_3->vector_in(s_axi_split_awlen_out_3);
+    mp_s_axi_awlen_converter_3->vector_out(m_s_axi_awlen_converter_3_signal);
+    mp_S03_AXI_transactor->AWLEN(m_s_axi_awlen_converter_3_signal);
+    mp_s_axi_awsize_converter_3 = new xsc::common::vector2vector_converter<12,3>("s_axi_awsize_converter_3");
+    mp_s_axi_awsize_converter_3->vector_in(s_axi_split_awsize_out_3);
+    mp_s_axi_awsize_converter_3->vector_out(m_s_axi_awsize_converter_3_signal);
+    mp_S03_AXI_transactor->AWSIZE(m_s_axi_awsize_converter_3_signal);
+    mp_s_axi_awburst_converter_3 = new xsc::common::vector2vector_converter<8,2>("s_axi_awburst_converter_3");
+    mp_s_axi_awburst_converter_3->vector_in(s_axi_split_awburst_out_3);
+    mp_s_axi_awburst_converter_3->vector_out(m_s_axi_awburst_converter_3_signal);
+    mp_S03_AXI_transactor->AWBURST(m_s_axi_awburst_converter_3_signal);
+    mp_s_axi_awlock_converter_3 = new xsc::common::vectorN2scalar_converter<4>("s_axi_awlock_converter_3");
+    mp_s_axi_awlock_converter_3->vector_in(s_axi_split_awlock_out_3);
+    mp_s_axi_awlock_converter_3->scalar_out(m_s_axi_awlock_converter_3_signal);
+    mp_S03_AXI_transactor->AWLOCK(m_s_axi_awlock_converter_3_signal);
+    mp_s_axi_awcache_converter_3 = new xsc::common::vector2vector_converter<16,4>("s_axi_awcache_converter_3");
+    mp_s_axi_awcache_converter_3->vector_in(s_axi_split_awcache_out_3);
+    mp_s_axi_awcache_converter_3->vector_out(m_s_axi_awcache_converter_3_signal);
+    mp_S03_AXI_transactor->AWCACHE(m_s_axi_awcache_converter_3_signal);
+    mp_s_axi_awprot_converter_3 = new xsc::common::vector2vector_converter<12,3>("s_axi_awprot_converter_3");
+    mp_s_axi_awprot_converter_3->vector_in(s_axi_split_awprot_out_3);
+    mp_s_axi_awprot_converter_3->vector_out(m_s_axi_awprot_converter_3_signal);
+    mp_S03_AXI_transactor->AWPROT(m_s_axi_awprot_converter_3_signal);
+    mp_s_axi_awqos_converter_3 = new xsc::common::vector2vector_converter<16,4>("s_axi_awqos_converter_3");
+    mp_s_axi_awqos_converter_3->vector_in(s_axi_split_awqos_out_3);
+    mp_s_axi_awqos_converter_3->vector_out(m_s_axi_awqos_converter_3_signal);
+    mp_S03_AXI_transactor->AWQOS(m_s_axi_awqos_converter_3_signal);
+    mp_s_axi_awvalid_converter_3 = new xsc::common::vectorN2scalar_converter<4>("s_axi_awvalid_converter_3");
+    mp_s_axi_awvalid_converter_3->vector_in(s_axi_split_awvalid_out_3);
+    mp_s_axi_awvalid_converter_3->scalar_out(m_s_axi_awvalid_converter_3_signal);
+    mp_S03_AXI_transactor->AWVALID(m_s_axi_awvalid_converter_3_signal);
+    mp_s_axi_awready_converter_3 = new xsc::common::scalar2vectorN_converter<4>("s_axi_awready_converter_3");
+    mp_s_axi_awready_converter_3->scalar_in(m_s_axi_awready_converter_3_signal);
+    mp_s_axi_awready_converter_3->vector_out(s_axi_concat_awready_out_3);
+    mp_S03_AXI_transactor->AWREADY(m_s_axi_awready_converter_3_signal);
+    mp_s_axi_wdata_converter_3 = new xsc::common::vector2vector_converter<128,32>("s_axi_wdata_converter_3");
+    mp_s_axi_wdata_converter_3->vector_in(s_axi_split_wdata_out_3);
+    mp_s_axi_wdata_converter_3->vector_out(m_s_axi_wdata_converter_3_signal);
+    mp_S03_AXI_transactor->WDATA(m_s_axi_wdata_converter_3_signal);
+    mp_s_axi_wstrb_converter_3 = new xsc::common::vector2vector_converter<16,4>("s_axi_wstrb_converter_3");
+    mp_s_axi_wstrb_converter_3->vector_in(s_axi_split_wstrb_out_3);
+    mp_s_axi_wstrb_converter_3->vector_out(m_s_axi_wstrb_converter_3_signal);
+    mp_S03_AXI_transactor->WSTRB(m_s_axi_wstrb_converter_3_signal);
+    mp_s_axi_wlast_converter_3 = new xsc::common::vectorN2scalar_converter<4>("s_axi_wlast_converter_3");
+    mp_s_axi_wlast_converter_3->vector_in(s_axi_split_wlast_out_3);
+    mp_s_axi_wlast_converter_3->scalar_out(m_s_axi_wlast_converter_3_signal);
+    mp_S03_AXI_transactor->WLAST(m_s_axi_wlast_converter_3_signal);
+    mp_s_axi_wvalid_converter_3 = new xsc::common::vectorN2scalar_converter<4>("s_axi_wvalid_converter_3");
+    mp_s_axi_wvalid_converter_3->vector_in(s_axi_split_wvalid_out_3);
+    mp_s_axi_wvalid_converter_3->scalar_out(m_s_axi_wvalid_converter_3_signal);
+    mp_S03_AXI_transactor->WVALID(m_s_axi_wvalid_converter_3_signal);
+    mp_s_axi_wready_converter_3 = new xsc::common::scalar2vectorN_converter<4>("s_axi_wready_converter_3");
+    mp_s_axi_wready_converter_3->scalar_in(m_s_axi_wready_converter_3_signal);
+    mp_s_axi_wready_converter_3->vector_out(s_axi_concat_wready_out_3);
+    mp_S03_AXI_transactor->WREADY(m_s_axi_wready_converter_3_signal);
+    mp_s_axi_bid_converter_3 = new xsc::common::vector2vector_converter<4,16>("s_axi_bid_converter_3");
+    mp_s_axi_bid_converter_3->vector_in(m_s_axi_bid_converter_3_signal);
+    mp_s_axi_bid_converter_3->vector_out(s_axi_concat_bid_out_3);
+    mp_S03_AXI_transactor->BID(m_s_axi_bid_converter_3_signal);
+    mp_s_axi_bresp_converter_3 = new xsc::common::vector2vector_converter<2,8>("s_axi_bresp_converter_3");
+    mp_s_axi_bresp_converter_3->vector_in(m_s_axi_bresp_converter_3_signal);
+    mp_s_axi_bresp_converter_3->vector_out(s_axi_concat_bresp_out_3);
+    mp_S03_AXI_transactor->BRESP(m_s_axi_bresp_converter_3_signal);
+    mp_s_axi_bvalid_converter_3 = new xsc::common::scalar2vectorN_converter<4>("s_axi_bvalid_converter_3");
+    mp_s_axi_bvalid_converter_3->scalar_in(m_s_axi_bvalid_converter_3_signal);
+    mp_s_axi_bvalid_converter_3->vector_out(s_axi_concat_bvalid_out_3);
+    mp_S03_AXI_transactor->BVALID(m_s_axi_bvalid_converter_3_signal);
+    mp_s_axi_bready_converter_3 = new xsc::common::vectorN2scalar_converter<4>("s_axi_bready_converter_3");
+    mp_s_axi_bready_converter_3->vector_in(s_axi_split_bready_out_3);
+    mp_s_axi_bready_converter_3->scalar_out(m_s_axi_bready_converter_3_signal);
+    mp_S03_AXI_transactor->BREADY(m_s_axi_bready_converter_3_signal);
+    mp_s_axi_arid_converter_3 = new xsc::common::vector2vector_converter<16,4>("s_axi_arid_converter_3");
+    mp_s_axi_arid_converter_3->vector_in(s_axi_split_arid_out_3);
+    mp_s_axi_arid_converter_3->vector_out(m_s_axi_arid_converter_3_signal);
+    mp_S03_AXI_transactor->ARID(m_s_axi_arid_converter_3_signal);
+    mp_s_axi_araddr_converter_3 = new xsc::common::vector2vector_converter<128,32>("s_axi_araddr_converter_3");
+    mp_s_axi_araddr_converter_3->vector_in(s_axi_split_araddr_out_3);
+    mp_s_axi_araddr_converter_3->vector_out(m_s_axi_araddr_converter_3_signal);
+    mp_S03_AXI_transactor->ARADDR(m_s_axi_araddr_converter_3_signal);
+    mp_s_axi_arlen_converter_3 = new xsc::common::vector2vector_converter<32,8>("s_axi_arlen_converter_3");
+    mp_s_axi_arlen_converter_3->vector_in(s_axi_split_arlen_out_3);
+    mp_s_axi_arlen_converter_3->vector_out(m_s_axi_arlen_converter_3_signal);
+    mp_S03_AXI_transactor->ARLEN(m_s_axi_arlen_converter_3_signal);
+    mp_s_axi_arsize_converter_3 = new xsc::common::vector2vector_converter<12,3>("s_axi_arsize_converter_3");
+    mp_s_axi_arsize_converter_3->vector_in(s_axi_split_arsize_out_3);
+    mp_s_axi_arsize_converter_3->vector_out(m_s_axi_arsize_converter_3_signal);
+    mp_S03_AXI_transactor->ARSIZE(m_s_axi_arsize_converter_3_signal);
+    mp_s_axi_arburst_converter_3 = new xsc::common::vector2vector_converter<8,2>("s_axi_arburst_converter_3");
+    mp_s_axi_arburst_converter_3->vector_in(s_axi_split_arburst_out_3);
+    mp_s_axi_arburst_converter_3->vector_out(m_s_axi_arburst_converter_3_signal);
+    mp_S03_AXI_transactor->ARBURST(m_s_axi_arburst_converter_3_signal);
+    mp_s_axi_arlock_converter_3 = new xsc::common::vectorN2scalar_converter<4>("s_axi_arlock_converter_3");
+    mp_s_axi_arlock_converter_3->vector_in(s_axi_split_arlock_out_3);
+    mp_s_axi_arlock_converter_3->scalar_out(m_s_axi_arlock_converter_3_signal);
+    mp_S03_AXI_transactor->ARLOCK(m_s_axi_arlock_converter_3_signal);
+    mp_s_axi_arcache_converter_3 = new xsc::common::vector2vector_converter<16,4>("s_axi_arcache_converter_3");
+    mp_s_axi_arcache_converter_3->vector_in(s_axi_split_arcache_out_3);
+    mp_s_axi_arcache_converter_3->vector_out(m_s_axi_arcache_converter_3_signal);
+    mp_S03_AXI_transactor->ARCACHE(m_s_axi_arcache_converter_3_signal);
+    mp_s_axi_arprot_converter_3 = new xsc::common::vector2vector_converter<12,3>("s_axi_arprot_converter_3");
+    mp_s_axi_arprot_converter_3->vector_in(s_axi_split_arprot_out_3);
+    mp_s_axi_arprot_converter_3->vector_out(m_s_axi_arprot_converter_3_signal);
+    mp_S03_AXI_transactor->ARPROT(m_s_axi_arprot_converter_3_signal);
+    mp_s_axi_arqos_converter_3 = new xsc::common::vector2vector_converter<16,4>("s_axi_arqos_converter_3");
+    mp_s_axi_arqos_converter_3->vector_in(s_axi_split_arqos_out_3);
+    mp_s_axi_arqos_converter_3->vector_out(m_s_axi_arqos_converter_3_signal);
+    mp_S03_AXI_transactor->ARQOS(m_s_axi_arqos_converter_3_signal);
+    mp_s_axi_arvalid_converter_3 = new xsc::common::vectorN2scalar_converter<4>("s_axi_arvalid_converter_3");
+    mp_s_axi_arvalid_converter_3->vector_in(s_axi_split_arvalid_out_3);
+    mp_s_axi_arvalid_converter_3->scalar_out(m_s_axi_arvalid_converter_3_signal);
+    mp_S03_AXI_transactor->ARVALID(m_s_axi_arvalid_converter_3_signal);
+    mp_s_axi_arready_converter_3 = new xsc::common::scalar2vectorN_converter<4>("s_axi_arready_converter_3");
+    mp_s_axi_arready_converter_3->scalar_in(m_s_axi_arready_converter_3_signal);
+    mp_s_axi_arready_converter_3->vector_out(s_axi_concat_arready_out_3);
+    mp_S03_AXI_transactor->ARREADY(m_s_axi_arready_converter_3_signal);
+    mp_s_axi_rid_converter_3 = new xsc::common::vector2vector_converter<4,16>("s_axi_rid_converter_3");
+    mp_s_axi_rid_converter_3->vector_in(m_s_axi_rid_converter_3_signal);
+    mp_s_axi_rid_converter_3->vector_out(s_axi_concat_rid_out_3);
+    mp_S03_AXI_transactor->RID(m_s_axi_rid_converter_3_signal);
+    mp_s_axi_rdata_converter_3 = new xsc::common::vector2vector_converter<32,128>("s_axi_rdata_converter_3");
+    mp_s_axi_rdata_converter_3->vector_in(m_s_axi_rdata_converter_3_signal);
+    mp_s_axi_rdata_converter_3->vector_out(s_axi_concat_rdata_out_3);
+    mp_S03_AXI_transactor->RDATA(m_s_axi_rdata_converter_3_signal);
+    mp_s_axi_rresp_converter_3 = new xsc::common::vector2vector_converter<2,8>("s_axi_rresp_converter_3");
+    mp_s_axi_rresp_converter_3->vector_in(m_s_axi_rresp_converter_3_signal);
+    mp_s_axi_rresp_converter_3->vector_out(s_axi_concat_rresp_out_3);
+    mp_S03_AXI_transactor->RRESP(m_s_axi_rresp_converter_3_signal);
+    mp_s_axi_rlast_converter_3 = new xsc::common::scalar2vectorN_converter<4>("s_axi_rlast_converter_3");
+    mp_s_axi_rlast_converter_3->scalar_in(m_s_axi_rlast_converter_3_signal);
+    mp_s_axi_rlast_converter_3->vector_out(s_axi_concat_rlast_out_3);
+    mp_S03_AXI_transactor->RLAST(m_s_axi_rlast_converter_3_signal);
+    mp_s_axi_rvalid_converter_3 = new xsc::common::scalar2vectorN_converter<4>("s_axi_rvalid_converter_3");
+    mp_s_axi_rvalid_converter_3->scalar_in(m_s_axi_rvalid_converter_3_signal);
+    mp_s_axi_rvalid_converter_3->vector_out(s_axi_concat_rvalid_out_3);
+    mp_S03_AXI_transactor->RVALID(m_s_axi_rvalid_converter_3_signal);
+    mp_s_axi_rready_converter_3 = new xsc::common::vectorN2scalar_converter<4>("s_axi_rready_converter_3");
+    mp_s_axi_rready_converter_3->vector_in(s_axi_split_rready_out_3);
+    mp_s_axi_rready_converter_3->scalar_out(m_s_axi_rready_converter_3_signal);
+    mp_S03_AXI_transactor->RREADY(m_s_axi_rready_converter_3_signal);
+    mp_S03_AXI_transactor->CLK(aclk);
+    mp_S03_AXI_transactor->RST(aresetn);
+
+    // S03_AXI' transactor sockets
+
+    mp_impl->target_3_rd_socket->bind(*(mp_S03_AXI_transactor->rd_socket));
+    mp_impl->target_3_wr_socket->bind(*(mp_S03_AXI_transactor->wr_socket));
+  }
+  else
+  {
+  }
+
   // configure 'M03_AXI' transactor
 
   if (xsc::utils::xsc_sim_manager::getInstanceParameterInt("mb_block_xbar_1", "M03_AXI_TLM_MODE") != 1)
@@ -7431,7 +8117,7 @@ void mb_block_xbar_1::before_end_of_elaboration()
     xsc::common_cpp::properties M03_AXI_transactor_param_props;
     M03_AXI_transactor_param_props.addLong("DATA_WIDTH", "32");
     M03_AXI_transactor_param_props.addLong("FREQ_HZ", "83333333");
-    M03_AXI_transactor_param_props.addLong("ID_WIDTH", "2");
+    M03_AXI_transactor_param_props.addLong("ID_WIDTH", "4");
     M03_AXI_transactor_param_props.addLong("ADDR_WIDTH", "32");
     M03_AXI_transactor_param_props.addLong("AWUSER_WIDTH", "0");
     M03_AXI_transactor_param_props.addLong("ARUSER_WIDTH", "0");
@@ -7447,10 +8133,10 @@ void mb_block_xbar_1::before_end_of_elaboration()
     M03_AXI_transactor_param_props.addLong("HAS_WSTRB", "1");
     M03_AXI_transactor_param_props.addLong("HAS_BRESP", "1");
     M03_AXI_transactor_param_props.addLong("HAS_RRESP", "1");
-    M03_AXI_transactor_param_props.addLong("SUPPORTS_NARROW_BURST", "0");
+    M03_AXI_transactor_param_props.addLong("SUPPORTS_NARROW_BURST", "1");
     M03_AXI_transactor_param_props.addLong("NUM_READ_OUTSTANDING", "8");
     M03_AXI_transactor_param_props.addLong("NUM_WRITE_OUTSTANDING", "32");
-    M03_AXI_transactor_param_props.addLong("MAX_BURST_LENGTH", "8");
+    M03_AXI_transactor_param_props.addLong("MAX_BURST_LENGTH", "256");
     M03_AXI_transactor_param_props.addLong("NUM_READ_THREADS", "1");
     M03_AXI_transactor_param_props.addLong("NUM_WRITE_THREADS", "1");
     M03_AXI_transactor_param_props.addLong("RUSER_BITS_PER_BYTE", "0");
@@ -7462,11 +8148,11 @@ void mb_block_xbar_1::before_end_of_elaboration()
     M03_AXI_transactor_param_props.addString("READ_WRITE_MODE", "READ_WRITE");
     M03_AXI_transactor_param_props.addString("CLK_DOMAIN", "mb_block_mig_7series_0_0_ui_clk");
 
-    mp_M03_AXI_transactor = new xtlm::xaximm_xtlm2pin_t<32,32,2,1,1,1,1,1>("M03_AXI_transactor", M03_AXI_transactor_param_props);
+    mp_M03_AXI_transactor = new xtlm::xaximm_xtlm2pin_t<32,32,4,1,1,1,1,1>("M03_AXI_transactor", M03_AXI_transactor_param_props);
 
     // M03_AXI' transactor ports
 
-    mp_m_axi_awid_converter_3 = new xsc::common::vector2vector_converter<2,18>("m_axi_awid_converter_3");
+    mp_m_axi_awid_converter_3 = new xsc::common::vector2vector_converter<4,36>("m_axi_awid_converter_3");
     mp_m_axi_awid_converter_3->vector_in(m_m_axi_awid_converter_3_signal);
     mp_m_axi_awid_converter_3->vector_out(m_axi_concat_awid_out_3);
     mp_M03_AXI_transactor->AWID(m_m_axi_awid_converter_3_signal);
@@ -7534,7 +8220,7 @@ void mb_block_xbar_1::before_end_of_elaboration()
     mp_m_axi_wready_converter_3->vector_in(m_axi_split_wready_out_3);
     mp_m_axi_wready_converter_3->scalar_out(m_m_axi_wready_converter_3_signal);
     mp_M03_AXI_transactor->WREADY(m_m_axi_wready_converter_3_signal);
-    mp_m_axi_bid_converter_3 = new xsc::common::vector2vector_converter<18,2>("m_axi_bid_converter_3");
+    mp_m_axi_bid_converter_3 = new xsc::common::vector2vector_converter<36,4>("m_axi_bid_converter_3");
     mp_m_axi_bid_converter_3->vector_in(m_axi_split_bid_out_3);
     mp_m_axi_bid_converter_3->vector_out(m_m_axi_bid_converter_3_signal);
     mp_M03_AXI_transactor->BID(m_m_axi_bid_converter_3_signal);
@@ -7550,7 +8236,7 @@ void mb_block_xbar_1::before_end_of_elaboration()
     mp_m_axi_bready_converter_3->scalar_in(m_m_axi_bready_converter_3_signal);
     mp_m_axi_bready_converter_3->vector_out(m_axi_concat_bready_out_3);
     mp_M03_AXI_transactor->BREADY(m_m_axi_bready_converter_3_signal);
-    mp_m_axi_arid_converter_3 = new xsc::common::vector2vector_converter<2,18>("m_axi_arid_converter_3");
+    mp_m_axi_arid_converter_3 = new xsc::common::vector2vector_converter<4,36>("m_axi_arid_converter_3");
     mp_m_axi_arid_converter_3->vector_in(m_m_axi_arid_converter_3_signal);
     mp_m_axi_arid_converter_3->vector_out(m_axi_concat_arid_out_3);
     mp_M03_AXI_transactor->ARID(m_m_axi_arid_converter_3_signal);
@@ -7598,7 +8284,7 @@ void mb_block_xbar_1::before_end_of_elaboration()
     mp_m_axi_arready_converter_3->vector_in(m_axi_split_arready_out_3);
     mp_m_axi_arready_converter_3->scalar_out(m_m_axi_arready_converter_3_signal);
     mp_M03_AXI_transactor->ARREADY(m_m_axi_arready_converter_3_signal);
-    mp_m_axi_rid_converter_3 = new xsc::common::vector2vector_converter<18,2>("m_axi_rid_converter_3");
+    mp_m_axi_rid_converter_3 = new xsc::common::vector2vector_converter<36,4>("m_axi_rid_converter_3");
     mp_m_axi_rid_converter_3->vector_in(m_axi_split_rid_out_3);
     mp_m_axi_rid_converter_3->vector_out(m_m_axi_rid_converter_3_signal);
     mp_M03_AXI_transactor->RID(m_m_axi_rid_converter_3_signal);
@@ -7644,7 +8330,7 @@ void mb_block_xbar_1::before_end_of_elaboration()
     xsc::common_cpp::properties M04_AXI_transactor_param_props;
     M04_AXI_transactor_param_props.addLong("DATA_WIDTH", "32");
     M04_AXI_transactor_param_props.addLong("FREQ_HZ", "83333333");
-    M04_AXI_transactor_param_props.addLong("ID_WIDTH", "2");
+    M04_AXI_transactor_param_props.addLong("ID_WIDTH", "4");
     M04_AXI_transactor_param_props.addLong("ADDR_WIDTH", "32");
     M04_AXI_transactor_param_props.addLong("AWUSER_WIDTH", "0");
     M04_AXI_transactor_param_props.addLong("ARUSER_WIDTH", "0");
@@ -7660,10 +8346,10 @@ void mb_block_xbar_1::before_end_of_elaboration()
     M04_AXI_transactor_param_props.addLong("HAS_WSTRB", "1");
     M04_AXI_transactor_param_props.addLong("HAS_BRESP", "1");
     M04_AXI_transactor_param_props.addLong("HAS_RRESP", "1");
-    M04_AXI_transactor_param_props.addLong("SUPPORTS_NARROW_BURST", "0");
+    M04_AXI_transactor_param_props.addLong("SUPPORTS_NARROW_BURST", "1");
     M04_AXI_transactor_param_props.addLong("NUM_READ_OUTSTANDING", "8");
     M04_AXI_transactor_param_props.addLong("NUM_WRITE_OUTSTANDING", "32");
-    M04_AXI_transactor_param_props.addLong("MAX_BURST_LENGTH", "8");
+    M04_AXI_transactor_param_props.addLong("MAX_BURST_LENGTH", "256");
     M04_AXI_transactor_param_props.addLong("NUM_READ_THREADS", "1");
     M04_AXI_transactor_param_props.addLong("NUM_WRITE_THREADS", "1");
     M04_AXI_transactor_param_props.addLong("RUSER_BITS_PER_BYTE", "0");
@@ -7675,11 +8361,11 @@ void mb_block_xbar_1::before_end_of_elaboration()
     M04_AXI_transactor_param_props.addString("READ_WRITE_MODE", "READ_WRITE");
     M04_AXI_transactor_param_props.addString("CLK_DOMAIN", "mb_block_mig_7series_0_0_ui_clk");
 
-    mp_M04_AXI_transactor = new xtlm::xaximm_xtlm2pin_t<32,32,2,1,1,1,1,1>("M04_AXI_transactor", M04_AXI_transactor_param_props);
+    mp_M04_AXI_transactor = new xtlm::xaximm_xtlm2pin_t<32,32,4,1,1,1,1,1>("M04_AXI_transactor", M04_AXI_transactor_param_props);
 
     // M04_AXI' transactor ports
 
-    mp_m_axi_awid_converter_4 = new xsc::common::vector2vector_converter<2,18>("m_axi_awid_converter_4");
+    mp_m_axi_awid_converter_4 = new xsc::common::vector2vector_converter<4,36>("m_axi_awid_converter_4");
     mp_m_axi_awid_converter_4->vector_in(m_m_axi_awid_converter_4_signal);
     mp_m_axi_awid_converter_4->vector_out(m_axi_concat_awid_out_4);
     mp_M04_AXI_transactor->AWID(m_m_axi_awid_converter_4_signal);
@@ -7747,7 +8433,7 @@ void mb_block_xbar_1::before_end_of_elaboration()
     mp_m_axi_wready_converter_4->vector_in(m_axi_split_wready_out_4);
     mp_m_axi_wready_converter_4->scalar_out(m_m_axi_wready_converter_4_signal);
     mp_M04_AXI_transactor->WREADY(m_m_axi_wready_converter_4_signal);
-    mp_m_axi_bid_converter_4 = new xsc::common::vector2vector_converter<18,2>("m_axi_bid_converter_4");
+    mp_m_axi_bid_converter_4 = new xsc::common::vector2vector_converter<36,4>("m_axi_bid_converter_4");
     mp_m_axi_bid_converter_4->vector_in(m_axi_split_bid_out_4);
     mp_m_axi_bid_converter_4->vector_out(m_m_axi_bid_converter_4_signal);
     mp_M04_AXI_transactor->BID(m_m_axi_bid_converter_4_signal);
@@ -7763,7 +8449,7 @@ void mb_block_xbar_1::before_end_of_elaboration()
     mp_m_axi_bready_converter_4->scalar_in(m_m_axi_bready_converter_4_signal);
     mp_m_axi_bready_converter_4->vector_out(m_axi_concat_bready_out_4);
     mp_M04_AXI_transactor->BREADY(m_m_axi_bready_converter_4_signal);
-    mp_m_axi_arid_converter_4 = new xsc::common::vector2vector_converter<2,18>("m_axi_arid_converter_4");
+    mp_m_axi_arid_converter_4 = new xsc::common::vector2vector_converter<4,36>("m_axi_arid_converter_4");
     mp_m_axi_arid_converter_4->vector_in(m_m_axi_arid_converter_4_signal);
     mp_m_axi_arid_converter_4->vector_out(m_axi_concat_arid_out_4);
     mp_M04_AXI_transactor->ARID(m_m_axi_arid_converter_4_signal);
@@ -7811,7 +8497,7 @@ void mb_block_xbar_1::before_end_of_elaboration()
     mp_m_axi_arready_converter_4->vector_in(m_axi_split_arready_out_4);
     mp_m_axi_arready_converter_4->scalar_out(m_m_axi_arready_converter_4_signal);
     mp_M04_AXI_transactor->ARREADY(m_m_axi_arready_converter_4_signal);
-    mp_m_axi_rid_converter_4 = new xsc::common::vector2vector_converter<18,2>("m_axi_rid_converter_4");
+    mp_m_axi_rid_converter_4 = new xsc::common::vector2vector_converter<36,4>("m_axi_rid_converter_4");
     mp_m_axi_rid_converter_4->vector_in(m_axi_split_rid_out_4);
     mp_m_axi_rid_converter_4->vector_out(m_m_axi_rid_converter_4_signal);
     mp_M04_AXI_transactor->RID(m_m_axi_rid_converter_4_signal);
@@ -7857,7 +8543,7 @@ void mb_block_xbar_1::before_end_of_elaboration()
     xsc::common_cpp::properties M05_AXI_transactor_param_props;
     M05_AXI_transactor_param_props.addLong("DATA_WIDTH", "32");
     M05_AXI_transactor_param_props.addLong("FREQ_HZ", "83333333");
-    M05_AXI_transactor_param_props.addLong("ID_WIDTH", "2");
+    M05_AXI_transactor_param_props.addLong("ID_WIDTH", "4");
     M05_AXI_transactor_param_props.addLong("ADDR_WIDTH", "32");
     M05_AXI_transactor_param_props.addLong("AWUSER_WIDTH", "0");
     M05_AXI_transactor_param_props.addLong("ARUSER_WIDTH", "0");
@@ -7873,10 +8559,10 @@ void mb_block_xbar_1::before_end_of_elaboration()
     M05_AXI_transactor_param_props.addLong("HAS_WSTRB", "1");
     M05_AXI_transactor_param_props.addLong("HAS_BRESP", "1");
     M05_AXI_transactor_param_props.addLong("HAS_RRESP", "1");
-    M05_AXI_transactor_param_props.addLong("SUPPORTS_NARROW_BURST", "0");
+    M05_AXI_transactor_param_props.addLong("SUPPORTS_NARROW_BURST", "1");
     M05_AXI_transactor_param_props.addLong("NUM_READ_OUTSTANDING", "8");
     M05_AXI_transactor_param_props.addLong("NUM_WRITE_OUTSTANDING", "8");
-    M05_AXI_transactor_param_props.addLong("MAX_BURST_LENGTH", "8");
+    M05_AXI_transactor_param_props.addLong("MAX_BURST_LENGTH", "256");
     M05_AXI_transactor_param_props.addLong("NUM_READ_THREADS", "1");
     M05_AXI_transactor_param_props.addLong("NUM_WRITE_THREADS", "1");
     M05_AXI_transactor_param_props.addLong("RUSER_BITS_PER_BYTE", "0");
@@ -7888,11 +8574,11 @@ void mb_block_xbar_1::before_end_of_elaboration()
     M05_AXI_transactor_param_props.addString("READ_WRITE_MODE", "READ_WRITE");
     M05_AXI_transactor_param_props.addString("CLK_DOMAIN", "mb_block_mig_7series_0_0_ui_clk");
 
-    mp_M05_AXI_transactor = new xtlm::xaximm_xtlm2pin_t<32,32,2,1,1,1,1,1>("M05_AXI_transactor", M05_AXI_transactor_param_props);
+    mp_M05_AXI_transactor = new xtlm::xaximm_xtlm2pin_t<32,32,4,1,1,1,1,1>("M05_AXI_transactor", M05_AXI_transactor_param_props);
 
     // M05_AXI' transactor ports
 
-    mp_m_axi_awid_converter_5 = new xsc::common::vector2vector_converter<2,18>("m_axi_awid_converter_5");
+    mp_m_axi_awid_converter_5 = new xsc::common::vector2vector_converter<4,36>("m_axi_awid_converter_5");
     mp_m_axi_awid_converter_5->vector_in(m_m_axi_awid_converter_5_signal);
     mp_m_axi_awid_converter_5->vector_out(m_axi_concat_awid_out_5);
     mp_M05_AXI_transactor->AWID(m_m_axi_awid_converter_5_signal);
@@ -7960,7 +8646,7 @@ void mb_block_xbar_1::before_end_of_elaboration()
     mp_m_axi_wready_converter_5->vector_in(m_axi_split_wready_out_5);
     mp_m_axi_wready_converter_5->scalar_out(m_m_axi_wready_converter_5_signal);
     mp_M05_AXI_transactor->WREADY(m_m_axi_wready_converter_5_signal);
-    mp_m_axi_bid_converter_5 = new xsc::common::vector2vector_converter<18,2>("m_axi_bid_converter_5");
+    mp_m_axi_bid_converter_5 = new xsc::common::vector2vector_converter<36,4>("m_axi_bid_converter_5");
     mp_m_axi_bid_converter_5->vector_in(m_axi_split_bid_out_5);
     mp_m_axi_bid_converter_5->vector_out(m_m_axi_bid_converter_5_signal);
     mp_M05_AXI_transactor->BID(m_m_axi_bid_converter_5_signal);
@@ -7976,7 +8662,7 @@ void mb_block_xbar_1::before_end_of_elaboration()
     mp_m_axi_bready_converter_5->scalar_in(m_m_axi_bready_converter_5_signal);
     mp_m_axi_bready_converter_5->vector_out(m_axi_concat_bready_out_5);
     mp_M05_AXI_transactor->BREADY(m_m_axi_bready_converter_5_signal);
-    mp_m_axi_arid_converter_5 = new xsc::common::vector2vector_converter<2,18>("m_axi_arid_converter_5");
+    mp_m_axi_arid_converter_5 = new xsc::common::vector2vector_converter<4,36>("m_axi_arid_converter_5");
     mp_m_axi_arid_converter_5->vector_in(m_m_axi_arid_converter_5_signal);
     mp_m_axi_arid_converter_5->vector_out(m_axi_concat_arid_out_5);
     mp_M05_AXI_transactor->ARID(m_m_axi_arid_converter_5_signal);
@@ -8024,7 +8710,7 @@ void mb_block_xbar_1::before_end_of_elaboration()
     mp_m_axi_arready_converter_5->vector_in(m_axi_split_arready_out_5);
     mp_m_axi_arready_converter_5->scalar_out(m_m_axi_arready_converter_5_signal);
     mp_M05_AXI_transactor->ARREADY(m_m_axi_arready_converter_5_signal);
-    mp_m_axi_rid_converter_5 = new xsc::common::vector2vector_converter<18,2>("m_axi_rid_converter_5");
+    mp_m_axi_rid_converter_5 = new xsc::common::vector2vector_converter<36,4>("m_axi_rid_converter_5");
     mp_m_axi_rid_converter_5->vector_in(m_axi_split_rid_out_5);
     mp_m_axi_rid_converter_5->vector_out(m_m_axi_rid_converter_5_signal);
     mp_M05_AXI_transactor->RID(m_m_axi_rid_converter_5_signal);
@@ -8070,7 +8756,7 @@ void mb_block_xbar_1::before_end_of_elaboration()
     xsc::common_cpp::properties M06_AXI_transactor_param_props;
     M06_AXI_transactor_param_props.addLong("DATA_WIDTH", "32");
     M06_AXI_transactor_param_props.addLong("FREQ_HZ", "83333333");
-    M06_AXI_transactor_param_props.addLong("ID_WIDTH", "2");
+    M06_AXI_transactor_param_props.addLong("ID_WIDTH", "4");
     M06_AXI_transactor_param_props.addLong("ADDR_WIDTH", "32");
     M06_AXI_transactor_param_props.addLong("AWUSER_WIDTH", "0");
     M06_AXI_transactor_param_props.addLong("ARUSER_WIDTH", "0");
@@ -8086,10 +8772,10 @@ void mb_block_xbar_1::before_end_of_elaboration()
     M06_AXI_transactor_param_props.addLong("HAS_WSTRB", "1");
     M06_AXI_transactor_param_props.addLong("HAS_BRESP", "1");
     M06_AXI_transactor_param_props.addLong("HAS_RRESP", "1");
-    M06_AXI_transactor_param_props.addLong("SUPPORTS_NARROW_BURST", "0");
+    M06_AXI_transactor_param_props.addLong("SUPPORTS_NARROW_BURST", "1");
     M06_AXI_transactor_param_props.addLong("NUM_READ_OUTSTANDING", "8");
     M06_AXI_transactor_param_props.addLong("NUM_WRITE_OUTSTANDING", "32");
-    M06_AXI_transactor_param_props.addLong("MAX_BURST_LENGTH", "8");
+    M06_AXI_transactor_param_props.addLong("MAX_BURST_LENGTH", "256");
     M06_AXI_transactor_param_props.addLong("NUM_READ_THREADS", "1");
     M06_AXI_transactor_param_props.addLong("NUM_WRITE_THREADS", "1");
     M06_AXI_transactor_param_props.addLong("RUSER_BITS_PER_BYTE", "0");
@@ -8101,11 +8787,11 @@ void mb_block_xbar_1::before_end_of_elaboration()
     M06_AXI_transactor_param_props.addString("READ_WRITE_MODE", "READ_WRITE");
     M06_AXI_transactor_param_props.addString("CLK_DOMAIN", "mb_block_mig_7series_0_0_ui_clk");
 
-    mp_M06_AXI_transactor = new xtlm::xaximm_xtlm2pin_t<32,32,2,1,1,1,1,1>("M06_AXI_transactor", M06_AXI_transactor_param_props);
+    mp_M06_AXI_transactor = new xtlm::xaximm_xtlm2pin_t<32,32,4,1,1,1,1,1>("M06_AXI_transactor", M06_AXI_transactor_param_props);
 
     // M06_AXI' transactor ports
 
-    mp_m_axi_awid_converter_6 = new xsc::common::vector2vector_converter<2,18>("m_axi_awid_converter_6");
+    mp_m_axi_awid_converter_6 = new xsc::common::vector2vector_converter<4,36>("m_axi_awid_converter_6");
     mp_m_axi_awid_converter_6->vector_in(m_m_axi_awid_converter_6_signal);
     mp_m_axi_awid_converter_6->vector_out(m_axi_concat_awid_out_6);
     mp_M06_AXI_transactor->AWID(m_m_axi_awid_converter_6_signal);
@@ -8173,7 +8859,7 @@ void mb_block_xbar_1::before_end_of_elaboration()
     mp_m_axi_wready_converter_6->vector_in(m_axi_split_wready_out_6);
     mp_m_axi_wready_converter_6->scalar_out(m_m_axi_wready_converter_6_signal);
     mp_M06_AXI_transactor->WREADY(m_m_axi_wready_converter_6_signal);
-    mp_m_axi_bid_converter_6 = new xsc::common::vector2vector_converter<18,2>("m_axi_bid_converter_6");
+    mp_m_axi_bid_converter_6 = new xsc::common::vector2vector_converter<36,4>("m_axi_bid_converter_6");
     mp_m_axi_bid_converter_6->vector_in(m_axi_split_bid_out_6);
     mp_m_axi_bid_converter_6->vector_out(m_m_axi_bid_converter_6_signal);
     mp_M06_AXI_transactor->BID(m_m_axi_bid_converter_6_signal);
@@ -8189,7 +8875,7 @@ void mb_block_xbar_1::before_end_of_elaboration()
     mp_m_axi_bready_converter_6->scalar_in(m_m_axi_bready_converter_6_signal);
     mp_m_axi_bready_converter_6->vector_out(m_axi_concat_bready_out_6);
     mp_M06_AXI_transactor->BREADY(m_m_axi_bready_converter_6_signal);
-    mp_m_axi_arid_converter_6 = new xsc::common::vector2vector_converter<2,18>("m_axi_arid_converter_6");
+    mp_m_axi_arid_converter_6 = new xsc::common::vector2vector_converter<4,36>("m_axi_arid_converter_6");
     mp_m_axi_arid_converter_6->vector_in(m_m_axi_arid_converter_6_signal);
     mp_m_axi_arid_converter_6->vector_out(m_axi_concat_arid_out_6);
     mp_M06_AXI_transactor->ARID(m_m_axi_arid_converter_6_signal);
@@ -8237,7 +8923,7 @@ void mb_block_xbar_1::before_end_of_elaboration()
     mp_m_axi_arready_converter_6->vector_in(m_axi_split_arready_out_6);
     mp_m_axi_arready_converter_6->scalar_out(m_m_axi_arready_converter_6_signal);
     mp_M06_AXI_transactor->ARREADY(m_m_axi_arready_converter_6_signal);
-    mp_m_axi_rid_converter_6 = new xsc::common::vector2vector_converter<18,2>("m_axi_rid_converter_6");
+    mp_m_axi_rid_converter_6 = new xsc::common::vector2vector_converter<36,4>("m_axi_rid_converter_6");
     mp_m_axi_rid_converter_6->vector_in(m_axi_split_rid_out_6);
     mp_m_axi_rid_converter_6->vector_out(m_m_axi_rid_converter_6_signal);
     mp_M06_AXI_transactor->RID(m_m_axi_rid_converter_6_signal);
@@ -8283,7 +8969,7 @@ void mb_block_xbar_1::before_end_of_elaboration()
     xsc::common_cpp::properties M07_AXI_transactor_param_props;
     M07_AXI_transactor_param_props.addLong("DATA_WIDTH", "32");
     M07_AXI_transactor_param_props.addLong("FREQ_HZ", "83333333");
-    M07_AXI_transactor_param_props.addLong("ID_WIDTH", "2");
+    M07_AXI_transactor_param_props.addLong("ID_WIDTH", "4");
     M07_AXI_transactor_param_props.addLong("ADDR_WIDTH", "32");
     M07_AXI_transactor_param_props.addLong("AWUSER_WIDTH", "0");
     M07_AXI_transactor_param_props.addLong("ARUSER_WIDTH", "0");
@@ -8299,10 +8985,10 @@ void mb_block_xbar_1::before_end_of_elaboration()
     M07_AXI_transactor_param_props.addLong("HAS_WSTRB", "1");
     M07_AXI_transactor_param_props.addLong("HAS_BRESP", "1");
     M07_AXI_transactor_param_props.addLong("HAS_RRESP", "1");
-    M07_AXI_transactor_param_props.addLong("SUPPORTS_NARROW_BURST", "0");
+    M07_AXI_transactor_param_props.addLong("SUPPORTS_NARROW_BURST", "1");
     M07_AXI_transactor_param_props.addLong("NUM_READ_OUTSTANDING", "8");
     M07_AXI_transactor_param_props.addLong("NUM_WRITE_OUTSTANDING", "32");
-    M07_AXI_transactor_param_props.addLong("MAX_BURST_LENGTH", "8");
+    M07_AXI_transactor_param_props.addLong("MAX_BURST_LENGTH", "256");
     M07_AXI_transactor_param_props.addLong("NUM_READ_THREADS", "1");
     M07_AXI_transactor_param_props.addLong("NUM_WRITE_THREADS", "1");
     M07_AXI_transactor_param_props.addLong("RUSER_BITS_PER_BYTE", "0");
@@ -8314,11 +9000,11 @@ void mb_block_xbar_1::before_end_of_elaboration()
     M07_AXI_transactor_param_props.addString("READ_WRITE_MODE", "READ_WRITE");
     M07_AXI_transactor_param_props.addString("CLK_DOMAIN", "mb_block_mig_7series_0_0_ui_clk");
 
-    mp_M07_AXI_transactor = new xtlm::xaximm_xtlm2pin_t<32,32,2,1,1,1,1,1>("M07_AXI_transactor", M07_AXI_transactor_param_props);
+    mp_M07_AXI_transactor = new xtlm::xaximm_xtlm2pin_t<32,32,4,1,1,1,1,1>("M07_AXI_transactor", M07_AXI_transactor_param_props);
 
     // M07_AXI' transactor ports
 
-    mp_m_axi_awid_converter_7 = new xsc::common::vector2vector_converter<2,18>("m_axi_awid_converter_7");
+    mp_m_axi_awid_converter_7 = new xsc::common::vector2vector_converter<4,36>("m_axi_awid_converter_7");
     mp_m_axi_awid_converter_7->vector_in(m_m_axi_awid_converter_7_signal);
     mp_m_axi_awid_converter_7->vector_out(m_axi_concat_awid_out_7);
     mp_M07_AXI_transactor->AWID(m_m_axi_awid_converter_7_signal);
@@ -8386,7 +9072,7 @@ void mb_block_xbar_1::before_end_of_elaboration()
     mp_m_axi_wready_converter_7->vector_in(m_axi_split_wready_out_7);
     mp_m_axi_wready_converter_7->scalar_out(m_m_axi_wready_converter_7_signal);
     mp_M07_AXI_transactor->WREADY(m_m_axi_wready_converter_7_signal);
-    mp_m_axi_bid_converter_7 = new xsc::common::vector2vector_converter<18,2>("m_axi_bid_converter_7");
+    mp_m_axi_bid_converter_7 = new xsc::common::vector2vector_converter<36,4>("m_axi_bid_converter_7");
     mp_m_axi_bid_converter_7->vector_in(m_axi_split_bid_out_7);
     mp_m_axi_bid_converter_7->vector_out(m_m_axi_bid_converter_7_signal);
     mp_M07_AXI_transactor->BID(m_m_axi_bid_converter_7_signal);
@@ -8402,7 +9088,7 @@ void mb_block_xbar_1::before_end_of_elaboration()
     mp_m_axi_bready_converter_7->scalar_in(m_m_axi_bready_converter_7_signal);
     mp_m_axi_bready_converter_7->vector_out(m_axi_concat_bready_out_7);
     mp_M07_AXI_transactor->BREADY(m_m_axi_bready_converter_7_signal);
-    mp_m_axi_arid_converter_7 = new xsc::common::vector2vector_converter<2,18>("m_axi_arid_converter_7");
+    mp_m_axi_arid_converter_7 = new xsc::common::vector2vector_converter<4,36>("m_axi_arid_converter_7");
     mp_m_axi_arid_converter_7->vector_in(m_m_axi_arid_converter_7_signal);
     mp_m_axi_arid_converter_7->vector_out(m_axi_concat_arid_out_7);
     mp_M07_AXI_transactor->ARID(m_m_axi_arid_converter_7_signal);
@@ -8450,7 +9136,7 @@ void mb_block_xbar_1::before_end_of_elaboration()
     mp_m_axi_arready_converter_7->vector_in(m_axi_split_arready_out_7);
     mp_m_axi_arready_converter_7->scalar_out(m_m_axi_arready_converter_7_signal);
     mp_M07_AXI_transactor->ARREADY(m_m_axi_arready_converter_7_signal);
-    mp_m_axi_rid_converter_7 = new xsc::common::vector2vector_converter<18,2>("m_axi_rid_converter_7");
+    mp_m_axi_rid_converter_7 = new xsc::common::vector2vector_converter<36,4>("m_axi_rid_converter_7");
     mp_m_axi_rid_converter_7->vector_in(m_axi_split_rid_out_7);
     mp_m_axi_rid_converter_7->vector_out(m_m_axi_rid_converter_7_signal);
     mp_M07_AXI_transactor->RID(m_m_axi_rid_converter_7_signal);
@@ -8496,7 +9182,7 @@ void mb_block_xbar_1::before_end_of_elaboration()
     xsc::common_cpp::properties M08_AXI_transactor_param_props;
     M08_AXI_transactor_param_props.addLong("DATA_WIDTH", "32");
     M08_AXI_transactor_param_props.addLong("FREQ_HZ", "83333333");
-    M08_AXI_transactor_param_props.addLong("ID_WIDTH", "2");
+    M08_AXI_transactor_param_props.addLong("ID_WIDTH", "4");
     M08_AXI_transactor_param_props.addLong("ADDR_WIDTH", "32");
     M08_AXI_transactor_param_props.addLong("AWUSER_WIDTH", "0");
     M08_AXI_transactor_param_props.addLong("ARUSER_WIDTH", "0");
@@ -8512,10 +9198,10 @@ void mb_block_xbar_1::before_end_of_elaboration()
     M08_AXI_transactor_param_props.addLong("HAS_WSTRB", "1");
     M08_AXI_transactor_param_props.addLong("HAS_BRESP", "1");
     M08_AXI_transactor_param_props.addLong("HAS_RRESP", "1");
-    M08_AXI_transactor_param_props.addLong("SUPPORTS_NARROW_BURST", "0");
+    M08_AXI_transactor_param_props.addLong("SUPPORTS_NARROW_BURST", "1");
     M08_AXI_transactor_param_props.addLong("NUM_READ_OUTSTANDING", "8");
     M08_AXI_transactor_param_props.addLong("NUM_WRITE_OUTSTANDING", "32");
-    M08_AXI_transactor_param_props.addLong("MAX_BURST_LENGTH", "8");
+    M08_AXI_transactor_param_props.addLong("MAX_BURST_LENGTH", "256");
     M08_AXI_transactor_param_props.addLong("NUM_READ_THREADS", "1");
     M08_AXI_transactor_param_props.addLong("NUM_WRITE_THREADS", "1");
     M08_AXI_transactor_param_props.addLong("RUSER_BITS_PER_BYTE", "0");
@@ -8527,11 +9213,11 @@ void mb_block_xbar_1::before_end_of_elaboration()
     M08_AXI_transactor_param_props.addString("READ_WRITE_MODE", "READ_WRITE");
     M08_AXI_transactor_param_props.addString("CLK_DOMAIN", "mb_block_mig_7series_0_0_ui_clk");
 
-    mp_M08_AXI_transactor = new xtlm::xaximm_xtlm2pin_t<32,32,2,1,1,1,1,1>("M08_AXI_transactor", M08_AXI_transactor_param_props);
+    mp_M08_AXI_transactor = new xtlm::xaximm_xtlm2pin_t<32,32,4,1,1,1,1,1>("M08_AXI_transactor", M08_AXI_transactor_param_props);
 
     // M08_AXI' transactor ports
 
-    mp_m_axi_awid_converter_8 = new xsc::common::vector2vector_converter<2,18>("m_axi_awid_converter_8");
+    mp_m_axi_awid_converter_8 = new xsc::common::vector2vector_converter<4,36>("m_axi_awid_converter_8");
     mp_m_axi_awid_converter_8->vector_in(m_m_axi_awid_converter_8_signal);
     mp_m_axi_awid_converter_8->vector_out(m_axi_concat_awid_out_8);
     mp_M08_AXI_transactor->AWID(m_m_axi_awid_converter_8_signal);
@@ -8599,7 +9285,7 @@ void mb_block_xbar_1::before_end_of_elaboration()
     mp_m_axi_wready_converter_8->vector_in(m_axi_split_wready_out_8);
     mp_m_axi_wready_converter_8->scalar_out(m_m_axi_wready_converter_8_signal);
     mp_M08_AXI_transactor->WREADY(m_m_axi_wready_converter_8_signal);
-    mp_m_axi_bid_converter_8 = new xsc::common::vector2vector_converter<18,2>("m_axi_bid_converter_8");
+    mp_m_axi_bid_converter_8 = new xsc::common::vector2vector_converter<36,4>("m_axi_bid_converter_8");
     mp_m_axi_bid_converter_8->vector_in(m_axi_split_bid_out_8);
     mp_m_axi_bid_converter_8->vector_out(m_m_axi_bid_converter_8_signal);
     mp_M08_AXI_transactor->BID(m_m_axi_bid_converter_8_signal);
@@ -8615,7 +9301,7 @@ void mb_block_xbar_1::before_end_of_elaboration()
     mp_m_axi_bready_converter_8->scalar_in(m_m_axi_bready_converter_8_signal);
     mp_m_axi_bready_converter_8->vector_out(m_axi_concat_bready_out_8);
     mp_M08_AXI_transactor->BREADY(m_m_axi_bready_converter_8_signal);
-    mp_m_axi_arid_converter_8 = new xsc::common::vector2vector_converter<2,18>("m_axi_arid_converter_8");
+    mp_m_axi_arid_converter_8 = new xsc::common::vector2vector_converter<4,36>("m_axi_arid_converter_8");
     mp_m_axi_arid_converter_8->vector_in(m_m_axi_arid_converter_8_signal);
     mp_m_axi_arid_converter_8->vector_out(m_axi_concat_arid_out_8);
     mp_M08_AXI_transactor->ARID(m_m_axi_arid_converter_8_signal);
@@ -8663,7 +9349,7 @@ void mb_block_xbar_1::before_end_of_elaboration()
     mp_m_axi_arready_converter_8->vector_in(m_axi_split_arready_out_8);
     mp_m_axi_arready_converter_8->scalar_out(m_m_axi_arready_converter_8_signal);
     mp_M08_AXI_transactor->ARREADY(m_m_axi_arready_converter_8_signal);
-    mp_m_axi_rid_converter_8 = new xsc::common::vector2vector_converter<18,2>("m_axi_rid_converter_8");
+    mp_m_axi_rid_converter_8 = new xsc::common::vector2vector_converter<36,4>("m_axi_rid_converter_8");
     mp_m_axi_rid_converter_8->vector_in(m_axi_split_rid_out_8);
     mp_m_axi_rid_converter_8->vector_out(m_m_axi_rid_converter_8_signal);
     mp_M08_AXI_transactor->RID(m_m_axi_rid_converter_8_signal);
@@ -8949,6 +9635,44 @@ mb_block_xbar_1::mb_block_xbar_1(const sc_core::sc_module_name& nm) : mb_block_x
   mp_m_axi_rlast_converter_2 = NULL;
   mp_m_axi_rvalid_converter_2 = NULL;
   mp_m_axi_rready_converter_2 = NULL;
+  mp_S03_AXI_transactor = NULL;
+  mp_s_axi_awid_converter_3 = NULL;
+  mp_s_axi_awaddr_converter_3 = NULL;
+  mp_s_axi_awlen_converter_3 = NULL;
+  mp_s_axi_awsize_converter_3 = NULL;
+  mp_s_axi_awburst_converter_3 = NULL;
+  mp_s_axi_awlock_converter_3 = NULL;
+  mp_s_axi_awcache_converter_3 = NULL;
+  mp_s_axi_awprot_converter_3 = NULL;
+  mp_s_axi_awqos_converter_3 = NULL;
+  mp_s_axi_awvalid_converter_3 = NULL;
+  mp_s_axi_awready_converter_3 = NULL;
+  mp_s_axi_wdata_converter_3 = NULL;
+  mp_s_axi_wstrb_converter_3 = NULL;
+  mp_s_axi_wlast_converter_3 = NULL;
+  mp_s_axi_wvalid_converter_3 = NULL;
+  mp_s_axi_wready_converter_3 = NULL;
+  mp_s_axi_bid_converter_3 = NULL;
+  mp_s_axi_bresp_converter_3 = NULL;
+  mp_s_axi_bvalid_converter_3 = NULL;
+  mp_s_axi_bready_converter_3 = NULL;
+  mp_s_axi_arid_converter_3 = NULL;
+  mp_s_axi_araddr_converter_3 = NULL;
+  mp_s_axi_arlen_converter_3 = NULL;
+  mp_s_axi_arsize_converter_3 = NULL;
+  mp_s_axi_arburst_converter_3 = NULL;
+  mp_s_axi_arlock_converter_3 = NULL;
+  mp_s_axi_arcache_converter_3 = NULL;
+  mp_s_axi_arprot_converter_3 = NULL;
+  mp_s_axi_arqos_converter_3 = NULL;
+  mp_s_axi_arvalid_converter_3 = NULL;
+  mp_s_axi_arready_converter_3 = NULL;
+  mp_s_axi_rid_converter_3 = NULL;
+  mp_s_axi_rdata_converter_3 = NULL;
+  mp_s_axi_rresp_converter_3 = NULL;
+  mp_s_axi_rlast_converter_3 = NULL;
+  mp_s_axi_rvalid_converter_3 = NULL;
+  mp_s_axi_rready_converter_3 = NULL;
   mp_M03_AXI_transactor = NULL;
   mp_m_axi_awid_converter_3 = NULL;
   mp_m_axi_awaddr_converter_3 = NULL;
@@ -9267,155 +9991,155 @@ mb_block_xbar_1::mb_block_xbar_1(const sc_core::sc_module_name& nm) : mb_block_x
   mp_s_axi_split_wlast = NULL;
   mp_s_axi_split_wstrb = NULL;
   mp_s_axi_split_wvalid = NULL;
-  mp_s_axi_split_awid = new xsc::xsc_split<6, 3>("s_axi_split_awid");
+  mp_s_axi_split_awid = new xsc::xsc_split<16, 4>("s_axi_split_awid");
   mp_s_axi_split_awid->in_port(s_axi_awid);
   mp_s_axi_split_awid->out_port[0](s_axi_split_awid_out_0);
-    mp_s_axi_split_awid->add_mask(0,2,0);
-  mp_s_axi_split_awaddr = new xsc::xsc_split<96, 3>("s_axi_split_awaddr");
+    mp_s_axi_split_awid->add_mask(0,4,0);
+  mp_s_axi_split_awaddr = new xsc::xsc_split<128, 4>("s_axi_split_awaddr");
   mp_s_axi_split_awaddr->in_port(s_axi_awaddr);
   mp_s_axi_split_awaddr->out_port[0](s_axi_split_awaddr_out_0);
     mp_s_axi_split_awaddr->add_mask(0,32,0);
-  mp_s_axi_split_awlen = new xsc::xsc_split<24, 3>("s_axi_split_awlen");
+  mp_s_axi_split_awlen = new xsc::xsc_split<32, 4>("s_axi_split_awlen");
   mp_s_axi_split_awlen->in_port(s_axi_awlen);
   mp_s_axi_split_awlen->out_port[0](s_axi_split_awlen_out_0);
     mp_s_axi_split_awlen->add_mask(0,8,0);
-  mp_s_axi_split_awsize = new xsc::xsc_split<9, 3>("s_axi_split_awsize");
+  mp_s_axi_split_awsize = new xsc::xsc_split<12, 4>("s_axi_split_awsize");
   mp_s_axi_split_awsize->in_port(s_axi_awsize);
   mp_s_axi_split_awsize->out_port[0](s_axi_split_awsize_out_0);
     mp_s_axi_split_awsize->add_mask(0,3,0);
-  mp_s_axi_split_awburst = new xsc::xsc_split<6, 3>("s_axi_split_awburst");
+  mp_s_axi_split_awburst = new xsc::xsc_split<8, 4>("s_axi_split_awburst");
   mp_s_axi_split_awburst->in_port(s_axi_awburst);
   mp_s_axi_split_awburst->out_port[0](s_axi_split_awburst_out_0);
     mp_s_axi_split_awburst->add_mask(0,2,0);
-  mp_s_axi_split_awlock = new xsc::xsc_split<3, 3>("s_axi_split_awlock");
+  mp_s_axi_split_awlock = new xsc::xsc_split<4, 4>("s_axi_split_awlock");
   mp_s_axi_split_awlock->in_port(s_axi_awlock);
   mp_s_axi_split_awlock->out_port[0](s_axi_split_awlock_out_0);
     mp_s_axi_split_awlock->add_mask(0,1,0);
-  mp_s_axi_split_awcache = new xsc::xsc_split<12, 3>("s_axi_split_awcache");
+  mp_s_axi_split_awcache = new xsc::xsc_split<16, 4>("s_axi_split_awcache");
   mp_s_axi_split_awcache->in_port(s_axi_awcache);
   mp_s_axi_split_awcache->out_port[0](s_axi_split_awcache_out_0);
     mp_s_axi_split_awcache->add_mask(0,4,0);
-  mp_s_axi_split_awprot = new xsc::xsc_split<9, 3>("s_axi_split_awprot");
+  mp_s_axi_split_awprot = new xsc::xsc_split<12, 4>("s_axi_split_awprot");
   mp_s_axi_split_awprot->in_port(s_axi_awprot);
   mp_s_axi_split_awprot->out_port[0](s_axi_split_awprot_out_0);
     mp_s_axi_split_awprot->add_mask(0,3,0);
-  mp_s_axi_split_awqos = new xsc::xsc_split<12, 3>("s_axi_split_awqos");
+  mp_s_axi_split_awqos = new xsc::xsc_split<16, 4>("s_axi_split_awqos");
   mp_s_axi_split_awqos->in_port(s_axi_awqos);
   mp_s_axi_split_awqos->out_port[0](s_axi_split_awqos_out_0);
     mp_s_axi_split_awqos->add_mask(0,4,0);
-  mp_s_axi_split_awvalid = new xsc::xsc_split<3, 3>("s_axi_split_awvalid");
+  mp_s_axi_split_awvalid = new xsc::xsc_split<4, 4>("s_axi_split_awvalid");
   mp_s_axi_split_awvalid->in_port(s_axi_awvalid);
   mp_s_axi_split_awvalid->out_port[0](s_axi_split_awvalid_out_0);
     mp_s_axi_split_awvalid->add_mask(0,1,0);
-  mp_s_axi_concat_awready = new xsc::xsc_concatenator<3, 3>("s_axi_concat_awready");
+  mp_s_axi_concat_awready = new xsc::xsc_concatenator<4, 4>("s_axi_concat_awready");
   mp_s_axi_concat_awready->in_port[0](s_axi_concat_awready_out_0);
   mp_s_axi_concat_awready->out_port(s_axi_awready);
     mp_s_axi_concat_awready->offset_port(0, 0);
-  mp_s_axi_split_wdata = new xsc::xsc_split<96, 3>("s_axi_split_wdata");
+  mp_s_axi_split_wdata = new xsc::xsc_split<128, 4>("s_axi_split_wdata");
   mp_s_axi_split_wdata->in_port(s_axi_wdata);
   mp_s_axi_split_wdata->out_port[0](s_axi_split_wdata_out_0);
     mp_s_axi_split_wdata->add_mask(0,32,0);
-  mp_s_axi_split_wstrb = new xsc::xsc_split<12, 3>("s_axi_split_wstrb");
+  mp_s_axi_split_wstrb = new xsc::xsc_split<16, 4>("s_axi_split_wstrb");
   mp_s_axi_split_wstrb->in_port(s_axi_wstrb);
   mp_s_axi_split_wstrb->out_port[0](s_axi_split_wstrb_out_0);
     mp_s_axi_split_wstrb->add_mask(0,4,0);
-  mp_s_axi_split_wlast = new xsc::xsc_split<3, 3>("s_axi_split_wlast");
+  mp_s_axi_split_wlast = new xsc::xsc_split<4, 4>("s_axi_split_wlast");
   mp_s_axi_split_wlast->in_port(s_axi_wlast);
   mp_s_axi_split_wlast->out_port[0](s_axi_split_wlast_out_0);
     mp_s_axi_split_wlast->add_mask(0,1,0);
-  mp_s_axi_split_wvalid = new xsc::xsc_split<3, 3>("s_axi_split_wvalid");
+  mp_s_axi_split_wvalid = new xsc::xsc_split<4, 4>("s_axi_split_wvalid");
   mp_s_axi_split_wvalid->in_port(s_axi_wvalid);
   mp_s_axi_split_wvalid->out_port[0](s_axi_split_wvalid_out_0);
     mp_s_axi_split_wvalid->add_mask(0,1,0);
-  mp_s_axi_concat_wready = new xsc::xsc_concatenator<3, 3>("s_axi_concat_wready");
+  mp_s_axi_concat_wready = new xsc::xsc_concatenator<4, 4>("s_axi_concat_wready");
   mp_s_axi_concat_wready->in_port[0](s_axi_concat_wready_out_0);
   mp_s_axi_concat_wready->out_port(s_axi_wready);
     mp_s_axi_concat_wready->offset_port(0, 0);
-  mp_s_axi_concat_bid = new xsc::xsc_concatenator<6, 3>("s_axi_concat_bid");
+  mp_s_axi_concat_bid = new xsc::xsc_concatenator<16, 4>("s_axi_concat_bid");
   mp_s_axi_concat_bid->in_port[0](s_axi_concat_bid_out_0);
   mp_s_axi_concat_bid->out_port(s_axi_bid);
     mp_s_axi_concat_bid->offset_port(0, 0);
-  mp_s_axi_concat_bresp = new xsc::xsc_concatenator<6, 3>("s_axi_concat_bresp");
+  mp_s_axi_concat_bresp = new xsc::xsc_concatenator<8, 4>("s_axi_concat_bresp");
   mp_s_axi_concat_bresp->in_port[0](s_axi_concat_bresp_out_0);
   mp_s_axi_concat_bresp->out_port(s_axi_bresp);
     mp_s_axi_concat_bresp->offset_port(0, 0);
-  mp_s_axi_concat_bvalid = new xsc::xsc_concatenator<3, 3>("s_axi_concat_bvalid");
+  mp_s_axi_concat_bvalid = new xsc::xsc_concatenator<4, 4>("s_axi_concat_bvalid");
   mp_s_axi_concat_bvalid->in_port[0](s_axi_concat_bvalid_out_0);
   mp_s_axi_concat_bvalid->out_port(s_axi_bvalid);
     mp_s_axi_concat_bvalid->offset_port(0, 0);
-  mp_s_axi_split_bready = new xsc::xsc_split<3, 3>("s_axi_split_bready");
+  mp_s_axi_split_bready = new xsc::xsc_split<4, 4>("s_axi_split_bready");
   mp_s_axi_split_bready->in_port(s_axi_bready);
   mp_s_axi_split_bready->out_port[0](s_axi_split_bready_out_0);
     mp_s_axi_split_bready->add_mask(0,1,0);
-  mp_s_axi_split_arid = new xsc::xsc_split<6, 3>("s_axi_split_arid");
+  mp_s_axi_split_arid = new xsc::xsc_split<16, 4>("s_axi_split_arid");
   mp_s_axi_split_arid->in_port(s_axi_arid);
   mp_s_axi_split_arid->out_port[0](s_axi_split_arid_out_0);
-    mp_s_axi_split_arid->add_mask(0,2,0);
-  mp_s_axi_split_araddr = new xsc::xsc_split<96, 3>("s_axi_split_araddr");
+    mp_s_axi_split_arid->add_mask(0,4,0);
+  mp_s_axi_split_araddr = new xsc::xsc_split<128, 4>("s_axi_split_araddr");
   mp_s_axi_split_araddr->in_port(s_axi_araddr);
   mp_s_axi_split_araddr->out_port[0](s_axi_split_araddr_out_0);
     mp_s_axi_split_araddr->add_mask(0,32,0);
-  mp_s_axi_split_arlen = new xsc::xsc_split<24, 3>("s_axi_split_arlen");
+  mp_s_axi_split_arlen = new xsc::xsc_split<32, 4>("s_axi_split_arlen");
   mp_s_axi_split_arlen->in_port(s_axi_arlen);
   mp_s_axi_split_arlen->out_port[0](s_axi_split_arlen_out_0);
     mp_s_axi_split_arlen->add_mask(0,8,0);
-  mp_s_axi_split_arsize = new xsc::xsc_split<9, 3>("s_axi_split_arsize");
+  mp_s_axi_split_arsize = new xsc::xsc_split<12, 4>("s_axi_split_arsize");
   mp_s_axi_split_arsize->in_port(s_axi_arsize);
   mp_s_axi_split_arsize->out_port[0](s_axi_split_arsize_out_0);
     mp_s_axi_split_arsize->add_mask(0,3,0);
-  mp_s_axi_split_arburst = new xsc::xsc_split<6, 3>("s_axi_split_arburst");
+  mp_s_axi_split_arburst = new xsc::xsc_split<8, 4>("s_axi_split_arburst");
   mp_s_axi_split_arburst->in_port(s_axi_arburst);
   mp_s_axi_split_arburst->out_port[0](s_axi_split_arburst_out_0);
     mp_s_axi_split_arburst->add_mask(0,2,0);
-  mp_s_axi_split_arlock = new xsc::xsc_split<3, 3>("s_axi_split_arlock");
+  mp_s_axi_split_arlock = new xsc::xsc_split<4, 4>("s_axi_split_arlock");
   mp_s_axi_split_arlock->in_port(s_axi_arlock);
   mp_s_axi_split_arlock->out_port[0](s_axi_split_arlock_out_0);
     mp_s_axi_split_arlock->add_mask(0,1,0);
-  mp_s_axi_split_arcache = new xsc::xsc_split<12, 3>("s_axi_split_arcache");
+  mp_s_axi_split_arcache = new xsc::xsc_split<16, 4>("s_axi_split_arcache");
   mp_s_axi_split_arcache->in_port(s_axi_arcache);
   mp_s_axi_split_arcache->out_port[0](s_axi_split_arcache_out_0);
     mp_s_axi_split_arcache->add_mask(0,4,0);
-  mp_s_axi_split_arprot = new xsc::xsc_split<9, 3>("s_axi_split_arprot");
+  mp_s_axi_split_arprot = new xsc::xsc_split<12, 4>("s_axi_split_arprot");
   mp_s_axi_split_arprot->in_port(s_axi_arprot);
   mp_s_axi_split_arprot->out_port[0](s_axi_split_arprot_out_0);
     mp_s_axi_split_arprot->add_mask(0,3,0);
-  mp_s_axi_split_arqos = new xsc::xsc_split<12, 3>("s_axi_split_arqos");
+  mp_s_axi_split_arqos = new xsc::xsc_split<16, 4>("s_axi_split_arqos");
   mp_s_axi_split_arqos->in_port(s_axi_arqos);
   mp_s_axi_split_arqos->out_port[0](s_axi_split_arqos_out_0);
     mp_s_axi_split_arqos->add_mask(0,4,0);
-  mp_s_axi_split_arvalid = new xsc::xsc_split<3, 3>("s_axi_split_arvalid");
+  mp_s_axi_split_arvalid = new xsc::xsc_split<4, 4>("s_axi_split_arvalid");
   mp_s_axi_split_arvalid->in_port(s_axi_arvalid);
   mp_s_axi_split_arvalid->out_port[0](s_axi_split_arvalid_out_0);
     mp_s_axi_split_arvalid->add_mask(0,1,0);
-  mp_s_axi_concat_arready = new xsc::xsc_concatenator<3, 3>("s_axi_concat_arready");
+  mp_s_axi_concat_arready = new xsc::xsc_concatenator<4, 4>("s_axi_concat_arready");
   mp_s_axi_concat_arready->in_port[0](s_axi_concat_arready_out_0);
   mp_s_axi_concat_arready->out_port(s_axi_arready);
     mp_s_axi_concat_arready->offset_port(0, 0);
-  mp_s_axi_concat_rid = new xsc::xsc_concatenator<6, 3>("s_axi_concat_rid");
+  mp_s_axi_concat_rid = new xsc::xsc_concatenator<16, 4>("s_axi_concat_rid");
   mp_s_axi_concat_rid->in_port[0](s_axi_concat_rid_out_0);
   mp_s_axi_concat_rid->out_port(s_axi_rid);
     mp_s_axi_concat_rid->offset_port(0, 0);
-  mp_s_axi_concat_rdata = new xsc::xsc_concatenator<96, 3>("s_axi_concat_rdata");
+  mp_s_axi_concat_rdata = new xsc::xsc_concatenator<128, 4>("s_axi_concat_rdata");
   mp_s_axi_concat_rdata->in_port[0](s_axi_concat_rdata_out_0);
   mp_s_axi_concat_rdata->out_port(s_axi_rdata);
     mp_s_axi_concat_rdata->offset_port(0, 0);
-  mp_s_axi_concat_rresp = new xsc::xsc_concatenator<6, 3>("s_axi_concat_rresp");
+  mp_s_axi_concat_rresp = new xsc::xsc_concatenator<8, 4>("s_axi_concat_rresp");
   mp_s_axi_concat_rresp->in_port[0](s_axi_concat_rresp_out_0);
   mp_s_axi_concat_rresp->out_port(s_axi_rresp);
     mp_s_axi_concat_rresp->offset_port(0, 0);
-  mp_s_axi_concat_rlast = new xsc::xsc_concatenator<3, 3>("s_axi_concat_rlast");
+  mp_s_axi_concat_rlast = new xsc::xsc_concatenator<4, 4>("s_axi_concat_rlast");
   mp_s_axi_concat_rlast->in_port[0](s_axi_concat_rlast_out_0);
   mp_s_axi_concat_rlast->out_port(s_axi_rlast);
     mp_s_axi_concat_rlast->offset_port(0, 0);
-  mp_s_axi_concat_rvalid = new xsc::xsc_concatenator<3, 3>("s_axi_concat_rvalid");
+  mp_s_axi_concat_rvalid = new xsc::xsc_concatenator<4, 4>("s_axi_concat_rvalid");
   mp_s_axi_concat_rvalid->in_port[0](s_axi_concat_rvalid_out_0);
   mp_s_axi_concat_rvalid->out_port(s_axi_rvalid);
     mp_s_axi_concat_rvalid->offset_port(0, 0);
-  mp_s_axi_split_rready = new xsc::xsc_split<3, 3>("s_axi_split_rready");
+  mp_s_axi_split_rready = new xsc::xsc_split<4, 4>("s_axi_split_rready");
   mp_s_axi_split_rready->in_port(s_axi_rready);
   mp_s_axi_split_rready->out_port[0](s_axi_split_rready_out_0);
     mp_s_axi_split_rready->add_mask(0,1,0);
-  mp_m_axi_concat_awid = new xsc::xsc_concatenator<18, 9>("m_axi_concat_awid");
+  mp_m_axi_concat_awid = new xsc::xsc_concatenator<36, 9>("m_axi_concat_awid");
   mp_m_axi_concat_awid->in_port[0](m_axi_concat_awid_out_0);
   mp_m_axi_concat_awid->out_port(m_axi_awid);
     mp_m_axi_concat_awid->offset_port(0, 0);
@@ -9483,10 +10207,10 @@ mb_block_xbar_1::mb_block_xbar_1(const sc_core::sc_module_name& nm) : mb_block_x
   mp_m_axi_split_wready->in_port(m_axi_wready);
   mp_m_axi_split_wready->out_port[0](m_axi_split_wready_out_0);
     mp_m_axi_split_wready->add_mask(0,1,0);
-  mp_m_axi_split_bid = new xsc::xsc_split<18, 9>("m_axi_split_bid");
+  mp_m_axi_split_bid = new xsc::xsc_split<36, 9>("m_axi_split_bid");
   mp_m_axi_split_bid->in_port(m_axi_bid);
   mp_m_axi_split_bid->out_port[0](m_axi_split_bid_out_0);
-    mp_m_axi_split_bid->add_mask(0,2,0);
+    mp_m_axi_split_bid->add_mask(0,4,0);
   mp_m_axi_split_bresp = new xsc::xsc_split<18, 9>("m_axi_split_bresp");
   mp_m_axi_split_bresp->in_port(m_axi_bresp);
   mp_m_axi_split_bresp->out_port[0](m_axi_split_bresp_out_0);
@@ -9499,7 +10223,7 @@ mb_block_xbar_1::mb_block_xbar_1(const sc_core::sc_module_name& nm) : mb_block_x
   mp_m_axi_concat_bready->in_port[0](m_axi_concat_bready_out_0);
   mp_m_axi_concat_bready->out_port(m_axi_bready);
     mp_m_axi_concat_bready->offset_port(0, 0);
-  mp_m_axi_concat_arid = new xsc::xsc_concatenator<18, 9>("m_axi_concat_arid");
+  mp_m_axi_concat_arid = new xsc::xsc_concatenator<36, 9>("m_axi_concat_arid");
   mp_m_axi_concat_arid->in_port[0](m_axi_concat_arid_out_0);
   mp_m_axi_concat_arid->out_port(m_axi_arid);
     mp_m_axi_concat_arid->offset_port(0, 0);
@@ -9547,10 +10271,10 @@ mb_block_xbar_1::mb_block_xbar_1(const sc_core::sc_module_name& nm) : mb_block_x
   mp_m_axi_split_arready->in_port(m_axi_arready);
   mp_m_axi_split_arready->out_port[0](m_axi_split_arready_out_0);
     mp_m_axi_split_arready->add_mask(0,1,0);
-  mp_m_axi_split_rid = new xsc::xsc_split<18, 9>("m_axi_split_rid");
+  mp_m_axi_split_rid = new xsc::xsc_split<36, 9>("m_axi_split_rid");
   mp_m_axi_split_rid->in_port(m_axi_rid);
   mp_m_axi_split_rid->out_port[0](m_axi_split_rid_out_0);
-    mp_m_axi_split_rid->add_mask(0,2,0);
+    mp_m_axi_split_rid->add_mask(0,4,0);
   mp_m_axi_split_rdata = new xsc::xsc_split<288, 9>("m_axi_split_rdata");
   mp_m_axi_split_rdata->in_port(m_axi_rdata);
   mp_m_axi_split_rdata->out_port[0](m_axi_split_rdata_out_0);
@@ -9573,7 +10297,7 @@ mb_block_xbar_1::mb_block_xbar_1(const sc_core::sc_module_name& nm) : mb_block_x
     mp_m_axi_concat_rready->offset_port(0, 0);
   
   mp_s_axi_split_awid->out_port[1](s_axi_split_awid_out_1);
-    mp_s_axi_split_awid->add_mask(1,4,2);
+    mp_s_axi_split_awid->add_mask(1,8,4);
   
   mp_s_axi_split_awaddr->out_port[1](s_axi_split_awaddr_out_1);
     mp_s_axi_split_awaddr->add_mask(1,64,32);
@@ -9618,7 +10342,7 @@ mb_block_xbar_1::mb_block_xbar_1(const sc_core::sc_module_name& nm) : mb_block_x
   mp_s_axi_concat_wready->in_port[1](s_axi_concat_wready_out_1);
   mp_s_axi_concat_wready->offset_port(1, 1);
   mp_s_axi_concat_bid->in_port[1](s_axi_concat_bid_out_1);
-  mp_s_axi_concat_bid->offset_port(1, 2);
+  mp_s_axi_concat_bid->offset_port(1, 4);
   mp_s_axi_concat_bresp->in_port[1](s_axi_concat_bresp_out_1);
   mp_s_axi_concat_bresp->offset_port(1, 2);
   mp_s_axi_concat_bvalid->in_port[1](s_axi_concat_bvalid_out_1);
@@ -9628,7 +10352,7 @@ mb_block_xbar_1::mb_block_xbar_1(const sc_core::sc_module_name& nm) : mb_block_x
     mp_s_axi_split_bready->add_mask(1,2,1);
   
   mp_s_axi_split_arid->out_port[1](s_axi_split_arid_out_1);
-    mp_s_axi_split_arid->add_mask(1,4,2);
+    mp_s_axi_split_arid->add_mask(1,8,4);
   
   mp_s_axi_split_araddr->out_port[1](s_axi_split_araddr_out_1);
     mp_s_axi_split_araddr->add_mask(1,64,32);
@@ -9659,7 +10383,7 @@ mb_block_xbar_1::mb_block_xbar_1(const sc_core::sc_module_name& nm) : mb_block_x
   mp_s_axi_concat_arready->in_port[1](s_axi_concat_arready_out_1);
   mp_s_axi_concat_arready->offset_port(1, 1);
   mp_s_axi_concat_rid->in_port[1](s_axi_concat_rid_out_1);
-  mp_s_axi_concat_rid->offset_port(1, 2);
+  mp_s_axi_concat_rid->offset_port(1, 4);
   mp_s_axi_concat_rdata->in_port[1](s_axi_concat_rdata_out_1);
   mp_s_axi_concat_rdata->offset_port(1, 32);
   mp_s_axi_concat_rresp->in_port[1](s_axi_concat_rresp_out_1);
@@ -9672,7 +10396,7 @@ mb_block_xbar_1::mb_block_xbar_1(const sc_core::sc_module_name& nm) : mb_block_x
   mp_s_axi_split_rready->out_port[1](s_axi_split_rready_out_1);
     mp_s_axi_split_rready->add_mask(1,2,1);
   mp_m_axi_concat_awid->in_port[1](m_axi_concat_awid_out_1);
-  mp_m_axi_concat_awid->offset_port(1, 2);
+  mp_m_axi_concat_awid->offset_port(1, 4);
   mp_m_axi_concat_awaddr->in_port[1](m_axi_concat_awaddr_out_1);
   mp_m_axi_concat_awaddr->offset_port(1, 32);
   mp_m_axi_concat_awlen->in_port[1](m_axi_concat_awlen_out_1);
@@ -9709,7 +10433,7 @@ mb_block_xbar_1::mb_block_xbar_1(const sc_core::sc_module_name& nm) : mb_block_x
     mp_m_axi_split_wready->add_mask(1,2,1);
   
   mp_m_axi_split_bid->out_port[1](m_axi_split_bid_out_1);
-    mp_m_axi_split_bid->add_mask(1,4,2);
+    mp_m_axi_split_bid->add_mask(1,8,4);
   
   mp_m_axi_split_bresp->out_port[1](m_axi_split_bresp_out_1);
     mp_m_axi_split_bresp->add_mask(1,4,2);
@@ -9719,7 +10443,7 @@ mb_block_xbar_1::mb_block_xbar_1(const sc_core::sc_module_name& nm) : mb_block_x
   mp_m_axi_concat_bready->in_port[1](m_axi_concat_bready_out_1);
   mp_m_axi_concat_bready->offset_port(1, 1);
   mp_m_axi_concat_arid->in_port[1](m_axi_concat_arid_out_1);
-  mp_m_axi_concat_arid->offset_port(1, 2);
+  mp_m_axi_concat_arid->offset_port(1, 4);
   mp_m_axi_concat_araddr->in_port[1](m_axi_concat_araddr_out_1);
   mp_m_axi_concat_araddr->offset_port(1, 32);
   mp_m_axi_concat_arlen->in_port[1](m_axi_concat_arlen_out_1);
@@ -9745,7 +10469,7 @@ mb_block_xbar_1::mb_block_xbar_1(const sc_core::sc_module_name& nm) : mb_block_x
     mp_m_axi_split_arready->add_mask(1,2,1);
   
   mp_m_axi_split_rid->out_port[1](m_axi_split_rid_out_1);
-    mp_m_axi_split_rid->add_mask(1,4,2);
+    mp_m_axi_split_rid->add_mask(1,8,4);
   
   mp_m_axi_split_rdata->out_port[1](m_axi_split_rdata_out_1);
     mp_m_axi_split_rdata->add_mask(1,64,32);
@@ -9762,7 +10486,7 @@ mb_block_xbar_1::mb_block_xbar_1(const sc_core::sc_module_name& nm) : mb_block_x
   mp_m_axi_concat_rready->offset_port(1, 1);
   
   mp_s_axi_split_awid->out_port[2](s_axi_split_awid_out_2);
-    mp_s_axi_split_awid->add_mask(2,6,4);
+    mp_s_axi_split_awid->add_mask(2,12,8);
   
   mp_s_axi_split_awaddr->out_port[2](s_axi_split_awaddr_out_2);
     mp_s_axi_split_awaddr->add_mask(2,96,64);
@@ -9807,7 +10531,7 @@ mb_block_xbar_1::mb_block_xbar_1(const sc_core::sc_module_name& nm) : mb_block_x
   mp_s_axi_concat_wready->in_port[2](s_axi_concat_wready_out_2);
   mp_s_axi_concat_wready->offset_port(2, 2);
   mp_s_axi_concat_bid->in_port[2](s_axi_concat_bid_out_2);
-  mp_s_axi_concat_bid->offset_port(2, 4);
+  mp_s_axi_concat_bid->offset_port(2, 8);
   mp_s_axi_concat_bresp->in_port[2](s_axi_concat_bresp_out_2);
   mp_s_axi_concat_bresp->offset_port(2, 4);
   mp_s_axi_concat_bvalid->in_port[2](s_axi_concat_bvalid_out_2);
@@ -9817,7 +10541,7 @@ mb_block_xbar_1::mb_block_xbar_1(const sc_core::sc_module_name& nm) : mb_block_x
     mp_s_axi_split_bready->add_mask(2,3,2);
   
   mp_s_axi_split_arid->out_port[2](s_axi_split_arid_out_2);
-    mp_s_axi_split_arid->add_mask(2,6,4);
+    mp_s_axi_split_arid->add_mask(2,12,8);
   
   mp_s_axi_split_araddr->out_port[2](s_axi_split_araddr_out_2);
     mp_s_axi_split_araddr->add_mask(2,96,64);
@@ -9848,7 +10572,7 @@ mb_block_xbar_1::mb_block_xbar_1(const sc_core::sc_module_name& nm) : mb_block_x
   mp_s_axi_concat_arready->in_port[2](s_axi_concat_arready_out_2);
   mp_s_axi_concat_arready->offset_port(2, 2);
   mp_s_axi_concat_rid->in_port[2](s_axi_concat_rid_out_2);
-  mp_s_axi_concat_rid->offset_port(2, 4);
+  mp_s_axi_concat_rid->offset_port(2, 8);
   mp_s_axi_concat_rdata->in_port[2](s_axi_concat_rdata_out_2);
   mp_s_axi_concat_rdata->offset_port(2, 64);
   mp_s_axi_concat_rresp->in_port[2](s_axi_concat_rresp_out_2);
@@ -9861,7 +10585,7 @@ mb_block_xbar_1::mb_block_xbar_1(const sc_core::sc_module_name& nm) : mb_block_x
   mp_s_axi_split_rready->out_port[2](s_axi_split_rready_out_2);
     mp_s_axi_split_rready->add_mask(2,3,2);
   mp_m_axi_concat_awid->in_port[2](m_axi_concat_awid_out_2);
-  mp_m_axi_concat_awid->offset_port(2, 4);
+  mp_m_axi_concat_awid->offset_port(2, 8);
   mp_m_axi_concat_awaddr->in_port[2](m_axi_concat_awaddr_out_2);
   mp_m_axi_concat_awaddr->offset_port(2, 64);
   mp_m_axi_concat_awlen->in_port[2](m_axi_concat_awlen_out_2);
@@ -9898,7 +10622,7 @@ mb_block_xbar_1::mb_block_xbar_1(const sc_core::sc_module_name& nm) : mb_block_x
     mp_m_axi_split_wready->add_mask(2,3,2);
   
   mp_m_axi_split_bid->out_port[2](m_axi_split_bid_out_2);
-    mp_m_axi_split_bid->add_mask(2,6,4);
+    mp_m_axi_split_bid->add_mask(2,12,8);
   
   mp_m_axi_split_bresp->out_port[2](m_axi_split_bresp_out_2);
     mp_m_axi_split_bresp->add_mask(2,6,4);
@@ -9908,7 +10632,7 @@ mb_block_xbar_1::mb_block_xbar_1(const sc_core::sc_module_name& nm) : mb_block_x
   mp_m_axi_concat_bready->in_port[2](m_axi_concat_bready_out_2);
   mp_m_axi_concat_bready->offset_port(2, 2);
   mp_m_axi_concat_arid->in_port[2](m_axi_concat_arid_out_2);
-  mp_m_axi_concat_arid->offset_port(2, 4);
+  mp_m_axi_concat_arid->offset_port(2, 8);
   mp_m_axi_concat_araddr->in_port[2](m_axi_concat_araddr_out_2);
   mp_m_axi_concat_araddr->offset_port(2, 64);
   mp_m_axi_concat_arlen->in_port[2](m_axi_concat_arlen_out_2);
@@ -9934,7 +10658,7 @@ mb_block_xbar_1::mb_block_xbar_1(const sc_core::sc_module_name& nm) : mb_block_x
     mp_m_axi_split_arready->add_mask(2,3,2);
   
   mp_m_axi_split_rid->out_port[2](m_axi_split_rid_out_2);
-    mp_m_axi_split_rid->add_mask(2,6,4);
+    mp_m_axi_split_rid->add_mask(2,12,8);
   
   mp_m_axi_split_rdata->out_port[2](m_axi_split_rdata_out_2);
     mp_m_axi_split_rdata->add_mask(2,96,64);
@@ -9949,8 +10673,108 @@ mb_block_xbar_1::mb_block_xbar_1(const sc_core::sc_module_name& nm) : mb_block_x
     mp_m_axi_split_rvalid->add_mask(2,3,2);
   mp_m_axi_concat_rready->in_port[2](m_axi_concat_rready_out_2);
   mp_m_axi_concat_rready->offset_port(2, 2);
+  
+  mp_s_axi_split_awid->out_port[3](s_axi_split_awid_out_3);
+    mp_s_axi_split_awid->add_mask(3,16,12);
+  
+  mp_s_axi_split_awaddr->out_port[3](s_axi_split_awaddr_out_3);
+    mp_s_axi_split_awaddr->add_mask(3,128,96);
+  
+  mp_s_axi_split_awlen->out_port[3](s_axi_split_awlen_out_3);
+    mp_s_axi_split_awlen->add_mask(3,32,24);
+  
+  mp_s_axi_split_awsize->out_port[3](s_axi_split_awsize_out_3);
+    mp_s_axi_split_awsize->add_mask(3,12,9);
+  
+  mp_s_axi_split_awburst->out_port[3](s_axi_split_awburst_out_3);
+    mp_s_axi_split_awburst->add_mask(3,8,6);
+  
+  mp_s_axi_split_awlock->out_port[3](s_axi_split_awlock_out_3);
+    mp_s_axi_split_awlock->add_mask(3,4,3);
+  
+  mp_s_axi_split_awcache->out_port[3](s_axi_split_awcache_out_3);
+    mp_s_axi_split_awcache->add_mask(3,16,12);
+  
+  mp_s_axi_split_awprot->out_port[3](s_axi_split_awprot_out_3);
+    mp_s_axi_split_awprot->add_mask(3,12,9);
+  
+  mp_s_axi_split_awqos->out_port[3](s_axi_split_awqos_out_3);
+    mp_s_axi_split_awqos->add_mask(3,16,12);
+  
+  mp_s_axi_split_awvalid->out_port[3](s_axi_split_awvalid_out_3);
+    mp_s_axi_split_awvalid->add_mask(3,4,3);
+  mp_s_axi_concat_awready->in_port[3](s_axi_concat_awready_out_3);
+  mp_s_axi_concat_awready->offset_port(3, 3);
+  
+  mp_s_axi_split_wdata->out_port[3](s_axi_split_wdata_out_3);
+    mp_s_axi_split_wdata->add_mask(3,128,96);
+  
+  mp_s_axi_split_wstrb->out_port[3](s_axi_split_wstrb_out_3);
+    mp_s_axi_split_wstrb->add_mask(3,16,12);
+  
+  mp_s_axi_split_wlast->out_port[3](s_axi_split_wlast_out_3);
+    mp_s_axi_split_wlast->add_mask(3,4,3);
+  
+  mp_s_axi_split_wvalid->out_port[3](s_axi_split_wvalid_out_3);
+    mp_s_axi_split_wvalid->add_mask(3,4,3);
+  mp_s_axi_concat_wready->in_port[3](s_axi_concat_wready_out_3);
+  mp_s_axi_concat_wready->offset_port(3, 3);
+  mp_s_axi_concat_bid->in_port[3](s_axi_concat_bid_out_3);
+  mp_s_axi_concat_bid->offset_port(3, 12);
+  mp_s_axi_concat_bresp->in_port[3](s_axi_concat_bresp_out_3);
+  mp_s_axi_concat_bresp->offset_port(3, 6);
+  mp_s_axi_concat_bvalid->in_port[3](s_axi_concat_bvalid_out_3);
+  mp_s_axi_concat_bvalid->offset_port(3, 3);
+  
+  mp_s_axi_split_bready->out_port[3](s_axi_split_bready_out_3);
+    mp_s_axi_split_bready->add_mask(3,4,3);
+  
+  mp_s_axi_split_arid->out_port[3](s_axi_split_arid_out_3);
+    mp_s_axi_split_arid->add_mask(3,16,12);
+  
+  mp_s_axi_split_araddr->out_port[3](s_axi_split_araddr_out_3);
+    mp_s_axi_split_araddr->add_mask(3,128,96);
+  
+  mp_s_axi_split_arlen->out_port[3](s_axi_split_arlen_out_3);
+    mp_s_axi_split_arlen->add_mask(3,32,24);
+  
+  mp_s_axi_split_arsize->out_port[3](s_axi_split_arsize_out_3);
+    mp_s_axi_split_arsize->add_mask(3,12,9);
+  
+  mp_s_axi_split_arburst->out_port[3](s_axi_split_arburst_out_3);
+    mp_s_axi_split_arburst->add_mask(3,8,6);
+  
+  mp_s_axi_split_arlock->out_port[3](s_axi_split_arlock_out_3);
+    mp_s_axi_split_arlock->add_mask(3,4,3);
+  
+  mp_s_axi_split_arcache->out_port[3](s_axi_split_arcache_out_3);
+    mp_s_axi_split_arcache->add_mask(3,16,12);
+  
+  mp_s_axi_split_arprot->out_port[3](s_axi_split_arprot_out_3);
+    mp_s_axi_split_arprot->add_mask(3,12,9);
+  
+  mp_s_axi_split_arqos->out_port[3](s_axi_split_arqos_out_3);
+    mp_s_axi_split_arqos->add_mask(3,16,12);
+  
+  mp_s_axi_split_arvalid->out_port[3](s_axi_split_arvalid_out_3);
+    mp_s_axi_split_arvalid->add_mask(3,4,3);
+  mp_s_axi_concat_arready->in_port[3](s_axi_concat_arready_out_3);
+  mp_s_axi_concat_arready->offset_port(3, 3);
+  mp_s_axi_concat_rid->in_port[3](s_axi_concat_rid_out_3);
+  mp_s_axi_concat_rid->offset_port(3, 12);
+  mp_s_axi_concat_rdata->in_port[3](s_axi_concat_rdata_out_3);
+  mp_s_axi_concat_rdata->offset_port(3, 96);
+  mp_s_axi_concat_rresp->in_port[3](s_axi_concat_rresp_out_3);
+  mp_s_axi_concat_rresp->offset_port(3, 6);
+  mp_s_axi_concat_rlast->in_port[3](s_axi_concat_rlast_out_3);
+  mp_s_axi_concat_rlast->offset_port(3, 3);
+  mp_s_axi_concat_rvalid->in_port[3](s_axi_concat_rvalid_out_3);
+  mp_s_axi_concat_rvalid->offset_port(3, 3);
+  
+  mp_s_axi_split_rready->out_port[3](s_axi_split_rready_out_3);
+    mp_s_axi_split_rready->add_mask(3,4,3);
   mp_m_axi_concat_awid->in_port[3](m_axi_concat_awid_out_3);
-  mp_m_axi_concat_awid->offset_port(3, 6);
+  mp_m_axi_concat_awid->offset_port(3, 12);
   mp_m_axi_concat_awaddr->in_port[3](m_axi_concat_awaddr_out_3);
   mp_m_axi_concat_awaddr->offset_port(3, 96);
   mp_m_axi_concat_awlen->in_port[3](m_axi_concat_awlen_out_3);
@@ -9987,7 +10811,7 @@ mb_block_xbar_1::mb_block_xbar_1(const sc_core::sc_module_name& nm) : mb_block_x
     mp_m_axi_split_wready->add_mask(3,4,3);
   
   mp_m_axi_split_bid->out_port[3](m_axi_split_bid_out_3);
-    mp_m_axi_split_bid->add_mask(3,8,6);
+    mp_m_axi_split_bid->add_mask(3,16,12);
   
   mp_m_axi_split_bresp->out_port[3](m_axi_split_bresp_out_3);
     mp_m_axi_split_bresp->add_mask(3,8,6);
@@ -9997,7 +10821,7 @@ mb_block_xbar_1::mb_block_xbar_1(const sc_core::sc_module_name& nm) : mb_block_x
   mp_m_axi_concat_bready->in_port[3](m_axi_concat_bready_out_3);
   mp_m_axi_concat_bready->offset_port(3, 3);
   mp_m_axi_concat_arid->in_port[3](m_axi_concat_arid_out_3);
-  mp_m_axi_concat_arid->offset_port(3, 6);
+  mp_m_axi_concat_arid->offset_port(3, 12);
   mp_m_axi_concat_araddr->in_port[3](m_axi_concat_araddr_out_3);
   mp_m_axi_concat_araddr->offset_port(3, 96);
   mp_m_axi_concat_arlen->in_port[3](m_axi_concat_arlen_out_3);
@@ -10023,7 +10847,7 @@ mb_block_xbar_1::mb_block_xbar_1(const sc_core::sc_module_name& nm) : mb_block_x
     mp_m_axi_split_arready->add_mask(3,4,3);
   
   mp_m_axi_split_rid->out_port[3](m_axi_split_rid_out_3);
-    mp_m_axi_split_rid->add_mask(3,8,6);
+    mp_m_axi_split_rid->add_mask(3,16,12);
   
   mp_m_axi_split_rdata->out_port[3](m_axi_split_rdata_out_3);
     mp_m_axi_split_rdata->add_mask(3,128,96);
@@ -10039,7 +10863,7 @@ mb_block_xbar_1::mb_block_xbar_1(const sc_core::sc_module_name& nm) : mb_block_x
   mp_m_axi_concat_rready->in_port[3](m_axi_concat_rready_out_3);
   mp_m_axi_concat_rready->offset_port(3, 3);
   mp_m_axi_concat_awid->in_port[4](m_axi_concat_awid_out_4);
-  mp_m_axi_concat_awid->offset_port(4, 8);
+  mp_m_axi_concat_awid->offset_port(4, 16);
   mp_m_axi_concat_awaddr->in_port[4](m_axi_concat_awaddr_out_4);
   mp_m_axi_concat_awaddr->offset_port(4, 128);
   mp_m_axi_concat_awlen->in_port[4](m_axi_concat_awlen_out_4);
@@ -10076,7 +10900,7 @@ mb_block_xbar_1::mb_block_xbar_1(const sc_core::sc_module_name& nm) : mb_block_x
     mp_m_axi_split_wready->add_mask(4,5,4);
   
   mp_m_axi_split_bid->out_port[4](m_axi_split_bid_out_4);
-    mp_m_axi_split_bid->add_mask(4,10,8);
+    mp_m_axi_split_bid->add_mask(4,20,16);
   
   mp_m_axi_split_bresp->out_port[4](m_axi_split_bresp_out_4);
     mp_m_axi_split_bresp->add_mask(4,10,8);
@@ -10086,7 +10910,7 @@ mb_block_xbar_1::mb_block_xbar_1(const sc_core::sc_module_name& nm) : mb_block_x
   mp_m_axi_concat_bready->in_port[4](m_axi_concat_bready_out_4);
   mp_m_axi_concat_bready->offset_port(4, 4);
   mp_m_axi_concat_arid->in_port[4](m_axi_concat_arid_out_4);
-  mp_m_axi_concat_arid->offset_port(4, 8);
+  mp_m_axi_concat_arid->offset_port(4, 16);
   mp_m_axi_concat_araddr->in_port[4](m_axi_concat_araddr_out_4);
   mp_m_axi_concat_araddr->offset_port(4, 128);
   mp_m_axi_concat_arlen->in_port[4](m_axi_concat_arlen_out_4);
@@ -10112,7 +10936,7 @@ mb_block_xbar_1::mb_block_xbar_1(const sc_core::sc_module_name& nm) : mb_block_x
     mp_m_axi_split_arready->add_mask(4,5,4);
   
   mp_m_axi_split_rid->out_port[4](m_axi_split_rid_out_4);
-    mp_m_axi_split_rid->add_mask(4,10,8);
+    mp_m_axi_split_rid->add_mask(4,20,16);
   
   mp_m_axi_split_rdata->out_port[4](m_axi_split_rdata_out_4);
     mp_m_axi_split_rdata->add_mask(4,160,128);
@@ -10128,7 +10952,7 @@ mb_block_xbar_1::mb_block_xbar_1(const sc_core::sc_module_name& nm) : mb_block_x
   mp_m_axi_concat_rready->in_port[4](m_axi_concat_rready_out_4);
   mp_m_axi_concat_rready->offset_port(4, 4);
   mp_m_axi_concat_awid->in_port[5](m_axi_concat_awid_out_5);
-  mp_m_axi_concat_awid->offset_port(5, 10);
+  mp_m_axi_concat_awid->offset_port(5, 20);
   mp_m_axi_concat_awaddr->in_port[5](m_axi_concat_awaddr_out_5);
   mp_m_axi_concat_awaddr->offset_port(5, 160);
   mp_m_axi_concat_awlen->in_port[5](m_axi_concat_awlen_out_5);
@@ -10165,7 +10989,7 @@ mb_block_xbar_1::mb_block_xbar_1(const sc_core::sc_module_name& nm) : mb_block_x
     mp_m_axi_split_wready->add_mask(5,6,5);
   
   mp_m_axi_split_bid->out_port[5](m_axi_split_bid_out_5);
-    mp_m_axi_split_bid->add_mask(5,12,10);
+    mp_m_axi_split_bid->add_mask(5,24,20);
   
   mp_m_axi_split_bresp->out_port[5](m_axi_split_bresp_out_5);
     mp_m_axi_split_bresp->add_mask(5,12,10);
@@ -10175,7 +10999,7 @@ mb_block_xbar_1::mb_block_xbar_1(const sc_core::sc_module_name& nm) : mb_block_x
   mp_m_axi_concat_bready->in_port[5](m_axi_concat_bready_out_5);
   mp_m_axi_concat_bready->offset_port(5, 5);
   mp_m_axi_concat_arid->in_port[5](m_axi_concat_arid_out_5);
-  mp_m_axi_concat_arid->offset_port(5, 10);
+  mp_m_axi_concat_arid->offset_port(5, 20);
   mp_m_axi_concat_araddr->in_port[5](m_axi_concat_araddr_out_5);
   mp_m_axi_concat_araddr->offset_port(5, 160);
   mp_m_axi_concat_arlen->in_port[5](m_axi_concat_arlen_out_5);
@@ -10201,7 +11025,7 @@ mb_block_xbar_1::mb_block_xbar_1(const sc_core::sc_module_name& nm) : mb_block_x
     mp_m_axi_split_arready->add_mask(5,6,5);
   
   mp_m_axi_split_rid->out_port[5](m_axi_split_rid_out_5);
-    mp_m_axi_split_rid->add_mask(5,12,10);
+    mp_m_axi_split_rid->add_mask(5,24,20);
   
   mp_m_axi_split_rdata->out_port[5](m_axi_split_rdata_out_5);
     mp_m_axi_split_rdata->add_mask(5,192,160);
@@ -10217,7 +11041,7 @@ mb_block_xbar_1::mb_block_xbar_1(const sc_core::sc_module_name& nm) : mb_block_x
   mp_m_axi_concat_rready->in_port[5](m_axi_concat_rready_out_5);
   mp_m_axi_concat_rready->offset_port(5, 5);
   mp_m_axi_concat_awid->in_port[6](m_axi_concat_awid_out_6);
-  mp_m_axi_concat_awid->offset_port(6, 12);
+  mp_m_axi_concat_awid->offset_port(6, 24);
   mp_m_axi_concat_awaddr->in_port[6](m_axi_concat_awaddr_out_6);
   mp_m_axi_concat_awaddr->offset_port(6, 192);
   mp_m_axi_concat_awlen->in_port[6](m_axi_concat_awlen_out_6);
@@ -10254,7 +11078,7 @@ mb_block_xbar_1::mb_block_xbar_1(const sc_core::sc_module_name& nm) : mb_block_x
     mp_m_axi_split_wready->add_mask(6,7,6);
   
   mp_m_axi_split_bid->out_port[6](m_axi_split_bid_out_6);
-    mp_m_axi_split_bid->add_mask(6,14,12);
+    mp_m_axi_split_bid->add_mask(6,28,24);
   
   mp_m_axi_split_bresp->out_port[6](m_axi_split_bresp_out_6);
     mp_m_axi_split_bresp->add_mask(6,14,12);
@@ -10264,7 +11088,7 @@ mb_block_xbar_1::mb_block_xbar_1(const sc_core::sc_module_name& nm) : mb_block_x
   mp_m_axi_concat_bready->in_port[6](m_axi_concat_bready_out_6);
   mp_m_axi_concat_bready->offset_port(6, 6);
   mp_m_axi_concat_arid->in_port[6](m_axi_concat_arid_out_6);
-  mp_m_axi_concat_arid->offset_port(6, 12);
+  mp_m_axi_concat_arid->offset_port(6, 24);
   mp_m_axi_concat_araddr->in_port[6](m_axi_concat_araddr_out_6);
   mp_m_axi_concat_araddr->offset_port(6, 192);
   mp_m_axi_concat_arlen->in_port[6](m_axi_concat_arlen_out_6);
@@ -10290,7 +11114,7 @@ mb_block_xbar_1::mb_block_xbar_1(const sc_core::sc_module_name& nm) : mb_block_x
     mp_m_axi_split_arready->add_mask(6,7,6);
   
   mp_m_axi_split_rid->out_port[6](m_axi_split_rid_out_6);
-    mp_m_axi_split_rid->add_mask(6,14,12);
+    mp_m_axi_split_rid->add_mask(6,28,24);
   
   mp_m_axi_split_rdata->out_port[6](m_axi_split_rdata_out_6);
     mp_m_axi_split_rdata->add_mask(6,224,192);
@@ -10306,7 +11130,7 @@ mb_block_xbar_1::mb_block_xbar_1(const sc_core::sc_module_name& nm) : mb_block_x
   mp_m_axi_concat_rready->in_port[6](m_axi_concat_rready_out_6);
   mp_m_axi_concat_rready->offset_port(6, 6);
   mp_m_axi_concat_awid->in_port[7](m_axi_concat_awid_out_7);
-  mp_m_axi_concat_awid->offset_port(7, 14);
+  mp_m_axi_concat_awid->offset_port(7, 28);
   mp_m_axi_concat_awaddr->in_port[7](m_axi_concat_awaddr_out_7);
   mp_m_axi_concat_awaddr->offset_port(7, 224);
   mp_m_axi_concat_awlen->in_port[7](m_axi_concat_awlen_out_7);
@@ -10343,7 +11167,7 @@ mb_block_xbar_1::mb_block_xbar_1(const sc_core::sc_module_name& nm) : mb_block_x
     mp_m_axi_split_wready->add_mask(7,8,7);
   
   mp_m_axi_split_bid->out_port[7](m_axi_split_bid_out_7);
-    mp_m_axi_split_bid->add_mask(7,16,14);
+    mp_m_axi_split_bid->add_mask(7,32,28);
   
   mp_m_axi_split_bresp->out_port[7](m_axi_split_bresp_out_7);
     mp_m_axi_split_bresp->add_mask(7,16,14);
@@ -10353,7 +11177,7 @@ mb_block_xbar_1::mb_block_xbar_1(const sc_core::sc_module_name& nm) : mb_block_x
   mp_m_axi_concat_bready->in_port[7](m_axi_concat_bready_out_7);
   mp_m_axi_concat_bready->offset_port(7, 7);
   mp_m_axi_concat_arid->in_port[7](m_axi_concat_arid_out_7);
-  mp_m_axi_concat_arid->offset_port(7, 14);
+  mp_m_axi_concat_arid->offset_port(7, 28);
   mp_m_axi_concat_araddr->in_port[7](m_axi_concat_araddr_out_7);
   mp_m_axi_concat_araddr->offset_port(7, 224);
   mp_m_axi_concat_arlen->in_port[7](m_axi_concat_arlen_out_7);
@@ -10379,7 +11203,7 @@ mb_block_xbar_1::mb_block_xbar_1(const sc_core::sc_module_name& nm) : mb_block_x
     mp_m_axi_split_arready->add_mask(7,8,7);
   
   mp_m_axi_split_rid->out_port[7](m_axi_split_rid_out_7);
-    mp_m_axi_split_rid->add_mask(7,16,14);
+    mp_m_axi_split_rid->add_mask(7,32,28);
   
   mp_m_axi_split_rdata->out_port[7](m_axi_split_rdata_out_7);
     mp_m_axi_split_rdata->add_mask(7,256,224);
@@ -10395,7 +11219,7 @@ mb_block_xbar_1::mb_block_xbar_1(const sc_core::sc_module_name& nm) : mb_block_x
   mp_m_axi_concat_rready->in_port[7](m_axi_concat_rready_out_7);
   mp_m_axi_concat_rready->offset_port(7, 7);
   mp_m_axi_concat_awid->in_port[8](m_axi_concat_awid_out_8);
-  mp_m_axi_concat_awid->offset_port(8, 16);
+  mp_m_axi_concat_awid->offset_port(8, 32);
   mp_m_axi_concat_awaddr->in_port[8](m_axi_concat_awaddr_out_8);
   mp_m_axi_concat_awaddr->offset_port(8, 256);
   mp_m_axi_concat_awlen->in_port[8](m_axi_concat_awlen_out_8);
@@ -10432,7 +11256,7 @@ mb_block_xbar_1::mb_block_xbar_1(const sc_core::sc_module_name& nm) : mb_block_x
     mp_m_axi_split_wready->add_mask(8,9,8);
   
   mp_m_axi_split_bid->out_port[8](m_axi_split_bid_out_8);
-    mp_m_axi_split_bid->add_mask(8,18,16);
+    mp_m_axi_split_bid->add_mask(8,36,32);
   
   mp_m_axi_split_bresp->out_port[8](m_axi_split_bresp_out_8);
     mp_m_axi_split_bresp->add_mask(8,18,16);
@@ -10442,7 +11266,7 @@ mb_block_xbar_1::mb_block_xbar_1(const sc_core::sc_module_name& nm) : mb_block_x
   mp_m_axi_concat_bready->in_port[8](m_axi_concat_bready_out_8);
   mp_m_axi_concat_bready->offset_port(8, 8);
   mp_m_axi_concat_arid->in_port[8](m_axi_concat_arid_out_8);
-  mp_m_axi_concat_arid->offset_port(8, 16);
+  mp_m_axi_concat_arid->offset_port(8, 32);
   mp_m_axi_concat_araddr->in_port[8](m_axi_concat_araddr_out_8);
   mp_m_axi_concat_araddr->offset_port(8, 256);
   mp_m_axi_concat_arlen->in_port[8](m_axi_concat_arlen_out_8);
@@ -10468,7 +11292,7 @@ mb_block_xbar_1::mb_block_xbar_1(const sc_core::sc_module_name& nm) : mb_block_x
     mp_m_axi_split_arready->add_mask(8,9,8);
   
   mp_m_axi_split_rid->out_port[8](m_axi_split_rid_out_8);
-    mp_m_axi_split_rid->add_mask(8,18,16);
+    mp_m_axi_split_rid->add_mask(8,36,32);
   
   mp_m_axi_split_rdata->out_port[8](m_axi_split_rdata_out_8);
     mp_m_axi_split_rdata->add_mask(8,288,256);
@@ -10500,7 +11324,7 @@ void mb_block_xbar_1::before_end_of_elaboration()
     xsc::common_cpp::properties S00_AXI_transactor_param_props;
     S00_AXI_transactor_param_props.addLong("DATA_WIDTH", "32");
     S00_AXI_transactor_param_props.addLong("FREQ_HZ", "83333333");
-    S00_AXI_transactor_param_props.addLong("ID_WIDTH", "2");
+    S00_AXI_transactor_param_props.addLong("ID_WIDTH", "4");
     S00_AXI_transactor_param_props.addLong("ADDR_WIDTH", "32");
     S00_AXI_transactor_param_props.addLong("AWUSER_WIDTH", "0");
     S00_AXI_transactor_param_props.addLong("ARUSER_WIDTH", "0");
@@ -10531,155 +11355,155 @@ void mb_block_xbar_1::before_end_of_elaboration()
     S00_AXI_transactor_param_props.addString("READ_WRITE_MODE", "READ_WRITE");
     S00_AXI_transactor_param_props.addString("CLK_DOMAIN", "mb_block_mig_7series_0_0_ui_clk");
 
-    mp_S00_AXI_transactor = new xtlm::xaximm_pin2xtlm_t<32,32,2,1,1,1,1,1>("S00_AXI_transactor", S00_AXI_transactor_param_props);
+    mp_S00_AXI_transactor = new xtlm::xaximm_pin2xtlm_t<32,32,4,1,1,1,1,1>("S00_AXI_transactor", S00_AXI_transactor_param_props);
 
     // S00_AXI' transactor ports
 
-    mp_s_axi_awid_converter_0 = new xsc::common::vector2vector_converter<6,2>("s_axi_awid_converter_0");
+    mp_s_axi_awid_converter_0 = new xsc::common::vector2vector_converter<16,4>("s_axi_awid_converter_0");
     mp_s_axi_awid_converter_0->vector_in(s_axi_split_awid_out_0);
     mp_s_axi_awid_converter_0->vector_out(m_s_axi_awid_converter_0_signal);
     mp_S00_AXI_transactor->AWID(m_s_axi_awid_converter_0_signal);
-    mp_s_axi_awaddr_converter_0 = new xsc::common::vector2vector_converter<96,32>("s_axi_awaddr_converter_0");
+    mp_s_axi_awaddr_converter_0 = new xsc::common::vector2vector_converter<128,32>("s_axi_awaddr_converter_0");
     mp_s_axi_awaddr_converter_0->vector_in(s_axi_split_awaddr_out_0);
     mp_s_axi_awaddr_converter_0->vector_out(m_s_axi_awaddr_converter_0_signal);
     mp_S00_AXI_transactor->AWADDR(m_s_axi_awaddr_converter_0_signal);
-    mp_s_axi_awlen_converter_0 = new xsc::common::vector2vector_converter<24,8>("s_axi_awlen_converter_0");
+    mp_s_axi_awlen_converter_0 = new xsc::common::vector2vector_converter<32,8>("s_axi_awlen_converter_0");
     mp_s_axi_awlen_converter_0->vector_in(s_axi_split_awlen_out_0);
     mp_s_axi_awlen_converter_0->vector_out(m_s_axi_awlen_converter_0_signal);
     mp_S00_AXI_transactor->AWLEN(m_s_axi_awlen_converter_0_signal);
-    mp_s_axi_awsize_converter_0 = new xsc::common::vector2vector_converter<9,3>("s_axi_awsize_converter_0");
+    mp_s_axi_awsize_converter_0 = new xsc::common::vector2vector_converter<12,3>("s_axi_awsize_converter_0");
     mp_s_axi_awsize_converter_0->vector_in(s_axi_split_awsize_out_0);
     mp_s_axi_awsize_converter_0->vector_out(m_s_axi_awsize_converter_0_signal);
     mp_S00_AXI_transactor->AWSIZE(m_s_axi_awsize_converter_0_signal);
-    mp_s_axi_awburst_converter_0 = new xsc::common::vector2vector_converter<6,2>("s_axi_awburst_converter_0");
+    mp_s_axi_awburst_converter_0 = new xsc::common::vector2vector_converter<8,2>("s_axi_awburst_converter_0");
     mp_s_axi_awburst_converter_0->vector_in(s_axi_split_awburst_out_0);
     mp_s_axi_awburst_converter_0->vector_out(m_s_axi_awburst_converter_0_signal);
     mp_S00_AXI_transactor->AWBURST(m_s_axi_awburst_converter_0_signal);
-    mp_s_axi_awlock_converter_0 = new xsc::common::vectorN2scalar_converter<3>("s_axi_awlock_converter_0");
+    mp_s_axi_awlock_converter_0 = new xsc::common::vectorN2scalar_converter<4>("s_axi_awlock_converter_0");
     mp_s_axi_awlock_converter_0->vector_in(s_axi_split_awlock_out_0);
     mp_s_axi_awlock_converter_0->scalar_out(m_s_axi_awlock_converter_0_signal);
     mp_S00_AXI_transactor->AWLOCK(m_s_axi_awlock_converter_0_signal);
-    mp_s_axi_awcache_converter_0 = new xsc::common::vector2vector_converter<12,4>("s_axi_awcache_converter_0");
+    mp_s_axi_awcache_converter_0 = new xsc::common::vector2vector_converter<16,4>("s_axi_awcache_converter_0");
     mp_s_axi_awcache_converter_0->vector_in(s_axi_split_awcache_out_0);
     mp_s_axi_awcache_converter_0->vector_out(m_s_axi_awcache_converter_0_signal);
     mp_S00_AXI_transactor->AWCACHE(m_s_axi_awcache_converter_0_signal);
-    mp_s_axi_awprot_converter_0 = new xsc::common::vector2vector_converter<9,3>("s_axi_awprot_converter_0");
+    mp_s_axi_awprot_converter_0 = new xsc::common::vector2vector_converter<12,3>("s_axi_awprot_converter_0");
     mp_s_axi_awprot_converter_0->vector_in(s_axi_split_awprot_out_0);
     mp_s_axi_awprot_converter_0->vector_out(m_s_axi_awprot_converter_0_signal);
     mp_S00_AXI_transactor->AWPROT(m_s_axi_awprot_converter_0_signal);
-    mp_s_axi_awqos_converter_0 = new xsc::common::vector2vector_converter<12,4>("s_axi_awqos_converter_0");
+    mp_s_axi_awqos_converter_0 = new xsc::common::vector2vector_converter<16,4>("s_axi_awqos_converter_0");
     mp_s_axi_awqos_converter_0->vector_in(s_axi_split_awqos_out_0);
     mp_s_axi_awqos_converter_0->vector_out(m_s_axi_awqos_converter_0_signal);
     mp_S00_AXI_transactor->AWQOS(m_s_axi_awqos_converter_0_signal);
-    mp_s_axi_awvalid_converter_0 = new xsc::common::vectorN2scalar_converter<3>("s_axi_awvalid_converter_0");
+    mp_s_axi_awvalid_converter_0 = new xsc::common::vectorN2scalar_converter<4>("s_axi_awvalid_converter_0");
     mp_s_axi_awvalid_converter_0->vector_in(s_axi_split_awvalid_out_0);
     mp_s_axi_awvalid_converter_0->scalar_out(m_s_axi_awvalid_converter_0_signal);
     mp_S00_AXI_transactor->AWVALID(m_s_axi_awvalid_converter_0_signal);
-    mp_s_axi_awready_converter_0 = new xsc::common::scalar2vectorN_converter<3>("s_axi_awready_converter_0");
+    mp_s_axi_awready_converter_0 = new xsc::common::scalar2vectorN_converter<4>("s_axi_awready_converter_0");
     mp_s_axi_awready_converter_0->scalar_in(m_s_axi_awready_converter_0_signal);
     mp_s_axi_awready_converter_0->vector_out(s_axi_concat_awready_out_0);
     mp_S00_AXI_transactor->AWREADY(m_s_axi_awready_converter_0_signal);
-    mp_s_axi_wdata_converter_0 = new xsc::common::vector2vector_converter<96,32>("s_axi_wdata_converter_0");
+    mp_s_axi_wdata_converter_0 = new xsc::common::vector2vector_converter<128,32>("s_axi_wdata_converter_0");
     mp_s_axi_wdata_converter_0->vector_in(s_axi_split_wdata_out_0);
     mp_s_axi_wdata_converter_0->vector_out(m_s_axi_wdata_converter_0_signal);
     mp_S00_AXI_transactor->WDATA(m_s_axi_wdata_converter_0_signal);
-    mp_s_axi_wstrb_converter_0 = new xsc::common::vector2vector_converter<12,4>("s_axi_wstrb_converter_0");
+    mp_s_axi_wstrb_converter_0 = new xsc::common::vector2vector_converter<16,4>("s_axi_wstrb_converter_0");
     mp_s_axi_wstrb_converter_0->vector_in(s_axi_split_wstrb_out_0);
     mp_s_axi_wstrb_converter_0->vector_out(m_s_axi_wstrb_converter_0_signal);
     mp_S00_AXI_transactor->WSTRB(m_s_axi_wstrb_converter_0_signal);
-    mp_s_axi_wlast_converter_0 = new xsc::common::vectorN2scalar_converter<3>("s_axi_wlast_converter_0");
+    mp_s_axi_wlast_converter_0 = new xsc::common::vectorN2scalar_converter<4>("s_axi_wlast_converter_0");
     mp_s_axi_wlast_converter_0->vector_in(s_axi_split_wlast_out_0);
     mp_s_axi_wlast_converter_0->scalar_out(m_s_axi_wlast_converter_0_signal);
     mp_S00_AXI_transactor->WLAST(m_s_axi_wlast_converter_0_signal);
-    mp_s_axi_wvalid_converter_0 = new xsc::common::vectorN2scalar_converter<3>("s_axi_wvalid_converter_0");
+    mp_s_axi_wvalid_converter_0 = new xsc::common::vectorN2scalar_converter<4>("s_axi_wvalid_converter_0");
     mp_s_axi_wvalid_converter_0->vector_in(s_axi_split_wvalid_out_0);
     mp_s_axi_wvalid_converter_0->scalar_out(m_s_axi_wvalid_converter_0_signal);
     mp_S00_AXI_transactor->WVALID(m_s_axi_wvalid_converter_0_signal);
-    mp_s_axi_wready_converter_0 = new xsc::common::scalar2vectorN_converter<3>("s_axi_wready_converter_0");
+    mp_s_axi_wready_converter_0 = new xsc::common::scalar2vectorN_converter<4>("s_axi_wready_converter_0");
     mp_s_axi_wready_converter_0->scalar_in(m_s_axi_wready_converter_0_signal);
     mp_s_axi_wready_converter_0->vector_out(s_axi_concat_wready_out_0);
     mp_S00_AXI_transactor->WREADY(m_s_axi_wready_converter_0_signal);
-    mp_s_axi_bid_converter_0 = new xsc::common::vector2vector_converter<2,6>("s_axi_bid_converter_0");
+    mp_s_axi_bid_converter_0 = new xsc::common::vector2vector_converter<4,16>("s_axi_bid_converter_0");
     mp_s_axi_bid_converter_0->vector_in(m_s_axi_bid_converter_0_signal);
     mp_s_axi_bid_converter_0->vector_out(s_axi_concat_bid_out_0);
     mp_S00_AXI_transactor->BID(m_s_axi_bid_converter_0_signal);
-    mp_s_axi_bresp_converter_0 = new xsc::common::vector2vector_converter<2,6>("s_axi_bresp_converter_0");
+    mp_s_axi_bresp_converter_0 = new xsc::common::vector2vector_converter<2,8>("s_axi_bresp_converter_0");
     mp_s_axi_bresp_converter_0->vector_in(m_s_axi_bresp_converter_0_signal);
     mp_s_axi_bresp_converter_0->vector_out(s_axi_concat_bresp_out_0);
     mp_S00_AXI_transactor->BRESP(m_s_axi_bresp_converter_0_signal);
-    mp_s_axi_bvalid_converter_0 = new xsc::common::scalar2vectorN_converter<3>("s_axi_bvalid_converter_0");
+    mp_s_axi_bvalid_converter_0 = new xsc::common::scalar2vectorN_converter<4>("s_axi_bvalid_converter_0");
     mp_s_axi_bvalid_converter_0->scalar_in(m_s_axi_bvalid_converter_0_signal);
     mp_s_axi_bvalid_converter_0->vector_out(s_axi_concat_bvalid_out_0);
     mp_S00_AXI_transactor->BVALID(m_s_axi_bvalid_converter_0_signal);
-    mp_s_axi_bready_converter_0 = new xsc::common::vectorN2scalar_converter<3>("s_axi_bready_converter_0");
+    mp_s_axi_bready_converter_0 = new xsc::common::vectorN2scalar_converter<4>("s_axi_bready_converter_0");
     mp_s_axi_bready_converter_0->vector_in(s_axi_split_bready_out_0);
     mp_s_axi_bready_converter_0->scalar_out(m_s_axi_bready_converter_0_signal);
     mp_S00_AXI_transactor->BREADY(m_s_axi_bready_converter_0_signal);
-    mp_s_axi_arid_converter_0 = new xsc::common::vector2vector_converter<6,2>("s_axi_arid_converter_0");
+    mp_s_axi_arid_converter_0 = new xsc::common::vector2vector_converter<16,4>("s_axi_arid_converter_0");
     mp_s_axi_arid_converter_0->vector_in(s_axi_split_arid_out_0);
     mp_s_axi_arid_converter_0->vector_out(m_s_axi_arid_converter_0_signal);
     mp_S00_AXI_transactor->ARID(m_s_axi_arid_converter_0_signal);
-    mp_s_axi_araddr_converter_0 = new xsc::common::vector2vector_converter<96,32>("s_axi_araddr_converter_0");
+    mp_s_axi_araddr_converter_0 = new xsc::common::vector2vector_converter<128,32>("s_axi_araddr_converter_0");
     mp_s_axi_araddr_converter_0->vector_in(s_axi_split_araddr_out_0);
     mp_s_axi_araddr_converter_0->vector_out(m_s_axi_araddr_converter_0_signal);
     mp_S00_AXI_transactor->ARADDR(m_s_axi_araddr_converter_0_signal);
-    mp_s_axi_arlen_converter_0 = new xsc::common::vector2vector_converter<24,8>("s_axi_arlen_converter_0");
+    mp_s_axi_arlen_converter_0 = new xsc::common::vector2vector_converter<32,8>("s_axi_arlen_converter_0");
     mp_s_axi_arlen_converter_0->vector_in(s_axi_split_arlen_out_0);
     mp_s_axi_arlen_converter_0->vector_out(m_s_axi_arlen_converter_0_signal);
     mp_S00_AXI_transactor->ARLEN(m_s_axi_arlen_converter_0_signal);
-    mp_s_axi_arsize_converter_0 = new xsc::common::vector2vector_converter<9,3>("s_axi_arsize_converter_0");
+    mp_s_axi_arsize_converter_0 = new xsc::common::vector2vector_converter<12,3>("s_axi_arsize_converter_0");
     mp_s_axi_arsize_converter_0->vector_in(s_axi_split_arsize_out_0);
     mp_s_axi_arsize_converter_0->vector_out(m_s_axi_arsize_converter_0_signal);
     mp_S00_AXI_transactor->ARSIZE(m_s_axi_arsize_converter_0_signal);
-    mp_s_axi_arburst_converter_0 = new xsc::common::vector2vector_converter<6,2>("s_axi_arburst_converter_0");
+    mp_s_axi_arburst_converter_0 = new xsc::common::vector2vector_converter<8,2>("s_axi_arburst_converter_0");
     mp_s_axi_arburst_converter_0->vector_in(s_axi_split_arburst_out_0);
     mp_s_axi_arburst_converter_0->vector_out(m_s_axi_arburst_converter_0_signal);
     mp_S00_AXI_transactor->ARBURST(m_s_axi_arburst_converter_0_signal);
-    mp_s_axi_arlock_converter_0 = new xsc::common::vectorN2scalar_converter<3>("s_axi_arlock_converter_0");
+    mp_s_axi_arlock_converter_0 = new xsc::common::vectorN2scalar_converter<4>("s_axi_arlock_converter_0");
     mp_s_axi_arlock_converter_0->vector_in(s_axi_split_arlock_out_0);
     mp_s_axi_arlock_converter_0->scalar_out(m_s_axi_arlock_converter_0_signal);
     mp_S00_AXI_transactor->ARLOCK(m_s_axi_arlock_converter_0_signal);
-    mp_s_axi_arcache_converter_0 = new xsc::common::vector2vector_converter<12,4>("s_axi_arcache_converter_0");
+    mp_s_axi_arcache_converter_0 = new xsc::common::vector2vector_converter<16,4>("s_axi_arcache_converter_0");
     mp_s_axi_arcache_converter_0->vector_in(s_axi_split_arcache_out_0);
     mp_s_axi_arcache_converter_0->vector_out(m_s_axi_arcache_converter_0_signal);
     mp_S00_AXI_transactor->ARCACHE(m_s_axi_arcache_converter_0_signal);
-    mp_s_axi_arprot_converter_0 = new xsc::common::vector2vector_converter<9,3>("s_axi_arprot_converter_0");
+    mp_s_axi_arprot_converter_0 = new xsc::common::vector2vector_converter<12,3>("s_axi_arprot_converter_0");
     mp_s_axi_arprot_converter_0->vector_in(s_axi_split_arprot_out_0);
     mp_s_axi_arprot_converter_0->vector_out(m_s_axi_arprot_converter_0_signal);
     mp_S00_AXI_transactor->ARPROT(m_s_axi_arprot_converter_0_signal);
-    mp_s_axi_arqos_converter_0 = new xsc::common::vector2vector_converter<12,4>("s_axi_arqos_converter_0");
+    mp_s_axi_arqos_converter_0 = new xsc::common::vector2vector_converter<16,4>("s_axi_arqos_converter_0");
     mp_s_axi_arqos_converter_0->vector_in(s_axi_split_arqos_out_0);
     mp_s_axi_arqos_converter_0->vector_out(m_s_axi_arqos_converter_0_signal);
     mp_S00_AXI_transactor->ARQOS(m_s_axi_arqos_converter_0_signal);
-    mp_s_axi_arvalid_converter_0 = new xsc::common::vectorN2scalar_converter<3>("s_axi_arvalid_converter_0");
+    mp_s_axi_arvalid_converter_0 = new xsc::common::vectorN2scalar_converter<4>("s_axi_arvalid_converter_0");
     mp_s_axi_arvalid_converter_0->vector_in(s_axi_split_arvalid_out_0);
     mp_s_axi_arvalid_converter_0->scalar_out(m_s_axi_arvalid_converter_0_signal);
     mp_S00_AXI_transactor->ARVALID(m_s_axi_arvalid_converter_0_signal);
-    mp_s_axi_arready_converter_0 = new xsc::common::scalar2vectorN_converter<3>("s_axi_arready_converter_0");
+    mp_s_axi_arready_converter_0 = new xsc::common::scalar2vectorN_converter<4>("s_axi_arready_converter_0");
     mp_s_axi_arready_converter_0->scalar_in(m_s_axi_arready_converter_0_signal);
     mp_s_axi_arready_converter_0->vector_out(s_axi_concat_arready_out_0);
     mp_S00_AXI_transactor->ARREADY(m_s_axi_arready_converter_0_signal);
-    mp_s_axi_rid_converter_0 = new xsc::common::vector2vector_converter<2,6>("s_axi_rid_converter_0");
+    mp_s_axi_rid_converter_0 = new xsc::common::vector2vector_converter<4,16>("s_axi_rid_converter_0");
     mp_s_axi_rid_converter_0->vector_in(m_s_axi_rid_converter_0_signal);
     mp_s_axi_rid_converter_0->vector_out(s_axi_concat_rid_out_0);
     mp_S00_AXI_transactor->RID(m_s_axi_rid_converter_0_signal);
-    mp_s_axi_rdata_converter_0 = new xsc::common::vector2vector_converter<32,96>("s_axi_rdata_converter_0");
+    mp_s_axi_rdata_converter_0 = new xsc::common::vector2vector_converter<32,128>("s_axi_rdata_converter_0");
     mp_s_axi_rdata_converter_0->vector_in(m_s_axi_rdata_converter_0_signal);
     mp_s_axi_rdata_converter_0->vector_out(s_axi_concat_rdata_out_0);
     mp_S00_AXI_transactor->RDATA(m_s_axi_rdata_converter_0_signal);
-    mp_s_axi_rresp_converter_0 = new xsc::common::vector2vector_converter<2,6>("s_axi_rresp_converter_0");
+    mp_s_axi_rresp_converter_0 = new xsc::common::vector2vector_converter<2,8>("s_axi_rresp_converter_0");
     mp_s_axi_rresp_converter_0->vector_in(m_s_axi_rresp_converter_0_signal);
     mp_s_axi_rresp_converter_0->vector_out(s_axi_concat_rresp_out_0);
     mp_S00_AXI_transactor->RRESP(m_s_axi_rresp_converter_0_signal);
-    mp_s_axi_rlast_converter_0 = new xsc::common::scalar2vectorN_converter<3>("s_axi_rlast_converter_0");
+    mp_s_axi_rlast_converter_0 = new xsc::common::scalar2vectorN_converter<4>("s_axi_rlast_converter_0");
     mp_s_axi_rlast_converter_0->scalar_in(m_s_axi_rlast_converter_0_signal);
     mp_s_axi_rlast_converter_0->vector_out(s_axi_concat_rlast_out_0);
     mp_S00_AXI_transactor->RLAST(m_s_axi_rlast_converter_0_signal);
-    mp_s_axi_rvalid_converter_0 = new xsc::common::scalar2vectorN_converter<3>("s_axi_rvalid_converter_0");
+    mp_s_axi_rvalid_converter_0 = new xsc::common::scalar2vectorN_converter<4>("s_axi_rvalid_converter_0");
     mp_s_axi_rvalid_converter_0->scalar_in(m_s_axi_rvalid_converter_0_signal);
     mp_s_axi_rvalid_converter_0->vector_out(s_axi_concat_rvalid_out_0);
     mp_S00_AXI_transactor->RVALID(m_s_axi_rvalid_converter_0_signal);
-    mp_s_axi_rready_converter_0 = new xsc::common::vectorN2scalar_converter<3>("s_axi_rready_converter_0");
+    mp_s_axi_rready_converter_0 = new xsc::common::vectorN2scalar_converter<4>("s_axi_rready_converter_0");
     mp_s_axi_rready_converter_0->vector_in(s_axi_split_rready_out_0);
     mp_s_axi_rready_converter_0->scalar_out(m_s_axi_rready_converter_0_signal);
     mp_S00_AXI_transactor->RREADY(m_s_axi_rready_converter_0_signal);
@@ -10705,7 +11529,7 @@ void mb_block_xbar_1::before_end_of_elaboration()
     xsc::common_cpp::properties M00_AXI_transactor_param_props;
     M00_AXI_transactor_param_props.addLong("DATA_WIDTH", "32");
     M00_AXI_transactor_param_props.addLong("FREQ_HZ", "83333333");
-    M00_AXI_transactor_param_props.addLong("ID_WIDTH", "2");
+    M00_AXI_transactor_param_props.addLong("ID_WIDTH", "4");
     M00_AXI_transactor_param_props.addLong("ADDR_WIDTH", "32");
     M00_AXI_transactor_param_props.addLong("AWUSER_WIDTH", "0");
     M00_AXI_transactor_param_props.addLong("ARUSER_WIDTH", "0");
@@ -10721,10 +11545,10 @@ void mb_block_xbar_1::before_end_of_elaboration()
     M00_AXI_transactor_param_props.addLong("HAS_WSTRB", "1");
     M00_AXI_transactor_param_props.addLong("HAS_BRESP", "1");
     M00_AXI_transactor_param_props.addLong("HAS_RRESP", "1");
-    M00_AXI_transactor_param_props.addLong("SUPPORTS_NARROW_BURST", "0");
+    M00_AXI_transactor_param_props.addLong("SUPPORTS_NARROW_BURST", "1");
     M00_AXI_transactor_param_props.addLong("NUM_READ_OUTSTANDING", "8");
     M00_AXI_transactor_param_props.addLong("NUM_WRITE_OUTSTANDING", "32");
-    M00_AXI_transactor_param_props.addLong("MAX_BURST_LENGTH", "8");
+    M00_AXI_transactor_param_props.addLong("MAX_BURST_LENGTH", "256");
     M00_AXI_transactor_param_props.addLong("NUM_READ_THREADS", "1");
     M00_AXI_transactor_param_props.addLong("NUM_WRITE_THREADS", "1");
     M00_AXI_transactor_param_props.addLong("RUSER_BITS_PER_BYTE", "0");
@@ -10736,11 +11560,11 @@ void mb_block_xbar_1::before_end_of_elaboration()
     M00_AXI_transactor_param_props.addString("READ_WRITE_MODE", "READ_WRITE");
     M00_AXI_transactor_param_props.addString("CLK_DOMAIN", "mb_block_mig_7series_0_0_ui_clk");
 
-    mp_M00_AXI_transactor = new xtlm::xaximm_xtlm2pin_t<32,32,2,1,1,1,1,1>("M00_AXI_transactor", M00_AXI_transactor_param_props);
+    mp_M00_AXI_transactor = new xtlm::xaximm_xtlm2pin_t<32,32,4,1,1,1,1,1>("M00_AXI_transactor", M00_AXI_transactor_param_props);
 
     // M00_AXI' transactor ports
 
-    mp_m_axi_awid_converter_0 = new xsc::common::vector2vector_converter<2,18>("m_axi_awid_converter_0");
+    mp_m_axi_awid_converter_0 = new xsc::common::vector2vector_converter<4,36>("m_axi_awid_converter_0");
     mp_m_axi_awid_converter_0->vector_in(m_m_axi_awid_converter_0_signal);
     mp_m_axi_awid_converter_0->vector_out(m_axi_concat_awid_out_0);
     mp_M00_AXI_transactor->AWID(m_m_axi_awid_converter_0_signal);
@@ -10808,7 +11632,7 @@ void mb_block_xbar_1::before_end_of_elaboration()
     mp_m_axi_wready_converter_0->vector_in(m_axi_split_wready_out_0);
     mp_m_axi_wready_converter_0->scalar_out(m_m_axi_wready_converter_0_signal);
     mp_M00_AXI_transactor->WREADY(m_m_axi_wready_converter_0_signal);
-    mp_m_axi_bid_converter_0 = new xsc::common::vector2vector_converter<18,2>("m_axi_bid_converter_0");
+    mp_m_axi_bid_converter_0 = new xsc::common::vector2vector_converter<36,4>("m_axi_bid_converter_0");
     mp_m_axi_bid_converter_0->vector_in(m_axi_split_bid_out_0);
     mp_m_axi_bid_converter_0->vector_out(m_m_axi_bid_converter_0_signal);
     mp_M00_AXI_transactor->BID(m_m_axi_bid_converter_0_signal);
@@ -10824,7 +11648,7 @@ void mb_block_xbar_1::before_end_of_elaboration()
     mp_m_axi_bready_converter_0->scalar_in(m_m_axi_bready_converter_0_signal);
     mp_m_axi_bready_converter_0->vector_out(m_axi_concat_bready_out_0);
     mp_M00_AXI_transactor->BREADY(m_m_axi_bready_converter_0_signal);
-    mp_m_axi_arid_converter_0 = new xsc::common::vector2vector_converter<2,18>("m_axi_arid_converter_0");
+    mp_m_axi_arid_converter_0 = new xsc::common::vector2vector_converter<4,36>("m_axi_arid_converter_0");
     mp_m_axi_arid_converter_0->vector_in(m_m_axi_arid_converter_0_signal);
     mp_m_axi_arid_converter_0->vector_out(m_axi_concat_arid_out_0);
     mp_M00_AXI_transactor->ARID(m_m_axi_arid_converter_0_signal);
@@ -10872,7 +11696,7 @@ void mb_block_xbar_1::before_end_of_elaboration()
     mp_m_axi_arready_converter_0->vector_in(m_axi_split_arready_out_0);
     mp_m_axi_arready_converter_0->scalar_out(m_m_axi_arready_converter_0_signal);
     mp_M00_AXI_transactor->ARREADY(m_m_axi_arready_converter_0_signal);
-    mp_m_axi_rid_converter_0 = new xsc::common::vector2vector_converter<18,2>("m_axi_rid_converter_0");
+    mp_m_axi_rid_converter_0 = new xsc::common::vector2vector_converter<36,4>("m_axi_rid_converter_0");
     mp_m_axi_rid_converter_0->vector_in(m_axi_split_rid_out_0);
     mp_m_axi_rid_converter_0->vector_out(m_m_axi_rid_converter_0_signal);
     mp_M00_AXI_transactor->RID(m_m_axi_rid_converter_0_signal);
@@ -10918,7 +11742,7 @@ void mb_block_xbar_1::before_end_of_elaboration()
     xsc::common_cpp::properties S01_AXI_transactor_param_props;
     S01_AXI_transactor_param_props.addLong("DATA_WIDTH", "32");
     S01_AXI_transactor_param_props.addLong("FREQ_HZ", "83333333");
-    S01_AXI_transactor_param_props.addLong("ID_WIDTH", "2");
+    S01_AXI_transactor_param_props.addLong("ID_WIDTH", "4");
     S01_AXI_transactor_param_props.addLong("ADDR_WIDTH", "32");
     S01_AXI_transactor_param_props.addLong("AWUSER_WIDTH", "0");
     S01_AXI_transactor_param_props.addLong("ARUSER_WIDTH", "0");
@@ -10949,155 +11773,155 @@ void mb_block_xbar_1::before_end_of_elaboration()
     S01_AXI_transactor_param_props.addString("READ_WRITE_MODE", "READ_WRITE");
     S01_AXI_transactor_param_props.addString("CLK_DOMAIN", "mb_block_mig_7series_0_0_ui_clk");
 
-    mp_S01_AXI_transactor = new xtlm::xaximm_pin2xtlm_t<32,32,2,1,1,1,1,1>("S01_AXI_transactor", S01_AXI_transactor_param_props);
+    mp_S01_AXI_transactor = new xtlm::xaximm_pin2xtlm_t<32,32,4,1,1,1,1,1>("S01_AXI_transactor", S01_AXI_transactor_param_props);
 
     // S01_AXI' transactor ports
 
-    mp_s_axi_awid_converter_1 = new xsc::common::vector2vector_converter<6,2>("s_axi_awid_converter_1");
+    mp_s_axi_awid_converter_1 = new xsc::common::vector2vector_converter<16,4>("s_axi_awid_converter_1");
     mp_s_axi_awid_converter_1->vector_in(s_axi_split_awid_out_1);
     mp_s_axi_awid_converter_1->vector_out(m_s_axi_awid_converter_1_signal);
     mp_S01_AXI_transactor->AWID(m_s_axi_awid_converter_1_signal);
-    mp_s_axi_awaddr_converter_1 = new xsc::common::vector2vector_converter<96,32>("s_axi_awaddr_converter_1");
+    mp_s_axi_awaddr_converter_1 = new xsc::common::vector2vector_converter<128,32>("s_axi_awaddr_converter_1");
     mp_s_axi_awaddr_converter_1->vector_in(s_axi_split_awaddr_out_1);
     mp_s_axi_awaddr_converter_1->vector_out(m_s_axi_awaddr_converter_1_signal);
     mp_S01_AXI_transactor->AWADDR(m_s_axi_awaddr_converter_1_signal);
-    mp_s_axi_awlen_converter_1 = new xsc::common::vector2vector_converter<24,8>("s_axi_awlen_converter_1");
+    mp_s_axi_awlen_converter_1 = new xsc::common::vector2vector_converter<32,8>("s_axi_awlen_converter_1");
     mp_s_axi_awlen_converter_1->vector_in(s_axi_split_awlen_out_1);
     mp_s_axi_awlen_converter_1->vector_out(m_s_axi_awlen_converter_1_signal);
     mp_S01_AXI_transactor->AWLEN(m_s_axi_awlen_converter_1_signal);
-    mp_s_axi_awsize_converter_1 = new xsc::common::vector2vector_converter<9,3>("s_axi_awsize_converter_1");
+    mp_s_axi_awsize_converter_1 = new xsc::common::vector2vector_converter<12,3>("s_axi_awsize_converter_1");
     mp_s_axi_awsize_converter_1->vector_in(s_axi_split_awsize_out_1);
     mp_s_axi_awsize_converter_1->vector_out(m_s_axi_awsize_converter_1_signal);
     mp_S01_AXI_transactor->AWSIZE(m_s_axi_awsize_converter_1_signal);
-    mp_s_axi_awburst_converter_1 = new xsc::common::vector2vector_converter<6,2>("s_axi_awburst_converter_1");
+    mp_s_axi_awburst_converter_1 = new xsc::common::vector2vector_converter<8,2>("s_axi_awburst_converter_1");
     mp_s_axi_awburst_converter_1->vector_in(s_axi_split_awburst_out_1);
     mp_s_axi_awburst_converter_1->vector_out(m_s_axi_awburst_converter_1_signal);
     mp_S01_AXI_transactor->AWBURST(m_s_axi_awburst_converter_1_signal);
-    mp_s_axi_awlock_converter_1 = new xsc::common::vectorN2scalar_converter<3>("s_axi_awlock_converter_1");
+    mp_s_axi_awlock_converter_1 = new xsc::common::vectorN2scalar_converter<4>("s_axi_awlock_converter_1");
     mp_s_axi_awlock_converter_1->vector_in(s_axi_split_awlock_out_1);
     mp_s_axi_awlock_converter_1->scalar_out(m_s_axi_awlock_converter_1_signal);
     mp_S01_AXI_transactor->AWLOCK(m_s_axi_awlock_converter_1_signal);
-    mp_s_axi_awcache_converter_1 = new xsc::common::vector2vector_converter<12,4>("s_axi_awcache_converter_1");
+    mp_s_axi_awcache_converter_1 = new xsc::common::vector2vector_converter<16,4>("s_axi_awcache_converter_1");
     mp_s_axi_awcache_converter_1->vector_in(s_axi_split_awcache_out_1);
     mp_s_axi_awcache_converter_1->vector_out(m_s_axi_awcache_converter_1_signal);
     mp_S01_AXI_transactor->AWCACHE(m_s_axi_awcache_converter_1_signal);
-    mp_s_axi_awprot_converter_1 = new xsc::common::vector2vector_converter<9,3>("s_axi_awprot_converter_1");
+    mp_s_axi_awprot_converter_1 = new xsc::common::vector2vector_converter<12,3>("s_axi_awprot_converter_1");
     mp_s_axi_awprot_converter_1->vector_in(s_axi_split_awprot_out_1);
     mp_s_axi_awprot_converter_1->vector_out(m_s_axi_awprot_converter_1_signal);
     mp_S01_AXI_transactor->AWPROT(m_s_axi_awprot_converter_1_signal);
-    mp_s_axi_awqos_converter_1 = new xsc::common::vector2vector_converter<12,4>("s_axi_awqos_converter_1");
+    mp_s_axi_awqos_converter_1 = new xsc::common::vector2vector_converter<16,4>("s_axi_awqos_converter_1");
     mp_s_axi_awqos_converter_1->vector_in(s_axi_split_awqos_out_1);
     mp_s_axi_awqos_converter_1->vector_out(m_s_axi_awqos_converter_1_signal);
     mp_S01_AXI_transactor->AWQOS(m_s_axi_awqos_converter_1_signal);
-    mp_s_axi_awvalid_converter_1 = new xsc::common::vectorN2scalar_converter<3>("s_axi_awvalid_converter_1");
+    mp_s_axi_awvalid_converter_1 = new xsc::common::vectorN2scalar_converter<4>("s_axi_awvalid_converter_1");
     mp_s_axi_awvalid_converter_1->vector_in(s_axi_split_awvalid_out_1);
     mp_s_axi_awvalid_converter_1->scalar_out(m_s_axi_awvalid_converter_1_signal);
     mp_S01_AXI_transactor->AWVALID(m_s_axi_awvalid_converter_1_signal);
-    mp_s_axi_awready_converter_1 = new xsc::common::scalar2vectorN_converter<3>("s_axi_awready_converter_1");
+    mp_s_axi_awready_converter_1 = new xsc::common::scalar2vectorN_converter<4>("s_axi_awready_converter_1");
     mp_s_axi_awready_converter_1->scalar_in(m_s_axi_awready_converter_1_signal);
     mp_s_axi_awready_converter_1->vector_out(s_axi_concat_awready_out_1);
     mp_S01_AXI_transactor->AWREADY(m_s_axi_awready_converter_1_signal);
-    mp_s_axi_wdata_converter_1 = new xsc::common::vector2vector_converter<96,32>("s_axi_wdata_converter_1");
+    mp_s_axi_wdata_converter_1 = new xsc::common::vector2vector_converter<128,32>("s_axi_wdata_converter_1");
     mp_s_axi_wdata_converter_1->vector_in(s_axi_split_wdata_out_1);
     mp_s_axi_wdata_converter_1->vector_out(m_s_axi_wdata_converter_1_signal);
     mp_S01_AXI_transactor->WDATA(m_s_axi_wdata_converter_1_signal);
-    mp_s_axi_wstrb_converter_1 = new xsc::common::vector2vector_converter<12,4>("s_axi_wstrb_converter_1");
+    mp_s_axi_wstrb_converter_1 = new xsc::common::vector2vector_converter<16,4>("s_axi_wstrb_converter_1");
     mp_s_axi_wstrb_converter_1->vector_in(s_axi_split_wstrb_out_1);
     mp_s_axi_wstrb_converter_1->vector_out(m_s_axi_wstrb_converter_1_signal);
     mp_S01_AXI_transactor->WSTRB(m_s_axi_wstrb_converter_1_signal);
-    mp_s_axi_wlast_converter_1 = new xsc::common::vectorN2scalar_converter<3>("s_axi_wlast_converter_1");
+    mp_s_axi_wlast_converter_1 = new xsc::common::vectorN2scalar_converter<4>("s_axi_wlast_converter_1");
     mp_s_axi_wlast_converter_1->vector_in(s_axi_split_wlast_out_1);
     mp_s_axi_wlast_converter_1->scalar_out(m_s_axi_wlast_converter_1_signal);
     mp_S01_AXI_transactor->WLAST(m_s_axi_wlast_converter_1_signal);
-    mp_s_axi_wvalid_converter_1 = new xsc::common::vectorN2scalar_converter<3>("s_axi_wvalid_converter_1");
+    mp_s_axi_wvalid_converter_1 = new xsc::common::vectorN2scalar_converter<4>("s_axi_wvalid_converter_1");
     mp_s_axi_wvalid_converter_1->vector_in(s_axi_split_wvalid_out_1);
     mp_s_axi_wvalid_converter_1->scalar_out(m_s_axi_wvalid_converter_1_signal);
     mp_S01_AXI_transactor->WVALID(m_s_axi_wvalid_converter_1_signal);
-    mp_s_axi_wready_converter_1 = new xsc::common::scalar2vectorN_converter<3>("s_axi_wready_converter_1");
+    mp_s_axi_wready_converter_1 = new xsc::common::scalar2vectorN_converter<4>("s_axi_wready_converter_1");
     mp_s_axi_wready_converter_1->scalar_in(m_s_axi_wready_converter_1_signal);
     mp_s_axi_wready_converter_1->vector_out(s_axi_concat_wready_out_1);
     mp_S01_AXI_transactor->WREADY(m_s_axi_wready_converter_1_signal);
-    mp_s_axi_bid_converter_1 = new xsc::common::vector2vector_converter<2,6>("s_axi_bid_converter_1");
+    mp_s_axi_bid_converter_1 = new xsc::common::vector2vector_converter<4,16>("s_axi_bid_converter_1");
     mp_s_axi_bid_converter_1->vector_in(m_s_axi_bid_converter_1_signal);
     mp_s_axi_bid_converter_1->vector_out(s_axi_concat_bid_out_1);
     mp_S01_AXI_transactor->BID(m_s_axi_bid_converter_1_signal);
-    mp_s_axi_bresp_converter_1 = new xsc::common::vector2vector_converter<2,6>("s_axi_bresp_converter_1");
+    mp_s_axi_bresp_converter_1 = new xsc::common::vector2vector_converter<2,8>("s_axi_bresp_converter_1");
     mp_s_axi_bresp_converter_1->vector_in(m_s_axi_bresp_converter_1_signal);
     mp_s_axi_bresp_converter_1->vector_out(s_axi_concat_bresp_out_1);
     mp_S01_AXI_transactor->BRESP(m_s_axi_bresp_converter_1_signal);
-    mp_s_axi_bvalid_converter_1 = new xsc::common::scalar2vectorN_converter<3>("s_axi_bvalid_converter_1");
+    mp_s_axi_bvalid_converter_1 = new xsc::common::scalar2vectorN_converter<4>("s_axi_bvalid_converter_1");
     mp_s_axi_bvalid_converter_1->scalar_in(m_s_axi_bvalid_converter_1_signal);
     mp_s_axi_bvalid_converter_1->vector_out(s_axi_concat_bvalid_out_1);
     mp_S01_AXI_transactor->BVALID(m_s_axi_bvalid_converter_1_signal);
-    mp_s_axi_bready_converter_1 = new xsc::common::vectorN2scalar_converter<3>("s_axi_bready_converter_1");
+    mp_s_axi_bready_converter_1 = new xsc::common::vectorN2scalar_converter<4>("s_axi_bready_converter_1");
     mp_s_axi_bready_converter_1->vector_in(s_axi_split_bready_out_1);
     mp_s_axi_bready_converter_1->scalar_out(m_s_axi_bready_converter_1_signal);
     mp_S01_AXI_transactor->BREADY(m_s_axi_bready_converter_1_signal);
-    mp_s_axi_arid_converter_1 = new xsc::common::vector2vector_converter<6,2>("s_axi_arid_converter_1");
+    mp_s_axi_arid_converter_1 = new xsc::common::vector2vector_converter<16,4>("s_axi_arid_converter_1");
     mp_s_axi_arid_converter_1->vector_in(s_axi_split_arid_out_1);
     mp_s_axi_arid_converter_1->vector_out(m_s_axi_arid_converter_1_signal);
     mp_S01_AXI_transactor->ARID(m_s_axi_arid_converter_1_signal);
-    mp_s_axi_araddr_converter_1 = new xsc::common::vector2vector_converter<96,32>("s_axi_araddr_converter_1");
+    mp_s_axi_araddr_converter_1 = new xsc::common::vector2vector_converter<128,32>("s_axi_araddr_converter_1");
     mp_s_axi_araddr_converter_1->vector_in(s_axi_split_araddr_out_1);
     mp_s_axi_araddr_converter_1->vector_out(m_s_axi_araddr_converter_1_signal);
     mp_S01_AXI_transactor->ARADDR(m_s_axi_araddr_converter_1_signal);
-    mp_s_axi_arlen_converter_1 = new xsc::common::vector2vector_converter<24,8>("s_axi_arlen_converter_1");
+    mp_s_axi_arlen_converter_1 = new xsc::common::vector2vector_converter<32,8>("s_axi_arlen_converter_1");
     mp_s_axi_arlen_converter_1->vector_in(s_axi_split_arlen_out_1);
     mp_s_axi_arlen_converter_1->vector_out(m_s_axi_arlen_converter_1_signal);
     mp_S01_AXI_transactor->ARLEN(m_s_axi_arlen_converter_1_signal);
-    mp_s_axi_arsize_converter_1 = new xsc::common::vector2vector_converter<9,3>("s_axi_arsize_converter_1");
+    mp_s_axi_arsize_converter_1 = new xsc::common::vector2vector_converter<12,3>("s_axi_arsize_converter_1");
     mp_s_axi_arsize_converter_1->vector_in(s_axi_split_arsize_out_1);
     mp_s_axi_arsize_converter_1->vector_out(m_s_axi_arsize_converter_1_signal);
     mp_S01_AXI_transactor->ARSIZE(m_s_axi_arsize_converter_1_signal);
-    mp_s_axi_arburst_converter_1 = new xsc::common::vector2vector_converter<6,2>("s_axi_arburst_converter_1");
+    mp_s_axi_arburst_converter_1 = new xsc::common::vector2vector_converter<8,2>("s_axi_arburst_converter_1");
     mp_s_axi_arburst_converter_1->vector_in(s_axi_split_arburst_out_1);
     mp_s_axi_arburst_converter_1->vector_out(m_s_axi_arburst_converter_1_signal);
     mp_S01_AXI_transactor->ARBURST(m_s_axi_arburst_converter_1_signal);
-    mp_s_axi_arlock_converter_1 = new xsc::common::vectorN2scalar_converter<3>("s_axi_arlock_converter_1");
+    mp_s_axi_arlock_converter_1 = new xsc::common::vectorN2scalar_converter<4>("s_axi_arlock_converter_1");
     mp_s_axi_arlock_converter_1->vector_in(s_axi_split_arlock_out_1);
     mp_s_axi_arlock_converter_1->scalar_out(m_s_axi_arlock_converter_1_signal);
     mp_S01_AXI_transactor->ARLOCK(m_s_axi_arlock_converter_1_signal);
-    mp_s_axi_arcache_converter_1 = new xsc::common::vector2vector_converter<12,4>("s_axi_arcache_converter_1");
+    mp_s_axi_arcache_converter_1 = new xsc::common::vector2vector_converter<16,4>("s_axi_arcache_converter_1");
     mp_s_axi_arcache_converter_1->vector_in(s_axi_split_arcache_out_1);
     mp_s_axi_arcache_converter_1->vector_out(m_s_axi_arcache_converter_1_signal);
     mp_S01_AXI_transactor->ARCACHE(m_s_axi_arcache_converter_1_signal);
-    mp_s_axi_arprot_converter_1 = new xsc::common::vector2vector_converter<9,3>("s_axi_arprot_converter_1");
+    mp_s_axi_arprot_converter_1 = new xsc::common::vector2vector_converter<12,3>("s_axi_arprot_converter_1");
     mp_s_axi_arprot_converter_1->vector_in(s_axi_split_arprot_out_1);
     mp_s_axi_arprot_converter_1->vector_out(m_s_axi_arprot_converter_1_signal);
     mp_S01_AXI_transactor->ARPROT(m_s_axi_arprot_converter_1_signal);
-    mp_s_axi_arqos_converter_1 = new xsc::common::vector2vector_converter<12,4>("s_axi_arqos_converter_1");
+    mp_s_axi_arqos_converter_1 = new xsc::common::vector2vector_converter<16,4>("s_axi_arqos_converter_1");
     mp_s_axi_arqos_converter_1->vector_in(s_axi_split_arqos_out_1);
     mp_s_axi_arqos_converter_1->vector_out(m_s_axi_arqos_converter_1_signal);
     mp_S01_AXI_transactor->ARQOS(m_s_axi_arqos_converter_1_signal);
-    mp_s_axi_arvalid_converter_1 = new xsc::common::vectorN2scalar_converter<3>("s_axi_arvalid_converter_1");
+    mp_s_axi_arvalid_converter_1 = new xsc::common::vectorN2scalar_converter<4>("s_axi_arvalid_converter_1");
     mp_s_axi_arvalid_converter_1->vector_in(s_axi_split_arvalid_out_1);
     mp_s_axi_arvalid_converter_1->scalar_out(m_s_axi_arvalid_converter_1_signal);
     mp_S01_AXI_transactor->ARVALID(m_s_axi_arvalid_converter_1_signal);
-    mp_s_axi_arready_converter_1 = new xsc::common::scalar2vectorN_converter<3>("s_axi_arready_converter_1");
+    mp_s_axi_arready_converter_1 = new xsc::common::scalar2vectorN_converter<4>("s_axi_arready_converter_1");
     mp_s_axi_arready_converter_1->scalar_in(m_s_axi_arready_converter_1_signal);
     mp_s_axi_arready_converter_1->vector_out(s_axi_concat_arready_out_1);
     mp_S01_AXI_transactor->ARREADY(m_s_axi_arready_converter_1_signal);
-    mp_s_axi_rid_converter_1 = new xsc::common::vector2vector_converter<2,6>("s_axi_rid_converter_1");
+    mp_s_axi_rid_converter_1 = new xsc::common::vector2vector_converter<4,16>("s_axi_rid_converter_1");
     mp_s_axi_rid_converter_1->vector_in(m_s_axi_rid_converter_1_signal);
     mp_s_axi_rid_converter_1->vector_out(s_axi_concat_rid_out_1);
     mp_S01_AXI_transactor->RID(m_s_axi_rid_converter_1_signal);
-    mp_s_axi_rdata_converter_1 = new xsc::common::vector2vector_converter<32,96>("s_axi_rdata_converter_1");
+    mp_s_axi_rdata_converter_1 = new xsc::common::vector2vector_converter<32,128>("s_axi_rdata_converter_1");
     mp_s_axi_rdata_converter_1->vector_in(m_s_axi_rdata_converter_1_signal);
     mp_s_axi_rdata_converter_1->vector_out(s_axi_concat_rdata_out_1);
     mp_S01_AXI_transactor->RDATA(m_s_axi_rdata_converter_1_signal);
-    mp_s_axi_rresp_converter_1 = new xsc::common::vector2vector_converter<2,6>("s_axi_rresp_converter_1");
+    mp_s_axi_rresp_converter_1 = new xsc::common::vector2vector_converter<2,8>("s_axi_rresp_converter_1");
     mp_s_axi_rresp_converter_1->vector_in(m_s_axi_rresp_converter_1_signal);
     mp_s_axi_rresp_converter_1->vector_out(s_axi_concat_rresp_out_1);
     mp_S01_AXI_transactor->RRESP(m_s_axi_rresp_converter_1_signal);
-    mp_s_axi_rlast_converter_1 = new xsc::common::scalar2vectorN_converter<3>("s_axi_rlast_converter_1");
+    mp_s_axi_rlast_converter_1 = new xsc::common::scalar2vectorN_converter<4>("s_axi_rlast_converter_1");
     mp_s_axi_rlast_converter_1->scalar_in(m_s_axi_rlast_converter_1_signal);
     mp_s_axi_rlast_converter_1->vector_out(s_axi_concat_rlast_out_1);
     mp_S01_AXI_transactor->RLAST(m_s_axi_rlast_converter_1_signal);
-    mp_s_axi_rvalid_converter_1 = new xsc::common::scalar2vectorN_converter<3>("s_axi_rvalid_converter_1");
+    mp_s_axi_rvalid_converter_1 = new xsc::common::scalar2vectorN_converter<4>("s_axi_rvalid_converter_1");
     mp_s_axi_rvalid_converter_1->scalar_in(m_s_axi_rvalid_converter_1_signal);
     mp_s_axi_rvalid_converter_1->vector_out(s_axi_concat_rvalid_out_1);
     mp_S01_AXI_transactor->RVALID(m_s_axi_rvalid_converter_1_signal);
-    mp_s_axi_rready_converter_1 = new xsc::common::vectorN2scalar_converter<3>("s_axi_rready_converter_1");
+    mp_s_axi_rready_converter_1 = new xsc::common::vectorN2scalar_converter<4>("s_axi_rready_converter_1");
     mp_s_axi_rready_converter_1->vector_in(s_axi_split_rready_out_1);
     mp_s_axi_rready_converter_1->scalar_out(m_s_axi_rready_converter_1_signal);
     mp_S01_AXI_transactor->RREADY(m_s_axi_rready_converter_1_signal);
@@ -11123,7 +11947,7 @@ void mb_block_xbar_1::before_end_of_elaboration()
     xsc::common_cpp::properties M01_AXI_transactor_param_props;
     M01_AXI_transactor_param_props.addLong("DATA_WIDTH", "32");
     M01_AXI_transactor_param_props.addLong("FREQ_HZ", "83333333");
-    M01_AXI_transactor_param_props.addLong("ID_WIDTH", "2");
+    M01_AXI_transactor_param_props.addLong("ID_WIDTH", "4");
     M01_AXI_transactor_param_props.addLong("ADDR_WIDTH", "32");
     M01_AXI_transactor_param_props.addLong("AWUSER_WIDTH", "0");
     M01_AXI_transactor_param_props.addLong("ARUSER_WIDTH", "0");
@@ -11139,10 +11963,10 @@ void mb_block_xbar_1::before_end_of_elaboration()
     M01_AXI_transactor_param_props.addLong("HAS_WSTRB", "1");
     M01_AXI_transactor_param_props.addLong("HAS_BRESP", "1");
     M01_AXI_transactor_param_props.addLong("HAS_RRESP", "1");
-    M01_AXI_transactor_param_props.addLong("SUPPORTS_NARROW_BURST", "0");
+    M01_AXI_transactor_param_props.addLong("SUPPORTS_NARROW_BURST", "1");
     M01_AXI_transactor_param_props.addLong("NUM_READ_OUTSTANDING", "8");
     M01_AXI_transactor_param_props.addLong("NUM_WRITE_OUTSTANDING", "32");
-    M01_AXI_transactor_param_props.addLong("MAX_BURST_LENGTH", "8");
+    M01_AXI_transactor_param_props.addLong("MAX_BURST_LENGTH", "256");
     M01_AXI_transactor_param_props.addLong("NUM_READ_THREADS", "1");
     M01_AXI_transactor_param_props.addLong("NUM_WRITE_THREADS", "1");
     M01_AXI_transactor_param_props.addLong("RUSER_BITS_PER_BYTE", "0");
@@ -11154,11 +11978,11 @@ void mb_block_xbar_1::before_end_of_elaboration()
     M01_AXI_transactor_param_props.addString("READ_WRITE_MODE", "READ_WRITE");
     M01_AXI_transactor_param_props.addString("CLK_DOMAIN", "mb_block_mig_7series_0_0_ui_clk");
 
-    mp_M01_AXI_transactor = new xtlm::xaximm_xtlm2pin_t<32,32,2,1,1,1,1,1>("M01_AXI_transactor", M01_AXI_transactor_param_props);
+    mp_M01_AXI_transactor = new xtlm::xaximm_xtlm2pin_t<32,32,4,1,1,1,1,1>("M01_AXI_transactor", M01_AXI_transactor_param_props);
 
     // M01_AXI' transactor ports
 
-    mp_m_axi_awid_converter_1 = new xsc::common::vector2vector_converter<2,18>("m_axi_awid_converter_1");
+    mp_m_axi_awid_converter_1 = new xsc::common::vector2vector_converter<4,36>("m_axi_awid_converter_1");
     mp_m_axi_awid_converter_1->vector_in(m_m_axi_awid_converter_1_signal);
     mp_m_axi_awid_converter_1->vector_out(m_axi_concat_awid_out_1);
     mp_M01_AXI_transactor->AWID(m_m_axi_awid_converter_1_signal);
@@ -11226,7 +12050,7 @@ void mb_block_xbar_1::before_end_of_elaboration()
     mp_m_axi_wready_converter_1->vector_in(m_axi_split_wready_out_1);
     mp_m_axi_wready_converter_1->scalar_out(m_m_axi_wready_converter_1_signal);
     mp_M01_AXI_transactor->WREADY(m_m_axi_wready_converter_1_signal);
-    mp_m_axi_bid_converter_1 = new xsc::common::vector2vector_converter<18,2>("m_axi_bid_converter_1");
+    mp_m_axi_bid_converter_1 = new xsc::common::vector2vector_converter<36,4>("m_axi_bid_converter_1");
     mp_m_axi_bid_converter_1->vector_in(m_axi_split_bid_out_1);
     mp_m_axi_bid_converter_1->vector_out(m_m_axi_bid_converter_1_signal);
     mp_M01_AXI_transactor->BID(m_m_axi_bid_converter_1_signal);
@@ -11242,7 +12066,7 @@ void mb_block_xbar_1::before_end_of_elaboration()
     mp_m_axi_bready_converter_1->scalar_in(m_m_axi_bready_converter_1_signal);
     mp_m_axi_bready_converter_1->vector_out(m_axi_concat_bready_out_1);
     mp_M01_AXI_transactor->BREADY(m_m_axi_bready_converter_1_signal);
-    mp_m_axi_arid_converter_1 = new xsc::common::vector2vector_converter<2,18>("m_axi_arid_converter_1");
+    mp_m_axi_arid_converter_1 = new xsc::common::vector2vector_converter<4,36>("m_axi_arid_converter_1");
     mp_m_axi_arid_converter_1->vector_in(m_m_axi_arid_converter_1_signal);
     mp_m_axi_arid_converter_1->vector_out(m_axi_concat_arid_out_1);
     mp_M01_AXI_transactor->ARID(m_m_axi_arid_converter_1_signal);
@@ -11290,7 +12114,7 @@ void mb_block_xbar_1::before_end_of_elaboration()
     mp_m_axi_arready_converter_1->vector_in(m_axi_split_arready_out_1);
     mp_m_axi_arready_converter_1->scalar_out(m_m_axi_arready_converter_1_signal);
     mp_M01_AXI_transactor->ARREADY(m_m_axi_arready_converter_1_signal);
-    mp_m_axi_rid_converter_1 = new xsc::common::vector2vector_converter<18,2>("m_axi_rid_converter_1");
+    mp_m_axi_rid_converter_1 = new xsc::common::vector2vector_converter<36,4>("m_axi_rid_converter_1");
     mp_m_axi_rid_converter_1->vector_in(m_axi_split_rid_out_1);
     mp_m_axi_rid_converter_1->vector_out(m_m_axi_rid_converter_1_signal);
     mp_M01_AXI_transactor->RID(m_m_axi_rid_converter_1_signal);
@@ -11336,7 +12160,7 @@ void mb_block_xbar_1::before_end_of_elaboration()
     xsc::common_cpp::properties S02_AXI_transactor_param_props;
     S02_AXI_transactor_param_props.addLong("DATA_WIDTH", "32");
     S02_AXI_transactor_param_props.addLong("FREQ_HZ", "83333333");
-    S02_AXI_transactor_param_props.addLong("ID_WIDTH", "2");
+    S02_AXI_transactor_param_props.addLong("ID_WIDTH", "4");
     S02_AXI_transactor_param_props.addLong("ADDR_WIDTH", "32");
     S02_AXI_transactor_param_props.addLong("AWUSER_WIDTH", "0");
     S02_AXI_transactor_param_props.addLong("ARUSER_WIDTH", "0");
@@ -11367,155 +12191,155 @@ void mb_block_xbar_1::before_end_of_elaboration()
     S02_AXI_transactor_param_props.addString("READ_WRITE_MODE", "READ_WRITE");
     S02_AXI_transactor_param_props.addString("CLK_DOMAIN", "mb_block_mig_7series_0_0_ui_clk");
 
-    mp_S02_AXI_transactor = new xtlm::xaximm_pin2xtlm_t<32,32,2,1,1,1,1,1>("S02_AXI_transactor", S02_AXI_transactor_param_props);
+    mp_S02_AXI_transactor = new xtlm::xaximm_pin2xtlm_t<32,32,4,1,1,1,1,1>("S02_AXI_transactor", S02_AXI_transactor_param_props);
 
     // S02_AXI' transactor ports
 
-    mp_s_axi_awid_converter_2 = new xsc::common::vector2vector_converter<6,2>("s_axi_awid_converter_2");
+    mp_s_axi_awid_converter_2 = new xsc::common::vector2vector_converter<16,4>("s_axi_awid_converter_2");
     mp_s_axi_awid_converter_2->vector_in(s_axi_split_awid_out_2);
     mp_s_axi_awid_converter_2->vector_out(m_s_axi_awid_converter_2_signal);
     mp_S02_AXI_transactor->AWID(m_s_axi_awid_converter_2_signal);
-    mp_s_axi_awaddr_converter_2 = new xsc::common::vector2vector_converter<96,32>("s_axi_awaddr_converter_2");
+    mp_s_axi_awaddr_converter_2 = new xsc::common::vector2vector_converter<128,32>("s_axi_awaddr_converter_2");
     mp_s_axi_awaddr_converter_2->vector_in(s_axi_split_awaddr_out_2);
     mp_s_axi_awaddr_converter_2->vector_out(m_s_axi_awaddr_converter_2_signal);
     mp_S02_AXI_transactor->AWADDR(m_s_axi_awaddr_converter_2_signal);
-    mp_s_axi_awlen_converter_2 = new xsc::common::vector2vector_converter<24,8>("s_axi_awlen_converter_2");
+    mp_s_axi_awlen_converter_2 = new xsc::common::vector2vector_converter<32,8>("s_axi_awlen_converter_2");
     mp_s_axi_awlen_converter_2->vector_in(s_axi_split_awlen_out_2);
     mp_s_axi_awlen_converter_2->vector_out(m_s_axi_awlen_converter_2_signal);
     mp_S02_AXI_transactor->AWLEN(m_s_axi_awlen_converter_2_signal);
-    mp_s_axi_awsize_converter_2 = new xsc::common::vector2vector_converter<9,3>("s_axi_awsize_converter_2");
+    mp_s_axi_awsize_converter_2 = new xsc::common::vector2vector_converter<12,3>("s_axi_awsize_converter_2");
     mp_s_axi_awsize_converter_2->vector_in(s_axi_split_awsize_out_2);
     mp_s_axi_awsize_converter_2->vector_out(m_s_axi_awsize_converter_2_signal);
     mp_S02_AXI_transactor->AWSIZE(m_s_axi_awsize_converter_2_signal);
-    mp_s_axi_awburst_converter_2 = new xsc::common::vector2vector_converter<6,2>("s_axi_awburst_converter_2");
+    mp_s_axi_awburst_converter_2 = new xsc::common::vector2vector_converter<8,2>("s_axi_awburst_converter_2");
     mp_s_axi_awburst_converter_2->vector_in(s_axi_split_awburst_out_2);
     mp_s_axi_awburst_converter_2->vector_out(m_s_axi_awburst_converter_2_signal);
     mp_S02_AXI_transactor->AWBURST(m_s_axi_awburst_converter_2_signal);
-    mp_s_axi_awlock_converter_2 = new xsc::common::vectorN2scalar_converter<3>("s_axi_awlock_converter_2");
+    mp_s_axi_awlock_converter_2 = new xsc::common::vectorN2scalar_converter<4>("s_axi_awlock_converter_2");
     mp_s_axi_awlock_converter_2->vector_in(s_axi_split_awlock_out_2);
     mp_s_axi_awlock_converter_2->scalar_out(m_s_axi_awlock_converter_2_signal);
     mp_S02_AXI_transactor->AWLOCK(m_s_axi_awlock_converter_2_signal);
-    mp_s_axi_awcache_converter_2 = new xsc::common::vector2vector_converter<12,4>("s_axi_awcache_converter_2");
+    mp_s_axi_awcache_converter_2 = new xsc::common::vector2vector_converter<16,4>("s_axi_awcache_converter_2");
     mp_s_axi_awcache_converter_2->vector_in(s_axi_split_awcache_out_2);
     mp_s_axi_awcache_converter_2->vector_out(m_s_axi_awcache_converter_2_signal);
     mp_S02_AXI_transactor->AWCACHE(m_s_axi_awcache_converter_2_signal);
-    mp_s_axi_awprot_converter_2 = new xsc::common::vector2vector_converter<9,3>("s_axi_awprot_converter_2");
+    mp_s_axi_awprot_converter_2 = new xsc::common::vector2vector_converter<12,3>("s_axi_awprot_converter_2");
     mp_s_axi_awprot_converter_2->vector_in(s_axi_split_awprot_out_2);
     mp_s_axi_awprot_converter_2->vector_out(m_s_axi_awprot_converter_2_signal);
     mp_S02_AXI_transactor->AWPROT(m_s_axi_awprot_converter_2_signal);
-    mp_s_axi_awqos_converter_2 = new xsc::common::vector2vector_converter<12,4>("s_axi_awqos_converter_2");
+    mp_s_axi_awqos_converter_2 = new xsc::common::vector2vector_converter<16,4>("s_axi_awqos_converter_2");
     mp_s_axi_awqos_converter_2->vector_in(s_axi_split_awqos_out_2);
     mp_s_axi_awqos_converter_2->vector_out(m_s_axi_awqos_converter_2_signal);
     mp_S02_AXI_transactor->AWQOS(m_s_axi_awqos_converter_2_signal);
-    mp_s_axi_awvalid_converter_2 = new xsc::common::vectorN2scalar_converter<3>("s_axi_awvalid_converter_2");
+    mp_s_axi_awvalid_converter_2 = new xsc::common::vectorN2scalar_converter<4>("s_axi_awvalid_converter_2");
     mp_s_axi_awvalid_converter_2->vector_in(s_axi_split_awvalid_out_2);
     mp_s_axi_awvalid_converter_2->scalar_out(m_s_axi_awvalid_converter_2_signal);
     mp_S02_AXI_transactor->AWVALID(m_s_axi_awvalid_converter_2_signal);
-    mp_s_axi_awready_converter_2 = new xsc::common::scalar2vectorN_converter<3>("s_axi_awready_converter_2");
+    mp_s_axi_awready_converter_2 = new xsc::common::scalar2vectorN_converter<4>("s_axi_awready_converter_2");
     mp_s_axi_awready_converter_2->scalar_in(m_s_axi_awready_converter_2_signal);
     mp_s_axi_awready_converter_2->vector_out(s_axi_concat_awready_out_2);
     mp_S02_AXI_transactor->AWREADY(m_s_axi_awready_converter_2_signal);
-    mp_s_axi_wdata_converter_2 = new xsc::common::vector2vector_converter<96,32>("s_axi_wdata_converter_2");
+    mp_s_axi_wdata_converter_2 = new xsc::common::vector2vector_converter<128,32>("s_axi_wdata_converter_2");
     mp_s_axi_wdata_converter_2->vector_in(s_axi_split_wdata_out_2);
     mp_s_axi_wdata_converter_2->vector_out(m_s_axi_wdata_converter_2_signal);
     mp_S02_AXI_transactor->WDATA(m_s_axi_wdata_converter_2_signal);
-    mp_s_axi_wstrb_converter_2 = new xsc::common::vector2vector_converter<12,4>("s_axi_wstrb_converter_2");
+    mp_s_axi_wstrb_converter_2 = new xsc::common::vector2vector_converter<16,4>("s_axi_wstrb_converter_2");
     mp_s_axi_wstrb_converter_2->vector_in(s_axi_split_wstrb_out_2);
     mp_s_axi_wstrb_converter_2->vector_out(m_s_axi_wstrb_converter_2_signal);
     mp_S02_AXI_transactor->WSTRB(m_s_axi_wstrb_converter_2_signal);
-    mp_s_axi_wlast_converter_2 = new xsc::common::vectorN2scalar_converter<3>("s_axi_wlast_converter_2");
+    mp_s_axi_wlast_converter_2 = new xsc::common::vectorN2scalar_converter<4>("s_axi_wlast_converter_2");
     mp_s_axi_wlast_converter_2->vector_in(s_axi_split_wlast_out_2);
     mp_s_axi_wlast_converter_2->scalar_out(m_s_axi_wlast_converter_2_signal);
     mp_S02_AXI_transactor->WLAST(m_s_axi_wlast_converter_2_signal);
-    mp_s_axi_wvalid_converter_2 = new xsc::common::vectorN2scalar_converter<3>("s_axi_wvalid_converter_2");
+    mp_s_axi_wvalid_converter_2 = new xsc::common::vectorN2scalar_converter<4>("s_axi_wvalid_converter_2");
     mp_s_axi_wvalid_converter_2->vector_in(s_axi_split_wvalid_out_2);
     mp_s_axi_wvalid_converter_2->scalar_out(m_s_axi_wvalid_converter_2_signal);
     mp_S02_AXI_transactor->WVALID(m_s_axi_wvalid_converter_2_signal);
-    mp_s_axi_wready_converter_2 = new xsc::common::scalar2vectorN_converter<3>("s_axi_wready_converter_2");
+    mp_s_axi_wready_converter_2 = new xsc::common::scalar2vectorN_converter<4>("s_axi_wready_converter_2");
     mp_s_axi_wready_converter_2->scalar_in(m_s_axi_wready_converter_2_signal);
     mp_s_axi_wready_converter_2->vector_out(s_axi_concat_wready_out_2);
     mp_S02_AXI_transactor->WREADY(m_s_axi_wready_converter_2_signal);
-    mp_s_axi_bid_converter_2 = new xsc::common::vector2vector_converter<2,6>("s_axi_bid_converter_2");
+    mp_s_axi_bid_converter_2 = new xsc::common::vector2vector_converter<4,16>("s_axi_bid_converter_2");
     mp_s_axi_bid_converter_2->vector_in(m_s_axi_bid_converter_2_signal);
     mp_s_axi_bid_converter_2->vector_out(s_axi_concat_bid_out_2);
     mp_S02_AXI_transactor->BID(m_s_axi_bid_converter_2_signal);
-    mp_s_axi_bresp_converter_2 = new xsc::common::vector2vector_converter<2,6>("s_axi_bresp_converter_2");
+    mp_s_axi_bresp_converter_2 = new xsc::common::vector2vector_converter<2,8>("s_axi_bresp_converter_2");
     mp_s_axi_bresp_converter_2->vector_in(m_s_axi_bresp_converter_2_signal);
     mp_s_axi_bresp_converter_2->vector_out(s_axi_concat_bresp_out_2);
     mp_S02_AXI_transactor->BRESP(m_s_axi_bresp_converter_2_signal);
-    mp_s_axi_bvalid_converter_2 = new xsc::common::scalar2vectorN_converter<3>("s_axi_bvalid_converter_2");
+    mp_s_axi_bvalid_converter_2 = new xsc::common::scalar2vectorN_converter<4>("s_axi_bvalid_converter_2");
     mp_s_axi_bvalid_converter_2->scalar_in(m_s_axi_bvalid_converter_2_signal);
     mp_s_axi_bvalid_converter_2->vector_out(s_axi_concat_bvalid_out_2);
     mp_S02_AXI_transactor->BVALID(m_s_axi_bvalid_converter_2_signal);
-    mp_s_axi_bready_converter_2 = new xsc::common::vectorN2scalar_converter<3>("s_axi_bready_converter_2");
+    mp_s_axi_bready_converter_2 = new xsc::common::vectorN2scalar_converter<4>("s_axi_bready_converter_2");
     mp_s_axi_bready_converter_2->vector_in(s_axi_split_bready_out_2);
     mp_s_axi_bready_converter_2->scalar_out(m_s_axi_bready_converter_2_signal);
     mp_S02_AXI_transactor->BREADY(m_s_axi_bready_converter_2_signal);
-    mp_s_axi_arid_converter_2 = new xsc::common::vector2vector_converter<6,2>("s_axi_arid_converter_2");
+    mp_s_axi_arid_converter_2 = new xsc::common::vector2vector_converter<16,4>("s_axi_arid_converter_2");
     mp_s_axi_arid_converter_2->vector_in(s_axi_split_arid_out_2);
     mp_s_axi_arid_converter_2->vector_out(m_s_axi_arid_converter_2_signal);
     mp_S02_AXI_transactor->ARID(m_s_axi_arid_converter_2_signal);
-    mp_s_axi_araddr_converter_2 = new xsc::common::vector2vector_converter<96,32>("s_axi_araddr_converter_2");
+    mp_s_axi_araddr_converter_2 = new xsc::common::vector2vector_converter<128,32>("s_axi_araddr_converter_2");
     mp_s_axi_araddr_converter_2->vector_in(s_axi_split_araddr_out_2);
     mp_s_axi_araddr_converter_2->vector_out(m_s_axi_araddr_converter_2_signal);
     mp_S02_AXI_transactor->ARADDR(m_s_axi_araddr_converter_2_signal);
-    mp_s_axi_arlen_converter_2 = new xsc::common::vector2vector_converter<24,8>("s_axi_arlen_converter_2");
+    mp_s_axi_arlen_converter_2 = new xsc::common::vector2vector_converter<32,8>("s_axi_arlen_converter_2");
     mp_s_axi_arlen_converter_2->vector_in(s_axi_split_arlen_out_2);
     mp_s_axi_arlen_converter_2->vector_out(m_s_axi_arlen_converter_2_signal);
     mp_S02_AXI_transactor->ARLEN(m_s_axi_arlen_converter_2_signal);
-    mp_s_axi_arsize_converter_2 = new xsc::common::vector2vector_converter<9,3>("s_axi_arsize_converter_2");
+    mp_s_axi_arsize_converter_2 = new xsc::common::vector2vector_converter<12,3>("s_axi_arsize_converter_2");
     mp_s_axi_arsize_converter_2->vector_in(s_axi_split_arsize_out_2);
     mp_s_axi_arsize_converter_2->vector_out(m_s_axi_arsize_converter_2_signal);
     mp_S02_AXI_transactor->ARSIZE(m_s_axi_arsize_converter_2_signal);
-    mp_s_axi_arburst_converter_2 = new xsc::common::vector2vector_converter<6,2>("s_axi_arburst_converter_2");
+    mp_s_axi_arburst_converter_2 = new xsc::common::vector2vector_converter<8,2>("s_axi_arburst_converter_2");
     mp_s_axi_arburst_converter_2->vector_in(s_axi_split_arburst_out_2);
     mp_s_axi_arburst_converter_2->vector_out(m_s_axi_arburst_converter_2_signal);
     mp_S02_AXI_transactor->ARBURST(m_s_axi_arburst_converter_2_signal);
-    mp_s_axi_arlock_converter_2 = new xsc::common::vectorN2scalar_converter<3>("s_axi_arlock_converter_2");
+    mp_s_axi_arlock_converter_2 = new xsc::common::vectorN2scalar_converter<4>("s_axi_arlock_converter_2");
     mp_s_axi_arlock_converter_2->vector_in(s_axi_split_arlock_out_2);
     mp_s_axi_arlock_converter_2->scalar_out(m_s_axi_arlock_converter_2_signal);
     mp_S02_AXI_transactor->ARLOCK(m_s_axi_arlock_converter_2_signal);
-    mp_s_axi_arcache_converter_2 = new xsc::common::vector2vector_converter<12,4>("s_axi_arcache_converter_2");
+    mp_s_axi_arcache_converter_2 = new xsc::common::vector2vector_converter<16,4>("s_axi_arcache_converter_2");
     mp_s_axi_arcache_converter_2->vector_in(s_axi_split_arcache_out_2);
     mp_s_axi_arcache_converter_2->vector_out(m_s_axi_arcache_converter_2_signal);
     mp_S02_AXI_transactor->ARCACHE(m_s_axi_arcache_converter_2_signal);
-    mp_s_axi_arprot_converter_2 = new xsc::common::vector2vector_converter<9,3>("s_axi_arprot_converter_2");
+    mp_s_axi_arprot_converter_2 = new xsc::common::vector2vector_converter<12,3>("s_axi_arprot_converter_2");
     mp_s_axi_arprot_converter_2->vector_in(s_axi_split_arprot_out_2);
     mp_s_axi_arprot_converter_2->vector_out(m_s_axi_arprot_converter_2_signal);
     mp_S02_AXI_transactor->ARPROT(m_s_axi_arprot_converter_2_signal);
-    mp_s_axi_arqos_converter_2 = new xsc::common::vector2vector_converter<12,4>("s_axi_arqos_converter_2");
+    mp_s_axi_arqos_converter_2 = new xsc::common::vector2vector_converter<16,4>("s_axi_arqos_converter_2");
     mp_s_axi_arqos_converter_2->vector_in(s_axi_split_arqos_out_2);
     mp_s_axi_arqos_converter_2->vector_out(m_s_axi_arqos_converter_2_signal);
     mp_S02_AXI_transactor->ARQOS(m_s_axi_arqos_converter_2_signal);
-    mp_s_axi_arvalid_converter_2 = new xsc::common::vectorN2scalar_converter<3>("s_axi_arvalid_converter_2");
+    mp_s_axi_arvalid_converter_2 = new xsc::common::vectorN2scalar_converter<4>("s_axi_arvalid_converter_2");
     mp_s_axi_arvalid_converter_2->vector_in(s_axi_split_arvalid_out_2);
     mp_s_axi_arvalid_converter_2->scalar_out(m_s_axi_arvalid_converter_2_signal);
     mp_S02_AXI_transactor->ARVALID(m_s_axi_arvalid_converter_2_signal);
-    mp_s_axi_arready_converter_2 = new xsc::common::scalar2vectorN_converter<3>("s_axi_arready_converter_2");
+    mp_s_axi_arready_converter_2 = new xsc::common::scalar2vectorN_converter<4>("s_axi_arready_converter_2");
     mp_s_axi_arready_converter_2->scalar_in(m_s_axi_arready_converter_2_signal);
     mp_s_axi_arready_converter_2->vector_out(s_axi_concat_arready_out_2);
     mp_S02_AXI_transactor->ARREADY(m_s_axi_arready_converter_2_signal);
-    mp_s_axi_rid_converter_2 = new xsc::common::vector2vector_converter<2,6>("s_axi_rid_converter_2");
+    mp_s_axi_rid_converter_2 = new xsc::common::vector2vector_converter<4,16>("s_axi_rid_converter_2");
     mp_s_axi_rid_converter_2->vector_in(m_s_axi_rid_converter_2_signal);
     mp_s_axi_rid_converter_2->vector_out(s_axi_concat_rid_out_2);
     mp_S02_AXI_transactor->RID(m_s_axi_rid_converter_2_signal);
-    mp_s_axi_rdata_converter_2 = new xsc::common::vector2vector_converter<32,96>("s_axi_rdata_converter_2");
+    mp_s_axi_rdata_converter_2 = new xsc::common::vector2vector_converter<32,128>("s_axi_rdata_converter_2");
     mp_s_axi_rdata_converter_2->vector_in(m_s_axi_rdata_converter_2_signal);
     mp_s_axi_rdata_converter_2->vector_out(s_axi_concat_rdata_out_2);
     mp_S02_AXI_transactor->RDATA(m_s_axi_rdata_converter_2_signal);
-    mp_s_axi_rresp_converter_2 = new xsc::common::vector2vector_converter<2,6>("s_axi_rresp_converter_2");
+    mp_s_axi_rresp_converter_2 = new xsc::common::vector2vector_converter<2,8>("s_axi_rresp_converter_2");
     mp_s_axi_rresp_converter_2->vector_in(m_s_axi_rresp_converter_2_signal);
     mp_s_axi_rresp_converter_2->vector_out(s_axi_concat_rresp_out_2);
     mp_S02_AXI_transactor->RRESP(m_s_axi_rresp_converter_2_signal);
-    mp_s_axi_rlast_converter_2 = new xsc::common::scalar2vectorN_converter<3>("s_axi_rlast_converter_2");
+    mp_s_axi_rlast_converter_2 = new xsc::common::scalar2vectorN_converter<4>("s_axi_rlast_converter_2");
     mp_s_axi_rlast_converter_2->scalar_in(m_s_axi_rlast_converter_2_signal);
     mp_s_axi_rlast_converter_2->vector_out(s_axi_concat_rlast_out_2);
     mp_S02_AXI_transactor->RLAST(m_s_axi_rlast_converter_2_signal);
-    mp_s_axi_rvalid_converter_2 = new xsc::common::scalar2vectorN_converter<3>("s_axi_rvalid_converter_2");
+    mp_s_axi_rvalid_converter_2 = new xsc::common::scalar2vectorN_converter<4>("s_axi_rvalid_converter_2");
     mp_s_axi_rvalid_converter_2->scalar_in(m_s_axi_rvalid_converter_2_signal);
     mp_s_axi_rvalid_converter_2->vector_out(s_axi_concat_rvalid_out_2);
     mp_S02_AXI_transactor->RVALID(m_s_axi_rvalid_converter_2_signal);
-    mp_s_axi_rready_converter_2 = new xsc::common::vectorN2scalar_converter<3>("s_axi_rready_converter_2");
+    mp_s_axi_rready_converter_2 = new xsc::common::vectorN2scalar_converter<4>("s_axi_rready_converter_2");
     mp_s_axi_rready_converter_2->vector_in(s_axi_split_rready_out_2);
     mp_s_axi_rready_converter_2->scalar_out(m_s_axi_rready_converter_2_signal);
     mp_S02_AXI_transactor->RREADY(m_s_axi_rready_converter_2_signal);
@@ -11541,7 +12365,7 @@ void mb_block_xbar_1::before_end_of_elaboration()
     xsc::common_cpp::properties M02_AXI_transactor_param_props;
     M02_AXI_transactor_param_props.addLong("DATA_WIDTH", "32");
     M02_AXI_transactor_param_props.addLong("FREQ_HZ", "83333333");
-    M02_AXI_transactor_param_props.addLong("ID_WIDTH", "2");
+    M02_AXI_transactor_param_props.addLong("ID_WIDTH", "4");
     M02_AXI_transactor_param_props.addLong("ADDR_WIDTH", "32");
     M02_AXI_transactor_param_props.addLong("AWUSER_WIDTH", "0");
     M02_AXI_transactor_param_props.addLong("ARUSER_WIDTH", "0");
@@ -11557,10 +12381,10 @@ void mb_block_xbar_1::before_end_of_elaboration()
     M02_AXI_transactor_param_props.addLong("HAS_WSTRB", "1");
     M02_AXI_transactor_param_props.addLong("HAS_BRESP", "1");
     M02_AXI_transactor_param_props.addLong("HAS_RRESP", "1");
-    M02_AXI_transactor_param_props.addLong("SUPPORTS_NARROW_BURST", "0");
+    M02_AXI_transactor_param_props.addLong("SUPPORTS_NARROW_BURST", "1");
     M02_AXI_transactor_param_props.addLong("NUM_READ_OUTSTANDING", "8");
     M02_AXI_transactor_param_props.addLong("NUM_WRITE_OUTSTANDING", "32");
-    M02_AXI_transactor_param_props.addLong("MAX_BURST_LENGTH", "8");
+    M02_AXI_transactor_param_props.addLong("MAX_BURST_LENGTH", "256");
     M02_AXI_transactor_param_props.addLong("NUM_READ_THREADS", "1");
     M02_AXI_transactor_param_props.addLong("NUM_WRITE_THREADS", "1");
     M02_AXI_transactor_param_props.addLong("RUSER_BITS_PER_BYTE", "0");
@@ -11572,11 +12396,11 @@ void mb_block_xbar_1::before_end_of_elaboration()
     M02_AXI_transactor_param_props.addString("READ_WRITE_MODE", "READ_WRITE");
     M02_AXI_transactor_param_props.addString("CLK_DOMAIN", "mb_block_mig_7series_0_0_ui_clk");
 
-    mp_M02_AXI_transactor = new xtlm::xaximm_xtlm2pin_t<32,32,2,1,1,1,1,1>("M02_AXI_transactor", M02_AXI_transactor_param_props);
+    mp_M02_AXI_transactor = new xtlm::xaximm_xtlm2pin_t<32,32,4,1,1,1,1,1>("M02_AXI_transactor", M02_AXI_transactor_param_props);
 
     // M02_AXI' transactor ports
 
-    mp_m_axi_awid_converter_2 = new xsc::common::vector2vector_converter<2,18>("m_axi_awid_converter_2");
+    mp_m_axi_awid_converter_2 = new xsc::common::vector2vector_converter<4,36>("m_axi_awid_converter_2");
     mp_m_axi_awid_converter_2->vector_in(m_m_axi_awid_converter_2_signal);
     mp_m_axi_awid_converter_2->vector_out(m_axi_concat_awid_out_2);
     mp_M02_AXI_transactor->AWID(m_m_axi_awid_converter_2_signal);
@@ -11644,7 +12468,7 @@ void mb_block_xbar_1::before_end_of_elaboration()
     mp_m_axi_wready_converter_2->vector_in(m_axi_split_wready_out_2);
     mp_m_axi_wready_converter_2->scalar_out(m_m_axi_wready_converter_2_signal);
     mp_M02_AXI_transactor->WREADY(m_m_axi_wready_converter_2_signal);
-    mp_m_axi_bid_converter_2 = new xsc::common::vector2vector_converter<18,2>("m_axi_bid_converter_2");
+    mp_m_axi_bid_converter_2 = new xsc::common::vector2vector_converter<36,4>("m_axi_bid_converter_2");
     mp_m_axi_bid_converter_2->vector_in(m_axi_split_bid_out_2);
     mp_m_axi_bid_converter_2->vector_out(m_m_axi_bid_converter_2_signal);
     mp_M02_AXI_transactor->BID(m_m_axi_bid_converter_2_signal);
@@ -11660,7 +12484,7 @@ void mb_block_xbar_1::before_end_of_elaboration()
     mp_m_axi_bready_converter_2->scalar_in(m_m_axi_bready_converter_2_signal);
     mp_m_axi_bready_converter_2->vector_out(m_axi_concat_bready_out_2);
     mp_M02_AXI_transactor->BREADY(m_m_axi_bready_converter_2_signal);
-    mp_m_axi_arid_converter_2 = new xsc::common::vector2vector_converter<2,18>("m_axi_arid_converter_2");
+    mp_m_axi_arid_converter_2 = new xsc::common::vector2vector_converter<4,36>("m_axi_arid_converter_2");
     mp_m_axi_arid_converter_2->vector_in(m_m_axi_arid_converter_2_signal);
     mp_m_axi_arid_converter_2->vector_out(m_axi_concat_arid_out_2);
     mp_M02_AXI_transactor->ARID(m_m_axi_arid_converter_2_signal);
@@ -11708,7 +12532,7 @@ void mb_block_xbar_1::before_end_of_elaboration()
     mp_m_axi_arready_converter_2->vector_in(m_axi_split_arready_out_2);
     mp_m_axi_arready_converter_2->scalar_out(m_m_axi_arready_converter_2_signal);
     mp_M02_AXI_transactor->ARREADY(m_m_axi_arready_converter_2_signal);
-    mp_m_axi_rid_converter_2 = new xsc::common::vector2vector_converter<18,2>("m_axi_rid_converter_2");
+    mp_m_axi_rid_converter_2 = new xsc::common::vector2vector_converter<36,4>("m_axi_rid_converter_2");
     mp_m_axi_rid_converter_2->vector_in(m_axi_split_rid_out_2);
     mp_m_axi_rid_converter_2->vector_out(m_m_axi_rid_converter_2_signal);
     mp_M02_AXI_transactor->RID(m_m_axi_rid_converter_2_signal);
@@ -11744,6 +12568,211 @@ void mb_block_xbar_1::before_end_of_elaboration()
   {
   }
 
+  // configure 'S03_AXI' transactor
+
+  if (xsc::utils::xsc_sim_manager::getInstanceParameterInt("mb_block_xbar_1", "S03_AXI_TLM_MODE") != 1)
+  {
+    // Instantiate Socket Stubs
+
+  // 'S03_AXI' transactor parameters
+    xsc::common_cpp::properties S03_AXI_transactor_param_props;
+    S03_AXI_transactor_param_props.addLong("DATA_WIDTH", "32");
+    S03_AXI_transactor_param_props.addLong("FREQ_HZ", "83333333");
+    S03_AXI_transactor_param_props.addLong("ID_WIDTH", "4");
+    S03_AXI_transactor_param_props.addLong("ADDR_WIDTH", "32");
+    S03_AXI_transactor_param_props.addLong("AWUSER_WIDTH", "0");
+    S03_AXI_transactor_param_props.addLong("ARUSER_WIDTH", "0");
+    S03_AXI_transactor_param_props.addLong("WUSER_WIDTH", "0");
+    S03_AXI_transactor_param_props.addLong("RUSER_WIDTH", "0");
+    S03_AXI_transactor_param_props.addLong("BUSER_WIDTH", "0");
+    S03_AXI_transactor_param_props.addLong("HAS_BURST", "1");
+    S03_AXI_transactor_param_props.addLong("HAS_LOCK", "1");
+    S03_AXI_transactor_param_props.addLong("HAS_PROT", "1");
+    S03_AXI_transactor_param_props.addLong("HAS_CACHE", "1");
+    S03_AXI_transactor_param_props.addLong("HAS_QOS", "1");
+    S03_AXI_transactor_param_props.addLong("HAS_REGION", "0");
+    S03_AXI_transactor_param_props.addLong("HAS_WSTRB", "1");
+    S03_AXI_transactor_param_props.addLong("HAS_BRESP", "1");
+    S03_AXI_transactor_param_props.addLong("HAS_RRESP", "1");
+    S03_AXI_transactor_param_props.addLong("SUPPORTS_NARROW_BURST", "1");
+    S03_AXI_transactor_param_props.addLong("NUM_READ_OUTSTANDING", "2");
+    S03_AXI_transactor_param_props.addLong("NUM_WRITE_OUTSTANDING", "2");
+    S03_AXI_transactor_param_props.addLong("MAX_BURST_LENGTH", "256");
+    S03_AXI_transactor_param_props.addLong("NUM_READ_THREADS", "1");
+    S03_AXI_transactor_param_props.addLong("NUM_WRITE_THREADS", "1");
+    S03_AXI_transactor_param_props.addLong("RUSER_BITS_PER_BYTE", "0");
+    S03_AXI_transactor_param_props.addLong("WUSER_BITS_PER_BYTE", "0");
+    S03_AXI_transactor_param_props.addLong("HAS_SIZE", "1");
+    S03_AXI_transactor_param_props.addLong("HAS_RESET", "1");
+    S03_AXI_transactor_param_props.addFloat("PHASE", "0");
+    S03_AXI_transactor_param_props.addString("PROTOCOL", "AXI4");
+    S03_AXI_transactor_param_props.addString("READ_WRITE_MODE", "READ_WRITE");
+    S03_AXI_transactor_param_props.addString("CLK_DOMAIN", "mb_block_mig_7series_0_0_ui_clk");
+
+    mp_S03_AXI_transactor = new xtlm::xaximm_pin2xtlm_t<32,32,4,1,1,1,1,1>("S03_AXI_transactor", S03_AXI_transactor_param_props);
+
+    // S03_AXI' transactor ports
+
+    mp_s_axi_awid_converter_3 = new xsc::common::vector2vector_converter<16,4>("s_axi_awid_converter_3");
+    mp_s_axi_awid_converter_3->vector_in(s_axi_split_awid_out_3);
+    mp_s_axi_awid_converter_3->vector_out(m_s_axi_awid_converter_3_signal);
+    mp_S03_AXI_transactor->AWID(m_s_axi_awid_converter_3_signal);
+    mp_s_axi_awaddr_converter_3 = new xsc::common::vector2vector_converter<128,32>("s_axi_awaddr_converter_3");
+    mp_s_axi_awaddr_converter_3->vector_in(s_axi_split_awaddr_out_3);
+    mp_s_axi_awaddr_converter_3->vector_out(m_s_axi_awaddr_converter_3_signal);
+    mp_S03_AXI_transactor->AWADDR(m_s_axi_awaddr_converter_3_signal);
+    mp_s_axi_awlen_converter_3 = new xsc::common::vector2vector_converter<32,8>("s_axi_awlen_converter_3");
+    mp_s_axi_awlen_converter_3->vector_in(s_axi_split_awlen_out_3);
+    mp_s_axi_awlen_converter_3->vector_out(m_s_axi_awlen_converter_3_signal);
+    mp_S03_AXI_transactor->AWLEN(m_s_axi_awlen_converter_3_signal);
+    mp_s_axi_awsize_converter_3 = new xsc::common::vector2vector_converter<12,3>("s_axi_awsize_converter_3");
+    mp_s_axi_awsize_converter_3->vector_in(s_axi_split_awsize_out_3);
+    mp_s_axi_awsize_converter_3->vector_out(m_s_axi_awsize_converter_3_signal);
+    mp_S03_AXI_transactor->AWSIZE(m_s_axi_awsize_converter_3_signal);
+    mp_s_axi_awburst_converter_3 = new xsc::common::vector2vector_converter<8,2>("s_axi_awburst_converter_3");
+    mp_s_axi_awburst_converter_3->vector_in(s_axi_split_awburst_out_3);
+    mp_s_axi_awburst_converter_3->vector_out(m_s_axi_awburst_converter_3_signal);
+    mp_S03_AXI_transactor->AWBURST(m_s_axi_awburst_converter_3_signal);
+    mp_s_axi_awlock_converter_3 = new xsc::common::vectorN2scalar_converter<4>("s_axi_awlock_converter_3");
+    mp_s_axi_awlock_converter_3->vector_in(s_axi_split_awlock_out_3);
+    mp_s_axi_awlock_converter_3->scalar_out(m_s_axi_awlock_converter_3_signal);
+    mp_S03_AXI_transactor->AWLOCK(m_s_axi_awlock_converter_3_signal);
+    mp_s_axi_awcache_converter_3 = new xsc::common::vector2vector_converter<16,4>("s_axi_awcache_converter_3");
+    mp_s_axi_awcache_converter_3->vector_in(s_axi_split_awcache_out_3);
+    mp_s_axi_awcache_converter_3->vector_out(m_s_axi_awcache_converter_3_signal);
+    mp_S03_AXI_transactor->AWCACHE(m_s_axi_awcache_converter_3_signal);
+    mp_s_axi_awprot_converter_3 = new xsc::common::vector2vector_converter<12,3>("s_axi_awprot_converter_3");
+    mp_s_axi_awprot_converter_3->vector_in(s_axi_split_awprot_out_3);
+    mp_s_axi_awprot_converter_3->vector_out(m_s_axi_awprot_converter_3_signal);
+    mp_S03_AXI_transactor->AWPROT(m_s_axi_awprot_converter_3_signal);
+    mp_s_axi_awqos_converter_3 = new xsc::common::vector2vector_converter<16,4>("s_axi_awqos_converter_3");
+    mp_s_axi_awqos_converter_3->vector_in(s_axi_split_awqos_out_3);
+    mp_s_axi_awqos_converter_3->vector_out(m_s_axi_awqos_converter_3_signal);
+    mp_S03_AXI_transactor->AWQOS(m_s_axi_awqos_converter_3_signal);
+    mp_s_axi_awvalid_converter_3 = new xsc::common::vectorN2scalar_converter<4>("s_axi_awvalid_converter_3");
+    mp_s_axi_awvalid_converter_3->vector_in(s_axi_split_awvalid_out_3);
+    mp_s_axi_awvalid_converter_3->scalar_out(m_s_axi_awvalid_converter_3_signal);
+    mp_S03_AXI_transactor->AWVALID(m_s_axi_awvalid_converter_3_signal);
+    mp_s_axi_awready_converter_3 = new xsc::common::scalar2vectorN_converter<4>("s_axi_awready_converter_3");
+    mp_s_axi_awready_converter_3->scalar_in(m_s_axi_awready_converter_3_signal);
+    mp_s_axi_awready_converter_3->vector_out(s_axi_concat_awready_out_3);
+    mp_S03_AXI_transactor->AWREADY(m_s_axi_awready_converter_3_signal);
+    mp_s_axi_wdata_converter_3 = new xsc::common::vector2vector_converter<128,32>("s_axi_wdata_converter_3");
+    mp_s_axi_wdata_converter_3->vector_in(s_axi_split_wdata_out_3);
+    mp_s_axi_wdata_converter_3->vector_out(m_s_axi_wdata_converter_3_signal);
+    mp_S03_AXI_transactor->WDATA(m_s_axi_wdata_converter_3_signal);
+    mp_s_axi_wstrb_converter_3 = new xsc::common::vector2vector_converter<16,4>("s_axi_wstrb_converter_3");
+    mp_s_axi_wstrb_converter_3->vector_in(s_axi_split_wstrb_out_3);
+    mp_s_axi_wstrb_converter_3->vector_out(m_s_axi_wstrb_converter_3_signal);
+    mp_S03_AXI_transactor->WSTRB(m_s_axi_wstrb_converter_3_signal);
+    mp_s_axi_wlast_converter_3 = new xsc::common::vectorN2scalar_converter<4>("s_axi_wlast_converter_3");
+    mp_s_axi_wlast_converter_3->vector_in(s_axi_split_wlast_out_3);
+    mp_s_axi_wlast_converter_3->scalar_out(m_s_axi_wlast_converter_3_signal);
+    mp_S03_AXI_transactor->WLAST(m_s_axi_wlast_converter_3_signal);
+    mp_s_axi_wvalid_converter_3 = new xsc::common::vectorN2scalar_converter<4>("s_axi_wvalid_converter_3");
+    mp_s_axi_wvalid_converter_3->vector_in(s_axi_split_wvalid_out_3);
+    mp_s_axi_wvalid_converter_3->scalar_out(m_s_axi_wvalid_converter_3_signal);
+    mp_S03_AXI_transactor->WVALID(m_s_axi_wvalid_converter_3_signal);
+    mp_s_axi_wready_converter_3 = new xsc::common::scalar2vectorN_converter<4>("s_axi_wready_converter_3");
+    mp_s_axi_wready_converter_3->scalar_in(m_s_axi_wready_converter_3_signal);
+    mp_s_axi_wready_converter_3->vector_out(s_axi_concat_wready_out_3);
+    mp_S03_AXI_transactor->WREADY(m_s_axi_wready_converter_3_signal);
+    mp_s_axi_bid_converter_3 = new xsc::common::vector2vector_converter<4,16>("s_axi_bid_converter_3");
+    mp_s_axi_bid_converter_3->vector_in(m_s_axi_bid_converter_3_signal);
+    mp_s_axi_bid_converter_3->vector_out(s_axi_concat_bid_out_3);
+    mp_S03_AXI_transactor->BID(m_s_axi_bid_converter_3_signal);
+    mp_s_axi_bresp_converter_3 = new xsc::common::vector2vector_converter<2,8>("s_axi_bresp_converter_3");
+    mp_s_axi_bresp_converter_3->vector_in(m_s_axi_bresp_converter_3_signal);
+    mp_s_axi_bresp_converter_3->vector_out(s_axi_concat_bresp_out_3);
+    mp_S03_AXI_transactor->BRESP(m_s_axi_bresp_converter_3_signal);
+    mp_s_axi_bvalid_converter_3 = new xsc::common::scalar2vectorN_converter<4>("s_axi_bvalid_converter_3");
+    mp_s_axi_bvalid_converter_3->scalar_in(m_s_axi_bvalid_converter_3_signal);
+    mp_s_axi_bvalid_converter_3->vector_out(s_axi_concat_bvalid_out_3);
+    mp_S03_AXI_transactor->BVALID(m_s_axi_bvalid_converter_3_signal);
+    mp_s_axi_bready_converter_3 = new xsc::common::vectorN2scalar_converter<4>("s_axi_bready_converter_3");
+    mp_s_axi_bready_converter_3->vector_in(s_axi_split_bready_out_3);
+    mp_s_axi_bready_converter_3->scalar_out(m_s_axi_bready_converter_3_signal);
+    mp_S03_AXI_transactor->BREADY(m_s_axi_bready_converter_3_signal);
+    mp_s_axi_arid_converter_3 = new xsc::common::vector2vector_converter<16,4>("s_axi_arid_converter_3");
+    mp_s_axi_arid_converter_3->vector_in(s_axi_split_arid_out_3);
+    mp_s_axi_arid_converter_3->vector_out(m_s_axi_arid_converter_3_signal);
+    mp_S03_AXI_transactor->ARID(m_s_axi_arid_converter_3_signal);
+    mp_s_axi_araddr_converter_3 = new xsc::common::vector2vector_converter<128,32>("s_axi_araddr_converter_3");
+    mp_s_axi_araddr_converter_3->vector_in(s_axi_split_araddr_out_3);
+    mp_s_axi_araddr_converter_3->vector_out(m_s_axi_araddr_converter_3_signal);
+    mp_S03_AXI_transactor->ARADDR(m_s_axi_araddr_converter_3_signal);
+    mp_s_axi_arlen_converter_3 = new xsc::common::vector2vector_converter<32,8>("s_axi_arlen_converter_3");
+    mp_s_axi_arlen_converter_3->vector_in(s_axi_split_arlen_out_3);
+    mp_s_axi_arlen_converter_3->vector_out(m_s_axi_arlen_converter_3_signal);
+    mp_S03_AXI_transactor->ARLEN(m_s_axi_arlen_converter_3_signal);
+    mp_s_axi_arsize_converter_3 = new xsc::common::vector2vector_converter<12,3>("s_axi_arsize_converter_3");
+    mp_s_axi_arsize_converter_3->vector_in(s_axi_split_arsize_out_3);
+    mp_s_axi_arsize_converter_3->vector_out(m_s_axi_arsize_converter_3_signal);
+    mp_S03_AXI_transactor->ARSIZE(m_s_axi_arsize_converter_3_signal);
+    mp_s_axi_arburst_converter_3 = new xsc::common::vector2vector_converter<8,2>("s_axi_arburst_converter_3");
+    mp_s_axi_arburst_converter_3->vector_in(s_axi_split_arburst_out_3);
+    mp_s_axi_arburst_converter_3->vector_out(m_s_axi_arburst_converter_3_signal);
+    mp_S03_AXI_transactor->ARBURST(m_s_axi_arburst_converter_3_signal);
+    mp_s_axi_arlock_converter_3 = new xsc::common::vectorN2scalar_converter<4>("s_axi_arlock_converter_3");
+    mp_s_axi_arlock_converter_3->vector_in(s_axi_split_arlock_out_3);
+    mp_s_axi_arlock_converter_3->scalar_out(m_s_axi_arlock_converter_3_signal);
+    mp_S03_AXI_transactor->ARLOCK(m_s_axi_arlock_converter_3_signal);
+    mp_s_axi_arcache_converter_3 = new xsc::common::vector2vector_converter<16,4>("s_axi_arcache_converter_3");
+    mp_s_axi_arcache_converter_3->vector_in(s_axi_split_arcache_out_3);
+    mp_s_axi_arcache_converter_3->vector_out(m_s_axi_arcache_converter_3_signal);
+    mp_S03_AXI_transactor->ARCACHE(m_s_axi_arcache_converter_3_signal);
+    mp_s_axi_arprot_converter_3 = new xsc::common::vector2vector_converter<12,3>("s_axi_arprot_converter_3");
+    mp_s_axi_arprot_converter_3->vector_in(s_axi_split_arprot_out_3);
+    mp_s_axi_arprot_converter_3->vector_out(m_s_axi_arprot_converter_3_signal);
+    mp_S03_AXI_transactor->ARPROT(m_s_axi_arprot_converter_3_signal);
+    mp_s_axi_arqos_converter_3 = new xsc::common::vector2vector_converter<16,4>("s_axi_arqos_converter_3");
+    mp_s_axi_arqos_converter_3->vector_in(s_axi_split_arqos_out_3);
+    mp_s_axi_arqos_converter_3->vector_out(m_s_axi_arqos_converter_3_signal);
+    mp_S03_AXI_transactor->ARQOS(m_s_axi_arqos_converter_3_signal);
+    mp_s_axi_arvalid_converter_3 = new xsc::common::vectorN2scalar_converter<4>("s_axi_arvalid_converter_3");
+    mp_s_axi_arvalid_converter_3->vector_in(s_axi_split_arvalid_out_3);
+    mp_s_axi_arvalid_converter_3->scalar_out(m_s_axi_arvalid_converter_3_signal);
+    mp_S03_AXI_transactor->ARVALID(m_s_axi_arvalid_converter_3_signal);
+    mp_s_axi_arready_converter_3 = new xsc::common::scalar2vectorN_converter<4>("s_axi_arready_converter_3");
+    mp_s_axi_arready_converter_3->scalar_in(m_s_axi_arready_converter_3_signal);
+    mp_s_axi_arready_converter_3->vector_out(s_axi_concat_arready_out_3);
+    mp_S03_AXI_transactor->ARREADY(m_s_axi_arready_converter_3_signal);
+    mp_s_axi_rid_converter_3 = new xsc::common::vector2vector_converter<4,16>("s_axi_rid_converter_3");
+    mp_s_axi_rid_converter_3->vector_in(m_s_axi_rid_converter_3_signal);
+    mp_s_axi_rid_converter_3->vector_out(s_axi_concat_rid_out_3);
+    mp_S03_AXI_transactor->RID(m_s_axi_rid_converter_3_signal);
+    mp_s_axi_rdata_converter_3 = new xsc::common::vector2vector_converter<32,128>("s_axi_rdata_converter_3");
+    mp_s_axi_rdata_converter_3->vector_in(m_s_axi_rdata_converter_3_signal);
+    mp_s_axi_rdata_converter_3->vector_out(s_axi_concat_rdata_out_3);
+    mp_S03_AXI_transactor->RDATA(m_s_axi_rdata_converter_3_signal);
+    mp_s_axi_rresp_converter_3 = new xsc::common::vector2vector_converter<2,8>("s_axi_rresp_converter_3");
+    mp_s_axi_rresp_converter_3->vector_in(m_s_axi_rresp_converter_3_signal);
+    mp_s_axi_rresp_converter_3->vector_out(s_axi_concat_rresp_out_3);
+    mp_S03_AXI_transactor->RRESP(m_s_axi_rresp_converter_3_signal);
+    mp_s_axi_rlast_converter_3 = new xsc::common::scalar2vectorN_converter<4>("s_axi_rlast_converter_3");
+    mp_s_axi_rlast_converter_3->scalar_in(m_s_axi_rlast_converter_3_signal);
+    mp_s_axi_rlast_converter_3->vector_out(s_axi_concat_rlast_out_3);
+    mp_S03_AXI_transactor->RLAST(m_s_axi_rlast_converter_3_signal);
+    mp_s_axi_rvalid_converter_3 = new xsc::common::scalar2vectorN_converter<4>("s_axi_rvalid_converter_3");
+    mp_s_axi_rvalid_converter_3->scalar_in(m_s_axi_rvalid_converter_3_signal);
+    mp_s_axi_rvalid_converter_3->vector_out(s_axi_concat_rvalid_out_3);
+    mp_S03_AXI_transactor->RVALID(m_s_axi_rvalid_converter_3_signal);
+    mp_s_axi_rready_converter_3 = new xsc::common::vectorN2scalar_converter<4>("s_axi_rready_converter_3");
+    mp_s_axi_rready_converter_3->vector_in(s_axi_split_rready_out_3);
+    mp_s_axi_rready_converter_3->scalar_out(m_s_axi_rready_converter_3_signal);
+    mp_S03_AXI_transactor->RREADY(m_s_axi_rready_converter_3_signal);
+    mp_S03_AXI_transactor->CLK(aclk);
+    mp_S03_AXI_transactor->RST(aresetn);
+
+    // S03_AXI' transactor sockets
+
+    mp_impl->target_3_rd_socket->bind(*(mp_S03_AXI_transactor->rd_socket));
+    mp_impl->target_3_wr_socket->bind(*(mp_S03_AXI_transactor->wr_socket));
+  }
+  else
+  {
+  }
+
   // configure 'M03_AXI' transactor
 
   if (xsc::utils::xsc_sim_manager::getInstanceParameterInt("mb_block_xbar_1", "M03_AXI_TLM_MODE") != 1)
@@ -11754,7 +12783,7 @@ void mb_block_xbar_1::before_end_of_elaboration()
     xsc::common_cpp::properties M03_AXI_transactor_param_props;
     M03_AXI_transactor_param_props.addLong("DATA_WIDTH", "32");
     M03_AXI_transactor_param_props.addLong("FREQ_HZ", "83333333");
-    M03_AXI_transactor_param_props.addLong("ID_WIDTH", "2");
+    M03_AXI_transactor_param_props.addLong("ID_WIDTH", "4");
     M03_AXI_transactor_param_props.addLong("ADDR_WIDTH", "32");
     M03_AXI_transactor_param_props.addLong("AWUSER_WIDTH", "0");
     M03_AXI_transactor_param_props.addLong("ARUSER_WIDTH", "0");
@@ -11770,10 +12799,10 @@ void mb_block_xbar_1::before_end_of_elaboration()
     M03_AXI_transactor_param_props.addLong("HAS_WSTRB", "1");
     M03_AXI_transactor_param_props.addLong("HAS_BRESP", "1");
     M03_AXI_transactor_param_props.addLong("HAS_RRESP", "1");
-    M03_AXI_transactor_param_props.addLong("SUPPORTS_NARROW_BURST", "0");
+    M03_AXI_transactor_param_props.addLong("SUPPORTS_NARROW_BURST", "1");
     M03_AXI_transactor_param_props.addLong("NUM_READ_OUTSTANDING", "8");
     M03_AXI_transactor_param_props.addLong("NUM_WRITE_OUTSTANDING", "32");
-    M03_AXI_transactor_param_props.addLong("MAX_BURST_LENGTH", "8");
+    M03_AXI_transactor_param_props.addLong("MAX_BURST_LENGTH", "256");
     M03_AXI_transactor_param_props.addLong("NUM_READ_THREADS", "1");
     M03_AXI_transactor_param_props.addLong("NUM_WRITE_THREADS", "1");
     M03_AXI_transactor_param_props.addLong("RUSER_BITS_PER_BYTE", "0");
@@ -11785,11 +12814,11 @@ void mb_block_xbar_1::before_end_of_elaboration()
     M03_AXI_transactor_param_props.addString("READ_WRITE_MODE", "READ_WRITE");
     M03_AXI_transactor_param_props.addString("CLK_DOMAIN", "mb_block_mig_7series_0_0_ui_clk");
 
-    mp_M03_AXI_transactor = new xtlm::xaximm_xtlm2pin_t<32,32,2,1,1,1,1,1>("M03_AXI_transactor", M03_AXI_transactor_param_props);
+    mp_M03_AXI_transactor = new xtlm::xaximm_xtlm2pin_t<32,32,4,1,1,1,1,1>("M03_AXI_transactor", M03_AXI_transactor_param_props);
 
     // M03_AXI' transactor ports
 
-    mp_m_axi_awid_converter_3 = new xsc::common::vector2vector_converter<2,18>("m_axi_awid_converter_3");
+    mp_m_axi_awid_converter_3 = new xsc::common::vector2vector_converter<4,36>("m_axi_awid_converter_3");
     mp_m_axi_awid_converter_3->vector_in(m_m_axi_awid_converter_3_signal);
     mp_m_axi_awid_converter_3->vector_out(m_axi_concat_awid_out_3);
     mp_M03_AXI_transactor->AWID(m_m_axi_awid_converter_3_signal);
@@ -11857,7 +12886,7 @@ void mb_block_xbar_1::before_end_of_elaboration()
     mp_m_axi_wready_converter_3->vector_in(m_axi_split_wready_out_3);
     mp_m_axi_wready_converter_3->scalar_out(m_m_axi_wready_converter_3_signal);
     mp_M03_AXI_transactor->WREADY(m_m_axi_wready_converter_3_signal);
-    mp_m_axi_bid_converter_3 = new xsc::common::vector2vector_converter<18,2>("m_axi_bid_converter_3");
+    mp_m_axi_bid_converter_3 = new xsc::common::vector2vector_converter<36,4>("m_axi_bid_converter_3");
     mp_m_axi_bid_converter_3->vector_in(m_axi_split_bid_out_3);
     mp_m_axi_bid_converter_3->vector_out(m_m_axi_bid_converter_3_signal);
     mp_M03_AXI_transactor->BID(m_m_axi_bid_converter_3_signal);
@@ -11873,7 +12902,7 @@ void mb_block_xbar_1::before_end_of_elaboration()
     mp_m_axi_bready_converter_3->scalar_in(m_m_axi_bready_converter_3_signal);
     mp_m_axi_bready_converter_3->vector_out(m_axi_concat_bready_out_3);
     mp_M03_AXI_transactor->BREADY(m_m_axi_bready_converter_3_signal);
-    mp_m_axi_arid_converter_3 = new xsc::common::vector2vector_converter<2,18>("m_axi_arid_converter_3");
+    mp_m_axi_arid_converter_3 = new xsc::common::vector2vector_converter<4,36>("m_axi_arid_converter_3");
     mp_m_axi_arid_converter_3->vector_in(m_m_axi_arid_converter_3_signal);
     mp_m_axi_arid_converter_3->vector_out(m_axi_concat_arid_out_3);
     mp_M03_AXI_transactor->ARID(m_m_axi_arid_converter_3_signal);
@@ -11921,7 +12950,7 @@ void mb_block_xbar_1::before_end_of_elaboration()
     mp_m_axi_arready_converter_3->vector_in(m_axi_split_arready_out_3);
     mp_m_axi_arready_converter_3->scalar_out(m_m_axi_arready_converter_3_signal);
     mp_M03_AXI_transactor->ARREADY(m_m_axi_arready_converter_3_signal);
-    mp_m_axi_rid_converter_3 = new xsc::common::vector2vector_converter<18,2>("m_axi_rid_converter_3");
+    mp_m_axi_rid_converter_3 = new xsc::common::vector2vector_converter<36,4>("m_axi_rid_converter_3");
     mp_m_axi_rid_converter_3->vector_in(m_axi_split_rid_out_3);
     mp_m_axi_rid_converter_3->vector_out(m_m_axi_rid_converter_3_signal);
     mp_M03_AXI_transactor->RID(m_m_axi_rid_converter_3_signal);
@@ -11967,7 +12996,7 @@ void mb_block_xbar_1::before_end_of_elaboration()
     xsc::common_cpp::properties M04_AXI_transactor_param_props;
     M04_AXI_transactor_param_props.addLong("DATA_WIDTH", "32");
     M04_AXI_transactor_param_props.addLong("FREQ_HZ", "83333333");
-    M04_AXI_transactor_param_props.addLong("ID_WIDTH", "2");
+    M04_AXI_transactor_param_props.addLong("ID_WIDTH", "4");
     M04_AXI_transactor_param_props.addLong("ADDR_WIDTH", "32");
     M04_AXI_transactor_param_props.addLong("AWUSER_WIDTH", "0");
     M04_AXI_transactor_param_props.addLong("ARUSER_WIDTH", "0");
@@ -11983,10 +13012,10 @@ void mb_block_xbar_1::before_end_of_elaboration()
     M04_AXI_transactor_param_props.addLong("HAS_WSTRB", "1");
     M04_AXI_transactor_param_props.addLong("HAS_BRESP", "1");
     M04_AXI_transactor_param_props.addLong("HAS_RRESP", "1");
-    M04_AXI_transactor_param_props.addLong("SUPPORTS_NARROW_BURST", "0");
+    M04_AXI_transactor_param_props.addLong("SUPPORTS_NARROW_BURST", "1");
     M04_AXI_transactor_param_props.addLong("NUM_READ_OUTSTANDING", "8");
     M04_AXI_transactor_param_props.addLong("NUM_WRITE_OUTSTANDING", "32");
-    M04_AXI_transactor_param_props.addLong("MAX_BURST_LENGTH", "8");
+    M04_AXI_transactor_param_props.addLong("MAX_BURST_LENGTH", "256");
     M04_AXI_transactor_param_props.addLong("NUM_READ_THREADS", "1");
     M04_AXI_transactor_param_props.addLong("NUM_WRITE_THREADS", "1");
     M04_AXI_transactor_param_props.addLong("RUSER_BITS_PER_BYTE", "0");
@@ -11998,11 +13027,11 @@ void mb_block_xbar_1::before_end_of_elaboration()
     M04_AXI_transactor_param_props.addString("READ_WRITE_MODE", "READ_WRITE");
     M04_AXI_transactor_param_props.addString("CLK_DOMAIN", "mb_block_mig_7series_0_0_ui_clk");
 
-    mp_M04_AXI_transactor = new xtlm::xaximm_xtlm2pin_t<32,32,2,1,1,1,1,1>("M04_AXI_transactor", M04_AXI_transactor_param_props);
+    mp_M04_AXI_transactor = new xtlm::xaximm_xtlm2pin_t<32,32,4,1,1,1,1,1>("M04_AXI_transactor", M04_AXI_transactor_param_props);
 
     // M04_AXI' transactor ports
 
-    mp_m_axi_awid_converter_4 = new xsc::common::vector2vector_converter<2,18>("m_axi_awid_converter_4");
+    mp_m_axi_awid_converter_4 = new xsc::common::vector2vector_converter<4,36>("m_axi_awid_converter_4");
     mp_m_axi_awid_converter_4->vector_in(m_m_axi_awid_converter_4_signal);
     mp_m_axi_awid_converter_4->vector_out(m_axi_concat_awid_out_4);
     mp_M04_AXI_transactor->AWID(m_m_axi_awid_converter_4_signal);
@@ -12070,7 +13099,7 @@ void mb_block_xbar_1::before_end_of_elaboration()
     mp_m_axi_wready_converter_4->vector_in(m_axi_split_wready_out_4);
     mp_m_axi_wready_converter_4->scalar_out(m_m_axi_wready_converter_4_signal);
     mp_M04_AXI_transactor->WREADY(m_m_axi_wready_converter_4_signal);
-    mp_m_axi_bid_converter_4 = new xsc::common::vector2vector_converter<18,2>("m_axi_bid_converter_4");
+    mp_m_axi_bid_converter_4 = new xsc::common::vector2vector_converter<36,4>("m_axi_bid_converter_4");
     mp_m_axi_bid_converter_4->vector_in(m_axi_split_bid_out_4);
     mp_m_axi_bid_converter_4->vector_out(m_m_axi_bid_converter_4_signal);
     mp_M04_AXI_transactor->BID(m_m_axi_bid_converter_4_signal);
@@ -12086,7 +13115,7 @@ void mb_block_xbar_1::before_end_of_elaboration()
     mp_m_axi_bready_converter_4->scalar_in(m_m_axi_bready_converter_4_signal);
     mp_m_axi_bready_converter_4->vector_out(m_axi_concat_bready_out_4);
     mp_M04_AXI_transactor->BREADY(m_m_axi_bready_converter_4_signal);
-    mp_m_axi_arid_converter_4 = new xsc::common::vector2vector_converter<2,18>("m_axi_arid_converter_4");
+    mp_m_axi_arid_converter_4 = new xsc::common::vector2vector_converter<4,36>("m_axi_arid_converter_4");
     mp_m_axi_arid_converter_4->vector_in(m_m_axi_arid_converter_4_signal);
     mp_m_axi_arid_converter_4->vector_out(m_axi_concat_arid_out_4);
     mp_M04_AXI_transactor->ARID(m_m_axi_arid_converter_4_signal);
@@ -12134,7 +13163,7 @@ void mb_block_xbar_1::before_end_of_elaboration()
     mp_m_axi_arready_converter_4->vector_in(m_axi_split_arready_out_4);
     mp_m_axi_arready_converter_4->scalar_out(m_m_axi_arready_converter_4_signal);
     mp_M04_AXI_transactor->ARREADY(m_m_axi_arready_converter_4_signal);
-    mp_m_axi_rid_converter_4 = new xsc::common::vector2vector_converter<18,2>("m_axi_rid_converter_4");
+    mp_m_axi_rid_converter_4 = new xsc::common::vector2vector_converter<36,4>("m_axi_rid_converter_4");
     mp_m_axi_rid_converter_4->vector_in(m_axi_split_rid_out_4);
     mp_m_axi_rid_converter_4->vector_out(m_m_axi_rid_converter_4_signal);
     mp_M04_AXI_transactor->RID(m_m_axi_rid_converter_4_signal);
@@ -12180,7 +13209,7 @@ void mb_block_xbar_1::before_end_of_elaboration()
     xsc::common_cpp::properties M05_AXI_transactor_param_props;
     M05_AXI_transactor_param_props.addLong("DATA_WIDTH", "32");
     M05_AXI_transactor_param_props.addLong("FREQ_HZ", "83333333");
-    M05_AXI_transactor_param_props.addLong("ID_WIDTH", "2");
+    M05_AXI_transactor_param_props.addLong("ID_WIDTH", "4");
     M05_AXI_transactor_param_props.addLong("ADDR_WIDTH", "32");
     M05_AXI_transactor_param_props.addLong("AWUSER_WIDTH", "0");
     M05_AXI_transactor_param_props.addLong("ARUSER_WIDTH", "0");
@@ -12196,10 +13225,10 @@ void mb_block_xbar_1::before_end_of_elaboration()
     M05_AXI_transactor_param_props.addLong("HAS_WSTRB", "1");
     M05_AXI_transactor_param_props.addLong("HAS_BRESP", "1");
     M05_AXI_transactor_param_props.addLong("HAS_RRESP", "1");
-    M05_AXI_transactor_param_props.addLong("SUPPORTS_NARROW_BURST", "0");
+    M05_AXI_transactor_param_props.addLong("SUPPORTS_NARROW_BURST", "1");
     M05_AXI_transactor_param_props.addLong("NUM_READ_OUTSTANDING", "8");
     M05_AXI_transactor_param_props.addLong("NUM_WRITE_OUTSTANDING", "8");
-    M05_AXI_transactor_param_props.addLong("MAX_BURST_LENGTH", "8");
+    M05_AXI_transactor_param_props.addLong("MAX_BURST_LENGTH", "256");
     M05_AXI_transactor_param_props.addLong("NUM_READ_THREADS", "1");
     M05_AXI_transactor_param_props.addLong("NUM_WRITE_THREADS", "1");
     M05_AXI_transactor_param_props.addLong("RUSER_BITS_PER_BYTE", "0");
@@ -12211,11 +13240,11 @@ void mb_block_xbar_1::before_end_of_elaboration()
     M05_AXI_transactor_param_props.addString("READ_WRITE_MODE", "READ_WRITE");
     M05_AXI_transactor_param_props.addString("CLK_DOMAIN", "mb_block_mig_7series_0_0_ui_clk");
 
-    mp_M05_AXI_transactor = new xtlm::xaximm_xtlm2pin_t<32,32,2,1,1,1,1,1>("M05_AXI_transactor", M05_AXI_transactor_param_props);
+    mp_M05_AXI_transactor = new xtlm::xaximm_xtlm2pin_t<32,32,4,1,1,1,1,1>("M05_AXI_transactor", M05_AXI_transactor_param_props);
 
     // M05_AXI' transactor ports
 
-    mp_m_axi_awid_converter_5 = new xsc::common::vector2vector_converter<2,18>("m_axi_awid_converter_5");
+    mp_m_axi_awid_converter_5 = new xsc::common::vector2vector_converter<4,36>("m_axi_awid_converter_5");
     mp_m_axi_awid_converter_5->vector_in(m_m_axi_awid_converter_5_signal);
     mp_m_axi_awid_converter_5->vector_out(m_axi_concat_awid_out_5);
     mp_M05_AXI_transactor->AWID(m_m_axi_awid_converter_5_signal);
@@ -12283,7 +13312,7 @@ void mb_block_xbar_1::before_end_of_elaboration()
     mp_m_axi_wready_converter_5->vector_in(m_axi_split_wready_out_5);
     mp_m_axi_wready_converter_5->scalar_out(m_m_axi_wready_converter_5_signal);
     mp_M05_AXI_transactor->WREADY(m_m_axi_wready_converter_5_signal);
-    mp_m_axi_bid_converter_5 = new xsc::common::vector2vector_converter<18,2>("m_axi_bid_converter_5");
+    mp_m_axi_bid_converter_5 = new xsc::common::vector2vector_converter<36,4>("m_axi_bid_converter_5");
     mp_m_axi_bid_converter_5->vector_in(m_axi_split_bid_out_5);
     mp_m_axi_bid_converter_5->vector_out(m_m_axi_bid_converter_5_signal);
     mp_M05_AXI_transactor->BID(m_m_axi_bid_converter_5_signal);
@@ -12299,7 +13328,7 @@ void mb_block_xbar_1::before_end_of_elaboration()
     mp_m_axi_bready_converter_5->scalar_in(m_m_axi_bready_converter_5_signal);
     mp_m_axi_bready_converter_5->vector_out(m_axi_concat_bready_out_5);
     mp_M05_AXI_transactor->BREADY(m_m_axi_bready_converter_5_signal);
-    mp_m_axi_arid_converter_5 = new xsc::common::vector2vector_converter<2,18>("m_axi_arid_converter_5");
+    mp_m_axi_arid_converter_5 = new xsc::common::vector2vector_converter<4,36>("m_axi_arid_converter_5");
     mp_m_axi_arid_converter_5->vector_in(m_m_axi_arid_converter_5_signal);
     mp_m_axi_arid_converter_5->vector_out(m_axi_concat_arid_out_5);
     mp_M05_AXI_transactor->ARID(m_m_axi_arid_converter_5_signal);
@@ -12347,7 +13376,7 @@ void mb_block_xbar_1::before_end_of_elaboration()
     mp_m_axi_arready_converter_5->vector_in(m_axi_split_arready_out_5);
     mp_m_axi_arready_converter_5->scalar_out(m_m_axi_arready_converter_5_signal);
     mp_M05_AXI_transactor->ARREADY(m_m_axi_arready_converter_5_signal);
-    mp_m_axi_rid_converter_5 = new xsc::common::vector2vector_converter<18,2>("m_axi_rid_converter_5");
+    mp_m_axi_rid_converter_5 = new xsc::common::vector2vector_converter<36,4>("m_axi_rid_converter_5");
     mp_m_axi_rid_converter_5->vector_in(m_axi_split_rid_out_5);
     mp_m_axi_rid_converter_5->vector_out(m_m_axi_rid_converter_5_signal);
     mp_M05_AXI_transactor->RID(m_m_axi_rid_converter_5_signal);
@@ -12393,7 +13422,7 @@ void mb_block_xbar_1::before_end_of_elaboration()
     xsc::common_cpp::properties M06_AXI_transactor_param_props;
     M06_AXI_transactor_param_props.addLong("DATA_WIDTH", "32");
     M06_AXI_transactor_param_props.addLong("FREQ_HZ", "83333333");
-    M06_AXI_transactor_param_props.addLong("ID_WIDTH", "2");
+    M06_AXI_transactor_param_props.addLong("ID_WIDTH", "4");
     M06_AXI_transactor_param_props.addLong("ADDR_WIDTH", "32");
     M06_AXI_transactor_param_props.addLong("AWUSER_WIDTH", "0");
     M06_AXI_transactor_param_props.addLong("ARUSER_WIDTH", "0");
@@ -12409,10 +13438,10 @@ void mb_block_xbar_1::before_end_of_elaboration()
     M06_AXI_transactor_param_props.addLong("HAS_WSTRB", "1");
     M06_AXI_transactor_param_props.addLong("HAS_BRESP", "1");
     M06_AXI_transactor_param_props.addLong("HAS_RRESP", "1");
-    M06_AXI_transactor_param_props.addLong("SUPPORTS_NARROW_BURST", "0");
+    M06_AXI_transactor_param_props.addLong("SUPPORTS_NARROW_BURST", "1");
     M06_AXI_transactor_param_props.addLong("NUM_READ_OUTSTANDING", "8");
     M06_AXI_transactor_param_props.addLong("NUM_WRITE_OUTSTANDING", "32");
-    M06_AXI_transactor_param_props.addLong("MAX_BURST_LENGTH", "8");
+    M06_AXI_transactor_param_props.addLong("MAX_BURST_LENGTH", "256");
     M06_AXI_transactor_param_props.addLong("NUM_READ_THREADS", "1");
     M06_AXI_transactor_param_props.addLong("NUM_WRITE_THREADS", "1");
     M06_AXI_transactor_param_props.addLong("RUSER_BITS_PER_BYTE", "0");
@@ -12424,11 +13453,11 @@ void mb_block_xbar_1::before_end_of_elaboration()
     M06_AXI_transactor_param_props.addString("READ_WRITE_MODE", "READ_WRITE");
     M06_AXI_transactor_param_props.addString("CLK_DOMAIN", "mb_block_mig_7series_0_0_ui_clk");
 
-    mp_M06_AXI_transactor = new xtlm::xaximm_xtlm2pin_t<32,32,2,1,1,1,1,1>("M06_AXI_transactor", M06_AXI_transactor_param_props);
+    mp_M06_AXI_transactor = new xtlm::xaximm_xtlm2pin_t<32,32,4,1,1,1,1,1>("M06_AXI_transactor", M06_AXI_transactor_param_props);
 
     // M06_AXI' transactor ports
 
-    mp_m_axi_awid_converter_6 = new xsc::common::vector2vector_converter<2,18>("m_axi_awid_converter_6");
+    mp_m_axi_awid_converter_6 = new xsc::common::vector2vector_converter<4,36>("m_axi_awid_converter_6");
     mp_m_axi_awid_converter_6->vector_in(m_m_axi_awid_converter_6_signal);
     mp_m_axi_awid_converter_6->vector_out(m_axi_concat_awid_out_6);
     mp_M06_AXI_transactor->AWID(m_m_axi_awid_converter_6_signal);
@@ -12496,7 +13525,7 @@ void mb_block_xbar_1::before_end_of_elaboration()
     mp_m_axi_wready_converter_6->vector_in(m_axi_split_wready_out_6);
     mp_m_axi_wready_converter_6->scalar_out(m_m_axi_wready_converter_6_signal);
     mp_M06_AXI_transactor->WREADY(m_m_axi_wready_converter_6_signal);
-    mp_m_axi_bid_converter_6 = new xsc::common::vector2vector_converter<18,2>("m_axi_bid_converter_6");
+    mp_m_axi_bid_converter_6 = new xsc::common::vector2vector_converter<36,4>("m_axi_bid_converter_6");
     mp_m_axi_bid_converter_6->vector_in(m_axi_split_bid_out_6);
     mp_m_axi_bid_converter_6->vector_out(m_m_axi_bid_converter_6_signal);
     mp_M06_AXI_transactor->BID(m_m_axi_bid_converter_6_signal);
@@ -12512,7 +13541,7 @@ void mb_block_xbar_1::before_end_of_elaboration()
     mp_m_axi_bready_converter_6->scalar_in(m_m_axi_bready_converter_6_signal);
     mp_m_axi_bready_converter_6->vector_out(m_axi_concat_bready_out_6);
     mp_M06_AXI_transactor->BREADY(m_m_axi_bready_converter_6_signal);
-    mp_m_axi_arid_converter_6 = new xsc::common::vector2vector_converter<2,18>("m_axi_arid_converter_6");
+    mp_m_axi_arid_converter_6 = new xsc::common::vector2vector_converter<4,36>("m_axi_arid_converter_6");
     mp_m_axi_arid_converter_6->vector_in(m_m_axi_arid_converter_6_signal);
     mp_m_axi_arid_converter_6->vector_out(m_axi_concat_arid_out_6);
     mp_M06_AXI_transactor->ARID(m_m_axi_arid_converter_6_signal);
@@ -12560,7 +13589,7 @@ void mb_block_xbar_1::before_end_of_elaboration()
     mp_m_axi_arready_converter_6->vector_in(m_axi_split_arready_out_6);
     mp_m_axi_arready_converter_6->scalar_out(m_m_axi_arready_converter_6_signal);
     mp_M06_AXI_transactor->ARREADY(m_m_axi_arready_converter_6_signal);
-    mp_m_axi_rid_converter_6 = new xsc::common::vector2vector_converter<18,2>("m_axi_rid_converter_6");
+    mp_m_axi_rid_converter_6 = new xsc::common::vector2vector_converter<36,4>("m_axi_rid_converter_6");
     mp_m_axi_rid_converter_6->vector_in(m_axi_split_rid_out_6);
     mp_m_axi_rid_converter_6->vector_out(m_m_axi_rid_converter_6_signal);
     mp_M06_AXI_transactor->RID(m_m_axi_rid_converter_6_signal);
@@ -12606,7 +13635,7 @@ void mb_block_xbar_1::before_end_of_elaboration()
     xsc::common_cpp::properties M07_AXI_transactor_param_props;
     M07_AXI_transactor_param_props.addLong("DATA_WIDTH", "32");
     M07_AXI_transactor_param_props.addLong("FREQ_HZ", "83333333");
-    M07_AXI_transactor_param_props.addLong("ID_WIDTH", "2");
+    M07_AXI_transactor_param_props.addLong("ID_WIDTH", "4");
     M07_AXI_transactor_param_props.addLong("ADDR_WIDTH", "32");
     M07_AXI_transactor_param_props.addLong("AWUSER_WIDTH", "0");
     M07_AXI_transactor_param_props.addLong("ARUSER_WIDTH", "0");
@@ -12622,10 +13651,10 @@ void mb_block_xbar_1::before_end_of_elaboration()
     M07_AXI_transactor_param_props.addLong("HAS_WSTRB", "1");
     M07_AXI_transactor_param_props.addLong("HAS_BRESP", "1");
     M07_AXI_transactor_param_props.addLong("HAS_RRESP", "1");
-    M07_AXI_transactor_param_props.addLong("SUPPORTS_NARROW_BURST", "0");
+    M07_AXI_transactor_param_props.addLong("SUPPORTS_NARROW_BURST", "1");
     M07_AXI_transactor_param_props.addLong("NUM_READ_OUTSTANDING", "8");
     M07_AXI_transactor_param_props.addLong("NUM_WRITE_OUTSTANDING", "32");
-    M07_AXI_transactor_param_props.addLong("MAX_BURST_LENGTH", "8");
+    M07_AXI_transactor_param_props.addLong("MAX_BURST_LENGTH", "256");
     M07_AXI_transactor_param_props.addLong("NUM_READ_THREADS", "1");
     M07_AXI_transactor_param_props.addLong("NUM_WRITE_THREADS", "1");
     M07_AXI_transactor_param_props.addLong("RUSER_BITS_PER_BYTE", "0");
@@ -12637,11 +13666,11 @@ void mb_block_xbar_1::before_end_of_elaboration()
     M07_AXI_transactor_param_props.addString("READ_WRITE_MODE", "READ_WRITE");
     M07_AXI_transactor_param_props.addString("CLK_DOMAIN", "mb_block_mig_7series_0_0_ui_clk");
 
-    mp_M07_AXI_transactor = new xtlm::xaximm_xtlm2pin_t<32,32,2,1,1,1,1,1>("M07_AXI_transactor", M07_AXI_transactor_param_props);
+    mp_M07_AXI_transactor = new xtlm::xaximm_xtlm2pin_t<32,32,4,1,1,1,1,1>("M07_AXI_transactor", M07_AXI_transactor_param_props);
 
     // M07_AXI' transactor ports
 
-    mp_m_axi_awid_converter_7 = new xsc::common::vector2vector_converter<2,18>("m_axi_awid_converter_7");
+    mp_m_axi_awid_converter_7 = new xsc::common::vector2vector_converter<4,36>("m_axi_awid_converter_7");
     mp_m_axi_awid_converter_7->vector_in(m_m_axi_awid_converter_7_signal);
     mp_m_axi_awid_converter_7->vector_out(m_axi_concat_awid_out_7);
     mp_M07_AXI_transactor->AWID(m_m_axi_awid_converter_7_signal);
@@ -12709,7 +13738,7 @@ void mb_block_xbar_1::before_end_of_elaboration()
     mp_m_axi_wready_converter_7->vector_in(m_axi_split_wready_out_7);
     mp_m_axi_wready_converter_7->scalar_out(m_m_axi_wready_converter_7_signal);
     mp_M07_AXI_transactor->WREADY(m_m_axi_wready_converter_7_signal);
-    mp_m_axi_bid_converter_7 = new xsc::common::vector2vector_converter<18,2>("m_axi_bid_converter_7");
+    mp_m_axi_bid_converter_7 = new xsc::common::vector2vector_converter<36,4>("m_axi_bid_converter_7");
     mp_m_axi_bid_converter_7->vector_in(m_axi_split_bid_out_7);
     mp_m_axi_bid_converter_7->vector_out(m_m_axi_bid_converter_7_signal);
     mp_M07_AXI_transactor->BID(m_m_axi_bid_converter_7_signal);
@@ -12725,7 +13754,7 @@ void mb_block_xbar_1::before_end_of_elaboration()
     mp_m_axi_bready_converter_7->scalar_in(m_m_axi_bready_converter_7_signal);
     mp_m_axi_bready_converter_7->vector_out(m_axi_concat_bready_out_7);
     mp_M07_AXI_transactor->BREADY(m_m_axi_bready_converter_7_signal);
-    mp_m_axi_arid_converter_7 = new xsc::common::vector2vector_converter<2,18>("m_axi_arid_converter_7");
+    mp_m_axi_arid_converter_7 = new xsc::common::vector2vector_converter<4,36>("m_axi_arid_converter_7");
     mp_m_axi_arid_converter_7->vector_in(m_m_axi_arid_converter_7_signal);
     mp_m_axi_arid_converter_7->vector_out(m_axi_concat_arid_out_7);
     mp_M07_AXI_transactor->ARID(m_m_axi_arid_converter_7_signal);
@@ -12773,7 +13802,7 @@ void mb_block_xbar_1::before_end_of_elaboration()
     mp_m_axi_arready_converter_7->vector_in(m_axi_split_arready_out_7);
     mp_m_axi_arready_converter_7->scalar_out(m_m_axi_arready_converter_7_signal);
     mp_M07_AXI_transactor->ARREADY(m_m_axi_arready_converter_7_signal);
-    mp_m_axi_rid_converter_7 = new xsc::common::vector2vector_converter<18,2>("m_axi_rid_converter_7");
+    mp_m_axi_rid_converter_7 = new xsc::common::vector2vector_converter<36,4>("m_axi_rid_converter_7");
     mp_m_axi_rid_converter_7->vector_in(m_axi_split_rid_out_7);
     mp_m_axi_rid_converter_7->vector_out(m_m_axi_rid_converter_7_signal);
     mp_M07_AXI_transactor->RID(m_m_axi_rid_converter_7_signal);
@@ -12819,7 +13848,7 @@ void mb_block_xbar_1::before_end_of_elaboration()
     xsc::common_cpp::properties M08_AXI_transactor_param_props;
     M08_AXI_transactor_param_props.addLong("DATA_WIDTH", "32");
     M08_AXI_transactor_param_props.addLong("FREQ_HZ", "83333333");
-    M08_AXI_transactor_param_props.addLong("ID_WIDTH", "2");
+    M08_AXI_transactor_param_props.addLong("ID_WIDTH", "4");
     M08_AXI_transactor_param_props.addLong("ADDR_WIDTH", "32");
     M08_AXI_transactor_param_props.addLong("AWUSER_WIDTH", "0");
     M08_AXI_transactor_param_props.addLong("ARUSER_WIDTH", "0");
@@ -12835,10 +13864,10 @@ void mb_block_xbar_1::before_end_of_elaboration()
     M08_AXI_transactor_param_props.addLong("HAS_WSTRB", "1");
     M08_AXI_transactor_param_props.addLong("HAS_BRESP", "1");
     M08_AXI_transactor_param_props.addLong("HAS_RRESP", "1");
-    M08_AXI_transactor_param_props.addLong("SUPPORTS_NARROW_BURST", "0");
+    M08_AXI_transactor_param_props.addLong("SUPPORTS_NARROW_BURST", "1");
     M08_AXI_transactor_param_props.addLong("NUM_READ_OUTSTANDING", "8");
     M08_AXI_transactor_param_props.addLong("NUM_WRITE_OUTSTANDING", "32");
-    M08_AXI_transactor_param_props.addLong("MAX_BURST_LENGTH", "8");
+    M08_AXI_transactor_param_props.addLong("MAX_BURST_LENGTH", "256");
     M08_AXI_transactor_param_props.addLong("NUM_READ_THREADS", "1");
     M08_AXI_transactor_param_props.addLong("NUM_WRITE_THREADS", "1");
     M08_AXI_transactor_param_props.addLong("RUSER_BITS_PER_BYTE", "0");
@@ -12850,11 +13879,11 @@ void mb_block_xbar_1::before_end_of_elaboration()
     M08_AXI_transactor_param_props.addString("READ_WRITE_MODE", "READ_WRITE");
     M08_AXI_transactor_param_props.addString("CLK_DOMAIN", "mb_block_mig_7series_0_0_ui_clk");
 
-    mp_M08_AXI_transactor = new xtlm::xaximm_xtlm2pin_t<32,32,2,1,1,1,1,1>("M08_AXI_transactor", M08_AXI_transactor_param_props);
+    mp_M08_AXI_transactor = new xtlm::xaximm_xtlm2pin_t<32,32,4,1,1,1,1,1>("M08_AXI_transactor", M08_AXI_transactor_param_props);
 
     // M08_AXI' transactor ports
 
-    mp_m_axi_awid_converter_8 = new xsc::common::vector2vector_converter<2,18>("m_axi_awid_converter_8");
+    mp_m_axi_awid_converter_8 = new xsc::common::vector2vector_converter<4,36>("m_axi_awid_converter_8");
     mp_m_axi_awid_converter_8->vector_in(m_m_axi_awid_converter_8_signal);
     mp_m_axi_awid_converter_8->vector_out(m_axi_concat_awid_out_8);
     mp_M08_AXI_transactor->AWID(m_m_axi_awid_converter_8_signal);
@@ -12922,7 +13951,7 @@ void mb_block_xbar_1::before_end_of_elaboration()
     mp_m_axi_wready_converter_8->vector_in(m_axi_split_wready_out_8);
     mp_m_axi_wready_converter_8->scalar_out(m_m_axi_wready_converter_8_signal);
     mp_M08_AXI_transactor->WREADY(m_m_axi_wready_converter_8_signal);
-    mp_m_axi_bid_converter_8 = new xsc::common::vector2vector_converter<18,2>("m_axi_bid_converter_8");
+    mp_m_axi_bid_converter_8 = new xsc::common::vector2vector_converter<36,4>("m_axi_bid_converter_8");
     mp_m_axi_bid_converter_8->vector_in(m_axi_split_bid_out_8);
     mp_m_axi_bid_converter_8->vector_out(m_m_axi_bid_converter_8_signal);
     mp_M08_AXI_transactor->BID(m_m_axi_bid_converter_8_signal);
@@ -12938,7 +13967,7 @@ void mb_block_xbar_1::before_end_of_elaboration()
     mp_m_axi_bready_converter_8->scalar_in(m_m_axi_bready_converter_8_signal);
     mp_m_axi_bready_converter_8->vector_out(m_axi_concat_bready_out_8);
     mp_M08_AXI_transactor->BREADY(m_m_axi_bready_converter_8_signal);
-    mp_m_axi_arid_converter_8 = new xsc::common::vector2vector_converter<2,18>("m_axi_arid_converter_8");
+    mp_m_axi_arid_converter_8 = new xsc::common::vector2vector_converter<4,36>("m_axi_arid_converter_8");
     mp_m_axi_arid_converter_8->vector_in(m_m_axi_arid_converter_8_signal);
     mp_m_axi_arid_converter_8->vector_out(m_axi_concat_arid_out_8);
     mp_M08_AXI_transactor->ARID(m_m_axi_arid_converter_8_signal);
@@ -12986,7 +14015,7 @@ void mb_block_xbar_1::before_end_of_elaboration()
     mp_m_axi_arready_converter_8->vector_in(m_axi_split_arready_out_8);
     mp_m_axi_arready_converter_8->scalar_out(m_m_axi_arready_converter_8_signal);
     mp_M08_AXI_transactor->ARREADY(m_m_axi_arready_converter_8_signal);
-    mp_m_axi_rid_converter_8 = new xsc::common::vector2vector_converter<18,2>("m_axi_rid_converter_8");
+    mp_m_axi_rid_converter_8 = new xsc::common::vector2vector_converter<36,4>("m_axi_rid_converter_8");
     mp_m_axi_rid_converter_8->vector_in(m_axi_split_rid_out_8);
     mp_m_axi_rid_converter_8->vector_out(m_m_axi_rid_converter_8_signal);
     mp_M08_AXI_transactor->RID(m_m_axi_rid_converter_8_signal);
@@ -13271,6 +14300,44 @@ mb_block_xbar_1::mb_block_xbar_1(const sc_core::sc_module_name& nm) : mb_block_x
   mp_m_axi_rlast_converter_2 = NULL;
   mp_m_axi_rvalid_converter_2 = NULL;
   mp_m_axi_rready_converter_2 = NULL;
+  mp_S03_AXI_transactor = NULL;
+  mp_s_axi_awid_converter_3 = NULL;
+  mp_s_axi_awaddr_converter_3 = NULL;
+  mp_s_axi_awlen_converter_3 = NULL;
+  mp_s_axi_awsize_converter_3 = NULL;
+  mp_s_axi_awburst_converter_3 = NULL;
+  mp_s_axi_awlock_converter_3 = NULL;
+  mp_s_axi_awcache_converter_3 = NULL;
+  mp_s_axi_awprot_converter_3 = NULL;
+  mp_s_axi_awqos_converter_3 = NULL;
+  mp_s_axi_awvalid_converter_3 = NULL;
+  mp_s_axi_awready_converter_3 = NULL;
+  mp_s_axi_wdata_converter_3 = NULL;
+  mp_s_axi_wstrb_converter_3 = NULL;
+  mp_s_axi_wlast_converter_3 = NULL;
+  mp_s_axi_wvalid_converter_3 = NULL;
+  mp_s_axi_wready_converter_3 = NULL;
+  mp_s_axi_bid_converter_3 = NULL;
+  mp_s_axi_bresp_converter_3 = NULL;
+  mp_s_axi_bvalid_converter_3 = NULL;
+  mp_s_axi_bready_converter_3 = NULL;
+  mp_s_axi_arid_converter_3 = NULL;
+  mp_s_axi_araddr_converter_3 = NULL;
+  mp_s_axi_arlen_converter_3 = NULL;
+  mp_s_axi_arsize_converter_3 = NULL;
+  mp_s_axi_arburst_converter_3 = NULL;
+  mp_s_axi_arlock_converter_3 = NULL;
+  mp_s_axi_arcache_converter_3 = NULL;
+  mp_s_axi_arprot_converter_3 = NULL;
+  mp_s_axi_arqos_converter_3 = NULL;
+  mp_s_axi_arvalid_converter_3 = NULL;
+  mp_s_axi_arready_converter_3 = NULL;
+  mp_s_axi_rid_converter_3 = NULL;
+  mp_s_axi_rdata_converter_3 = NULL;
+  mp_s_axi_rresp_converter_3 = NULL;
+  mp_s_axi_rlast_converter_3 = NULL;
+  mp_s_axi_rvalid_converter_3 = NULL;
+  mp_s_axi_rready_converter_3 = NULL;
   mp_M03_AXI_transactor = NULL;
   mp_m_axi_awid_converter_3 = NULL;
   mp_m_axi_awaddr_converter_3 = NULL;
@@ -13596,7 +14663,7 @@ mb_block_xbar_1::mb_block_xbar_1(const sc_core::sc_module_name& nm) : mb_block_x
     xsc::common_cpp::properties S00_AXI_transactor_param_props;
     S00_AXI_transactor_param_props.addLong("DATA_WIDTH", "32");
     S00_AXI_transactor_param_props.addLong("FREQ_HZ", "83333333");
-    S00_AXI_transactor_param_props.addLong("ID_WIDTH", "2");
+    S00_AXI_transactor_param_props.addLong("ID_WIDTH", "4");
     S00_AXI_transactor_param_props.addLong("ADDR_WIDTH", "32");
     S00_AXI_transactor_param_props.addLong("AWUSER_WIDTH", "0");
     S00_AXI_transactor_param_props.addLong("ARUSER_WIDTH", "0");
@@ -13627,297 +14694,297 @@ mb_block_xbar_1::mb_block_xbar_1(const sc_core::sc_module_name& nm) : mb_block_x
     S00_AXI_transactor_param_props.addString("READ_WRITE_MODE", "READ_WRITE");
     S00_AXI_transactor_param_props.addString("CLK_DOMAIN", "mb_block_mig_7series_0_0_ui_clk");
 
-    mp_S00_AXI_transactor = new xtlm::xaximm_pin2xtlm_t<32,32,2,1,1,1,1,1>("S00_AXI_transactor", S00_AXI_transactor_param_props);
-  mp_s_axi_awid_converter_0 = new xsc::common::vector2vector_converter<6,2>("s_axi_awid_converter_0");
-  mp_s_axi_split_awid = new xsc::xsc_split<6, 3>("s_axi_split_awid");
+    mp_S00_AXI_transactor = new xtlm::xaximm_pin2xtlm_t<32,32,4,1,1,1,1,1>("S00_AXI_transactor", S00_AXI_transactor_param_props);
+  mp_s_axi_awid_converter_0 = new xsc::common::vector2vector_converter<16,4>("s_axi_awid_converter_0");
+  mp_s_axi_split_awid = new xsc::xsc_split<16, 4>("s_axi_split_awid");
   mp_s_axi_split_awid->in_port(s_axi_awid);
   mp_s_axi_split_awid->out_port[0](s_axi_split_awid_out_0);
-    mp_s_axi_split_awid->add_mask(0,2,0);
+    mp_s_axi_split_awid->add_mask(0,4,0);
   mp_s_axi_awid_converter_0->vector_in(s_axi_split_awid_out_0);
   mp_s_axi_awid_converter_0->vector_out(m_s_axi_awid_converter_0_signal);
   mp_S00_AXI_transactor->AWID(m_s_axi_awid_converter_0_signal);
-  mp_s_axi_awaddr_converter_0 = new xsc::common::vector2vector_converter<96,32>("s_axi_awaddr_converter_0");
-  mp_s_axi_split_awaddr = new xsc::xsc_split<96, 3>("s_axi_split_awaddr");
+  mp_s_axi_awaddr_converter_0 = new xsc::common::vector2vector_converter<128,32>("s_axi_awaddr_converter_0");
+  mp_s_axi_split_awaddr = new xsc::xsc_split<128, 4>("s_axi_split_awaddr");
   mp_s_axi_split_awaddr->in_port(s_axi_awaddr);
   mp_s_axi_split_awaddr->out_port[0](s_axi_split_awaddr_out_0);
     mp_s_axi_split_awaddr->add_mask(0,32,0);
   mp_s_axi_awaddr_converter_0->vector_in(s_axi_split_awaddr_out_0);
   mp_s_axi_awaddr_converter_0->vector_out(m_s_axi_awaddr_converter_0_signal);
   mp_S00_AXI_transactor->AWADDR(m_s_axi_awaddr_converter_0_signal);
-  mp_s_axi_awlen_converter_0 = new xsc::common::vector2vector_converter<24,8>("s_axi_awlen_converter_0");
-  mp_s_axi_split_awlen = new xsc::xsc_split<24, 3>("s_axi_split_awlen");
+  mp_s_axi_awlen_converter_0 = new xsc::common::vector2vector_converter<32,8>("s_axi_awlen_converter_0");
+  mp_s_axi_split_awlen = new xsc::xsc_split<32, 4>("s_axi_split_awlen");
   mp_s_axi_split_awlen->in_port(s_axi_awlen);
   mp_s_axi_split_awlen->out_port[0](s_axi_split_awlen_out_0);
     mp_s_axi_split_awlen->add_mask(0,8,0);
   mp_s_axi_awlen_converter_0->vector_in(s_axi_split_awlen_out_0);
   mp_s_axi_awlen_converter_0->vector_out(m_s_axi_awlen_converter_0_signal);
   mp_S00_AXI_transactor->AWLEN(m_s_axi_awlen_converter_0_signal);
-  mp_s_axi_awsize_converter_0 = new xsc::common::vector2vector_converter<9,3>("s_axi_awsize_converter_0");
-  mp_s_axi_split_awsize = new xsc::xsc_split<9, 3>("s_axi_split_awsize");
+  mp_s_axi_awsize_converter_0 = new xsc::common::vector2vector_converter<12,3>("s_axi_awsize_converter_0");
+  mp_s_axi_split_awsize = new xsc::xsc_split<12, 4>("s_axi_split_awsize");
   mp_s_axi_split_awsize->in_port(s_axi_awsize);
   mp_s_axi_split_awsize->out_port[0](s_axi_split_awsize_out_0);
     mp_s_axi_split_awsize->add_mask(0,3,0);
   mp_s_axi_awsize_converter_0->vector_in(s_axi_split_awsize_out_0);
   mp_s_axi_awsize_converter_0->vector_out(m_s_axi_awsize_converter_0_signal);
   mp_S00_AXI_transactor->AWSIZE(m_s_axi_awsize_converter_0_signal);
-  mp_s_axi_awburst_converter_0 = new xsc::common::vector2vector_converter<6,2>("s_axi_awburst_converter_0");
-  mp_s_axi_split_awburst = new xsc::xsc_split<6, 3>("s_axi_split_awburst");
+  mp_s_axi_awburst_converter_0 = new xsc::common::vector2vector_converter<8,2>("s_axi_awburst_converter_0");
+  mp_s_axi_split_awburst = new xsc::xsc_split<8, 4>("s_axi_split_awburst");
   mp_s_axi_split_awburst->in_port(s_axi_awburst);
   mp_s_axi_split_awburst->out_port[0](s_axi_split_awburst_out_0);
     mp_s_axi_split_awburst->add_mask(0,2,0);
   mp_s_axi_awburst_converter_0->vector_in(s_axi_split_awburst_out_0);
   mp_s_axi_awburst_converter_0->vector_out(m_s_axi_awburst_converter_0_signal);
   mp_S00_AXI_transactor->AWBURST(m_s_axi_awburst_converter_0_signal);
-  mp_s_axi_awlock_converter_0 = new xsc::common::vectorN2scalar_converter<3>("s_axi_awlock_converter_0");
-  mp_s_axi_split_awlock = new xsc::xsc_split<3, 3>("s_axi_split_awlock");
+  mp_s_axi_awlock_converter_0 = new xsc::common::vectorN2scalar_converter<4>("s_axi_awlock_converter_0");
+  mp_s_axi_split_awlock = new xsc::xsc_split<4, 4>("s_axi_split_awlock");
   mp_s_axi_split_awlock->in_port(s_axi_awlock);
   mp_s_axi_split_awlock->out_port[0](s_axi_split_awlock_out_0);
     mp_s_axi_split_awlock->add_mask(0,1,0);
   mp_s_axi_awlock_converter_0->vector_in(s_axi_split_awlock_out_0);
   mp_s_axi_awlock_converter_0->scalar_out(m_s_axi_awlock_converter_0_signal);
   mp_S00_AXI_transactor->AWLOCK(m_s_axi_awlock_converter_0_signal);
-  mp_s_axi_awcache_converter_0 = new xsc::common::vector2vector_converter<12,4>("s_axi_awcache_converter_0");
-  mp_s_axi_split_awcache = new xsc::xsc_split<12, 3>("s_axi_split_awcache");
+  mp_s_axi_awcache_converter_0 = new xsc::common::vector2vector_converter<16,4>("s_axi_awcache_converter_0");
+  mp_s_axi_split_awcache = new xsc::xsc_split<16, 4>("s_axi_split_awcache");
   mp_s_axi_split_awcache->in_port(s_axi_awcache);
   mp_s_axi_split_awcache->out_port[0](s_axi_split_awcache_out_0);
     mp_s_axi_split_awcache->add_mask(0,4,0);
   mp_s_axi_awcache_converter_0->vector_in(s_axi_split_awcache_out_0);
   mp_s_axi_awcache_converter_0->vector_out(m_s_axi_awcache_converter_0_signal);
   mp_S00_AXI_transactor->AWCACHE(m_s_axi_awcache_converter_0_signal);
-  mp_s_axi_awprot_converter_0 = new xsc::common::vector2vector_converter<9,3>("s_axi_awprot_converter_0");
-  mp_s_axi_split_awprot = new xsc::xsc_split<9, 3>("s_axi_split_awprot");
+  mp_s_axi_awprot_converter_0 = new xsc::common::vector2vector_converter<12,3>("s_axi_awprot_converter_0");
+  mp_s_axi_split_awprot = new xsc::xsc_split<12, 4>("s_axi_split_awprot");
   mp_s_axi_split_awprot->in_port(s_axi_awprot);
   mp_s_axi_split_awprot->out_port[0](s_axi_split_awprot_out_0);
     mp_s_axi_split_awprot->add_mask(0,3,0);
   mp_s_axi_awprot_converter_0->vector_in(s_axi_split_awprot_out_0);
   mp_s_axi_awprot_converter_0->vector_out(m_s_axi_awprot_converter_0_signal);
   mp_S00_AXI_transactor->AWPROT(m_s_axi_awprot_converter_0_signal);
-  mp_s_axi_awqos_converter_0 = new xsc::common::vector2vector_converter<12,4>("s_axi_awqos_converter_0");
-  mp_s_axi_split_awqos = new xsc::xsc_split<12, 3>("s_axi_split_awqos");
+  mp_s_axi_awqos_converter_0 = new xsc::common::vector2vector_converter<16,4>("s_axi_awqos_converter_0");
+  mp_s_axi_split_awqos = new xsc::xsc_split<16, 4>("s_axi_split_awqos");
   mp_s_axi_split_awqos->in_port(s_axi_awqos);
   mp_s_axi_split_awqos->out_port[0](s_axi_split_awqos_out_0);
     mp_s_axi_split_awqos->add_mask(0,4,0);
   mp_s_axi_awqos_converter_0->vector_in(s_axi_split_awqos_out_0);
   mp_s_axi_awqos_converter_0->vector_out(m_s_axi_awqos_converter_0_signal);
   mp_S00_AXI_transactor->AWQOS(m_s_axi_awqos_converter_0_signal);
-  mp_s_axi_awvalid_converter_0 = new xsc::common::vectorN2scalar_converter<3>("s_axi_awvalid_converter_0");
-  mp_s_axi_split_awvalid = new xsc::xsc_split<3, 3>("s_axi_split_awvalid");
+  mp_s_axi_awvalid_converter_0 = new xsc::common::vectorN2scalar_converter<4>("s_axi_awvalid_converter_0");
+  mp_s_axi_split_awvalid = new xsc::xsc_split<4, 4>("s_axi_split_awvalid");
   mp_s_axi_split_awvalid->in_port(s_axi_awvalid);
   mp_s_axi_split_awvalid->out_port[0](s_axi_split_awvalid_out_0);
     mp_s_axi_split_awvalid->add_mask(0,1,0);
   mp_s_axi_awvalid_converter_0->vector_in(s_axi_split_awvalid_out_0);
   mp_s_axi_awvalid_converter_0->scalar_out(m_s_axi_awvalid_converter_0_signal);
   mp_S00_AXI_transactor->AWVALID(m_s_axi_awvalid_converter_0_signal);
-  mp_s_axi_awready_converter_0 = new xsc::common::scalar2vectorN_converter<3>("s_axi_awready_converter_0");
-  mp_s_axi_concat_awready = new xsc::xsc_concatenator<3, 3>("s_axi_concat_awready");
+  mp_s_axi_awready_converter_0 = new xsc::common::scalar2vectorN_converter<4>("s_axi_awready_converter_0");
+  mp_s_axi_concat_awready = new xsc::xsc_concatenator<4, 4>("s_axi_concat_awready");
   mp_s_axi_concat_awready->in_port[0](s_axi_concat_awready_out_0);
   mp_s_axi_concat_awready->out_port(s_axi_awready);
     mp_s_axi_concat_awready->offset_port(0, 0);
   mp_s_axi_awready_converter_0->scalar_in(m_s_axi_awready_converter_0_signal);
   mp_s_axi_awready_converter_0->vector_out(s_axi_concat_awready_out_0);
   mp_S00_AXI_transactor->AWREADY(m_s_axi_awready_converter_0_signal);
-  mp_s_axi_wdata_converter_0 = new xsc::common::vector2vector_converter<96,32>("s_axi_wdata_converter_0");
-  mp_s_axi_split_wdata = new xsc::xsc_split<96, 3>("s_axi_split_wdata");
+  mp_s_axi_wdata_converter_0 = new xsc::common::vector2vector_converter<128,32>("s_axi_wdata_converter_0");
+  mp_s_axi_split_wdata = new xsc::xsc_split<128, 4>("s_axi_split_wdata");
   mp_s_axi_split_wdata->in_port(s_axi_wdata);
   mp_s_axi_split_wdata->out_port[0](s_axi_split_wdata_out_0);
     mp_s_axi_split_wdata->add_mask(0,32,0);
   mp_s_axi_wdata_converter_0->vector_in(s_axi_split_wdata_out_0);
   mp_s_axi_wdata_converter_0->vector_out(m_s_axi_wdata_converter_0_signal);
   mp_S00_AXI_transactor->WDATA(m_s_axi_wdata_converter_0_signal);
-  mp_s_axi_wstrb_converter_0 = new xsc::common::vector2vector_converter<12,4>("s_axi_wstrb_converter_0");
-  mp_s_axi_split_wstrb = new xsc::xsc_split<12, 3>("s_axi_split_wstrb");
+  mp_s_axi_wstrb_converter_0 = new xsc::common::vector2vector_converter<16,4>("s_axi_wstrb_converter_0");
+  mp_s_axi_split_wstrb = new xsc::xsc_split<16, 4>("s_axi_split_wstrb");
   mp_s_axi_split_wstrb->in_port(s_axi_wstrb);
   mp_s_axi_split_wstrb->out_port[0](s_axi_split_wstrb_out_0);
     mp_s_axi_split_wstrb->add_mask(0,4,0);
   mp_s_axi_wstrb_converter_0->vector_in(s_axi_split_wstrb_out_0);
   mp_s_axi_wstrb_converter_0->vector_out(m_s_axi_wstrb_converter_0_signal);
   mp_S00_AXI_transactor->WSTRB(m_s_axi_wstrb_converter_0_signal);
-  mp_s_axi_wlast_converter_0 = new xsc::common::vectorN2scalar_converter<3>("s_axi_wlast_converter_0");
-  mp_s_axi_split_wlast = new xsc::xsc_split<3, 3>("s_axi_split_wlast");
+  mp_s_axi_wlast_converter_0 = new xsc::common::vectorN2scalar_converter<4>("s_axi_wlast_converter_0");
+  mp_s_axi_split_wlast = new xsc::xsc_split<4, 4>("s_axi_split_wlast");
   mp_s_axi_split_wlast->in_port(s_axi_wlast);
   mp_s_axi_split_wlast->out_port[0](s_axi_split_wlast_out_0);
     mp_s_axi_split_wlast->add_mask(0,1,0);
   mp_s_axi_wlast_converter_0->vector_in(s_axi_split_wlast_out_0);
   mp_s_axi_wlast_converter_0->scalar_out(m_s_axi_wlast_converter_0_signal);
   mp_S00_AXI_transactor->WLAST(m_s_axi_wlast_converter_0_signal);
-  mp_s_axi_wvalid_converter_0 = new xsc::common::vectorN2scalar_converter<3>("s_axi_wvalid_converter_0");
-  mp_s_axi_split_wvalid = new xsc::xsc_split<3, 3>("s_axi_split_wvalid");
+  mp_s_axi_wvalid_converter_0 = new xsc::common::vectorN2scalar_converter<4>("s_axi_wvalid_converter_0");
+  mp_s_axi_split_wvalid = new xsc::xsc_split<4, 4>("s_axi_split_wvalid");
   mp_s_axi_split_wvalid->in_port(s_axi_wvalid);
   mp_s_axi_split_wvalid->out_port[0](s_axi_split_wvalid_out_0);
     mp_s_axi_split_wvalid->add_mask(0,1,0);
   mp_s_axi_wvalid_converter_0->vector_in(s_axi_split_wvalid_out_0);
   mp_s_axi_wvalid_converter_0->scalar_out(m_s_axi_wvalid_converter_0_signal);
   mp_S00_AXI_transactor->WVALID(m_s_axi_wvalid_converter_0_signal);
-  mp_s_axi_wready_converter_0 = new xsc::common::scalar2vectorN_converter<3>("s_axi_wready_converter_0");
-  mp_s_axi_concat_wready = new xsc::xsc_concatenator<3, 3>("s_axi_concat_wready");
+  mp_s_axi_wready_converter_0 = new xsc::common::scalar2vectorN_converter<4>("s_axi_wready_converter_0");
+  mp_s_axi_concat_wready = new xsc::xsc_concatenator<4, 4>("s_axi_concat_wready");
   mp_s_axi_concat_wready->in_port[0](s_axi_concat_wready_out_0);
   mp_s_axi_concat_wready->out_port(s_axi_wready);
     mp_s_axi_concat_wready->offset_port(0, 0);
   mp_s_axi_wready_converter_0->scalar_in(m_s_axi_wready_converter_0_signal);
   mp_s_axi_wready_converter_0->vector_out(s_axi_concat_wready_out_0);
   mp_S00_AXI_transactor->WREADY(m_s_axi_wready_converter_0_signal);
-  mp_s_axi_bid_converter_0 = new xsc::common::vector2vector_converter<2,6>("s_axi_bid_converter_0");
-  mp_s_axi_concat_bid = new xsc::xsc_concatenator<6, 3>("s_axi_concat_bid");
+  mp_s_axi_bid_converter_0 = new xsc::common::vector2vector_converter<4,16>("s_axi_bid_converter_0");
+  mp_s_axi_concat_bid = new xsc::xsc_concatenator<16, 4>("s_axi_concat_bid");
   mp_s_axi_concat_bid->in_port[0](s_axi_concat_bid_out_0);
   mp_s_axi_concat_bid->out_port(s_axi_bid);
     mp_s_axi_concat_bid->offset_port(0, 0);
   mp_s_axi_bid_converter_0->vector_in(m_s_axi_bid_converter_0_signal);
   mp_s_axi_bid_converter_0->vector_out(s_axi_concat_bid_out_0);
   mp_S00_AXI_transactor->BID(m_s_axi_bid_converter_0_signal);
-  mp_s_axi_bresp_converter_0 = new xsc::common::vector2vector_converter<2,6>("s_axi_bresp_converter_0");
-  mp_s_axi_concat_bresp = new xsc::xsc_concatenator<6, 3>("s_axi_concat_bresp");
+  mp_s_axi_bresp_converter_0 = new xsc::common::vector2vector_converter<2,8>("s_axi_bresp_converter_0");
+  mp_s_axi_concat_bresp = new xsc::xsc_concatenator<8, 4>("s_axi_concat_bresp");
   mp_s_axi_concat_bresp->in_port[0](s_axi_concat_bresp_out_0);
   mp_s_axi_concat_bresp->out_port(s_axi_bresp);
     mp_s_axi_concat_bresp->offset_port(0, 0);
   mp_s_axi_bresp_converter_0->vector_in(m_s_axi_bresp_converter_0_signal);
   mp_s_axi_bresp_converter_0->vector_out(s_axi_concat_bresp_out_0);
   mp_S00_AXI_transactor->BRESP(m_s_axi_bresp_converter_0_signal);
-  mp_s_axi_bvalid_converter_0 = new xsc::common::scalar2vectorN_converter<3>("s_axi_bvalid_converter_0");
-  mp_s_axi_concat_bvalid = new xsc::xsc_concatenator<3, 3>("s_axi_concat_bvalid");
+  mp_s_axi_bvalid_converter_0 = new xsc::common::scalar2vectorN_converter<4>("s_axi_bvalid_converter_0");
+  mp_s_axi_concat_bvalid = new xsc::xsc_concatenator<4, 4>("s_axi_concat_bvalid");
   mp_s_axi_concat_bvalid->in_port[0](s_axi_concat_bvalid_out_0);
   mp_s_axi_concat_bvalid->out_port(s_axi_bvalid);
     mp_s_axi_concat_bvalid->offset_port(0, 0);
   mp_s_axi_bvalid_converter_0->scalar_in(m_s_axi_bvalid_converter_0_signal);
   mp_s_axi_bvalid_converter_0->vector_out(s_axi_concat_bvalid_out_0);
   mp_S00_AXI_transactor->BVALID(m_s_axi_bvalid_converter_0_signal);
-  mp_s_axi_bready_converter_0 = new xsc::common::vectorN2scalar_converter<3>("s_axi_bready_converter_0");
-  mp_s_axi_split_bready = new xsc::xsc_split<3, 3>("s_axi_split_bready");
+  mp_s_axi_bready_converter_0 = new xsc::common::vectorN2scalar_converter<4>("s_axi_bready_converter_0");
+  mp_s_axi_split_bready = new xsc::xsc_split<4, 4>("s_axi_split_bready");
   mp_s_axi_split_bready->in_port(s_axi_bready);
   mp_s_axi_split_bready->out_port[0](s_axi_split_bready_out_0);
     mp_s_axi_split_bready->add_mask(0,1,0);
   mp_s_axi_bready_converter_0->vector_in(s_axi_split_bready_out_0);
   mp_s_axi_bready_converter_0->scalar_out(m_s_axi_bready_converter_0_signal);
   mp_S00_AXI_transactor->BREADY(m_s_axi_bready_converter_0_signal);
-  mp_s_axi_arid_converter_0 = new xsc::common::vector2vector_converter<6,2>("s_axi_arid_converter_0");
-  mp_s_axi_split_arid = new xsc::xsc_split<6, 3>("s_axi_split_arid");
+  mp_s_axi_arid_converter_0 = new xsc::common::vector2vector_converter<16,4>("s_axi_arid_converter_0");
+  mp_s_axi_split_arid = new xsc::xsc_split<16, 4>("s_axi_split_arid");
   mp_s_axi_split_arid->in_port(s_axi_arid);
   mp_s_axi_split_arid->out_port[0](s_axi_split_arid_out_0);
-    mp_s_axi_split_arid->add_mask(0,2,0);
+    mp_s_axi_split_arid->add_mask(0,4,0);
   mp_s_axi_arid_converter_0->vector_in(s_axi_split_arid_out_0);
   mp_s_axi_arid_converter_0->vector_out(m_s_axi_arid_converter_0_signal);
   mp_S00_AXI_transactor->ARID(m_s_axi_arid_converter_0_signal);
-  mp_s_axi_araddr_converter_0 = new xsc::common::vector2vector_converter<96,32>("s_axi_araddr_converter_0");
-  mp_s_axi_split_araddr = new xsc::xsc_split<96, 3>("s_axi_split_araddr");
+  mp_s_axi_araddr_converter_0 = new xsc::common::vector2vector_converter<128,32>("s_axi_araddr_converter_0");
+  mp_s_axi_split_araddr = new xsc::xsc_split<128, 4>("s_axi_split_araddr");
   mp_s_axi_split_araddr->in_port(s_axi_araddr);
   mp_s_axi_split_araddr->out_port[0](s_axi_split_araddr_out_0);
     mp_s_axi_split_araddr->add_mask(0,32,0);
   mp_s_axi_araddr_converter_0->vector_in(s_axi_split_araddr_out_0);
   mp_s_axi_araddr_converter_0->vector_out(m_s_axi_araddr_converter_0_signal);
   mp_S00_AXI_transactor->ARADDR(m_s_axi_araddr_converter_0_signal);
-  mp_s_axi_arlen_converter_0 = new xsc::common::vector2vector_converter<24,8>("s_axi_arlen_converter_0");
-  mp_s_axi_split_arlen = new xsc::xsc_split<24, 3>("s_axi_split_arlen");
+  mp_s_axi_arlen_converter_0 = new xsc::common::vector2vector_converter<32,8>("s_axi_arlen_converter_0");
+  mp_s_axi_split_arlen = new xsc::xsc_split<32, 4>("s_axi_split_arlen");
   mp_s_axi_split_arlen->in_port(s_axi_arlen);
   mp_s_axi_split_arlen->out_port[0](s_axi_split_arlen_out_0);
     mp_s_axi_split_arlen->add_mask(0,8,0);
   mp_s_axi_arlen_converter_0->vector_in(s_axi_split_arlen_out_0);
   mp_s_axi_arlen_converter_0->vector_out(m_s_axi_arlen_converter_0_signal);
   mp_S00_AXI_transactor->ARLEN(m_s_axi_arlen_converter_0_signal);
-  mp_s_axi_arsize_converter_0 = new xsc::common::vector2vector_converter<9,3>("s_axi_arsize_converter_0");
-  mp_s_axi_split_arsize = new xsc::xsc_split<9, 3>("s_axi_split_arsize");
+  mp_s_axi_arsize_converter_0 = new xsc::common::vector2vector_converter<12,3>("s_axi_arsize_converter_0");
+  mp_s_axi_split_arsize = new xsc::xsc_split<12, 4>("s_axi_split_arsize");
   mp_s_axi_split_arsize->in_port(s_axi_arsize);
   mp_s_axi_split_arsize->out_port[0](s_axi_split_arsize_out_0);
     mp_s_axi_split_arsize->add_mask(0,3,0);
   mp_s_axi_arsize_converter_0->vector_in(s_axi_split_arsize_out_0);
   mp_s_axi_arsize_converter_0->vector_out(m_s_axi_arsize_converter_0_signal);
   mp_S00_AXI_transactor->ARSIZE(m_s_axi_arsize_converter_0_signal);
-  mp_s_axi_arburst_converter_0 = new xsc::common::vector2vector_converter<6,2>("s_axi_arburst_converter_0");
-  mp_s_axi_split_arburst = new xsc::xsc_split<6, 3>("s_axi_split_arburst");
+  mp_s_axi_arburst_converter_0 = new xsc::common::vector2vector_converter<8,2>("s_axi_arburst_converter_0");
+  mp_s_axi_split_arburst = new xsc::xsc_split<8, 4>("s_axi_split_arburst");
   mp_s_axi_split_arburst->in_port(s_axi_arburst);
   mp_s_axi_split_arburst->out_port[0](s_axi_split_arburst_out_0);
     mp_s_axi_split_arburst->add_mask(0,2,0);
   mp_s_axi_arburst_converter_0->vector_in(s_axi_split_arburst_out_0);
   mp_s_axi_arburst_converter_0->vector_out(m_s_axi_arburst_converter_0_signal);
   mp_S00_AXI_transactor->ARBURST(m_s_axi_arburst_converter_0_signal);
-  mp_s_axi_arlock_converter_0 = new xsc::common::vectorN2scalar_converter<3>("s_axi_arlock_converter_0");
-  mp_s_axi_split_arlock = new xsc::xsc_split<3, 3>("s_axi_split_arlock");
+  mp_s_axi_arlock_converter_0 = new xsc::common::vectorN2scalar_converter<4>("s_axi_arlock_converter_0");
+  mp_s_axi_split_arlock = new xsc::xsc_split<4, 4>("s_axi_split_arlock");
   mp_s_axi_split_arlock->in_port(s_axi_arlock);
   mp_s_axi_split_arlock->out_port[0](s_axi_split_arlock_out_0);
     mp_s_axi_split_arlock->add_mask(0,1,0);
   mp_s_axi_arlock_converter_0->vector_in(s_axi_split_arlock_out_0);
   mp_s_axi_arlock_converter_0->scalar_out(m_s_axi_arlock_converter_0_signal);
   mp_S00_AXI_transactor->ARLOCK(m_s_axi_arlock_converter_0_signal);
-  mp_s_axi_arcache_converter_0 = new xsc::common::vector2vector_converter<12,4>("s_axi_arcache_converter_0");
-  mp_s_axi_split_arcache = new xsc::xsc_split<12, 3>("s_axi_split_arcache");
+  mp_s_axi_arcache_converter_0 = new xsc::common::vector2vector_converter<16,4>("s_axi_arcache_converter_0");
+  mp_s_axi_split_arcache = new xsc::xsc_split<16, 4>("s_axi_split_arcache");
   mp_s_axi_split_arcache->in_port(s_axi_arcache);
   mp_s_axi_split_arcache->out_port[0](s_axi_split_arcache_out_0);
     mp_s_axi_split_arcache->add_mask(0,4,0);
   mp_s_axi_arcache_converter_0->vector_in(s_axi_split_arcache_out_0);
   mp_s_axi_arcache_converter_0->vector_out(m_s_axi_arcache_converter_0_signal);
   mp_S00_AXI_transactor->ARCACHE(m_s_axi_arcache_converter_0_signal);
-  mp_s_axi_arprot_converter_0 = new xsc::common::vector2vector_converter<9,3>("s_axi_arprot_converter_0");
-  mp_s_axi_split_arprot = new xsc::xsc_split<9, 3>("s_axi_split_arprot");
+  mp_s_axi_arprot_converter_0 = new xsc::common::vector2vector_converter<12,3>("s_axi_arprot_converter_0");
+  mp_s_axi_split_arprot = new xsc::xsc_split<12, 4>("s_axi_split_arprot");
   mp_s_axi_split_arprot->in_port(s_axi_arprot);
   mp_s_axi_split_arprot->out_port[0](s_axi_split_arprot_out_0);
     mp_s_axi_split_arprot->add_mask(0,3,0);
   mp_s_axi_arprot_converter_0->vector_in(s_axi_split_arprot_out_0);
   mp_s_axi_arprot_converter_0->vector_out(m_s_axi_arprot_converter_0_signal);
   mp_S00_AXI_transactor->ARPROT(m_s_axi_arprot_converter_0_signal);
-  mp_s_axi_arqos_converter_0 = new xsc::common::vector2vector_converter<12,4>("s_axi_arqos_converter_0");
-  mp_s_axi_split_arqos = new xsc::xsc_split<12, 3>("s_axi_split_arqos");
+  mp_s_axi_arqos_converter_0 = new xsc::common::vector2vector_converter<16,4>("s_axi_arqos_converter_0");
+  mp_s_axi_split_arqos = new xsc::xsc_split<16, 4>("s_axi_split_arqos");
   mp_s_axi_split_arqos->in_port(s_axi_arqos);
   mp_s_axi_split_arqos->out_port[0](s_axi_split_arqos_out_0);
     mp_s_axi_split_arqos->add_mask(0,4,0);
   mp_s_axi_arqos_converter_0->vector_in(s_axi_split_arqos_out_0);
   mp_s_axi_arqos_converter_0->vector_out(m_s_axi_arqos_converter_0_signal);
   mp_S00_AXI_transactor->ARQOS(m_s_axi_arqos_converter_0_signal);
-  mp_s_axi_arvalid_converter_0 = new xsc::common::vectorN2scalar_converter<3>("s_axi_arvalid_converter_0");
-  mp_s_axi_split_arvalid = new xsc::xsc_split<3, 3>("s_axi_split_arvalid");
+  mp_s_axi_arvalid_converter_0 = new xsc::common::vectorN2scalar_converter<4>("s_axi_arvalid_converter_0");
+  mp_s_axi_split_arvalid = new xsc::xsc_split<4, 4>("s_axi_split_arvalid");
   mp_s_axi_split_arvalid->in_port(s_axi_arvalid);
   mp_s_axi_split_arvalid->out_port[0](s_axi_split_arvalid_out_0);
     mp_s_axi_split_arvalid->add_mask(0,1,0);
   mp_s_axi_arvalid_converter_0->vector_in(s_axi_split_arvalid_out_0);
   mp_s_axi_arvalid_converter_0->scalar_out(m_s_axi_arvalid_converter_0_signal);
   mp_S00_AXI_transactor->ARVALID(m_s_axi_arvalid_converter_0_signal);
-  mp_s_axi_arready_converter_0 = new xsc::common::scalar2vectorN_converter<3>("s_axi_arready_converter_0");
-  mp_s_axi_concat_arready = new xsc::xsc_concatenator<3, 3>("s_axi_concat_arready");
+  mp_s_axi_arready_converter_0 = new xsc::common::scalar2vectorN_converter<4>("s_axi_arready_converter_0");
+  mp_s_axi_concat_arready = new xsc::xsc_concatenator<4, 4>("s_axi_concat_arready");
   mp_s_axi_concat_arready->in_port[0](s_axi_concat_arready_out_0);
   mp_s_axi_concat_arready->out_port(s_axi_arready);
     mp_s_axi_concat_arready->offset_port(0, 0);
   mp_s_axi_arready_converter_0->scalar_in(m_s_axi_arready_converter_0_signal);
   mp_s_axi_arready_converter_0->vector_out(s_axi_concat_arready_out_0);
   mp_S00_AXI_transactor->ARREADY(m_s_axi_arready_converter_0_signal);
-  mp_s_axi_rid_converter_0 = new xsc::common::vector2vector_converter<2,6>("s_axi_rid_converter_0");
-  mp_s_axi_concat_rid = new xsc::xsc_concatenator<6, 3>("s_axi_concat_rid");
+  mp_s_axi_rid_converter_0 = new xsc::common::vector2vector_converter<4,16>("s_axi_rid_converter_0");
+  mp_s_axi_concat_rid = new xsc::xsc_concatenator<16, 4>("s_axi_concat_rid");
   mp_s_axi_concat_rid->in_port[0](s_axi_concat_rid_out_0);
   mp_s_axi_concat_rid->out_port(s_axi_rid);
     mp_s_axi_concat_rid->offset_port(0, 0);
   mp_s_axi_rid_converter_0->vector_in(m_s_axi_rid_converter_0_signal);
   mp_s_axi_rid_converter_0->vector_out(s_axi_concat_rid_out_0);
   mp_S00_AXI_transactor->RID(m_s_axi_rid_converter_0_signal);
-  mp_s_axi_rdata_converter_0 = new xsc::common::vector2vector_converter<32,96>("s_axi_rdata_converter_0");
-  mp_s_axi_concat_rdata = new xsc::xsc_concatenator<96, 3>("s_axi_concat_rdata");
+  mp_s_axi_rdata_converter_0 = new xsc::common::vector2vector_converter<32,128>("s_axi_rdata_converter_0");
+  mp_s_axi_concat_rdata = new xsc::xsc_concatenator<128, 4>("s_axi_concat_rdata");
   mp_s_axi_concat_rdata->in_port[0](s_axi_concat_rdata_out_0);
   mp_s_axi_concat_rdata->out_port(s_axi_rdata);
     mp_s_axi_concat_rdata->offset_port(0, 0);
   mp_s_axi_rdata_converter_0->vector_in(m_s_axi_rdata_converter_0_signal);
   mp_s_axi_rdata_converter_0->vector_out(s_axi_concat_rdata_out_0);
   mp_S00_AXI_transactor->RDATA(m_s_axi_rdata_converter_0_signal);
-  mp_s_axi_rresp_converter_0 = new xsc::common::vector2vector_converter<2,6>("s_axi_rresp_converter_0");
-  mp_s_axi_concat_rresp = new xsc::xsc_concatenator<6, 3>("s_axi_concat_rresp");
+  mp_s_axi_rresp_converter_0 = new xsc::common::vector2vector_converter<2,8>("s_axi_rresp_converter_0");
+  mp_s_axi_concat_rresp = new xsc::xsc_concatenator<8, 4>("s_axi_concat_rresp");
   mp_s_axi_concat_rresp->in_port[0](s_axi_concat_rresp_out_0);
   mp_s_axi_concat_rresp->out_port(s_axi_rresp);
     mp_s_axi_concat_rresp->offset_port(0, 0);
   mp_s_axi_rresp_converter_0->vector_in(m_s_axi_rresp_converter_0_signal);
   mp_s_axi_rresp_converter_0->vector_out(s_axi_concat_rresp_out_0);
   mp_S00_AXI_transactor->RRESP(m_s_axi_rresp_converter_0_signal);
-  mp_s_axi_rlast_converter_0 = new xsc::common::scalar2vectorN_converter<3>("s_axi_rlast_converter_0");
-  mp_s_axi_concat_rlast = new xsc::xsc_concatenator<3, 3>("s_axi_concat_rlast");
+  mp_s_axi_rlast_converter_0 = new xsc::common::scalar2vectorN_converter<4>("s_axi_rlast_converter_0");
+  mp_s_axi_concat_rlast = new xsc::xsc_concatenator<4, 4>("s_axi_concat_rlast");
   mp_s_axi_concat_rlast->in_port[0](s_axi_concat_rlast_out_0);
   mp_s_axi_concat_rlast->out_port(s_axi_rlast);
     mp_s_axi_concat_rlast->offset_port(0, 0);
   mp_s_axi_rlast_converter_0->scalar_in(m_s_axi_rlast_converter_0_signal);
   mp_s_axi_rlast_converter_0->vector_out(s_axi_concat_rlast_out_0);
   mp_S00_AXI_transactor->RLAST(m_s_axi_rlast_converter_0_signal);
-  mp_s_axi_rvalid_converter_0 = new xsc::common::scalar2vectorN_converter<3>("s_axi_rvalid_converter_0");
-  mp_s_axi_concat_rvalid = new xsc::xsc_concatenator<3, 3>("s_axi_concat_rvalid");
+  mp_s_axi_rvalid_converter_0 = new xsc::common::scalar2vectorN_converter<4>("s_axi_rvalid_converter_0");
+  mp_s_axi_concat_rvalid = new xsc::xsc_concatenator<4, 4>("s_axi_concat_rvalid");
   mp_s_axi_concat_rvalid->in_port[0](s_axi_concat_rvalid_out_0);
   mp_s_axi_concat_rvalid->out_port(s_axi_rvalid);
     mp_s_axi_concat_rvalid->offset_port(0, 0);
   mp_s_axi_rvalid_converter_0->scalar_in(m_s_axi_rvalid_converter_0_signal);
   mp_s_axi_rvalid_converter_0->vector_out(s_axi_concat_rvalid_out_0);
   mp_S00_AXI_transactor->RVALID(m_s_axi_rvalid_converter_0_signal);
-  mp_s_axi_rready_converter_0 = new xsc::common::vectorN2scalar_converter<3>("s_axi_rready_converter_0");
-  mp_s_axi_split_rready = new xsc::xsc_split<3, 3>("s_axi_split_rready");
+  mp_s_axi_rready_converter_0 = new xsc::common::vectorN2scalar_converter<4>("s_axi_rready_converter_0");
+  mp_s_axi_split_rready = new xsc::xsc_split<4, 4>("s_axi_split_rready");
   mp_s_axi_split_rready->in_port(s_axi_rready);
   mp_s_axi_split_rready->out_port[0](s_axi_split_rready_out_0);
     mp_s_axi_split_rready->add_mask(0,1,0);
@@ -13930,7 +14997,7 @@ mb_block_xbar_1::mb_block_xbar_1(const sc_core::sc_module_name& nm) : mb_block_x
     xsc::common_cpp::properties M00_AXI_transactor_param_props;
     M00_AXI_transactor_param_props.addLong("DATA_WIDTH", "32");
     M00_AXI_transactor_param_props.addLong("FREQ_HZ", "83333333");
-    M00_AXI_transactor_param_props.addLong("ID_WIDTH", "2");
+    M00_AXI_transactor_param_props.addLong("ID_WIDTH", "4");
     M00_AXI_transactor_param_props.addLong("ADDR_WIDTH", "32");
     M00_AXI_transactor_param_props.addLong("AWUSER_WIDTH", "0");
     M00_AXI_transactor_param_props.addLong("ARUSER_WIDTH", "0");
@@ -13946,10 +15013,10 @@ mb_block_xbar_1::mb_block_xbar_1(const sc_core::sc_module_name& nm) : mb_block_x
     M00_AXI_transactor_param_props.addLong("HAS_WSTRB", "1");
     M00_AXI_transactor_param_props.addLong("HAS_BRESP", "1");
     M00_AXI_transactor_param_props.addLong("HAS_RRESP", "1");
-    M00_AXI_transactor_param_props.addLong("SUPPORTS_NARROW_BURST", "0");
+    M00_AXI_transactor_param_props.addLong("SUPPORTS_NARROW_BURST", "1");
     M00_AXI_transactor_param_props.addLong("NUM_READ_OUTSTANDING", "8");
     M00_AXI_transactor_param_props.addLong("NUM_WRITE_OUTSTANDING", "32");
-    M00_AXI_transactor_param_props.addLong("MAX_BURST_LENGTH", "8");
+    M00_AXI_transactor_param_props.addLong("MAX_BURST_LENGTH", "256");
     M00_AXI_transactor_param_props.addLong("NUM_READ_THREADS", "1");
     M00_AXI_transactor_param_props.addLong("NUM_WRITE_THREADS", "1");
     M00_AXI_transactor_param_props.addLong("RUSER_BITS_PER_BYTE", "0");
@@ -13961,9 +15028,9 @@ mb_block_xbar_1::mb_block_xbar_1(const sc_core::sc_module_name& nm) : mb_block_x
     M00_AXI_transactor_param_props.addString("READ_WRITE_MODE", "READ_WRITE");
     M00_AXI_transactor_param_props.addString("CLK_DOMAIN", "mb_block_mig_7series_0_0_ui_clk");
 
-    mp_M00_AXI_transactor = new xtlm::xaximm_xtlm2pin_t<32,32,2,1,1,1,1,1>("M00_AXI_transactor", M00_AXI_transactor_param_props);
-  mp_m_axi_awid_converter_0 = new xsc::common::vector2vector_converter<2,18>("m_axi_awid_converter_0");
-  mp_m_axi_concat_awid = new xsc::xsc_concatenator<18, 9>("m_axi_concat_awid");
+    mp_M00_AXI_transactor = new xtlm::xaximm_xtlm2pin_t<32,32,4,1,1,1,1,1>("M00_AXI_transactor", M00_AXI_transactor_param_props);
+  mp_m_axi_awid_converter_0 = new xsc::common::vector2vector_converter<4,36>("m_axi_awid_converter_0");
+  mp_m_axi_concat_awid = new xsc::xsc_concatenator<36, 9>("m_axi_concat_awid");
   mp_m_axi_concat_awid->in_port[0](m_axi_concat_awid_out_0);
   mp_m_axi_concat_awid->out_port(m_axi_awid);
     mp_m_axi_concat_awid->offset_port(0, 0);
@@ -14098,11 +15165,11 @@ mb_block_xbar_1::mb_block_xbar_1(const sc_core::sc_module_name& nm) : mb_block_x
   mp_m_axi_wready_converter_0->vector_in(m_axi_split_wready_out_0);
   mp_m_axi_wready_converter_0->scalar_out(m_m_axi_wready_converter_0_signal);
   mp_M00_AXI_transactor->WREADY(m_m_axi_wready_converter_0_signal);
-  mp_m_axi_bid_converter_0 = new xsc::common::vector2vector_converter<18,2>("m_axi_bid_converter_0");
-  mp_m_axi_split_bid = new xsc::xsc_split<18, 9>("m_axi_split_bid");
+  mp_m_axi_bid_converter_0 = new xsc::common::vector2vector_converter<36,4>("m_axi_bid_converter_0");
+  mp_m_axi_split_bid = new xsc::xsc_split<36, 9>("m_axi_split_bid");
   mp_m_axi_split_bid->in_port(m_axi_bid);
   mp_m_axi_split_bid->out_port[0](m_axi_split_bid_out_0);
-    mp_m_axi_split_bid->add_mask(0,2,0);
+    mp_m_axi_split_bid->add_mask(0,4,0);
   mp_m_axi_bid_converter_0->vector_in(m_axi_split_bid_out_0);
   mp_m_axi_bid_converter_0->vector_out(m_m_axi_bid_converter_0_signal);
   mp_M00_AXI_transactor->BID(m_m_axi_bid_converter_0_signal);
@@ -14130,8 +15197,8 @@ mb_block_xbar_1::mb_block_xbar_1(const sc_core::sc_module_name& nm) : mb_block_x
   mp_m_axi_bready_converter_0->scalar_in(m_m_axi_bready_converter_0_signal);
   mp_m_axi_bready_converter_0->vector_out(m_axi_concat_bready_out_0);
   mp_M00_AXI_transactor->BREADY(m_m_axi_bready_converter_0_signal);
-  mp_m_axi_arid_converter_0 = new xsc::common::vector2vector_converter<2,18>("m_axi_arid_converter_0");
-  mp_m_axi_concat_arid = new xsc::xsc_concatenator<18, 9>("m_axi_concat_arid");
+  mp_m_axi_arid_converter_0 = new xsc::common::vector2vector_converter<4,36>("m_axi_arid_converter_0");
+  mp_m_axi_concat_arid = new xsc::xsc_concatenator<36, 9>("m_axi_concat_arid");
   mp_m_axi_concat_arid->in_port[0](m_axi_concat_arid_out_0);
   mp_m_axi_concat_arid->out_port(m_axi_arid);
     mp_m_axi_concat_arid->offset_port(0, 0);
@@ -14226,11 +15293,11 @@ mb_block_xbar_1::mb_block_xbar_1(const sc_core::sc_module_name& nm) : mb_block_x
   mp_m_axi_arready_converter_0->vector_in(m_axi_split_arready_out_0);
   mp_m_axi_arready_converter_0->scalar_out(m_m_axi_arready_converter_0_signal);
   mp_M00_AXI_transactor->ARREADY(m_m_axi_arready_converter_0_signal);
-  mp_m_axi_rid_converter_0 = new xsc::common::vector2vector_converter<18,2>("m_axi_rid_converter_0");
-  mp_m_axi_split_rid = new xsc::xsc_split<18, 9>("m_axi_split_rid");
+  mp_m_axi_rid_converter_0 = new xsc::common::vector2vector_converter<36,4>("m_axi_rid_converter_0");
+  mp_m_axi_split_rid = new xsc::xsc_split<36, 9>("m_axi_split_rid");
   mp_m_axi_split_rid->in_port(m_axi_rid);
   mp_m_axi_split_rid->out_port[0](m_axi_split_rid_out_0);
-    mp_m_axi_split_rid->add_mask(0,2,0);
+    mp_m_axi_split_rid->add_mask(0,4,0);
   mp_m_axi_rid_converter_0->vector_in(m_axi_split_rid_out_0);
   mp_m_axi_rid_converter_0->vector_out(m_m_axi_rid_converter_0_signal);
   mp_M00_AXI_transactor->RID(m_m_axi_rid_converter_0_signal);
@@ -14280,7 +15347,7 @@ mb_block_xbar_1::mb_block_xbar_1(const sc_core::sc_module_name& nm) : mb_block_x
     xsc::common_cpp::properties S01_AXI_transactor_param_props;
     S01_AXI_transactor_param_props.addLong("DATA_WIDTH", "32");
     S01_AXI_transactor_param_props.addLong("FREQ_HZ", "83333333");
-    S01_AXI_transactor_param_props.addLong("ID_WIDTH", "2");
+    S01_AXI_transactor_param_props.addLong("ID_WIDTH", "4");
     S01_AXI_transactor_param_props.addLong("ADDR_WIDTH", "32");
     S01_AXI_transactor_param_props.addLong("AWUSER_WIDTH", "0");
     S01_AXI_transactor_param_props.addLong("ARUSER_WIDTH", "0");
@@ -14311,249 +15378,249 @@ mb_block_xbar_1::mb_block_xbar_1(const sc_core::sc_module_name& nm) : mb_block_x
     S01_AXI_transactor_param_props.addString("READ_WRITE_MODE", "READ_WRITE");
     S01_AXI_transactor_param_props.addString("CLK_DOMAIN", "mb_block_mig_7series_0_0_ui_clk");
 
-    mp_S01_AXI_transactor = new xtlm::xaximm_pin2xtlm_t<32,32,2,1,1,1,1,1>("S01_AXI_transactor", S01_AXI_transactor_param_props);
-  mp_s_axi_awid_converter_1 = new xsc::common::vector2vector_converter<6,2>("s_axi_awid_converter_1");
+    mp_S01_AXI_transactor = new xtlm::xaximm_pin2xtlm_t<32,32,4,1,1,1,1,1>("S01_AXI_transactor", S01_AXI_transactor_param_props);
+  mp_s_axi_awid_converter_1 = new xsc::common::vector2vector_converter<16,4>("s_axi_awid_converter_1");
   
   mp_s_axi_split_awid->out_port[1](s_axi_split_awid_out_1);
-    mp_s_axi_split_awid->add_mask(1,4,2);
+    mp_s_axi_split_awid->add_mask(1,8,4);
   mp_s_axi_awid_converter_1->vector_in(s_axi_split_awid_out_1);
   mp_s_axi_awid_converter_1->vector_out(m_s_axi_awid_converter_1_signal);
   mp_S01_AXI_transactor->AWID(m_s_axi_awid_converter_1_signal);
-  mp_s_axi_awaddr_converter_1 = new xsc::common::vector2vector_converter<96,32>("s_axi_awaddr_converter_1");
+  mp_s_axi_awaddr_converter_1 = new xsc::common::vector2vector_converter<128,32>("s_axi_awaddr_converter_1");
   
   mp_s_axi_split_awaddr->out_port[1](s_axi_split_awaddr_out_1);
     mp_s_axi_split_awaddr->add_mask(1,64,32);
   mp_s_axi_awaddr_converter_1->vector_in(s_axi_split_awaddr_out_1);
   mp_s_axi_awaddr_converter_1->vector_out(m_s_axi_awaddr_converter_1_signal);
   mp_S01_AXI_transactor->AWADDR(m_s_axi_awaddr_converter_1_signal);
-  mp_s_axi_awlen_converter_1 = new xsc::common::vector2vector_converter<24,8>("s_axi_awlen_converter_1");
+  mp_s_axi_awlen_converter_1 = new xsc::common::vector2vector_converter<32,8>("s_axi_awlen_converter_1");
   
   mp_s_axi_split_awlen->out_port[1](s_axi_split_awlen_out_1);
     mp_s_axi_split_awlen->add_mask(1,16,8);
   mp_s_axi_awlen_converter_1->vector_in(s_axi_split_awlen_out_1);
   mp_s_axi_awlen_converter_1->vector_out(m_s_axi_awlen_converter_1_signal);
   mp_S01_AXI_transactor->AWLEN(m_s_axi_awlen_converter_1_signal);
-  mp_s_axi_awsize_converter_1 = new xsc::common::vector2vector_converter<9,3>("s_axi_awsize_converter_1");
+  mp_s_axi_awsize_converter_1 = new xsc::common::vector2vector_converter<12,3>("s_axi_awsize_converter_1");
   
   mp_s_axi_split_awsize->out_port[1](s_axi_split_awsize_out_1);
     mp_s_axi_split_awsize->add_mask(1,6,3);
   mp_s_axi_awsize_converter_1->vector_in(s_axi_split_awsize_out_1);
   mp_s_axi_awsize_converter_1->vector_out(m_s_axi_awsize_converter_1_signal);
   mp_S01_AXI_transactor->AWSIZE(m_s_axi_awsize_converter_1_signal);
-  mp_s_axi_awburst_converter_1 = new xsc::common::vector2vector_converter<6,2>("s_axi_awburst_converter_1");
+  mp_s_axi_awburst_converter_1 = new xsc::common::vector2vector_converter<8,2>("s_axi_awburst_converter_1");
   
   mp_s_axi_split_awburst->out_port[1](s_axi_split_awburst_out_1);
     mp_s_axi_split_awburst->add_mask(1,4,2);
   mp_s_axi_awburst_converter_1->vector_in(s_axi_split_awburst_out_1);
   mp_s_axi_awburst_converter_1->vector_out(m_s_axi_awburst_converter_1_signal);
   mp_S01_AXI_transactor->AWBURST(m_s_axi_awburst_converter_1_signal);
-  mp_s_axi_awlock_converter_1 = new xsc::common::vectorN2scalar_converter<3>("s_axi_awlock_converter_1");
+  mp_s_axi_awlock_converter_1 = new xsc::common::vectorN2scalar_converter<4>("s_axi_awlock_converter_1");
   
   mp_s_axi_split_awlock->out_port[1](s_axi_split_awlock_out_1);
     mp_s_axi_split_awlock->add_mask(1,2,1);
   mp_s_axi_awlock_converter_1->vector_in(s_axi_split_awlock_out_1);
   mp_s_axi_awlock_converter_1->scalar_out(m_s_axi_awlock_converter_1_signal);
   mp_S01_AXI_transactor->AWLOCK(m_s_axi_awlock_converter_1_signal);
-  mp_s_axi_awcache_converter_1 = new xsc::common::vector2vector_converter<12,4>("s_axi_awcache_converter_1");
+  mp_s_axi_awcache_converter_1 = new xsc::common::vector2vector_converter<16,4>("s_axi_awcache_converter_1");
   
   mp_s_axi_split_awcache->out_port[1](s_axi_split_awcache_out_1);
     mp_s_axi_split_awcache->add_mask(1,8,4);
   mp_s_axi_awcache_converter_1->vector_in(s_axi_split_awcache_out_1);
   mp_s_axi_awcache_converter_1->vector_out(m_s_axi_awcache_converter_1_signal);
   mp_S01_AXI_transactor->AWCACHE(m_s_axi_awcache_converter_1_signal);
-  mp_s_axi_awprot_converter_1 = new xsc::common::vector2vector_converter<9,3>("s_axi_awprot_converter_1");
+  mp_s_axi_awprot_converter_1 = new xsc::common::vector2vector_converter<12,3>("s_axi_awprot_converter_1");
   
   mp_s_axi_split_awprot->out_port[1](s_axi_split_awprot_out_1);
     mp_s_axi_split_awprot->add_mask(1,6,3);
   mp_s_axi_awprot_converter_1->vector_in(s_axi_split_awprot_out_1);
   mp_s_axi_awprot_converter_1->vector_out(m_s_axi_awprot_converter_1_signal);
   mp_S01_AXI_transactor->AWPROT(m_s_axi_awprot_converter_1_signal);
-  mp_s_axi_awqos_converter_1 = new xsc::common::vector2vector_converter<12,4>("s_axi_awqos_converter_1");
+  mp_s_axi_awqos_converter_1 = new xsc::common::vector2vector_converter<16,4>("s_axi_awqos_converter_1");
   
   mp_s_axi_split_awqos->out_port[1](s_axi_split_awqos_out_1);
     mp_s_axi_split_awqos->add_mask(1,8,4);
   mp_s_axi_awqos_converter_1->vector_in(s_axi_split_awqos_out_1);
   mp_s_axi_awqos_converter_1->vector_out(m_s_axi_awqos_converter_1_signal);
   mp_S01_AXI_transactor->AWQOS(m_s_axi_awqos_converter_1_signal);
-  mp_s_axi_awvalid_converter_1 = new xsc::common::vectorN2scalar_converter<3>("s_axi_awvalid_converter_1");
+  mp_s_axi_awvalid_converter_1 = new xsc::common::vectorN2scalar_converter<4>("s_axi_awvalid_converter_1");
   
   mp_s_axi_split_awvalid->out_port[1](s_axi_split_awvalid_out_1);
     mp_s_axi_split_awvalid->add_mask(1,2,1);
   mp_s_axi_awvalid_converter_1->vector_in(s_axi_split_awvalid_out_1);
   mp_s_axi_awvalid_converter_1->scalar_out(m_s_axi_awvalid_converter_1_signal);
   mp_S01_AXI_transactor->AWVALID(m_s_axi_awvalid_converter_1_signal);
-  mp_s_axi_awready_converter_1 = new xsc::common::scalar2vectorN_converter<3>("s_axi_awready_converter_1");
+  mp_s_axi_awready_converter_1 = new xsc::common::scalar2vectorN_converter<4>("s_axi_awready_converter_1");
   mp_s_axi_concat_awready->in_port[1](s_axi_concat_awready_out_1);
   mp_s_axi_concat_awready->offset_port(1, 1);
   mp_s_axi_awready_converter_1->scalar_in(m_s_axi_awready_converter_1_signal);
   mp_s_axi_awready_converter_1->vector_out(s_axi_concat_awready_out_1);
   mp_S01_AXI_transactor->AWREADY(m_s_axi_awready_converter_1_signal);
-  mp_s_axi_wdata_converter_1 = new xsc::common::vector2vector_converter<96,32>("s_axi_wdata_converter_1");
+  mp_s_axi_wdata_converter_1 = new xsc::common::vector2vector_converter<128,32>("s_axi_wdata_converter_1");
   
   mp_s_axi_split_wdata->out_port[1](s_axi_split_wdata_out_1);
     mp_s_axi_split_wdata->add_mask(1,64,32);
   mp_s_axi_wdata_converter_1->vector_in(s_axi_split_wdata_out_1);
   mp_s_axi_wdata_converter_1->vector_out(m_s_axi_wdata_converter_1_signal);
   mp_S01_AXI_transactor->WDATA(m_s_axi_wdata_converter_1_signal);
-  mp_s_axi_wstrb_converter_1 = new xsc::common::vector2vector_converter<12,4>("s_axi_wstrb_converter_1");
+  mp_s_axi_wstrb_converter_1 = new xsc::common::vector2vector_converter<16,4>("s_axi_wstrb_converter_1");
   
   mp_s_axi_split_wstrb->out_port[1](s_axi_split_wstrb_out_1);
     mp_s_axi_split_wstrb->add_mask(1,8,4);
   mp_s_axi_wstrb_converter_1->vector_in(s_axi_split_wstrb_out_1);
   mp_s_axi_wstrb_converter_1->vector_out(m_s_axi_wstrb_converter_1_signal);
   mp_S01_AXI_transactor->WSTRB(m_s_axi_wstrb_converter_1_signal);
-  mp_s_axi_wlast_converter_1 = new xsc::common::vectorN2scalar_converter<3>("s_axi_wlast_converter_1");
+  mp_s_axi_wlast_converter_1 = new xsc::common::vectorN2scalar_converter<4>("s_axi_wlast_converter_1");
   
   mp_s_axi_split_wlast->out_port[1](s_axi_split_wlast_out_1);
     mp_s_axi_split_wlast->add_mask(1,2,1);
   mp_s_axi_wlast_converter_1->vector_in(s_axi_split_wlast_out_1);
   mp_s_axi_wlast_converter_1->scalar_out(m_s_axi_wlast_converter_1_signal);
   mp_S01_AXI_transactor->WLAST(m_s_axi_wlast_converter_1_signal);
-  mp_s_axi_wvalid_converter_1 = new xsc::common::vectorN2scalar_converter<3>("s_axi_wvalid_converter_1");
+  mp_s_axi_wvalid_converter_1 = new xsc::common::vectorN2scalar_converter<4>("s_axi_wvalid_converter_1");
   
   mp_s_axi_split_wvalid->out_port[1](s_axi_split_wvalid_out_1);
     mp_s_axi_split_wvalid->add_mask(1,2,1);
   mp_s_axi_wvalid_converter_1->vector_in(s_axi_split_wvalid_out_1);
   mp_s_axi_wvalid_converter_1->scalar_out(m_s_axi_wvalid_converter_1_signal);
   mp_S01_AXI_transactor->WVALID(m_s_axi_wvalid_converter_1_signal);
-  mp_s_axi_wready_converter_1 = new xsc::common::scalar2vectorN_converter<3>("s_axi_wready_converter_1");
+  mp_s_axi_wready_converter_1 = new xsc::common::scalar2vectorN_converter<4>("s_axi_wready_converter_1");
   mp_s_axi_concat_wready->in_port[1](s_axi_concat_wready_out_1);
   mp_s_axi_concat_wready->offset_port(1, 1);
   mp_s_axi_wready_converter_1->scalar_in(m_s_axi_wready_converter_1_signal);
   mp_s_axi_wready_converter_1->vector_out(s_axi_concat_wready_out_1);
   mp_S01_AXI_transactor->WREADY(m_s_axi_wready_converter_1_signal);
-  mp_s_axi_bid_converter_1 = new xsc::common::vector2vector_converter<2,6>("s_axi_bid_converter_1");
+  mp_s_axi_bid_converter_1 = new xsc::common::vector2vector_converter<4,16>("s_axi_bid_converter_1");
   mp_s_axi_concat_bid->in_port[1](s_axi_concat_bid_out_1);
-  mp_s_axi_concat_bid->offset_port(1, 2);
+  mp_s_axi_concat_bid->offset_port(1, 4);
   mp_s_axi_bid_converter_1->vector_in(m_s_axi_bid_converter_1_signal);
   mp_s_axi_bid_converter_1->vector_out(s_axi_concat_bid_out_1);
   mp_S01_AXI_transactor->BID(m_s_axi_bid_converter_1_signal);
-  mp_s_axi_bresp_converter_1 = new xsc::common::vector2vector_converter<2,6>("s_axi_bresp_converter_1");
+  mp_s_axi_bresp_converter_1 = new xsc::common::vector2vector_converter<2,8>("s_axi_bresp_converter_1");
   mp_s_axi_concat_bresp->in_port[1](s_axi_concat_bresp_out_1);
   mp_s_axi_concat_bresp->offset_port(1, 2);
   mp_s_axi_bresp_converter_1->vector_in(m_s_axi_bresp_converter_1_signal);
   mp_s_axi_bresp_converter_1->vector_out(s_axi_concat_bresp_out_1);
   mp_S01_AXI_transactor->BRESP(m_s_axi_bresp_converter_1_signal);
-  mp_s_axi_bvalid_converter_1 = new xsc::common::scalar2vectorN_converter<3>("s_axi_bvalid_converter_1");
+  mp_s_axi_bvalid_converter_1 = new xsc::common::scalar2vectorN_converter<4>("s_axi_bvalid_converter_1");
   mp_s_axi_concat_bvalid->in_port[1](s_axi_concat_bvalid_out_1);
   mp_s_axi_concat_bvalid->offset_port(1, 1);
   mp_s_axi_bvalid_converter_1->scalar_in(m_s_axi_bvalid_converter_1_signal);
   mp_s_axi_bvalid_converter_1->vector_out(s_axi_concat_bvalid_out_1);
   mp_S01_AXI_transactor->BVALID(m_s_axi_bvalid_converter_1_signal);
-  mp_s_axi_bready_converter_1 = new xsc::common::vectorN2scalar_converter<3>("s_axi_bready_converter_1");
+  mp_s_axi_bready_converter_1 = new xsc::common::vectorN2scalar_converter<4>("s_axi_bready_converter_1");
   
   mp_s_axi_split_bready->out_port[1](s_axi_split_bready_out_1);
     mp_s_axi_split_bready->add_mask(1,2,1);
   mp_s_axi_bready_converter_1->vector_in(s_axi_split_bready_out_1);
   mp_s_axi_bready_converter_1->scalar_out(m_s_axi_bready_converter_1_signal);
   mp_S01_AXI_transactor->BREADY(m_s_axi_bready_converter_1_signal);
-  mp_s_axi_arid_converter_1 = new xsc::common::vector2vector_converter<6,2>("s_axi_arid_converter_1");
+  mp_s_axi_arid_converter_1 = new xsc::common::vector2vector_converter<16,4>("s_axi_arid_converter_1");
   
   mp_s_axi_split_arid->out_port[1](s_axi_split_arid_out_1);
-    mp_s_axi_split_arid->add_mask(1,4,2);
+    mp_s_axi_split_arid->add_mask(1,8,4);
   mp_s_axi_arid_converter_1->vector_in(s_axi_split_arid_out_1);
   mp_s_axi_arid_converter_1->vector_out(m_s_axi_arid_converter_1_signal);
   mp_S01_AXI_transactor->ARID(m_s_axi_arid_converter_1_signal);
-  mp_s_axi_araddr_converter_1 = new xsc::common::vector2vector_converter<96,32>("s_axi_araddr_converter_1");
+  mp_s_axi_araddr_converter_1 = new xsc::common::vector2vector_converter<128,32>("s_axi_araddr_converter_1");
   
   mp_s_axi_split_araddr->out_port[1](s_axi_split_araddr_out_1);
     mp_s_axi_split_araddr->add_mask(1,64,32);
   mp_s_axi_araddr_converter_1->vector_in(s_axi_split_araddr_out_1);
   mp_s_axi_araddr_converter_1->vector_out(m_s_axi_araddr_converter_1_signal);
   mp_S01_AXI_transactor->ARADDR(m_s_axi_araddr_converter_1_signal);
-  mp_s_axi_arlen_converter_1 = new xsc::common::vector2vector_converter<24,8>("s_axi_arlen_converter_1");
+  mp_s_axi_arlen_converter_1 = new xsc::common::vector2vector_converter<32,8>("s_axi_arlen_converter_1");
   
   mp_s_axi_split_arlen->out_port[1](s_axi_split_arlen_out_1);
     mp_s_axi_split_arlen->add_mask(1,16,8);
   mp_s_axi_arlen_converter_1->vector_in(s_axi_split_arlen_out_1);
   mp_s_axi_arlen_converter_1->vector_out(m_s_axi_arlen_converter_1_signal);
   mp_S01_AXI_transactor->ARLEN(m_s_axi_arlen_converter_1_signal);
-  mp_s_axi_arsize_converter_1 = new xsc::common::vector2vector_converter<9,3>("s_axi_arsize_converter_1");
+  mp_s_axi_arsize_converter_1 = new xsc::common::vector2vector_converter<12,3>("s_axi_arsize_converter_1");
   
   mp_s_axi_split_arsize->out_port[1](s_axi_split_arsize_out_1);
     mp_s_axi_split_arsize->add_mask(1,6,3);
   mp_s_axi_arsize_converter_1->vector_in(s_axi_split_arsize_out_1);
   mp_s_axi_arsize_converter_1->vector_out(m_s_axi_arsize_converter_1_signal);
   mp_S01_AXI_transactor->ARSIZE(m_s_axi_arsize_converter_1_signal);
-  mp_s_axi_arburst_converter_1 = new xsc::common::vector2vector_converter<6,2>("s_axi_arburst_converter_1");
+  mp_s_axi_arburst_converter_1 = new xsc::common::vector2vector_converter<8,2>("s_axi_arburst_converter_1");
   
   mp_s_axi_split_arburst->out_port[1](s_axi_split_arburst_out_1);
     mp_s_axi_split_arburst->add_mask(1,4,2);
   mp_s_axi_arburst_converter_1->vector_in(s_axi_split_arburst_out_1);
   mp_s_axi_arburst_converter_1->vector_out(m_s_axi_arburst_converter_1_signal);
   mp_S01_AXI_transactor->ARBURST(m_s_axi_arburst_converter_1_signal);
-  mp_s_axi_arlock_converter_1 = new xsc::common::vectorN2scalar_converter<3>("s_axi_arlock_converter_1");
+  mp_s_axi_arlock_converter_1 = new xsc::common::vectorN2scalar_converter<4>("s_axi_arlock_converter_1");
   
   mp_s_axi_split_arlock->out_port[1](s_axi_split_arlock_out_1);
     mp_s_axi_split_arlock->add_mask(1,2,1);
   mp_s_axi_arlock_converter_1->vector_in(s_axi_split_arlock_out_1);
   mp_s_axi_arlock_converter_1->scalar_out(m_s_axi_arlock_converter_1_signal);
   mp_S01_AXI_transactor->ARLOCK(m_s_axi_arlock_converter_1_signal);
-  mp_s_axi_arcache_converter_1 = new xsc::common::vector2vector_converter<12,4>("s_axi_arcache_converter_1");
+  mp_s_axi_arcache_converter_1 = new xsc::common::vector2vector_converter<16,4>("s_axi_arcache_converter_1");
   
   mp_s_axi_split_arcache->out_port[1](s_axi_split_arcache_out_1);
     mp_s_axi_split_arcache->add_mask(1,8,4);
   mp_s_axi_arcache_converter_1->vector_in(s_axi_split_arcache_out_1);
   mp_s_axi_arcache_converter_1->vector_out(m_s_axi_arcache_converter_1_signal);
   mp_S01_AXI_transactor->ARCACHE(m_s_axi_arcache_converter_1_signal);
-  mp_s_axi_arprot_converter_1 = new xsc::common::vector2vector_converter<9,3>("s_axi_arprot_converter_1");
+  mp_s_axi_arprot_converter_1 = new xsc::common::vector2vector_converter<12,3>("s_axi_arprot_converter_1");
   
   mp_s_axi_split_arprot->out_port[1](s_axi_split_arprot_out_1);
     mp_s_axi_split_arprot->add_mask(1,6,3);
   mp_s_axi_arprot_converter_1->vector_in(s_axi_split_arprot_out_1);
   mp_s_axi_arprot_converter_1->vector_out(m_s_axi_arprot_converter_1_signal);
   mp_S01_AXI_transactor->ARPROT(m_s_axi_arprot_converter_1_signal);
-  mp_s_axi_arqos_converter_1 = new xsc::common::vector2vector_converter<12,4>("s_axi_arqos_converter_1");
+  mp_s_axi_arqos_converter_1 = new xsc::common::vector2vector_converter<16,4>("s_axi_arqos_converter_1");
   
   mp_s_axi_split_arqos->out_port[1](s_axi_split_arqos_out_1);
     mp_s_axi_split_arqos->add_mask(1,8,4);
   mp_s_axi_arqos_converter_1->vector_in(s_axi_split_arqos_out_1);
   mp_s_axi_arqos_converter_1->vector_out(m_s_axi_arqos_converter_1_signal);
   mp_S01_AXI_transactor->ARQOS(m_s_axi_arqos_converter_1_signal);
-  mp_s_axi_arvalid_converter_1 = new xsc::common::vectorN2scalar_converter<3>("s_axi_arvalid_converter_1");
+  mp_s_axi_arvalid_converter_1 = new xsc::common::vectorN2scalar_converter<4>("s_axi_arvalid_converter_1");
   
   mp_s_axi_split_arvalid->out_port[1](s_axi_split_arvalid_out_1);
     mp_s_axi_split_arvalid->add_mask(1,2,1);
   mp_s_axi_arvalid_converter_1->vector_in(s_axi_split_arvalid_out_1);
   mp_s_axi_arvalid_converter_1->scalar_out(m_s_axi_arvalid_converter_1_signal);
   mp_S01_AXI_transactor->ARVALID(m_s_axi_arvalid_converter_1_signal);
-  mp_s_axi_arready_converter_1 = new xsc::common::scalar2vectorN_converter<3>("s_axi_arready_converter_1");
+  mp_s_axi_arready_converter_1 = new xsc::common::scalar2vectorN_converter<4>("s_axi_arready_converter_1");
   mp_s_axi_concat_arready->in_port[1](s_axi_concat_arready_out_1);
   mp_s_axi_concat_arready->offset_port(1, 1);
   mp_s_axi_arready_converter_1->scalar_in(m_s_axi_arready_converter_1_signal);
   mp_s_axi_arready_converter_1->vector_out(s_axi_concat_arready_out_1);
   mp_S01_AXI_transactor->ARREADY(m_s_axi_arready_converter_1_signal);
-  mp_s_axi_rid_converter_1 = new xsc::common::vector2vector_converter<2,6>("s_axi_rid_converter_1");
+  mp_s_axi_rid_converter_1 = new xsc::common::vector2vector_converter<4,16>("s_axi_rid_converter_1");
   mp_s_axi_concat_rid->in_port[1](s_axi_concat_rid_out_1);
-  mp_s_axi_concat_rid->offset_port(1, 2);
+  mp_s_axi_concat_rid->offset_port(1, 4);
   mp_s_axi_rid_converter_1->vector_in(m_s_axi_rid_converter_1_signal);
   mp_s_axi_rid_converter_1->vector_out(s_axi_concat_rid_out_1);
   mp_S01_AXI_transactor->RID(m_s_axi_rid_converter_1_signal);
-  mp_s_axi_rdata_converter_1 = new xsc::common::vector2vector_converter<32,96>("s_axi_rdata_converter_1");
+  mp_s_axi_rdata_converter_1 = new xsc::common::vector2vector_converter<32,128>("s_axi_rdata_converter_1");
   mp_s_axi_concat_rdata->in_port[1](s_axi_concat_rdata_out_1);
   mp_s_axi_concat_rdata->offset_port(1, 32);
   mp_s_axi_rdata_converter_1->vector_in(m_s_axi_rdata_converter_1_signal);
   mp_s_axi_rdata_converter_1->vector_out(s_axi_concat_rdata_out_1);
   mp_S01_AXI_transactor->RDATA(m_s_axi_rdata_converter_1_signal);
-  mp_s_axi_rresp_converter_1 = new xsc::common::vector2vector_converter<2,6>("s_axi_rresp_converter_1");
+  mp_s_axi_rresp_converter_1 = new xsc::common::vector2vector_converter<2,8>("s_axi_rresp_converter_1");
   mp_s_axi_concat_rresp->in_port[1](s_axi_concat_rresp_out_1);
   mp_s_axi_concat_rresp->offset_port(1, 2);
   mp_s_axi_rresp_converter_1->vector_in(m_s_axi_rresp_converter_1_signal);
   mp_s_axi_rresp_converter_1->vector_out(s_axi_concat_rresp_out_1);
   mp_S01_AXI_transactor->RRESP(m_s_axi_rresp_converter_1_signal);
-  mp_s_axi_rlast_converter_1 = new xsc::common::scalar2vectorN_converter<3>("s_axi_rlast_converter_1");
+  mp_s_axi_rlast_converter_1 = new xsc::common::scalar2vectorN_converter<4>("s_axi_rlast_converter_1");
   mp_s_axi_concat_rlast->in_port[1](s_axi_concat_rlast_out_1);
   mp_s_axi_concat_rlast->offset_port(1, 1);
   mp_s_axi_rlast_converter_1->scalar_in(m_s_axi_rlast_converter_1_signal);
   mp_s_axi_rlast_converter_1->vector_out(s_axi_concat_rlast_out_1);
   mp_S01_AXI_transactor->RLAST(m_s_axi_rlast_converter_1_signal);
-  mp_s_axi_rvalid_converter_1 = new xsc::common::scalar2vectorN_converter<3>("s_axi_rvalid_converter_1");
+  mp_s_axi_rvalid_converter_1 = new xsc::common::scalar2vectorN_converter<4>("s_axi_rvalid_converter_1");
   mp_s_axi_concat_rvalid->in_port[1](s_axi_concat_rvalid_out_1);
   mp_s_axi_concat_rvalid->offset_port(1, 1);
   mp_s_axi_rvalid_converter_1->scalar_in(m_s_axi_rvalid_converter_1_signal);
   mp_s_axi_rvalid_converter_1->vector_out(s_axi_concat_rvalid_out_1);
   mp_S01_AXI_transactor->RVALID(m_s_axi_rvalid_converter_1_signal);
-  mp_s_axi_rready_converter_1 = new xsc::common::vectorN2scalar_converter<3>("s_axi_rready_converter_1");
+  mp_s_axi_rready_converter_1 = new xsc::common::vectorN2scalar_converter<4>("s_axi_rready_converter_1");
   
   mp_s_axi_split_rready->out_port[1](s_axi_split_rready_out_1);
     mp_s_axi_split_rready->add_mask(1,2,1);
@@ -14566,7 +15633,7 @@ mb_block_xbar_1::mb_block_xbar_1(const sc_core::sc_module_name& nm) : mb_block_x
     xsc::common_cpp::properties M01_AXI_transactor_param_props;
     M01_AXI_transactor_param_props.addLong("DATA_WIDTH", "32");
     M01_AXI_transactor_param_props.addLong("FREQ_HZ", "83333333");
-    M01_AXI_transactor_param_props.addLong("ID_WIDTH", "2");
+    M01_AXI_transactor_param_props.addLong("ID_WIDTH", "4");
     M01_AXI_transactor_param_props.addLong("ADDR_WIDTH", "32");
     M01_AXI_transactor_param_props.addLong("AWUSER_WIDTH", "0");
     M01_AXI_transactor_param_props.addLong("ARUSER_WIDTH", "0");
@@ -14582,10 +15649,10 @@ mb_block_xbar_1::mb_block_xbar_1(const sc_core::sc_module_name& nm) : mb_block_x
     M01_AXI_transactor_param_props.addLong("HAS_WSTRB", "1");
     M01_AXI_transactor_param_props.addLong("HAS_BRESP", "1");
     M01_AXI_transactor_param_props.addLong("HAS_RRESP", "1");
-    M01_AXI_transactor_param_props.addLong("SUPPORTS_NARROW_BURST", "0");
+    M01_AXI_transactor_param_props.addLong("SUPPORTS_NARROW_BURST", "1");
     M01_AXI_transactor_param_props.addLong("NUM_READ_OUTSTANDING", "8");
     M01_AXI_transactor_param_props.addLong("NUM_WRITE_OUTSTANDING", "32");
-    M01_AXI_transactor_param_props.addLong("MAX_BURST_LENGTH", "8");
+    M01_AXI_transactor_param_props.addLong("MAX_BURST_LENGTH", "256");
     M01_AXI_transactor_param_props.addLong("NUM_READ_THREADS", "1");
     M01_AXI_transactor_param_props.addLong("NUM_WRITE_THREADS", "1");
     M01_AXI_transactor_param_props.addLong("RUSER_BITS_PER_BYTE", "0");
@@ -14597,10 +15664,10 @@ mb_block_xbar_1::mb_block_xbar_1(const sc_core::sc_module_name& nm) : mb_block_x
     M01_AXI_transactor_param_props.addString("READ_WRITE_MODE", "READ_WRITE");
     M01_AXI_transactor_param_props.addString("CLK_DOMAIN", "mb_block_mig_7series_0_0_ui_clk");
 
-    mp_M01_AXI_transactor = new xtlm::xaximm_xtlm2pin_t<32,32,2,1,1,1,1,1>("M01_AXI_transactor", M01_AXI_transactor_param_props);
-  mp_m_axi_awid_converter_1 = new xsc::common::vector2vector_converter<2,18>("m_axi_awid_converter_1");
+    mp_M01_AXI_transactor = new xtlm::xaximm_xtlm2pin_t<32,32,4,1,1,1,1,1>("M01_AXI_transactor", M01_AXI_transactor_param_props);
+  mp_m_axi_awid_converter_1 = new xsc::common::vector2vector_converter<4,36>("m_axi_awid_converter_1");
   mp_m_axi_concat_awid->in_port[1](m_axi_concat_awid_out_1);
-  mp_m_axi_concat_awid->offset_port(1, 2);
+  mp_m_axi_concat_awid->offset_port(1, 4);
   mp_m_axi_awid_converter_1->vector_in(m_m_axi_awid_converter_1_signal);
   mp_m_axi_awid_converter_1->vector_out(m_axi_concat_awid_out_1);
   mp_M01_AXI_transactor->AWID(m_m_axi_awid_converter_1_signal);
@@ -14702,10 +15769,10 @@ mb_block_xbar_1::mb_block_xbar_1(const sc_core::sc_module_name& nm) : mb_block_x
   mp_m_axi_wready_converter_1->vector_in(m_axi_split_wready_out_1);
   mp_m_axi_wready_converter_1->scalar_out(m_m_axi_wready_converter_1_signal);
   mp_M01_AXI_transactor->WREADY(m_m_axi_wready_converter_1_signal);
-  mp_m_axi_bid_converter_1 = new xsc::common::vector2vector_converter<18,2>("m_axi_bid_converter_1");
+  mp_m_axi_bid_converter_1 = new xsc::common::vector2vector_converter<36,4>("m_axi_bid_converter_1");
   
   mp_m_axi_split_bid->out_port[1](m_axi_split_bid_out_1);
-    mp_m_axi_split_bid->add_mask(1,4,2);
+    mp_m_axi_split_bid->add_mask(1,8,4);
   mp_m_axi_bid_converter_1->vector_in(m_axi_split_bid_out_1);
   mp_m_axi_bid_converter_1->vector_out(m_m_axi_bid_converter_1_signal);
   mp_M01_AXI_transactor->BID(m_m_axi_bid_converter_1_signal);
@@ -14729,9 +15796,9 @@ mb_block_xbar_1::mb_block_xbar_1(const sc_core::sc_module_name& nm) : mb_block_x
   mp_m_axi_bready_converter_1->scalar_in(m_m_axi_bready_converter_1_signal);
   mp_m_axi_bready_converter_1->vector_out(m_axi_concat_bready_out_1);
   mp_M01_AXI_transactor->BREADY(m_m_axi_bready_converter_1_signal);
-  mp_m_axi_arid_converter_1 = new xsc::common::vector2vector_converter<2,18>("m_axi_arid_converter_1");
+  mp_m_axi_arid_converter_1 = new xsc::common::vector2vector_converter<4,36>("m_axi_arid_converter_1");
   mp_m_axi_concat_arid->in_port[1](m_axi_concat_arid_out_1);
-  mp_m_axi_concat_arid->offset_port(1, 2);
+  mp_m_axi_concat_arid->offset_port(1, 4);
   mp_m_axi_arid_converter_1->vector_in(m_m_axi_arid_converter_1_signal);
   mp_m_axi_arid_converter_1->vector_out(m_axi_concat_arid_out_1);
   mp_M01_AXI_transactor->ARID(m_m_axi_arid_converter_1_signal);
@@ -14802,10 +15869,10 @@ mb_block_xbar_1::mb_block_xbar_1(const sc_core::sc_module_name& nm) : mb_block_x
   mp_m_axi_arready_converter_1->vector_in(m_axi_split_arready_out_1);
   mp_m_axi_arready_converter_1->scalar_out(m_m_axi_arready_converter_1_signal);
   mp_M01_AXI_transactor->ARREADY(m_m_axi_arready_converter_1_signal);
-  mp_m_axi_rid_converter_1 = new xsc::common::vector2vector_converter<18,2>("m_axi_rid_converter_1");
+  mp_m_axi_rid_converter_1 = new xsc::common::vector2vector_converter<36,4>("m_axi_rid_converter_1");
   
   mp_m_axi_split_rid->out_port[1](m_axi_split_rid_out_1);
-    mp_m_axi_split_rid->add_mask(1,4,2);
+    mp_m_axi_split_rid->add_mask(1,8,4);
   mp_m_axi_rid_converter_1->vector_in(m_axi_split_rid_out_1);
   mp_m_axi_rid_converter_1->vector_out(m_m_axi_rid_converter_1_signal);
   mp_M01_AXI_transactor->RID(m_m_axi_rid_converter_1_signal);
@@ -14849,7 +15916,7 @@ mb_block_xbar_1::mb_block_xbar_1(const sc_core::sc_module_name& nm) : mb_block_x
     xsc::common_cpp::properties S02_AXI_transactor_param_props;
     S02_AXI_transactor_param_props.addLong("DATA_WIDTH", "32");
     S02_AXI_transactor_param_props.addLong("FREQ_HZ", "83333333");
-    S02_AXI_transactor_param_props.addLong("ID_WIDTH", "2");
+    S02_AXI_transactor_param_props.addLong("ID_WIDTH", "4");
     S02_AXI_transactor_param_props.addLong("ADDR_WIDTH", "32");
     S02_AXI_transactor_param_props.addLong("AWUSER_WIDTH", "0");
     S02_AXI_transactor_param_props.addLong("ARUSER_WIDTH", "0");
@@ -14880,249 +15947,249 @@ mb_block_xbar_1::mb_block_xbar_1(const sc_core::sc_module_name& nm) : mb_block_x
     S02_AXI_transactor_param_props.addString("READ_WRITE_MODE", "READ_WRITE");
     S02_AXI_transactor_param_props.addString("CLK_DOMAIN", "mb_block_mig_7series_0_0_ui_clk");
 
-    mp_S02_AXI_transactor = new xtlm::xaximm_pin2xtlm_t<32,32,2,1,1,1,1,1>("S02_AXI_transactor", S02_AXI_transactor_param_props);
-  mp_s_axi_awid_converter_2 = new xsc::common::vector2vector_converter<6,2>("s_axi_awid_converter_2");
+    mp_S02_AXI_transactor = new xtlm::xaximm_pin2xtlm_t<32,32,4,1,1,1,1,1>("S02_AXI_transactor", S02_AXI_transactor_param_props);
+  mp_s_axi_awid_converter_2 = new xsc::common::vector2vector_converter<16,4>("s_axi_awid_converter_2");
   
   mp_s_axi_split_awid->out_port[2](s_axi_split_awid_out_2);
-    mp_s_axi_split_awid->add_mask(2,6,4);
+    mp_s_axi_split_awid->add_mask(2,12,8);
   mp_s_axi_awid_converter_2->vector_in(s_axi_split_awid_out_2);
   mp_s_axi_awid_converter_2->vector_out(m_s_axi_awid_converter_2_signal);
   mp_S02_AXI_transactor->AWID(m_s_axi_awid_converter_2_signal);
-  mp_s_axi_awaddr_converter_2 = new xsc::common::vector2vector_converter<96,32>("s_axi_awaddr_converter_2");
+  mp_s_axi_awaddr_converter_2 = new xsc::common::vector2vector_converter<128,32>("s_axi_awaddr_converter_2");
   
   mp_s_axi_split_awaddr->out_port[2](s_axi_split_awaddr_out_2);
     mp_s_axi_split_awaddr->add_mask(2,96,64);
   mp_s_axi_awaddr_converter_2->vector_in(s_axi_split_awaddr_out_2);
   mp_s_axi_awaddr_converter_2->vector_out(m_s_axi_awaddr_converter_2_signal);
   mp_S02_AXI_transactor->AWADDR(m_s_axi_awaddr_converter_2_signal);
-  mp_s_axi_awlen_converter_2 = new xsc::common::vector2vector_converter<24,8>("s_axi_awlen_converter_2");
+  mp_s_axi_awlen_converter_2 = new xsc::common::vector2vector_converter<32,8>("s_axi_awlen_converter_2");
   
   mp_s_axi_split_awlen->out_port[2](s_axi_split_awlen_out_2);
     mp_s_axi_split_awlen->add_mask(2,24,16);
   mp_s_axi_awlen_converter_2->vector_in(s_axi_split_awlen_out_2);
   mp_s_axi_awlen_converter_2->vector_out(m_s_axi_awlen_converter_2_signal);
   mp_S02_AXI_transactor->AWLEN(m_s_axi_awlen_converter_2_signal);
-  mp_s_axi_awsize_converter_2 = new xsc::common::vector2vector_converter<9,3>("s_axi_awsize_converter_2");
+  mp_s_axi_awsize_converter_2 = new xsc::common::vector2vector_converter<12,3>("s_axi_awsize_converter_2");
   
   mp_s_axi_split_awsize->out_port[2](s_axi_split_awsize_out_2);
     mp_s_axi_split_awsize->add_mask(2,9,6);
   mp_s_axi_awsize_converter_2->vector_in(s_axi_split_awsize_out_2);
   mp_s_axi_awsize_converter_2->vector_out(m_s_axi_awsize_converter_2_signal);
   mp_S02_AXI_transactor->AWSIZE(m_s_axi_awsize_converter_2_signal);
-  mp_s_axi_awburst_converter_2 = new xsc::common::vector2vector_converter<6,2>("s_axi_awburst_converter_2");
+  mp_s_axi_awburst_converter_2 = new xsc::common::vector2vector_converter<8,2>("s_axi_awburst_converter_2");
   
   mp_s_axi_split_awburst->out_port[2](s_axi_split_awburst_out_2);
     mp_s_axi_split_awburst->add_mask(2,6,4);
   mp_s_axi_awburst_converter_2->vector_in(s_axi_split_awburst_out_2);
   mp_s_axi_awburst_converter_2->vector_out(m_s_axi_awburst_converter_2_signal);
   mp_S02_AXI_transactor->AWBURST(m_s_axi_awburst_converter_2_signal);
-  mp_s_axi_awlock_converter_2 = new xsc::common::vectorN2scalar_converter<3>("s_axi_awlock_converter_2");
+  mp_s_axi_awlock_converter_2 = new xsc::common::vectorN2scalar_converter<4>("s_axi_awlock_converter_2");
   
   mp_s_axi_split_awlock->out_port[2](s_axi_split_awlock_out_2);
     mp_s_axi_split_awlock->add_mask(2,3,2);
   mp_s_axi_awlock_converter_2->vector_in(s_axi_split_awlock_out_2);
   mp_s_axi_awlock_converter_2->scalar_out(m_s_axi_awlock_converter_2_signal);
   mp_S02_AXI_transactor->AWLOCK(m_s_axi_awlock_converter_2_signal);
-  mp_s_axi_awcache_converter_2 = new xsc::common::vector2vector_converter<12,4>("s_axi_awcache_converter_2");
+  mp_s_axi_awcache_converter_2 = new xsc::common::vector2vector_converter<16,4>("s_axi_awcache_converter_2");
   
   mp_s_axi_split_awcache->out_port[2](s_axi_split_awcache_out_2);
     mp_s_axi_split_awcache->add_mask(2,12,8);
   mp_s_axi_awcache_converter_2->vector_in(s_axi_split_awcache_out_2);
   mp_s_axi_awcache_converter_2->vector_out(m_s_axi_awcache_converter_2_signal);
   mp_S02_AXI_transactor->AWCACHE(m_s_axi_awcache_converter_2_signal);
-  mp_s_axi_awprot_converter_2 = new xsc::common::vector2vector_converter<9,3>("s_axi_awprot_converter_2");
+  mp_s_axi_awprot_converter_2 = new xsc::common::vector2vector_converter<12,3>("s_axi_awprot_converter_2");
   
   mp_s_axi_split_awprot->out_port[2](s_axi_split_awprot_out_2);
     mp_s_axi_split_awprot->add_mask(2,9,6);
   mp_s_axi_awprot_converter_2->vector_in(s_axi_split_awprot_out_2);
   mp_s_axi_awprot_converter_2->vector_out(m_s_axi_awprot_converter_2_signal);
   mp_S02_AXI_transactor->AWPROT(m_s_axi_awprot_converter_2_signal);
-  mp_s_axi_awqos_converter_2 = new xsc::common::vector2vector_converter<12,4>("s_axi_awqos_converter_2");
+  mp_s_axi_awqos_converter_2 = new xsc::common::vector2vector_converter<16,4>("s_axi_awqos_converter_2");
   
   mp_s_axi_split_awqos->out_port[2](s_axi_split_awqos_out_2);
     mp_s_axi_split_awqos->add_mask(2,12,8);
   mp_s_axi_awqos_converter_2->vector_in(s_axi_split_awqos_out_2);
   mp_s_axi_awqos_converter_2->vector_out(m_s_axi_awqos_converter_2_signal);
   mp_S02_AXI_transactor->AWQOS(m_s_axi_awqos_converter_2_signal);
-  mp_s_axi_awvalid_converter_2 = new xsc::common::vectorN2scalar_converter<3>("s_axi_awvalid_converter_2");
+  mp_s_axi_awvalid_converter_2 = new xsc::common::vectorN2scalar_converter<4>("s_axi_awvalid_converter_2");
   
   mp_s_axi_split_awvalid->out_port[2](s_axi_split_awvalid_out_2);
     mp_s_axi_split_awvalid->add_mask(2,3,2);
   mp_s_axi_awvalid_converter_2->vector_in(s_axi_split_awvalid_out_2);
   mp_s_axi_awvalid_converter_2->scalar_out(m_s_axi_awvalid_converter_2_signal);
   mp_S02_AXI_transactor->AWVALID(m_s_axi_awvalid_converter_2_signal);
-  mp_s_axi_awready_converter_2 = new xsc::common::scalar2vectorN_converter<3>("s_axi_awready_converter_2");
+  mp_s_axi_awready_converter_2 = new xsc::common::scalar2vectorN_converter<4>("s_axi_awready_converter_2");
   mp_s_axi_concat_awready->in_port[2](s_axi_concat_awready_out_2);
   mp_s_axi_concat_awready->offset_port(2, 2);
   mp_s_axi_awready_converter_2->scalar_in(m_s_axi_awready_converter_2_signal);
   mp_s_axi_awready_converter_2->vector_out(s_axi_concat_awready_out_2);
   mp_S02_AXI_transactor->AWREADY(m_s_axi_awready_converter_2_signal);
-  mp_s_axi_wdata_converter_2 = new xsc::common::vector2vector_converter<96,32>("s_axi_wdata_converter_2");
+  mp_s_axi_wdata_converter_2 = new xsc::common::vector2vector_converter<128,32>("s_axi_wdata_converter_2");
   
   mp_s_axi_split_wdata->out_port[2](s_axi_split_wdata_out_2);
     mp_s_axi_split_wdata->add_mask(2,96,64);
   mp_s_axi_wdata_converter_2->vector_in(s_axi_split_wdata_out_2);
   mp_s_axi_wdata_converter_2->vector_out(m_s_axi_wdata_converter_2_signal);
   mp_S02_AXI_transactor->WDATA(m_s_axi_wdata_converter_2_signal);
-  mp_s_axi_wstrb_converter_2 = new xsc::common::vector2vector_converter<12,4>("s_axi_wstrb_converter_2");
+  mp_s_axi_wstrb_converter_2 = new xsc::common::vector2vector_converter<16,4>("s_axi_wstrb_converter_2");
   
   mp_s_axi_split_wstrb->out_port[2](s_axi_split_wstrb_out_2);
     mp_s_axi_split_wstrb->add_mask(2,12,8);
   mp_s_axi_wstrb_converter_2->vector_in(s_axi_split_wstrb_out_2);
   mp_s_axi_wstrb_converter_2->vector_out(m_s_axi_wstrb_converter_2_signal);
   mp_S02_AXI_transactor->WSTRB(m_s_axi_wstrb_converter_2_signal);
-  mp_s_axi_wlast_converter_2 = new xsc::common::vectorN2scalar_converter<3>("s_axi_wlast_converter_2");
+  mp_s_axi_wlast_converter_2 = new xsc::common::vectorN2scalar_converter<4>("s_axi_wlast_converter_2");
   
   mp_s_axi_split_wlast->out_port[2](s_axi_split_wlast_out_2);
     mp_s_axi_split_wlast->add_mask(2,3,2);
   mp_s_axi_wlast_converter_2->vector_in(s_axi_split_wlast_out_2);
   mp_s_axi_wlast_converter_2->scalar_out(m_s_axi_wlast_converter_2_signal);
   mp_S02_AXI_transactor->WLAST(m_s_axi_wlast_converter_2_signal);
-  mp_s_axi_wvalid_converter_2 = new xsc::common::vectorN2scalar_converter<3>("s_axi_wvalid_converter_2");
+  mp_s_axi_wvalid_converter_2 = new xsc::common::vectorN2scalar_converter<4>("s_axi_wvalid_converter_2");
   
   mp_s_axi_split_wvalid->out_port[2](s_axi_split_wvalid_out_2);
     mp_s_axi_split_wvalid->add_mask(2,3,2);
   mp_s_axi_wvalid_converter_2->vector_in(s_axi_split_wvalid_out_2);
   mp_s_axi_wvalid_converter_2->scalar_out(m_s_axi_wvalid_converter_2_signal);
   mp_S02_AXI_transactor->WVALID(m_s_axi_wvalid_converter_2_signal);
-  mp_s_axi_wready_converter_2 = new xsc::common::scalar2vectorN_converter<3>("s_axi_wready_converter_2");
+  mp_s_axi_wready_converter_2 = new xsc::common::scalar2vectorN_converter<4>("s_axi_wready_converter_2");
   mp_s_axi_concat_wready->in_port[2](s_axi_concat_wready_out_2);
   mp_s_axi_concat_wready->offset_port(2, 2);
   mp_s_axi_wready_converter_2->scalar_in(m_s_axi_wready_converter_2_signal);
   mp_s_axi_wready_converter_2->vector_out(s_axi_concat_wready_out_2);
   mp_S02_AXI_transactor->WREADY(m_s_axi_wready_converter_2_signal);
-  mp_s_axi_bid_converter_2 = new xsc::common::vector2vector_converter<2,6>("s_axi_bid_converter_2");
+  mp_s_axi_bid_converter_2 = new xsc::common::vector2vector_converter<4,16>("s_axi_bid_converter_2");
   mp_s_axi_concat_bid->in_port[2](s_axi_concat_bid_out_2);
-  mp_s_axi_concat_bid->offset_port(2, 4);
+  mp_s_axi_concat_bid->offset_port(2, 8);
   mp_s_axi_bid_converter_2->vector_in(m_s_axi_bid_converter_2_signal);
   mp_s_axi_bid_converter_2->vector_out(s_axi_concat_bid_out_2);
   mp_S02_AXI_transactor->BID(m_s_axi_bid_converter_2_signal);
-  mp_s_axi_bresp_converter_2 = new xsc::common::vector2vector_converter<2,6>("s_axi_bresp_converter_2");
+  mp_s_axi_bresp_converter_2 = new xsc::common::vector2vector_converter<2,8>("s_axi_bresp_converter_2");
   mp_s_axi_concat_bresp->in_port[2](s_axi_concat_bresp_out_2);
   mp_s_axi_concat_bresp->offset_port(2, 4);
   mp_s_axi_bresp_converter_2->vector_in(m_s_axi_bresp_converter_2_signal);
   mp_s_axi_bresp_converter_2->vector_out(s_axi_concat_bresp_out_2);
   mp_S02_AXI_transactor->BRESP(m_s_axi_bresp_converter_2_signal);
-  mp_s_axi_bvalid_converter_2 = new xsc::common::scalar2vectorN_converter<3>("s_axi_bvalid_converter_2");
+  mp_s_axi_bvalid_converter_2 = new xsc::common::scalar2vectorN_converter<4>("s_axi_bvalid_converter_2");
   mp_s_axi_concat_bvalid->in_port[2](s_axi_concat_bvalid_out_2);
   mp_s_axi_concat_bvalid->offset_port(2, 2);
   mp_s_axi_bvalid_converter_2->scalar_in(m_s_axi_bvalid_converter_2_signal);
   mp_s_axi_bvalid_converter_2->vector_out(s_axi_concat_bvalid_out_2);
   mp_S02_AXI_transactor->BVALID(m_s_axi_bvalid_converter_2_signal);
-  mp_s_axi_bready_converter_2 = new xsc::common::vectorN2scalar_converter<3>("s_axi_bready_converter_2");
+  mp_s_axi_bready_converter_2 = new xsc::common::vectorN2scalar_converter<4>("s_axi_bready_converter_2");
   
   mp_s_axi_split_bready->out_port[2](s_axi_split_bready_out_2);
     mp_s_axi_split_bready->add_mask(2,3,2);
   mp_s_axi_bready_converter_2->vector_in(s_axi_split_bready_out_2);
   mp_s_axi_bready_converter_2->scalar_out(m_s_axi_bready_converter_2_signal);
   mp_S02_AXI_transactor->BREADY(m_s_axi_bready_converter_2_signal);
-  mp_s_axi_arid_converter_2 = new xsc::common::vector2vector_converter<6,2>("s_axi_arid_converter_2");
+  mp_s_axi_arid_converter_2 = new xsc::common::vector2vector_converter<16,4>("s_axi_arid_converter_2");
   
   mp_s_axi_split_arid->out_port[2](s_axi_split_arid_out_2);
-    mp_s_axi_split_arid->add_mask(2,6,4);
+    mp_s_axi_split_arid->add_mask(2,12,8);
   mp_s_axi_arid_converter_2->vector_in(s_axi_split_arid_out_2);
   mp_s_axi_arid_converter_2->vector_out(m_s_axi_arid_converter_2_signal);
   mp_S02_AXI_transactor->ARID(m_s_axi_arid_converter_2_signal);
-  mp_s_axi_araddr_converter_2 = new xsc::common::vector2vector_converter<96,32>("s_axi_araddr_converter_2");
+  mp_s_axi_araddr_converter_2 = new xsc::common::vector2vector_converter<128,32>("s_axi_araddr_converter_2");
   
   mp_s_axi_split_araddr->out_port[2](s_axi_split_araddr_out_2);
     mp_s_axi_split_araddr->add_mask(2,96,64);
   mp_s_axi_araddr_converter_2->vector_in(s_axi_split_araddr_out_2);
   mp_s_axi_araddr_converter_2->vector_out(m_s_axi_araddr_converter_2_signal);
   mp_S02_AXI_transactor->ARADDR(m_s_axi_araddr_converter_2_signal);
-  mp_s_axi_arlen_converter_2 = new xsc::common::vector2vector_converter<24,8>("s_axi_arlen_converter_2");
+  mp_s_axi_arlen_converter_2 = new xsc::common::vector2vector_converter<32,8>("s_axi_arlen_converter_2");
   
   mp_s_axi_split_arlen->out_port[2](s_axi_split_arlen_out_2);
     mp_s_axi_split_arlen->add_mask(2,24,16);
   mp_s_axi_arlen_converter_2->vector_in(s_axi_split_arlen_out_2);
   mp_s_axi_arlen_converter_2->vector_out(m_s_axi_arlen_converter_2_signal);
   mp_S02_AXI_transactor->ARLEN(m_s_axi_arlen_converter_2_signal);
-  mp_s_axi_arsize_converter_2 = new xsc::common::vector2vector_converter<9,3>("s_axi_arsize_converter_2");
+  mp_s_axi_arsize_converter_2 = new xsc::common::vector2vector_converter<12,3>("s_axi_arsize_converter_2");
   
   mp_s_axi_split_arsize->out_port[2](s_axi_split_arsize_out_2);
     mp_s_axi_split_arsize->add_mask(2,9,6);
   mp_s_axi_arsize_converter_2->vector_in(s_axi_split_arsize_out_2);
   mp_s_axi_arsize_converter_2->vector_out(m_s_axi_arsize_converter_2_signal);
   mp_S02_AXI_transactor->ARSIZE(m_s_axi_arsize_converter_2_signal);
-  mp_s_axi_arburst_converter_2 = new xsc::common::vector2vector_converter<6,2>("s_axi_arburst_converter_2");
+  mp_s_axi_arburst_converter_2 = new xsc::common::vector2vector_converter<8,2>("s_axi_arburst_converter_2");
   
   mp_s_axi_split_arburst->out_port[2](s_axi_split_arburst_out_2);
     mp_s_axi_split_arburst->add_mask(2,6,4);
   mp_s_axi_arburst_converter_2->vector_in(s_axi_split_arburst_out_2);
   mp_s_axi_arburst_converter_2->vector_out(m_s_axi_arburst_converter_2_signal);
   mp_S02_AXI_transactor->ARBURST(m_s_axi_arburst_converter_2_signal);
-  mp_s_axi_arlock_converter_2 = new xsc::common::vectorN2scalar_converter<3>("s_axi_arlock_converter_2");
+  mp_s_axi_arlock_converter_2 = new xsc::common::vectorN2scalar_converter<4>("s_axi_arlock_converter_2");
   
   mp_s_axi_split_arlock->out_port[2](s_axi_split_arlock_out_2);
     mp_s_axi_split_arlock->add_mask(2,3,2);
   mp_s_axi_arlock_converter_2->vector_in(s_axi_split_arlock_out_2);
   mp_s_axi_arlock_converter_2->scalar_out(m_s_axi_arlock_converter_2_signal);
   mp_S02_AXI_transactor->ARLOCK(m_s_axi_arlock_converter_2_signal);
-  mp_s_axi_arcache_converter_2 = new xsc::common::vector2vector_converter<12,4>("s_axi_arcache_converter_2");
+  mp_s_axi_arcache_converter_2 = new xsc::common::vector2vector_converter<16,4>("s_axi_arcache_converter_2");
   
   mp_s_axi_split_arcache->out_port[2](s_axi_split_arcache_out_2);
     mp_s_axi_split_arcache->add_mask(2,12,8);
   mp_s_axi_arcache_converter_2->vector_in(s_axi_split_arcache_out_2);
   mp_s_axi_arcache_converter_2->vector_out(m_s_axi_arcache_converter_2_signal);
   mp_S02_AXI_transactor->ARCACHE(m_s_axi_arcache_converter_2_signal);
-  mp_s_axi_arprot_converter_2 = new xsc::common::vector2vector_converter<9,3>("s_axi_arprot_converter_2");
+  mp_s_axi_arprot_converter_2 = new xsc::common::vector2vector_converter<12,3>("s_axi_arprot_converter_2");
   
   mp_s_axi_split_arprot->out_port[2](s_axi_split_arprot_out_2);
     mp_s_axi_split_arprot->add_mask(2,9,6);
   mp_s_axi_arprot_converter_2->vector_in(s_axi_split_arprot_out_2);
   mp_s_axi_arprot_converter_2->vector_out(m_s_axi_arprot_converter_2_signal);
   mp_S02_AXI_transactor->ARPROT(m_s_axi_arprot_converter_2_signal);
-  mp_s_axi_arqos_converter_2 = new xsc::common::vector2vector_converter<12,4>("s_axi_arqos_converter_2");
+  mp_s_axi_arqos_converter_2 = new xsc::common::vector2vector_converter<16,4>("s_axi_arqos_converter_2");
   
   mp_s_axi_split_arqos->out_port[2](s_axi_split_arqos_out_2);
     mp_s_axi_split_arqos->add_mask(2,12,8);
   mp_s_axi_arqos_converter_2->vector_in(s_axi_split_arqos_out_2);
   mp_s_axi_arqos_converter_2->vector_out(m_s_axi_arqos_converter_2_signal);
   mp_S02_AXI_transactor->ARQOS(m_s_axi_arqos_converter_2_signal);
-  mp_s_axi_arvalid_converter_2 = new xsc::common::vectorN2scalar_converter<3>("s_axi_arvalid_converter_2");
+  mp_s_axi_arvalid_converter_2 = new xsc::common::vectorN2scalar_converter<4>("s_axi_arvalid_converter_2");
   
   mp_s_axi_split_arvalid->out_port[2](s_axi_split_arvalid_out_2);
     mp_s_axi_split_arvalid->add_mask(2,3,2);
   mp_s_axi_arvalid_converter_2->vector_in(s_axi_split_arvalid_out_2);
   mp_s_axi_arvalid_converter_2->scalar_out(m_s_axi_arvalid_converter_2_signal);
   mp_S02_AXI_transactor->ARVALID(m_s_axi_arvalid_converter_2_signal);
-  mp_s_axi_arready_converter_2 = new xsc::common::scalar2vectorN_converter<3>("s_axi_arready_converter_2");
+  mp_s_axi_arready_converter_2 = new xsc::common::scalar2vectorN_converter<4>("s_axi_arready_converter_2");
   mp_s_axi_concat_arready->in_port[2](s_axi_concat_arready_out_2);
   mp_s_axi_concat_arready->offset_port(2, 2);
   mp_s_axi_arready_converter_2->scalar_in(m_s_axi_arready_converter_2_signal);
   mp_s_axi_arready_converter_2->vector_out(s_axi_concat_arready_out_2);
   mp_S02_AXI_transactor->ARREADY(m_s_axi_arready_converter_2_signal);
-  mp_s_axi_rid_converter_2 = new xsc::common::vector2vector_converter<2,6>("s_axi_rid_converter_2");
+  mp_s_axi_rid_converter_2 = new xsc::common::vector2vector_converter<4,16>("s_axi_rid_converter_2");
   mp_s_axi_concat_rid->in_port[2](s_axi_concat_rid_out_2);
-  mp_s_axi_concat_rid->offset_port(2, 4);
+  mp_s_axi_concat_rid->offset_port(2, 8);
   mp_s_axi_rid_converter_2->vector_in(m_s_axi_rid_converter_2_signal);
   mp_s_axi_rid_converter_2->vector_out(s_axi_concat_rid_out_2);
   mp_S02_AXI_transactor->RID(m_s_axi_rid_converter_2_signal);
-  mp_s_axi_rdata_converter_2 = new xsc::common::vector2vector_converter<32,96>("s_axi_rdata_converter_2");
+  mp_s_axi_rdata_converter_2 = new xsc::common::vector2vector_converter<32,128>("s_axi_rdata_converter_2");
   mp_s_axi_concat_rdata->in_port[2](s_axi_concat_rdata_out_2);
   mp_s_axi_concat_rdata->offset_port(2, 64);
   mp_s_axi_rdata_converter_2->vector_in(m_s_axi_rdata_converter_2_signal);
   mp_s_axi_rdata_converter_2->vector_out(s_axi_concat_rdata_out_2);
   mp_S02_AXI_transactor->RDATA(m_s_axi_rdata_converter_2_signal);
-  mp_s_axi_rresp_converter_2 = new xsc::common::vector2vector_converter<2,6>("s_axi_rresp_converter_2");
+  mp_s_axi_rresp_converter_2 = new xsc::common::vector2vector_converter<2,8>("s_axi_rresp_converter_2");
   mp_s_axi_concat_rresp->in_port[2](s_axi_concat_rresp_out_2);
   mp_s_axi_concat_rresp->offset_port(2, 4);
   mp_s_axi_rresp_converter_2->vector_in(m_s_axi_rresp_converter_2_signal);
   mp_s_axi_rresp_converter_2->vector_out(s_axi_concat_rresp_out_2);
   mp_S02_AXI_transactor->RRESP(m_s_axi_rresp_converter_2_signal);
-  mp_s_axi_rlast_converter_2 = new xsc::common::scalar2vectorN_converter<3>("s_axi_rlast_converter_2");
+  mp_s_axi_rlast_converter_2 = new xsc::common::scalar2vectorN_converter<4>("s_axi_rlast_converter_2");
   mp_s_axi_concat_rlast->in_port[2](s_axi_concat_rlast_out_2);
   mp_s_axi_concat_rlast->offset_port(2, 2);
   mp_s_axi_rlast_converter_2->scalar_in(m_s_axi_rlast_converter_2_signal);
   mp_s_axi_rlast_converter_2->vector_out(s_axi_concat_rlast_out_2);
   mp_S02_AXI_transactor->RLAST(m_s_axi_rlast_converter_2_signal);
-  mp_s_axi_rvalid_converter_2 = new xsc::common::scalar2vectorN_converter<3>("s_axi_rvalid_converter_2");
+  mp_s_axi_rvalid_converter_2 = new xsc::common::scalar2vectorN_converter<4>("s_axi_rvalid_converter_2");
   mp_s_axi_concat_rvalid->in_port[2](s_axi_concat_rvalid_out_2);
   mp_s_axi_concat_rvalid->offset_port(2, 2);
   mp_s_axi_rvalid_converter_2->scalar_in(m_s_axi_rvalid_converter_2_signal);
   mp_s_axi_rvalid_converter_2->vector_out(s_axi_concat_rvalid_out_2);
   mp_S02_AXI_transactor->RVALID(m_s_axi_rvalid_converter_2_signal);
-  mp_s_axi_rready_converter_2 = new xsc::common::vectorN2scalar_converter<3>("s_axi_rready_converter_2");
+  mp_s_axi_rready_converter_2 = new xsc::common::vectorN2scalar_converter<4>("s_axi_rready_converter_2");
   
   mp_s_axi_split_rready->out_port[2](s_axi_split_rready_out_2);
     mp_s_axi_split_rready->add_mask(2,3,2);
@@ -15135,7 +16202,7 @@ mb_block_xbar_1::mb_block_xbar_1(const sc_core::sc_module_name& nm) : mb_block_x
     xsc::common_cpp::properties M02_AXI_transactor_param_props;
     M02_AXI_transactor_param_props.addLong("DATA_WIDTH", "32");
     M02_AXI_transactor_param_props.addLong("FREQ_HZ", "83333333");
-    M02_AXI_transactor_param_props.addLong("ID_WIDTH", "2");
+    M02_AXI_transactor_param_props.addLong("ID_WIDTH", "4");
     M02_AXI_transactor_param_props.addLong("ADDR_WIDTH", "32");
     M02_AXI_transactor_param_props.addLong("AWUSER_WIDTH", "0");
     M02_AXI_transactor_param_props.addLong("ARUSER_WIDTH", "0");
@@ -15151,10 +16218,10 @@ mb_block_xbar_1::mb_block_xbar_1(const sc_core::sc_module_name& nm) : mb_block_x
     M02_AXI_transactor_param_props.addLong("HAS_WSTRB", "1");
     M02_AXI_transactor_param_props.addLong("HAS_BRESP", "1");
     M02_AXI_transactor_param_props.addLong("HAS_RRESP", "1");
-    M02_AXI_transactor_param_props.addLong("SUPPORTS_NARROW_BURST", "0");
+    M02_AXI_transactor_param_props.addLong("SUPPORTS_NARROW_BURST", "1");
     M02_AXI_transactor_param_props.addLong("NUM_READ_OUTSTANDING", "8");
     M02_AXI_transactor_param_props.addLong("NUM_WRITE_OUTSTANDING", "32");
-    M02_AXI_transactor_param_props.addLong("MAX_BURST_LENGTH", "8");
+    M02_AXI_transactor_param_props.addLong("MAX_BURST_LENGTH", "256");
     M02_AXI_transactor_param_props.addLong("NUM_READ_THREADS", "1");
     M02_AXI_transactor_param_props.addLong("NUM_WRITE_THREADS", "1");
     M02_AXI_transactor_param_props.addLong("RUSER_BITS_PER_BYTE", "0");
@@ -15166,10 +16233,10 @@ mb_block_xbar_1::mb_block_xbar_1(const sc_core::sc_module_name& nm) : mb_block_x
     M02_AXI_transactor_param_props.addString("READ_WRITE_MODE", "READ_WRITE");
     M02_AXI_transactor_param_props.addString("CLK_DOMAIN", "mb_block_mig_7series_0_0_ui_clk");
 
-    mp_M02_AXI_transactor = new xtlm::xaximm_xtlm2pin_t<32,32,2,1,1,1,1,1>("M02_AXI_transactor", M02_AXI_transactor_param_props);
-  mp_m_axi_awid_converter_2 = new xsc::common::vector2vector_converter<2,18>("m_axi_awid_converter_2");
+    mp_M02_AXI_transactor = new xtlm::xaximm_xtlm2pin_t<32,32,4,1,1,1,1,1>("M02_AXI_transactor", M02_AXI_transactor_param_props);
+  mp_m_axi_awid_converter_2 = new xsc::common::vector2vector_converter<4,36>("m_axi_awid_converter_2");
   mp_m_axi_concat_awid->in_port[2](m_axi_concat_awid_out_2);
-  mp_m_axi_concat_awid->offset_port(2, 4);
+  mp_m_axi_concat_awid->offset_port(2, 8);
   mp_m_axi_awid_converter_2->vector_in(m_m_axi_awid_converter_2_signal);
   mp_m_axi_awid_converter_2->vector_out(m_axi_concat_awid_out_2);
   mp_M02_AXI_transactor->AWID(m_m_axi_awid_converter_2_signal);
@@ -15271,10 +16338,10 @@ mb_block_xbar_1::mb_block_xbar_1(const sc_core::sc_module_name& nm) : mb_block_x
   mp_m_axi_wready_converter_2->vector_in(m_axi_split_wready_out_2);
   mp_m_axi_wready_converter_2->scalar_out(m_m_axi_wready_converter_2_signal);
   mp_M02_AXI_transactor->WREADY(m_m_axi_wready_converter_2_signal);
-  mp_m_axi_bid_converter_2 = new xsc::common::vector2vector_converter<18,2>("m_axi_bid_converter_2");
+  mp_m_axi_bid_converter_2 = new xsc::common::vector2vector_converter<36,4>("m_axi_bid_converter_2");
   
   mp_m_axi_split_bid->out_port[2](m_axi_split_bid_out_2);
-    mp_m_axi_split_bid->add_mask(2,6,4);
+    mp_m_axi_split_bid->add_mask(2,12,8);
   mp_m_axi_bid_converter_2->vector_in(m_axi_split_bid_out_2);
   mp_m_axi_bid_converter_2->vector_out(m_m_axi_bid_converter_2_signal);
   mp_M02_AXI_transactor->BID(m_m_axi_bid_converter_2_signal);
@@ -15298,9 +16365,9 @@ mb_block_xbar_1::mb_block_xbar_1(const sc_core::sc_module_name& nm) : mb_block_x
   mp_m_axi_bready_converter_2->scalar_in(m_m_axi_bready_converter_2_signal);
   mp_m_axi_bready_converter_2->vector_out(m_axi_concat_bready_out_2);
   mp_M02_AXI_transactor->BREADY(m_m_axi_bready_converter_2_signal);
-  mp_m_axi_arid_converter_2 = new xsc::common::vector2vector_converter<2,18>("m_axi_arid_converter_2");
+  mp_m_axi_arid_converter_2 = new xsc::common::vector2vector_converter<4,36>("m_axi_arid_converter_2");
   mp_m_axi_concat_arid->in_port[2](m_axi_concat_arid_out_2);
-  mp_m_axi_concat_arid->offset_port(2, 4);
+  mp_m_axi_concat_arid->offset_port(2, 8);
   mp_m_axi_arid_converter_2->vector_in(m_m_axi_arid_converter_2_signal);
   mp_m_axi_arid_converter_2->vector_out(m_axi_concat_arid_out_2);
   mp_M02_AXI_transactor->ARID(m_m_axi_arid_converter_2_signal);
@@ -15371,10 +16438,10 @@ mb_block_xbar_1::mb_block_xbar_1(const sc_core::sc_module_name& nm) : mb_block_x
   mp_m_axi_arready_converter_2->vector_in(m_axi_split_arready_out_2);
   mp_m_axi_arready_converter_2->scalar_out(m_m_axi_arready_converter_2_signal);
   mp_M02_AXI_transactor->ARREADY(m_m_axi_arready_converter_2_signal);
-  mp_m_axi_rid_converter_2 = new xsc::common::vector2vector_converter<18,2>("m_axi_rid_converter_2");
+  mp_m_axi_rid_converter_2 = new xsc::common::vector2vector_converter<36,4>("m_axi_rid_converter_2");
   
   mp_m_axi_split_rid->out_port[2](m_axi_split_rid_out_2);
-    mp_m_axi_split_rid->add_mask(2,6,4);
+    mp_m_axi_split_rid->add_mask(2,12,8);
   mp_m_axi_rid_converter_2->vector_in(m_axi_split_rid_out_2);
   mp_m_axi_rid_converter_2->vector_out(m_m_axi_rid_converter_2_signal);
   mp_M02_AXI_transactor->RID(m_m_axi_rid_converter_2_signal);
@@ -15414,11 +16481,297 @@ mb_block_xbar_1::mb_block_xbar_1(const sc_core::sc_module_name& nm) : mb_block_x
   mp_M02_AXI_transactor->RREADY(m_m_axi_rready_converter_2_signal);
   mp_M02_AXI_transactor->CLK(aclk);
   mp_M02_AXI_transactor->RST(aresetn);
+  // configure S03_AXI_transactor
+    xsc::common_cpp::properties S03_AXI_transactor_param_props;
+    S03_AXI_transactor_param_props.addLong("DATA_WIDTH", "32");
+    S03_AXI_transactor_param_props.addLong("FREQ_HZ", "83333333");
+    S03_AXI_transactor_param_props.addLong("ID_WIDTH", "4");
+    S03_AXI_transactor_param_props.addLong("ADDR_WIDTH", "32");
+    S03_AXI_transactor_param_props.addLong("AWUSER_WIDTH", "0");
+    S03_AXI_transactor_param_props.addLong("ARUSER_WIDTH", "0");
+    S03_AXI_transactor_param_props.addLong("WUSER_WIDTH", "0");
+    S03_AXI_transactor_param_props.addLong("RUSER_WIDTH", "0");
+    S03_AXI_transactor_param_props.addLong("BUSER_WIDTH", "0");
+    S03_AXI_transactor_param_props.addLong("HAS_BURST", "1");
+    S03_AXI_transactor_param_props.addLong("HAS_LOCK", "1");
+    S03_AXI_transactor_param_props.addLong("HAS_PROT", "1");
+    S03_AXI_transactor_param_props.addLong("HAS_CACHE", "1");
+    S03_AXI_transactor_param_props.addLong("HAS_QOS", "1");
+    S03_AXI_transactor_param_props.addLong("HAS_REGION", "0");
+    S03_AXI_transactor_param_props.addLong("HAS_WSTRB", "1");
+    S03_AXI_transactor_param_props.addLong("HAS_BRESP", "1");
+    S03_AXI_transactor_param_props.addLong("HAS_RRESP", "1");
+    S03_AXI_transactor_param_props.addLong("SUPPORTS_NARROW_BURST", "1");
+    S03_AXI_transactor_param_props.addLong("NUM_READ_OUTSTANDING", "2");
+    S03_AXI_transactor_param_props.addLong("NUM_WRITE_OUTSTANDING", "2");
+    S03_AXI_transactor_param_props.addLong("MAX_BURST_LENGTH", "256");
+    S03_AXI_transactor_param_props.addLong("NUM_READ_THREADS", "1");
+    S03_AXI_transactor_param_props.addLong("NUM_WRITE_THREADS", "1");
+    S03_AXI_transactor_param_props.addLong("RUSER_BITS_PER_BYTE", "0");
+    S03_AXI_transactor_param_props.addLong("WUSER_BITS_PER_BYTE", "0");
+    S03_AXI_transactor_param_props.addLong("HAS_SIZE", "1");
+    S03_AXI_transactor_param_props.addLong("HAS_RESET", "1");
+    S03_AXI_transactor_param_props.addFloat("PHASE", "0");
+    S03_AXI_transactor_param_props.addString("PROTOCOL", "AXI4");
+    S03_AXI_transactor_param_props.addString("READ_WRITE_MODE", "READ_WRITE");
+    S03_AXI_transactor_param_props.addString("CLK_DOMAIN", "mb_block_mig_7series_0_0_ui_clk");
+
+    mp_S03_AXI_transactor = new xtlm::xaximm_pin2xtlm_t<32,32,4,1,1,1,1,1>("S03_AXI_transactor", S03_AXI_transactor_param_props);
+  mp_s_axi_awid_converter_3 = new xsc::common::vector2vector_converter<16,4>("s_axi_awid_converter_3");
+  
+  mp_s_axi_split_awid->out_port[3](s_axi_split_awid_out_3);
+    mp_s_axi_split_awid->add_mask(3,16,12);
+  mp_s_axi_awid_converter_3->vector_in(s_axi_split_awid_out_3);
+  mp_s_axi_awid_converter_3->vector_out(m_s_axi_awid_converter_3_signal);
+  mp_S03_AXI_transactor->AWID(m_s_axi_awid_converter_3_signal);
+  mp_s_axi_awaddr_converter_3 = new xsc::common::vector2vector_converter<128,32>("s_axi_awaddr_converter_3");
+  
+  mp_s_axi_split_awaddr->out_port[3](s_axi_split_awaddr_out_3);
+    mp_s_axi_split_awaddr->add_mask(3,128,96);
+  mp_s_axi_awaddr_converter_3->vector_in(s_axi_split_awaddr_out_3);
+  mp_s_axi_awaddr_converter_3->vector_out(m_s_axi_awaddr_converter_3_signal);
+  mp_S03_AXI_transactor->AWADDR(m_s_axi_awaddr_converter_3_signal);
+  mp_s_axi_awlen_converter_3 = new xsc::common::vector2vector_converter<32,8>("s_axi_awlen_converter_3");
+  
+  mp_s_axi_split_awlen->out_port[3](s_axi_split_awlen_out_3);
+    mp_s_axi_split_awlen->add_mask(3,32,24);
+  mp_s_axi_awlen_converter_3->vector_in(s_axi_split_awlen_out_3);
+  mp_s_axi_awlen_converter_3->vector_out(m_s_axi_awlen_converter_3_signal);
+  mp_S03_AXI_transactor->AWLEN(m_s_axi_awlen_converter_3_signal);
+  mp_s_axi_awsize_converter_3 = new xsc::common::vector2vector_converter<12,3>("s_axi_awsize_converter_3");
+  
+  mp_s_axi_split_awsize->out_port[3](s_axi_split_awsize_out_3);
+    mp_s_axi_split_awsize->add_mask(3,12,9);
+  mp_s_axi_awsize_converter_3->vector_in(s_axi_split_awsize_out_3);
+  mp_s_axi_awsize_converter_3->vector_out(m_s_axi_awsize_converter_3_signal);
+  mp_S03_AXI_transactor->AWSIZE(m_s_axi_awsize_converter_3_signal);
+  mp_s_axi_awburst_converter_3 = new xsc::common::vector2vector_converter<8,2>("s_axi_awburst_converter_3");
+  
+  mp_s_axi_split_awburst->out_port[3](s_axi_split_awburst_out_3);
+    mp_s_axi_split_awburst->add_mask(3,8,6);
+  mp_s_axi_awburst_converter_3->vector_in(s_axi_split_awburst_out_3);
+  mp_s_axi_awburst_converter_3->vector_out(m_s_axi_awburst_converter_3_signal);
+  mp_S03_AXI_transactor->AWBURST(m_s_axi_awburst_converter_3_signal);
+  mp_s_axi_awlock_converter_3 = new xsc::common::vectorN2scalar_converter<4>("s_axi_awlock_converter_3");
+  
+  mp_s_axi_split_awlock->out_port[3](s_axi_split_awlock_out_3);
+    mp_s_axi_split_awlock->add_mask(3,4,3);
+  mp_s_axi_awlock_converter_3->vector_in(s_axi_split_awlock_out_3);
+  mp_s_axi_awlock_converter_3->scalar_out(m_s_axi_awlock_converter_3_signal);
+  mp_S03_AXI_transactor->AWLOCK(m_s_axi_awlock_converter_3_signal);
+  mp_s_axi_awcache_converter_3 = new xsc::common::vector2vector_converter<16,4>("s_axi_awcache_converter_3");
+  
+  mp_s_axi_split_awcache->out_port[3](s_axi_split_awcache_out_3);
+    mp_s_axi_split_awcache->add_mask(3,16,12);
+  mp_s_axi_awcache_converter_3->vector_in(s_axi_split_awcache_out_3);
+  mp_s_axi_awcache_converter_3->vector_out(m_s_axi_awcache_converter_3_signal);
+  mp_S03_AXI_transactor->AWCACHE(m_s_axi_awcache_converter_3_signal);
+  mp_s_axi_awprot_converter_3 = new xsc::common::vector2vector_converter<12,3>("s_axi_awprot_converter_3");
+  
+  mp_s_axi_split_awprot->out_port[3](s_axi_split_awprot_out_3);
+    mp_s_axi_split_awprot->add_mask(3,12,9);
+  mp_s_axi_awprot_converter_3->vector_in(s_axi_split_awprot_out_3);
+  mp_s_axi_awprot_converter_3->vector_out(m_s_axi_awprot_converter_3_signal);
+  mp_S03_AXI_transactor->AWPROT(m_s_axi_awprot_converter_3_signal);
+  mp_s_axi_awqos_converter_3 = new xsc::common::vector2vector_converter<16,4>("s_axi_awqos_converter_3");
+  
+  mp_s_axi_split_awqos->out_port[3](s_axi_split_awqos_out_3);
+    mp_s_axi_split_awqos->add_mask(3,16,12);
+  mp_s_axi_awqos_converter_3->vector_in(s_axi_split_awqos_out_3);
+  mp_s_axi_awqos_converter_3->vector_out(m_s_axi_awqos_converter_3_signal);
+  mp_S03_AXI_transactor->AWQOS(m_s_axi_awqos_converter_3_signal);
+  mp_s_axi_awvalid_converter_3 = new xsc::common::vectorN2scalar_converter<4>("s_axi_awvalid_converter_3");
+  
+  mp_s_axi_split_awvalid->out_port[3](s_axi_split_awvalid_out_3);
+    mp_s_axi_split_awvalid->add_mask(3,4,3);
+  mp_s_axi_awvalid_converter_3->vector_in(s_axi_split_awvalid_out_3);
+  mp_s_axi_awvalid_converter_3->scalar_out(m_s_axi_awvalid_converter_3_signal);
+  mp_S03_AXI_transactor->AWVALID(m_s_axi_awvalid_converter_3_signal);
+  mp_s_axi_awready_converter_3 = new xsc::common::scalar2vectorN_converter<4>("s_axi_awready_converter_3");
+  mp_s_axi_concat_awready->in_port[3](s_axi_concat_awready_out_3);
+  mp_s_axi_concat_awready->offset_port(3, 3);
+  mp_s_axi_awready_converter_3->scalar_in(m_s_axi_awready_converter_3_signal);
+  mp_s_axi_awready_converter_3->vector_out(s_axi_concat_awready_out_3);
+  mp_S03_AXI_transactor->AWREADY(m_s_axi_awready_converter_3_signal);
+  mp_s_axi_wdata_converter_3 = new xsc::common::vector2vector_converter<128,32>("s_axi_wdata_converter_3");
+  
+  mp_s_axi_split_wdata->out_port[3](s_axi_split_wdata_out_3);
+    mp_s_axi_split_wdata->add_mask(3,128,96);
+  mp_s_axi_wdata_converter_3->vector_in(s_axi_split_wdata_out_3);
+  mp_s_axi_wdata_converter_3->vector_out(m_s_axi_wdata_converter_3_signal);
+  mp_S03_AXI_transactor->WDATA(m_s_axi_wdata_converter_3_signal);
+  mp_s_axi_wstrb_converter_3 = new xsc::common::vector2vector_converter<16,4>("s_axi_wstrb_converter_3");
+  
+  mp_s_axi_split_wstrb->out_port[3](s_axi_split_wstrb_out_3);
+    mp_s_axi_split_wstrb->add_mask(3,16,12);
+  mp_s_axi_wstrb_converter_3->vector_in(s_axi_split_wstrb_out_3);
+  mp_s_axi_wstrb_converter_3->vector_out(m_s_axi_wstrb_converter_3_signal);
+  mp_S03_AXI_transactor->WSTRB(m_s_axi_wstrb_converter_3_signal);
+  mp_s_axi_wlast_converter_3 = new xsc::common::vectorN2scalar_converter<4>("s_axi_wlast_converter_3");
+  
+  mp_s_axi_split_wlast->out_port[3](s_axi_split_wlast_out_3);
+    mp_s_axi_split_wlast->add_mask(3,4,3);
+  mp_s_axi_wlast_converter_3->vector_in(s_axi_split_wlast_out_3);
+  mp_s_axi_wlast_converter_3->scalar_out(m_s_axi_wlast_converter_3_signal);
+  mp_S03_AXI_transactor->WLAST(m_s_axi_wlast_converter_3_signal);
+  mp_s_axi_wvalid_converter_3 = new xsc::common::vectorN2scalar_converter<4>("s_axi_wvalid_converter_3");
+  
+  mp_s_axi_split_wvalid->out_port[3](s_axi_split_wvalid_out_3);
+    mp_s_axi_split_wvalid->add_mask(3,4,3);
+  mp_s_axi_wvalid_converter_3->vector_in(s_axi_split_wvalid_out_3);
+  mp_s_axi_wvalid_converter_3->scalar_out(m_s_axi_wvalid_converter_3_signal);
+  mp_S03_AXI_transactor->WVALID(m_s_axi_wvalid_converter_3_signal);
+  mp_s_axi_wready_converter_3 = new xsc::common::scalar2vectorN_converter<4>("s_axi_wready_converter_3");
+  mp_s_axi_concat_wready->in_port[3](s_axi_concat_wready_out_3);
+  mp_s_axi_concat_wready->offset_port(3, 3);
+  mp_s_axi_wready_converter_3->scalar_in(m_s_axi_wready_converter_3_signal);
+  mp_s_axi_wready_converter_3->vector_out(s_axi_concat_wready_out_3);
+  mp_S03_AXI_transactor->WREADY(m_s_axi_wready_converter_3_signal);
+  mp_s_axi_bid_converter_3 = new xsc::common::vector2vector_converter<4,16>("s_axi_bid_converter_3");
+  mp_s_axi_concat_bid->in_port[3](s_axi_concat_bid_out_3);
+  mp_s_axi_concat_bid->offset_port(3, 12);
+  mp_s_axi_bid_converter_3->vector_in(m_s_axi_bid_converter_3_signal);
+  mp_s_axi_bid_converter_3->vector_out(s_axi_concat_bid_out_3);
+  mp_S03_AXI_transactor->BID(m_s_axi_bid_converter_3_signal);
+  mp_s_axi_bresp_converter_3 = new xsc::common::vector2vector_converter<2,8>("s_axi_bresp_converter_3");
+  mp_s_axi_concat_bresp->in_port[3](s_axi_concat_bresp_out_3);
+  mp_s_axi_concat_bresp->offset_port(3, 6);
+  mp_s_axi_bresp_converter_3->vector_in(m_s_axi_bresp_converter_3_signal);
+  mp_s_axi_bresp_converter_3->vector_out(s_axi_concat_bresp_out_3);
+  mp_S03_AXI_transactor->BRESP(m_s_axi_bresp_converter_3_signal);
+  mp_s_axi_bvalid_converter_3 = new xsc::common::scalar2vectorN_converter<4>("s_axi_bvalid_converter_3");
+  mp_s_axi_concat_bvalid->in_port[3](s_axi_concat_bvalid_out_3);
+  mp_s_axi_concat_bvalid->offset_port(3, 3);
+  mp_s_axi_bvalid_converter_3->scalar_in(m_s_axi_bvalid_converter_3_signal);
+  mp_s_axi_bvalid_converter_3->vector_out(s_axi_concat_bvalid_out_3);
+  mp_S03_AXI_transactor->BVALID(m_s_axi_bvalid_converter_3_signal);
+  mp_s_axi_bready_converter_3 = new xsc::common::vectorN2scalar_converter<4>("s_axi_bready_converter_3");
+  
+  mp_s_axi_split_bready->out_port[3](s_axi_split_bready_out_3);
+    mp_s_axi_split_bready->add_mask(3,4,3);
+  mp_s_axi_bready_converter_3->vector_in(s_axi_split_bready_out_3);
+  mp_s_axi_bready_converter_3->scalar_out(m_s_axi_bready_converter_3_signal);
+  mp_S03_AXI_transactor->BREADY(m_s_axi_bready_converter_3_signal);
+  mp_s_axi_arid_converter_3 = new xsc::common::vector2vector_converter<16,4>("s_axi_arid_converter_3");
+  
+  mp_s_axi_split_arid->out_port[3](s_axi_split_arid_out_3);
+    mp_s_axi_split_arid->add_mask(3,16,12);
+  mp_s_axi_arid_converter_3->vector_in(s_axi_split_arid_out_3);
+  mp_s_axi_arid_converter_3->vector_out(m_s_axi_arid_converter_3_signal);
+  mp_S03_AXI_transactor->ARID(m_s_axi_arid_converter_3_signal);
+  mp_s_axi_araddr_converter_3 = new xsc::common::vector2vector_converter<128,32>("s_axi_araddr_converter_3");
+  
+  mp_s_axi_split_araddr->out_port[3](s_axi_split_araddr_out_3);
+    mp_s_axi_split_araddr->add_mask(3,128,96);
+  mp_s_axi_araddr_converter_3->vector_in(s_axi_split_araddr_out_3);
+  mp_s_axi_araddr_converter_3->vector_out(m_s_axi_araddr_converter_3_signal);
+  mp_S03_AXI_transactor->ARADDR(m_s_axi_araddr_converter_3_signal);
+  mp_s_axi_arlen_converter_3 = new xsc::common::vector2vector_converter<32,8>("s_axi_arlen_converter_3");
+  
+  mp_s_axi_split_arlen->out_port[3](s_axi_split_arlen_out_3);
+    mp_s_axi_split_arlen->add_mask(3,32,24);
+  mp_s_axi_arlen_converter_3->vector_in(s_axi_split_arlen_out_3);
+  mp_s_axi_arlen_converter_3->vector_out(m_s_axi_arlen_converter_3_signal);
+  mp_S03_AXI_transactor->ARLEN(m_s_axi_arlen_converter_3_signal);
+  mp_s_axi_arsize_converter_3 = new xsc::common::vector2vector_converter<12,3>("s_axi_arsize_converter_3");
+  
+  mp_s_axi_split_arsize->out_port[3](s_axi_split_arsize_out_3);
+    mp_s_axi_split_arsize->add_mask(3,12,9);
+  mp_s_axi_arsize_converter_3->vector_in(s_axi_split_arsize_out_3);
+  mp_s_axi_arsize_converter_3->vector_out(m_s_axi_arsize_converter_3_signal);
+  mp_S03_AXI_transactor->ARSIZE(m_s_axi_arsize_converter_3_signal);
+  mp_s_axi_arburst_converter_3 = new xsc::common::vector2vector_converter<8,2>("s_axi_arburst_converter_3");
+  
+  mp_s_axi_split_arburst->out_port[3](s_axi_split_arburst_out_3);
+    mp_s_axi_split_arburst->add_mask(3,8,6);
+  mp_s_axi_arburst_converter_3->vector_in(s_axi_split_arburst_out_3);
+  mp_s_axi_arburst_converter_3->vector_out(m_s_axi_arburst_converter_3_signal);
+  mp_S03_AXI_transactor->ARBURST(m_s_axi_arburst_converter_3_signal);
+  mp_s_axi_arlock_converter_3 = new xsc::common::vectorN2scalar_converter<4>("s_axi_arlock_converter_3");
+  
+  mp_s_axi_split_arlock->out_port[3](s_axi_split_arlock_out_3);
+    mp_s_axi_split_arlock->add_mask(3,4,3);
+  mp_s_axi_arlock_converter_3->vector_in(s_axi_split_arlock_out_3);
+  mp_s_axi_arlock_converter_3->scalar_out(m_s_axi_arlock_converter_3_signal);
+  mp_S03_AXI_transactor->ARLOCK(m_s_axi_arlock_converter_3_signal);
+  mp_s_axi_arcache_converter_3 = new xsc::common::vector2vector_converter<16,4>("s_axi_arcache_converter_3");
+  
+  mp_s_axi_split_arcache->out_port[3](s_axi_split_arcache_out_3);
+    mp_s_axi_split_arcache->add_mask(3,16,12);
+  mp_s_axi_arcache_converter_3->vector_in(s_axi_split_arcache_out_3);
+  mp_s_axi_arcache_converter_3->vector_out(m_s_axi_arcache_converter_3_signal);
+  mp_S03_AXI_transactor->ARCACHE(m_s_axi_arcache_converter_3_signal);
+  mp_s_axi_arprot_converter_3 = new xsc::common::vector2vector_converter<12,3>("s_axi_arprot_converter_3");
+  
+  mp_s_axi_split_arprot->out_port[3](s_axi_split_arprot_out_3);
+    mp_s_axi_split_arprot->add_mask(3,12,9);
+  mp_s_axi_arprot_converter_3->vector_in(s_axi_split_arprot_out_3);
+  mp_s_axi_arprot_converter_3->vector_out(m_s_axi_arprot_converter_3_signal);
+  mp_S03_AXI_transactor->ARPROT(m_s_axi_arprot_converter_3_signal);
+  mp_s_axi_arqos_converter_3 = new xsc::common::vector2vector_converter<16,4>("s_axi_arqos_converter_3");
+  
+  mp_s_axi_split_arqos->out_port[3](s_axi_split_arqos_out_3);
+    mp_s_axi_split_arqos->add_mask(3,16,12);
+  mp_s_axi_arqos_converter_3->vector_in(s_axi_split_arqos_out_3);
+  mp_s_axi_arqos_converter_3->vector_out(m_s_axi_arqos_converter_3_signal);
+  mp_S03_AXI_transactor->ARQOS(m_s_axi_arqos_converter_3_signal);
+  mp_s_axi_arvalid_converter_3 = new xsc::common::vectorN2scalar_converter<4>("s_axi_arvalid_converter_3");
+  
+  mp_s_axi_split_arvalid->out_port[3](s_axi_split_arvalid_out_3);
+    mp_s_axi_split_arvalid->add_mask(3,4,3);
+  mp_s_axi_arvalid_converter_3->vector_in(s_axi_split_arvalid_out_3);
+  mp_s_axi_arvalid_converter_3->scalar_out(m_s_axi_arvalid_converter_3_signal);
+  mp_S03_AXI_transactor->ARVALID(m_s_axi_arvalid_converter_3_signal);
+  mp_s_axi_arready_converter_3 = new xsc::common::scalar2vectorN_converter<4>("s_axi_arready_converter_3");
+  mp_s_axi_concat_arready->in_port[3](s_axi_concat_arready_out_3);
+  mp_s_axi_concat_arready->offset_port(3, 3);
+  mp_s_axi_arready_converter_3->scalar_in(m_s_axi_arready_converter_3_signal);
+  mp_s_axi_arready_converter_3->vector_out(s_axi_concat_arready_out_3);
+  mp_S03_AXI_transactor->ARREADY(m_s_axi_arready_converter_3_signal);
+  mp_s_axi_rid_converter_3 = new xsc::common::vector2vector_converter<4,16>("s_axi_rid_converter_3");
+  mp_s_axi_concat_rid->in_port[3](s_axi_concat_rid_out_3);
+  mp_s_axi_concat_rid->offset_port(3, 12);
+  mp_s_axi_rid_converter_3->vector_in(m_s_axi_rid_converter_3_signal);
+  mp_s_axi_rid_converter_3->vector_out(s_axi_concat_rid_out_3);
+  mp_S03_AXI_transactor->RID(m_s_axi_rid_converter_3_signal);
+  mp_s_axi_rdata_converter_3 = new xsc::common::vector2vector_converter<32,128>("s_axi_rdata_converter_3");
+  mp_s_axi_concat_rdata->in_port[3](s_axi_concat_rdata_out_3);
+  mp_s_axi_concat_rdata->offset_port(3, 96);
+  mp_s_axi_rdata_converter_3->vector_in(m_s_axi_rdata_converter_3_signal);
+  mp_s_axi_rdata_converter_3->vector_out(s_axi_concat_rdata_out_3);
+  mp_S03_AXI_transactor->RDATA(m_s_axi_rdata_converter_3_signal);
+  mp_s_axi_rresp_converter_3 = new xsc::common::vector2vector_converter<2,8>("s_axi_rresp_converter_3");
+  mp_s_axi_concat_rresp->in_port[3](s_axi_concat_rresp_out_3);
+  mp_s_axi_concat_rresp->offset_port(3, 6);
+  mp_s_axi_rresp_converter_3->vector_in(m_s_axi_rresp_converter_3_signal);
+  mp_s_axi_rresp_converter_3->vector_out(s_axi_concat_rresp_out_3);
+  mp_S03_AXI_transactor->RRESP(m_s_axi_rresp_converter_3_signal);
+  mp_s_axi_rlast_converter_3 = new xsc::common::scalar2vectorN_converter<4>("s_axi_rlast_converter_3");
+  mp_s_axi_concat_rlast->in_port[3](s_axi_concat_rlast_out_3);
+  mp_s_axi_concat_rlast->offset_port(3, 3);
+  mp_s_axi_rlast_converter_3->scalar_in(m_s_axi_rlast_converter_3_signal);
+  mp_s_axi_rlast_converter_3->vector_out(s_axi_concat_rlast_out_3);
+  mp_S03_AXI_transactor->RLAST(m_s_axi_rlast_converter_3_signal);
+  mp_s_axi_rvalid_converter_3 = new xsc::common::scalar2vectorN_converter<4>("s_axi_rvalid_converter_3");
+  mp_s_axi_concat_rvalid->in_port[3](s_axi_concat_rvalid_out_3);
+  mp_s_axi_concat_rvalid->offset_port(3, 3);
+  mp_s_axi_rvalid_converter_3->scalar_in(m_s_axi_rvalid_converter_3_signal);
+  mp_s_axi_rvalid_converter_3->vector_out(s_axi_concat_rvalid_out_3);
+  mp_S03_AXI_transactor->RVALID(m_s_axi_rvalid_converter_3_signal);
+  mp_s_axi_rready_converter_3 = new xsc::common::vectorN2scalar_converter<4>("s_axi_rready_converter_3");
+  
+  mp_s_axi_split_rready->out_port[3](s_axi_split_rready_out_3);
+    mp_s_axi_split_rready->add_mask(3,4,3);
+  mp_s_axi_rready_converter_3->vector_in(s_axi_split_rready_out_3);
+  mp_s_axi_rready_converter_3->scalar_out(m_s_axi_rready_converter_3_signal);
+  mp_S03_AXI_transactor->RREADY(m_s_axi_rready_converter_3_signal);
+  mp_S03_AXI_transactor->CLK(aclk);
+  mp_S03_AXI_transactor->RST(aresetn);
   // configure M03_AXI_transactor
     xsc::common_cpp::properties M03_AXI_transactor_param_props;
     M03_AXI_transactor_param_props.addLong("DATA_WIDTH", "32");
     M03_AXI_transactor_param_props.addLong("FREQ_HZ", "83333333");
-    M03_AXI_transactor_param_props.addLong("ID_WIDTH", "2");
+    M03_AXI_transactor_param_props.addLong("ID_WIDTH", "4");
     M03_AXI_transactor_param_props.addLong("ADDR_WIDTH", "32");
     M03_AXI_transactor_param_props.addLong("AWUSER_WIDTH", "0");
     M03_AXI_transactor_param_props.addLong("ARUSER_WIDTH", "0");
@@ -15434,10 +16787,10 @@ mb_block_xbar_1::mb_block_xbar_1(const sc_core::sc_module_name& nm) : mb_block_x
     M03_AXI_transactor_param_props.addLong("HAS_WSTRB", "1");
     M03_AXI_transactor_param_props.addLong("HAS_BRESP", "1");
     M03_AXI_transactor_param_props.addLong("HAS_RRESP", "1");
-    M03_AXI_transactor_param_props.addLong("SUPPORTS_NARROW_BURST", "0");
+    M03_AXI_transactor_param_props.addLong("SUPPORTS_NARROW_BURST", "1");
     M03_AXI_transactor_param_props.addLong("NUM_READ_OUTSTANDING", "8");
     M03_AXI_transactor_param_props.addLong("NUM_WRITE_OUTSTANDING", "32");
-    M03_AXI_transactor_param_props.addLong("MAX_BURST_LENGTH", "8");
+    M03_AXI_transactor_param_props.addLong("MAX_BURST_LENGTH", "256");
     M03_AXI_transactor_param_props.addLong("NUM_READ_THREADS", "1");
     M03_AXI_transactor_param_props.addLong("NUM_WRITE_THREADS", "1");
     M03_AXI_transactor_param_props.addLong("RUSER_BITS_PER_BYTE", "0");
@@ -15449,10 +16802,10 @@ mb_block_xbar_1::mb_block_xbar_1(const sc_core::sc_module_name& nm) : mb_block_x
     M03_AXI_transactor_param_props.addString("READ_WRITE_MODE", "READ_WRITE");
     M03_AXI_transactor_param_props.addString("CLK_DOMAIN", "mb_block_mig_7series_0_0_ui_clk");
 
-    mp_M03_AXI_transactor = new xtlm::xaximm_xtlm2pin_t<32,32,2,1,1,1,1,1>("M03_AXI_transactor", M03_AXI_transactor_param_props);
-  mp_m_axi_awid_converter_3 = new xsc::common::vector2vector_converter<2,18>("m_axi_awid_converter_3");
+    mp_M03_AXI_transactor = new xtlm::xaximm_xtlm2pin_t<32,32,4,1,1,1,1,1>("M03_AXI_transactor", M03_AXI_transactor_param_props);
+  mp_m_axi_awid_converter_3 = new xsc::common::vector2vector_converter<4,36>("m_axi_awid_converter_3");
   mp_m_axi_concat_awid->in_port[3](m_axi_concat_awid_out_3);
-  mp_m_axi_concat_awid->offset_port(3, 6);
+  mp_m_axi_concat_awid->offset_port(3, 12);
   mp_m_axi_awid_converter_3->vector_in(m_m_axi_awid_converter_3_signal);
   mp_m_axi_awid_converter_3->vector_out(m_axi_concat_awid_out_3);
   mp_M03_AXI_transactor->AWID(m_m_axi_awid_converter_3_signal);
@@ -15554,10 +16907,10 @@ mb_block_xbar_1::mb_block_xbar_1(const sc_core::sc_module_name& nm) : mb_block_x
   mp_m_axi_wready_converter_3->vector_in(m_axi_split_wready_out_3);
   mp_m_axi_wready_converter_3->scalar_out(m_m_axi_wready_converter_3_signal);
   mp_M03_AXI_transactor->WREADY(m_m_axi_wready_converter_3_signal);
-  mp_m_axi_bid_converter_3 = new xsc::common::vector2vector_converter<18,2>("m_axi_bid_converter_3");
+  mp_m_axi_bid_converter_3 = new xsc::common::vector2vector_converter<36,4>("m_axi_bid_converter_3");
   
   mp_m_axi_split_bid->out_port[3](m_axi_split_bid_out_3);
-    mp_m_axi_split_bid->add_mask(3,8,6);
+    mp_m_axi_split_bid->add_mask(3,16,12);
   mp_m_axi_bid_converter_3->vector_in(m_axi_split_bid_out_3);
   mp_m_axi_bid_converter_3->vector_out(m_m_axi_bid_converter_3_signal);
   mp_M03_AXI_transactor->BID(m_m_axi_bid_converter_3_signal);
@@ -15581,9 +16934,9 @@ mb_block_xbar_1::mb_block_xbar_1(const sc_core::sc_module_name& nm) : mb_block_x
   mp_m_axi_bready_converter_3->scalar_in(m_m_axi_bready_converter_3_signal);
   mp_m_axi_bready_converter_3->vector_out(m_axi_concat_bready_out_3);
   mp_M03_AXI_transactor->BREADY(m_m_axi_bready_converter_3_signal);
-  mp_m_axi_arid_converter_3 = new xsc::common::vector2vector_converter<2,18>("m_axi_arid_converter_3");
+  mp_m_axi_arid_converter_3 = new xsc::common::vector2vector_converter<4,36>("m_axi_arid_converter_3");
   mp_m_axi_concat_arid->in_port[3](m_axi_concat_arid_out_3);
-  mp_m_axi_concat_arid->offset_port(3, 6);
+  mp_m_axi_concat_arid->offset_port(3, 12);
   mp_m_axi_arid_converter_3->vector_in(m_m_axi_arid_converter_3_signal);
   mp_m_axi_arid_converter_3->vector_out(m_axi_concat_arid_out_3);
   mp_M03_AXI_transactor->ARID(m_m_axi_arid_converter_3_signal);
@@ -15654,10 +17007,10 @@ mb_block_xbar_1::mb_block_xbar_1(const sc_core::sc_module_name& nm) : mb_block_x
   mp_m_axi_arready_converter_3->vector_in(m_axi_split_arready_out_3);
   mp_m_axi_arready_converter_3->scalar_out(m_m_axi_arready_converter_3_signal);
   mp_M03_AXI_transactor->ARREADY(m_m_axi_arready_converter_3_signal);
-  mp_m_axi_rid_converter_3 = new xsc::common::vector2vector_converter<18,2>("m_axi_rid_converter_3");
+  mp_m_axi_rid_converter_3 = new xsc::common::vector2vector_converter<36,4>("m_axi_rid_converter_3");
   
   mp_m_axi_split_rid->out_port[3](m_axi_split_rid_out_3);
-    mp_m_axi_split_rid->add_mask(3,8,6);
+    mp_m_axi_split_rid->add_mask(3,16,12);
   mp_m_axi_rid_converter_3->vector_in(m_axi_split_rid_out_3);
   mp_m_axi_rid_converter_3->vector_out(m_m_axi_rid_converter_3_signal);
   mp_M03_AXI_transactor->RID(m_m_axi_rid_converter_3_signal);
@@ -15701,7 +17054,7 @@ mb_block_xbar_1::mb_block_xbar_1(const sc_core::sc_module_name& nm) : mb_block_x
     xsc::common_cpp::properties M04_AXI_transactor_param_props;
     M04_AXI_transactor_param_props.addLong("DATA_WIDTH", "32");
     M04_AXI_transactor_param_props.addLong("FREQ_HZ", "83333333");
-    M04_AXI_transactor_param_props.addLong("ID_WIDTH", "2");
+    M04_AXI_transactor_param_props.addLong("ID_WIDTH", "4");
     M04_AXI_transactor_param_props.addLong("ADDR_WIDTH", "32");
     M04_AXI_transactor_param_props.addLong("AWUSER_WIDTH", "0");
     M04_AXI_transactor_param_props.addLong("ARUSER_WIDTH", "0");
@@ -15717,10 +17070,10 @@ mb_block_xbar_1::mb_block_xbar_1(const sc_core::sc_module_name& nm) : mb_block_x
     M04_AXI_transactor_param_props.addLong("HAS_WSTRB", "1");
     M04_AXI_transactor_param_props.addLong("HAS_BRESP", "1");
     M04_AXI_transactor_param_props.addLong("HAS_RRESP", "1");
-    M04_AXI_transactor_param_props.addLong("SUPPORTS_NARROW_BURST", "0");
+    M04_AXI_transactor_param_props.addLong("SUPPORTS_NARROW_BURST", "1");
     M04_AXI_transactor_param_props.addLong("NUM_READ_OUTSTANDING", "8");
     M04_AXI_transactor_param_props.addLong("NUM_WRITE_OUTSTANDING", "32");
-    M04_AXI_transactor_param_props.addLong("MAX_BURST_LENGTH", "8");
+    M04_AXI_transactor_param_props.addLong("MAX_BURST_LENGTH", "256");
     M04_AXI_transactor_param_props.addLong("NUM_READ_THREADS", "1");
     M04_AXI_transactor_param_props.addLong("NUM_WRITE_THREADS", "1");
     M04_AXI_transactor_param_props.addLong("RUSER_BITS_PER_BYTE", "0");
@@ -15732,10 +17085,10 @@ mb_block_xbar_1::mb_block_xbar_1(const sc_core::sc_module_name& nm) : mb_block_x
     M04_AXI_transactor_param_props.addString("READ_WRITE_MODE", "READ_WRITE");
     M04_AXI_transactor_param_props.addString("CLK_DOMAIN", "mb_block_mig_7series_0_0_ui_clk");
 
-    mp_M04_AXI_transactor = new xtlm::xaximm_xtlm2pin_t<32,32,2,1,1,1,1,1>("M04_AXI_transactor", M04_AXI_transactor_param_props);
-  mp_m_axi_awid_converter_4 = new xsc::common::vector2vector_converter<2,18>("m_axi_awid_converter_4");
+    mp_M04_AXI_transactor = new xtlm::xaximm_xtlm2pin_t<32,32,4,1,1,1,1,1>("M04_AXI_transactor", M04_AXI_transactor_param_props);
+  mp_m_axi_awid_converter_4 = new xsc::common::vector2vector_converter<4,36>("m_axi_awid_converter_4");
   mp_m_axi_concat_awid->in_port[4](m_axi_concat_awid_out_4);
-  mp_m_axi_concat_awid->offset_port(4, 8);
+  mp_m_axi_concat_awid->offset_port(4, 16);
   mp_m_axi_awid_converter_4->vector_in(m_m_axi_awid_converter_4_signal);
   mp_m_axi_awid_converter_4->vector_out(m_axi_concat_awid_out_4);
   mp_M04_AXI_transactor->AWID(m_m_axi_awid_converter_4_signal);
@@ -15837,10 +17190,10 @@ mb_block_xbar_1::mb_block_xbar_1(const sc_core::sc_module_name& nm) : mb_block_x
   mp_m_axi_wready_converter_4->vector_in(m_axi_split_wready_out_4);
   mp_m_axi_wready_converter_4->scalar_out(m_m_axi_wready_converter_4_signal);
   mp_M04_AXI_transactor->WREADY(m_m_axi_wready_converter_4_signal);
-  mp_m_axi_bid_converter_4 = new xsc::common::vector2vector_converter<18,2>("m_axi_bid_converter_4");
+  mp_m_axi_bid_converter_4 = new xsc::common::vector2vector_converter<36,4>("m_axi_bid_converter_4");
   
   mp_m_axi_split_bid->out_port[4](m_axi_split_bid_out_4);
-    mp_m_axi_split_bid->add_mask(4,10,8);
+    mp_m_axi_split_bid->add_mask(4,20,16);
   mp_m_axi_bid_converter_4->vector_in(m_axi_split_bid_out_4);
   mp_m_axi_bid_converter_4->vector_out(m_m_axi_bid_converter_4_signal);
   mp_M04_AXI_transactor->BID(m_m_axi_bid_converter_4_signal);
@@ -15864,9 +17217,9 @@ mb_block_xbar_1::mb_block_xbar_1(const sc_core::sc_module_name& nm) : mb_block_x
   mp_m_axi_bready_converter_4->scalar_in(m_m_axi_bready_converter_4_signal);
   mp_m_axi_bready_converter_4->vector_out(m_axi_concat_bready_out_4);
   mp_M04_AXI_transactor->BREADY(m_m_axi_bready_converter_4_signal);
-  mp_m_axi_arid_converter_4 = new xsc::common::vector2vector_converter<2,18>("m_axi_arid_converter_4");
+  mp_m_axi_arid_converter_4 = new xsc::common::vector2vector_converter<4,36>("m_axi_arid_converter_4");
   mp_m_axi_concat_arid->in_port[4](m_axi_concat_arid_out_4);
-  mp_m_axi_concat_arid->offset_port(4, 8);
+  mp_m_axi_concat_arid->offset_port(4, 16);
   mp_m_axi_arid_converter_4->vector_in(m_m_axi_arid_converter_4_signal);
   mp_m_axi_arid_converter_4->vector_out(m_axi_concat_arid_out_4);
   mp_M04_AXI_transactor->ARID(m_m_axi_arid_converter_4_signal);
@@ -15937,10 +17290,10 @@ mb_block_xbar_1::mb_block_xbar_1(const sc_core::sc_module_name& nm) : mb_block_x
   mp_m_axi_arready_converter_4->vector_in(m_axi_split_arready_out_4);
   mp_m_axi_arready_converter_4->scalar_out(m_m_axi_arready_converter_4_signal);
   mp_M04_AXI_transactor->ARREADY(m_m_axi_arready_converter_4_signal);
-  mp_m_axi_rid_converter_4 = new xsc::common::vector2vector_converter<18,2>("m_axi_rid_converter_4");
+  mp_m_axi_rid_converter_4 = new xsc::common::vector2vector_converter<36,4>("m_axi_rid_converter_4");
   
   mp_m_axi_split_rid->out_port[4](m_axi_split_rid_out_4);
-    mp_m_axi_split_rid->add_mask(4,10,8);
+    mp_m_axi_split_rid->add_mask(4,20,16);
   mp_m_axi_rid_converter_4->vector_in(m_axi_split_rid_out_4);
   mp_m_axi_rid_converter_4->vector_out(m_m_axi_rid_converter_4_signal);
   mp_M04_AXI_transactor->RID(m_m_axi_rid_converter_4_signal);
@@ -15984,7 +17337,7 @@ mb_block_xbar_1::mb_block_xbar_1(const sc_core::sc_module_name& nm) : mb_block_x
     xsc::common_cpp::properties M05_AXI_transactor_param_props;
     M05_AXI_transactor_param_props.addLong("DATA_WIDTH", "32");
     M05_AXI_transactor_param_props.addLong("FREQ_HZ", "83333333");
-    M05_AXI_transactor_param_props.addLong("ID_WIDTH", "2");
+    M05_AXI_transactor_param_props.addLong("ID_WIDTH", "4");
     M05_AXI_transactor_param_props.addLong("ADDR_WIDTH", "32");
     M05_AXI_transactor_param_props.addLong("AWUSER_WIDTH", "0");
     M05_AXI_transactor_param_props.addLong("ARUSER_WIDTH", "0");
@@ -16000,10 +17353,10 @@ mb_block_xbar_1::mb_block_xbar_1(const sc_core::sc_module_name& nm) : mb_block_x
     M05_AXI_transactor_param_props.addLong("HAS_WSTRB", "1");
     M05_AXI_transactor_param_props.addLong("HAS_BRESP", "1");
     M05_AXI_transactor_param_props.addLong("HAS_RRESP", "1");
-    M05_AXI_transactor_param_props.addLong("SUPPORTS_NARROW_BURST", "0");
+    M05_AXI_transactor_param_props.addLong("SUPPORTS_NARROW_BURST", "1");
     M05_AXI_transactor_param_props.addLong("NUM_READ_OUTSTANDING", "8");
     M05_AXI_transactor_param_props.addLong("NUM_WRITE_OUTSTANDING", "8");
-    M05_AXI_transactor_param_props.addLong("MAX_BURST_LENGTH", "8");
+    M05_AXI_transactor_param_props.addLong("MAX_BURST_LENGTH", "256");
     M05_AXI_transactor_param_props.addLong("NUM_READ_THREADS", "1");
     M05_AXI_transactor_param_props.addLong("NUM_WRITE_THREADS", "1");
     M05_AXI_transactor_param_props.addLong("RUSER_BITS_PER_BYTE", "0");
@@ -16015,10 +17368,10 @@ mb_block_xbar_1::mb_block_xbar_1(const sc_core::sc_module_name& nm) : mb_block_x
     M05_AXI_transactor_param_props.addString("READ_WRITE_MODE", "READ_WRITE");
     M05_AXI_transactor_param_props.addString("CLK_DOMAIN", "mb_block_mig_7series_0_0_ui_clk");
 
-    mp_M05_AXI_transactor = new xtlm::xaximm_xtlm2pin_t<32,32,2,1,1,1,1,1>("M05_AXI_transactor", M05_AXI_transactor_param_props);
-  mp_m_axi_awid_converter_5 = new xsc::common::vector2vector_converter<2,18>("m_axi_awid_converter_5");
+    mp_M05_AXI_transactor = new xtlm::xaximm_xtlm2pin_t<32,32,4,1,1,1,1,1>("M05_AXI_transactor", M05_AXI_transactor_param_props);
+  mp_m_axi_awid_converter_5 = new xsc::common::vector2vector_converter<4,36>("m_axi_awid_converter_5");
   mp_m_axi_concat_awid->in_port[5](m_axi_concat_awid_out_5);
-  mp_m_axi_concat_awid->offset_port(5, 10);
+  mp_m_axi_concat_awid->offset_port(5, 20);
   mp_m_axi_awid_converter_5->vector_in(m_m_axi_awid_converter_5_signal);
   mp_m_axi_awid_converter_5->vector_out(m_axi_concat_awid_out_5);
   mp_M05_AXI_transactor->AWID(m_m_axi_awid_converter_5_signal);
@@ -16120,10 +17473,10 @@ mb_block_xbar_1::mb_block_xbar_1(const sc_core::sc_module_name& nm) : mb_block_x
   mp_m_axi_wready_converter_5->vector_in(m_axi_split_wready_out_5);
   mp_m_axi_wready_converter_5->scalar_out(m_m_axi_wready_converter_5_signal);
   mp_M05_AXI_transactor->WREADY(m_m_axi_wready_converter_5_signal);
-  mp_m_axi_bid_converter_5 = new xsc::common::vector2vector_converter<18,2>("m_axi_bid_converter_5");
+  mp_m_axi_bid_converter_5 = new xsc::common::vector2vector_converter<36,4>("m_axi_bid_converter_5");
   
   mp_m_axi_split_bid->out_port[5](m_axi_split_bid_out_5);
-    mp_m_axi_split_bid->add_mask(5,12,10);
+    mp_m_axi_split_bid->add_mask(5,24,20);
   mp_m_axi_bid_converter_5->vector_in(m_axi_split_bid_out_5);
   mp_m_axi_bid_converter_5->vector_out(m_m_axi_bid_converter_5_signal);
   mp_M05_AXI_transactor->BID(m_m_axi_bid_converter_5_signal);
@@ -16147,9 +17500,9 @@ mb_block_xbar_1::mb_block_xbar_1(const sc_core::sc_module_name& nm) : mb_block_x
   mp_m_axi_bready_converter_5->scalar_in(m_m_axi_bready_converter_5_signal);
   mp_m_axi_bready_converter_5->vector_out(m_axi_concat_bready_out_5);
   mp_M05_AXI_transactor->BREADY(m_m_axi_bready_converter_5_signal);
-  mp_m_axi_arid_converter_5 = new xsc::common::vector2vector_converter<2,18>("m_axi_arid_converter_5");
+  mp_m_axi_arid_converter_5 = new xsc::common::vector2vector_converter<4,36>("m_axi_arid_converter_5");
   mp_m_axi_concat_arid->in_port[5](m_axi_concat_arid_out_5);
-  mp_m_axi_concat_arid->offset_port(5, 10);
+  mp_m_axi_concat_arid->offset_port(5, 20);
   mp_m_axi_arid_converter_5->vector_in(m_m_axi_arid_converter_5_signal);
   mp_m_axi_arid_converter_5->vector_out(m_axi_concat_arid_out_5);
   mp_M05_AXI_transactor->ARID(m_m_axi_arid_converter_5_signal);
@@ -16220,10 +17573,10 @@ mb_block_xbar_1::mb_block_xbar_1(const sc_core::sc_module_name& nm) : mb_block_x
   mp_m_axi_arready_converter_5->vector_in(m_axi_split_arready_out_5);
   mp_m_axi_arready_converter_5->scalar_out(m_m_axi_arready_converter_5_signal);
   mp_M05_AXI_transactor->ARREADY(m_m_axi_arready_converter_5_signal);
-  mp_m_axi_rid_converter_5 = new xsc::common::vector2vector_converter<18,2>("m_axi_rid_converter_5");
+  mp_m_axi_rid_converter_5 = new xsc::common::vector2vector_converter<36,4>("m_axi_rid_converter_5");
   
   mp_m_axi_split_rid->out_port[5](m_axi_split_rid_out_5);
-    mp_m_axi_split_rid->add_mask(5,12,10);
+    mp_m_axi_split_rid->add_mask(5,24,20);
   mp_m_axi_rid_converter_5->vector_in(m_axi_split_rid_out_5);
   mp_m_axi_rid_converter_5->vector_out(m_m_axi_rid_converter_5_signal);
   mp_M05_AXI_transactor->RID(m_m_axi_rid_converter_5_signal);
@@ -16267,7 +17620,7 @@ mb_block_xbar_1::mb_block_xbar_1(const sc_core::sc_module_name& nm) : mb_block_x
     xsc::common_cpp::properties M06_AXI_transactor_param_props;
     M06_AXI_transactor_param_props.addLong("DATA_WIDTH", "32");
     M06_AXI_transactor_param_props.addLong("FREQ_HZ", "83333333");
-    M06_AXI_transactor_param_props.addLong("ID_WIDTH", "2");
+    M06_AXI_transactor_param_props.addLong("ID_WIDTH", "4");
     M06_AXI_transactor_param_props.addLong("ADDR_WIDTH", "32");
     M06_AXI_transactor_param_props.addLong("AWUSER_WIDTH", "0");
     M06_AXI_transactor_param_props.addLong("ARUSER_WIDTH", "0");
@@ -16283,10 +17636,10 @@ mb_block_xbar_1::mb_block_xbar_1(const sc_core::sc_module_name& nm) : mb_block_x
     M06_AXI_transactor_param_props.addLong("HAS_WSTRB", "1");
     M06_AXI_transactor_param_props.addLong("HAS_BRESP", "1");
     M06_AXI_transactor_param_props.addLong("HAS_RRESP", "1");
-    M06_AXI_transactor_param_props.addLong("SUPPORTS_NARROW_BURST", "0");
+    M06_AXI_transactor_param_props.addLong("SUPPORTS_NARROW_BURST", "1");
     M06_AXI_transactor_param_props.addLong("NUM_READ_OUTSTANDING", "8");
     M06_AXI_transactor_param_props.addLong("NUM_WRITE_OUTSTANDING", "32");
-    M06_AXI_transactor_param_props.addLong("MAX_BURST_LENGTH", "8");
+    M06_AXI_transactor_param_props.addLong("MAX_BURST_LENGTH", "256");
     M06_AXI_transactor_param_props.addLong("NUM_READ_THREADS", "1");
     M06_AXI_transactor_param_props.addLong("NUM_WRITE_THREADS", "1");
     M06_AXI_transactor_param_props.addLong("RUSER_BITS_PER_BYTE", "0");
@@ -16298,10 +17651,10 @@ mb_block_xbar_1::mb_block_xbar_1(const sc_core::sc_module_name& nm) : mb_block_x
     M06_AXI_transactor_param_props.addString("READ_WRITE_MODE", "READ_WRITE");
     M06_AXI_transactor_param_props.addString("CLK_DOMAIN", "mb_block_mig_7series_0_0_ui_clk");
 
-    mp_M06_AXI_transactor = new xtlm::xaximm_xtlm2pin_t<32,32,2,1,1,1,1,1>("M06_AXI_transactor", M06_AXI_transactor_param_props);
-  mp_m_axi_awid_converter_6 = new xsc::common::vector2vector_converter<2,18>("m_axi_awid_converter_6");
+    mp_M06_AXI_transactor = new xtlm::xaximm_xtlm2pin_t<32,32,4,1,1,1,1,1>("M06_AXI_transactor", M06_AXI_transactor_param_props);
+  mp_m_axi_awid_converter_6 = new xsc::common::vector2vector_converter<4,36>("m_axi_awid_converter_6");
   mp_m_axi_concat_awid->in_port[6](m_axi_concat_awid_out_6);
-  mp_m_axi_concat_awid->offset_port(6, 12);
+  mp_m_axi_concat_awid->offset_port(6, 24);
   mp_m_axi_awid_converter_6->vector_in(m_m_axi_awid_converter_6_signal);
   mp_m_axi_awid_converter_6->vector_out(m_axi_concat_awid_out_6);
   mp_M06_AXI_transactor->AWID(m_m_axi_awid_converter_6_signal);
@@ -16403,10 +17756,10 @@ mb_block_xbar_1::mb_block_xbar_1(const sc_core::sc_module_name& nm) : mb_block_x
   mp_m_axi_wready_converter_6->vector_in(m_axi_split_wready_out_6);
   mp_m_axi_wready_converter_6->scalar_out(m_m_axi_wready_converter_6_signal);
   mp_M06_AXI_transactor->WREADY(m_m_axi_wready_converter_6_signal);
-  mp_m_axi_bid_converter_6 = new xsc::common::vector2vector_converter<18,2>("m_axi_bid_converter_6");
+  mp_m_axi_bid_converter_6 = new xsc::common::vector2vector_converter<36,4>("m_axi_bid_converter_6");
   
   mp_m_axi_split_bid->out_port[6](m_axi_split_bid_out_6);
-    mp_m_axi_split_bid->add_mask(6,14,12);
+    mp_m_axi_split_bid->add_mask(6,28,24);
   mp_m_axi_bid_converter_6->vector_in(m_axi_split_bid_out_6);
   mp_m_axi_bid_converter_6->vector_out(m_m_axi_bid_converter_6_signal);
   mp_M06_AXI_transactor->BID(m_m_axi_bid_converter_6_signal);
@@ -16430,9 +17783,9 @@ mb_block_xbar_1::mb_block_xbar_1(const sc_core::sc_module_name& nm) : mb_block_x
   mp_m_axi_bready_converter_6->scalar_in(m_m_axi_bready_converter_6_signal);
   mp_m_axi_bready_converter_6->vector_out(m_axi_concat_bready_out_6);
   mp_M06_AXI_transactor->BREADY(m_m_axi_bready_converter_6_signal);
-  mp_m_axi_arid_converter_6 = new xsc::common::vector2vector_converter<2,18>("m_axi_arid_converter_6");
+  mp_m_axi_arid_converter_6 = new xsc::common::vector2vector_converter<4,36>("m_axi_arid_converter_6");
   mp_m_axi_concat_arid->in_port[6](m_axi_concat_arid_out_6);
-  mp_m_axi_concat_arid->offset_port(6, 12);
+  mp_m_axi_concat_arid->offset_port(6, 24);
   mp_m_axi_arid_converter_6->vector_in(m_m_axi_arid_converter_6_signal);
   mp_m_axi_arid_converter_6->vector_out(m_axi_concat_arid_out_6);
   mp_M06_AXI_transactor->ARID(m_m_axi_arid_converter_6_signal);
@@ -16503,10 +17856,10 @@ mb_block_xbar_1::mb_block_xbar_1(const sc_core::sc_module_name& nm) : mb_block_x
   mp_m_axi_arready_converter_6->vector_in(m_axi_split_arready_out_6);
   mp_m_axi_arready_converter_6->scalar_out(m_m_axi_arready_converter_6_signal);
   mp_M06_AXI_transactor->ARREADY(m_m_axi_arready_converter_6_signal);
-  mp_m_axi_rid_converter_6 = new xsc::common::vector2vector_converter<18,2>("m_axi_rid_converter_6");
+  mp_m_axi_rid_converter_6 = new xsc::common::vector2vector_converter<36,4>("m_axi_rid_converter_6");
   
   mp_m_axi_split_rid->out_port[6](m_axi_split_rid_out_6);
-    mp_m_axi_split_rid->add_mask(6,14,12);
+    mp_m_axi_split_rid->add_mask(6,28,24);
   mp_m_axi_rid_converter_6->vector_in(m_axi_split_rid_out_6);
   mp_m_axi_rid_converter_6->vector_out(m_m_axi_rid_converter_6_signal);
   mp_M06_AXI_transactor->RID(m_m_axi_rid_converter_6_signal);
@@ -16550,7 +17903,7 @@ mb_block_xbar_1::mb_block_xbar_1(const sc_core::sc_module_name& nm) : mb_block_x
     xsc::common_cpp::properties M07_AXI_transactor_param_props;
     M07_AXI_transactor_param_props.addLong("DATA_WIDTH", "32");
     M07_AXI_transactor_param_props.addLong("FREQ_HZ", "83333333");
-    M07_AXI_transactor_param_props.addLong("ID_WIDTH", "2");
+    M07_AXI_transactor_param_props.addLong("ID_WIDTH", "4");
     M07_AXI_transactor_param_props.addLong("ADDR_WIDTH", "32");
     M07_AXI_transactor_param_props.addLong("AWUSER_WIDTH", "0");
     M07_AXI_transactor_param_props.addLong("ARUSER_WIDTH", "0");
@@ -16566,10 +17919,10 @@ mb_block_xbar_1::mb_block_xbar_1(const sc_core::sc_module_name& nm) : mb_block_x
     M07_AXI_transactor_param_props.addLong("HAS_WSTRB", "1");
     M07_AXI_transactor_param_props.addLong("HAS_BRESP", "1");
     M07_AXI_transactor_param_props.addLong("HAS_RRESP", "1");
-    M07_AXI_transactor_param_props.addLong("SUPPORTS_NARROW_BURST", "0");
+    M07_AXI_transactor_param_props.addLong("SUPPORTS_NARROW_BURST", "1");
     M07_AXI_transactor_param_props.addLong("NUM_READ_OUTSTANDING", "8");
     M07_AXI_transactor_param_props.addLong("NUM_WRITE_OUTSTANDING", "32");
-    M07_AXI_transactor_param_props.addLong("MAX_BURST_LENGTH", "8");
+    M07_AXI_transactor_param_props.addLong("MAX_BURST_LENGTH", "256");
     M07_AXI_transactor_param_props.addLong("NUM_READ_THREADS", "1");
     M07_AXI_transactor_param_props.addLong("NUM_WRITE_THREADS", "1");
     M07_AXI_transactor_param_props.addLong("RUSER_BITS_PER_BYTE", "0");
@@ -16581,10 +17934,10 @@ mb_block_xbar_1::mb_block_xbar_1(const sc_core::sc_module_name& nm) : mb_block_x
     M07_AXI_transactor_param_props.addString("READ_WRITE_MODE", "READ_WRITE");
     M07_AXI_transactor_param_props.addString("CLK_DOMAIN", "mb_block_mig_7series_0_0_ui_clk");
 
-    mp_M07_AXI_transactor = new xtlm::xaximm_xtlm2pin_t<32,32,2,1,1,1,1,1>("M07_AXI_transactor", M07_AXI_transactor_param_props);
-  mp_m_axi_awid_converter_7 = new xsc::common::vector2vector_converter<2,18>("m_axi_awid_converter_7");
+    mp_M07_AXI_transactor = new xtlm::xaximm_xtlm2pin_t<32,32,4,1,1,1,1,1>("M07_AXI_transactor", M07_AXI_transactor_param_props);
+  mp_m_axi_awid_converter_7 = new xsc::common::vector2vector_converter<4,36>("m_axi_awid_converter_7");
   mp_m_axi_concat_awid->in_port[7](m_axi_concat_awid_out_7);
-  mp_m_axi_concat_awid->offset_port(7, 14);
+  mp_m_axi_concat_awid->offset_port(7, 28);
   mp_m_axi_awid_converter_7->vector_in(m_m_axi_awid_converter_7_signal);
   mp_m_axi_awid_converter_7->vector_out(m_axi_concat_awid_out_7);
   mp_M07_AXI_transactor->AWID(m_m_axi_awid_converter_7_signal);
@@ -16686,10 +18039,10 @@ mb_block_xbar_1::mb_block_xbar_1(const sc_core::sc_module_name& nm) : mb_block_x
   mp_m_axi_wready_converter_7->vector_in(m_axi_split_wready_out_7);
   mp_m_axi_wready_converter_7->scalar_out(m_m_axi_wready_converter_7_signal);
   mp_M07_AXI_transactor->WREADY(m_m_axi_wready_converter_7_signal);
-  mp_m_axi_bid_converter_7 = new xsc::common::vector2vector_converter<18,2>("m_axi_bid_converter_7");
+  mp_m_axi_bid_converter_7 = new xsc::common::vector2vector_converter<36,4>("m_axi_bid_converter_7");
   
   mp_m_axi_split_bid->out_port[7](m_axi_split_bid_out_7);
-    mp_m_axi_split_bid->add_mask(7,16,14);
+    mp_m_axi_split_bid->add_mask(7,32,28);
   mp_m_axi_bid_converter_7->vector_in(m_axi_split_bid_out_7);
   mp_m_axi_bid_converter_7->vector_out(m_m_axi_bid_converter_7_signal);
   mp_M07_AXI_transactor->BID(m_m_axi_bid_converter_7_signal);
@@ -16713,9 +18066,9 @@ mb_block_xbar_1::mb_block_xbar_1(const sc_core::sc_module_name& nm) : mb_block_x
   mp_m_axi_bready_converter_7->scalar_in(m_m_axi_bready_converter_7_signal);
   mp_m_axi_bready_converter_7->vector_out(m_axi_concat_bready_out_7);
   mp_M07_AXI_transactor->BREADY(m_m_axi_bready_converter_7_signal);
-  mp_m_axi_arid_converter_7 = new xsc::common::vector2vector_converter<2,18>("m_axi_arid_converter_7");
+  mp_m_axi_arid_converter_7 = new xsc::common::vector2vector_converter<4,36>("m_axi_arid_converter_7");
   mp_m_axi_concat_arid->in_port[7](m_axi_concat_arid_out_7);
-  mp_m_axi_concat_arid->offset_port(7, 14);
+  mp_m_axi_concat_arid->offset_port(7, 28);
   mp_m_axi_arid_converter_7->vector_in(m_m_axi_arid_converter_7_signal);
   mp_m_axi_arid_converter_7->vector_out(m_axi_concat_arid_out_7);
   mp_M07_AXI_transactor->ARID(m_m_axi_arid_converter_7_signal);
@@ -16786,10 +18139,10 @@ mb_block_xbar_1::mb_block_xbar_1(const sc_core::sc_module_name& nm) : mb_block_x
   mp_m_axi_arready_converter_7->vector_in(m_axi_split_arready_out_7);
   mp_m_axi_arready_converter_7->scalar_out(m_m_axi_arready_converter_7_signal);
   mp_M07_AXI_transactor->ARREADY(m_m_axi_arready_converter_7_signal);
-  mp_m_axi_rid_converter_7 = new xsc::common::vector2vector_converter<18,2>("m_axi_rid_converter_7");
+  mp_m_axi_rid_converter_7 = new xsc::common::vector2vector_converter<36,4>("m_axi_rid_converter_7");
   
   mp_m_axi_split_rid->out_port[7](m_axi_split_rid_out_7);
-    mp_m_axi_split_rid->add_mask(7,16,14);
+    mp_m_axi_split_rid->add_mask(7,32,28);
   mp_m_axi_rid_converter_7->vector_in(m_axi_split_rid_out_7);
   mp_m_axi_rid_converter_7->vector_out(m_m_axi_rid_converter_7_signal);
   mp_M07_AXI_transactor->RID(m_m_axi_rid_converter_7_signal);
@@ -16833,7 +18186,7 @@ mb_block_xbar_1::mb_block_xbar_1(const sc_core::sc_module_name& nm) : mb_block_x
     xsc::common_cpp::properties M08_AXI_transactor_param_props;
     M08_AXI_transactor_param_props.addLong("DATA_WIDTH", "32");
     M08_AXI_transactor_param_props.addLong("FREQ_HZ", "83333333");
-    M08_AXI_transactor_param_props.addLong("ID_WIDTH", "2");
+    M08_AXI_transactor_param_props.addLong("ID_WIDTH", "4");
     M08_AXI_transactor_param_props.addLong("ADDR_WIDTH", "32");
     M08_AXI_transactor_param_props.addLong("AWUSER_WIDTH", "0");
     M08_AXI_transactor_param_props.addLong("ARUSER_WIDTH", "0");
@@ -16849,10 +18202,10 @@ mb_block_xbar_1::mb_block_xbar_1(const sc_core::sc_module_name& nm) : mb_block_x
     M08_AXI_transactor_param_props.addLong("HAS_WSTRB", "1");
     M08_AXI_transactor_param_props.addLong("HAS_BRESP", "1");
     M08_AXI_transactor_param_props.addLong("HAS_RRESP", "1");
-    M08_AXI_transactor_param_props.addLong("SUPPORTS_NARROW_BURST", "0");
+    M08_AXI_transactor_param_props.addLong("SUPPORTS_NARROW_BURST", "1");
     M08_AXI_transactor_param_props.addLong("NUM_READ_OUTSTANDING", "8");
     M08_AXI_transactor_param_props.addLong("NUM_WRITE_OUTSTANDING", "32");
-    M08_AXI_transactor_param_props.addLong("MAX_BURST_LENGTH", "8");
+    M08_AXI_transactor_param_props.addLong("MAX_BURST_LENGTH", "256");
     M08_AXI_transactor_param_props.addLong("NUM_READ_THREADS", "1");
     M08_AXI_transactor_param_props.addLong("NUM_WRITE_THREADS", "1");
     M08_AXI_transactor_param_props.addLong("RUSER_BITS_PER_BYTE", "0");
@@ -16864,10 +18217,10 @@ mb_block_xbar_1::mb_block_xbar_1(const sc_core::sc_module_name& nm) : mb_block_x
     M08_AXI_transactor_param_props.addString("READ_WRITE_MODE", "READ_WRITE");
     M08_AXI_transactor_param_props.addString("CLK_DOMAIN", "mb_block_mig_7series_0_0_ui_clk");
 
-    mp_M08_AXI_transactor = new xtlm::xaximm_xtlm2pin_t<32,32,2,1,1,1,1,1>("M08_AXI_transactor", M08_AXI_transactor_param_props);
-  mp_m_axi_awid_converter_8 = new xsc::common::vector2vector_converter<2,18>("m_axi_awid_converter_8");
+    mp_M08_AXI_transactor = new xtlm::xaximm_xtlm2pin_t<32,32,4,1,1,1,1,1>("M08_AXI_transactor", M08_AXI_transactor_param_props);
+  mp_m_axi_awid_converter_8 = new xsc::common::vector2vector_converter<4,36>("m_axi_awid_converter_8");
   mp_m_axi_concat_awid->in_port[8](m_axi_concat_awid_out_8);
-  mp_m_axi_concat_awid->offset_port(8, 16);
+  mp_m_axi_concat_awid->offset_port(8, 32);
   mp_m_axi_awid_converter_8->vector_in(m_m_axi_awid_converter_8_signal);
   mp_m_axi_awid_converter_8->vector_out(m_axi_concat_awid_out_8);
   mp_M08_AXI_transactor->AWID(m_m_axi_awid_converter_8_signal);
@@ -16969,10 +18322,10 @@ mb_block_xbar_1::mb_block_xbar_1(const sc_core::sc_module_name& nm) : mb_block_x
   mp_m_axi_wready_converter_8->vector_in(m_axi_split_wready_out_8);
   mp_m_axi_wready_converter_8->scalar_out(m_m_axi_wready_converter_8_signal);
   mp_M08_AXI_transactor->WREADY(m_m_axi_wready_converter_8_signal);
-  mp_m_axi_bid_converter_8 = new xsc::common::vector2vector_converter<18,2>("m_axi_bid_converter_8");
+  mp_m_axi_bid_converter_8 = new xsc::common::vector2vector_converter<36,4>("m_axi_bid_converter_8");
   
   mp_m_axi_split_bid->out_port[8](m_axi_split_bid_out_8);
-    mp_m_axi_split_bid->add_mask(8,18,16);
+    mp_m_axi_split_bid->add_mask(8,36,32);
   mp_m_axi_bid_converter_8->vector_in(m_axi_split_bid_out_8);
   mp_m_axi_bid_converter_8->vector_out(m_m_axi_bid_converter_8_signal);
   mp_M08_AXI_transactor->BID(m_m_axi_bid_converter_8_signal);
@@ -16996,9 +18349,9 @@ mb_block_xbar_1::mb_block_xbar_1(const sc_core::sc_module_name& nm) : mb_block_x
   mp_m_axi_bready_converter_8->scalar_in(m_m_axi_bready_converter_8_signal);
   mp_m_axi_bready_converter_8->vector_out(m_axi_concat_bready_out_8);
   mp_M08_AXI_transactor->BREADY(m_m_axi_bready_converter_8_signal);
-  mp_m_axi_arid_converter_8 = new xsc::common::vector2vector_converter<2,18>("m_axi_arid_converter_8");
+  mp_m_axi_arid_converter_8 = new xsc::common::vector2vector_converter<4,36>("m_axi_arid_converter_8");
   mp_m_axi_concat_arid->in_port[8](m_axi_concat_arid_out_8);
-  mp_m_axi_concat_arid->offset_port(8, 16);
+  mp_m_axi_concat_arid->offset_port(8, 32);
   mp_m_axi_arid_converter_8->vector_in(m_m_axi_arid_converter_8_signal);
   mp_m_axi_arid_converter_8->vector_out(m_axi_concat_arid_out_8);
   mp_M08_AXI_transactor->ARID(m_m_axi_arid_converter_8_signal);
@@ -17069,10 +18422,10 @@ mb_block_xbar_1::mb_block_xbar_1(const sc_core::sc_module_name& nm) : mb_block_x
   mp_m_axi_arready_converter_8->vector_in(m_axi_split_arready_out_8);
   mp_m_axi_arready_converter_8->scalar_out(m_m_axi_arready_converter_8_signal);
   mp_M08_AXI_transactor->ARREADY(m_m_axi_arready_converter_8_signal);
-  mp_m_axi_rid_converter_8 = new xsc::common::vector2vector_converter<18,2>("m_axi_rid_converter_8");
+  mp_m_axi_rid_converter_8 = new xsc::common::vector2vector_converter<36,4>("m_axi_rid_converter_8");
   
   mp_m_axi_split_rid->out_port[8](m_axi_split_rid_out_8);
-    mp_m_axi_split_rid->add_mask(8,18,16);
+    mp_m_axi_split_rid->add_mask(8,36,32);
   mp_m_axi_rid_converter_8->vector_in(m_axi_split_rid_out_8);
   mp_m_axi_rid_converter_8->vector_out(m_m_axi_rid_converter_8_signal);
   mp_M08_AXI_transactor->RID(m_m_axi_rid_converter_8_signal);
@@ -17126,6 +18479,8 @@ mb_block_xbar_1::mb_block_xbar_1(const sc_core::sc_module_name& nm) : mb_block_x
   S02_AXI_transactor_target_rd_socket_stub = nullptr;
   M02_AXI_transactor_initiator_wr_socket_stub = nullptr;
   M02_AXI_transactor_initiator_rd_socket_stub = nullptr;
+  S03_AXI_transactor_target_wr_socket_stub = nullptr;
+  S03_AXI_transactor_target_rd_socket_stub = nullptr;
   M03_AXI_transactor_initiator_wr_socket_stub = nullptr;
   M03_AXI_transactor_initiator_rd_socket_stub = nullptr;
   M04_AXI_transactor_initiator_wr_socket_stub = nullptr;
@@ -17237,6 +18592,22 @@ void mb_block_xbar_1::before_end_of_elaboration()
     M02_AXI_transactor_initiator_rd_socket_stub = new xtlm::xtlm_aximm_initiator_stub("rd_socket",0);
     M02_AXI_transactor_initiator_rd_socket_stub->bind(*(mp_M02_AXI_transactor->rd_socket));
     mp_M02_AXI_transactor->disable_transactor();
+  }
+
+  // configure 'S03_AXI' transactor
+  if (xsc::utils::xsc_sim_manager::getInstanceParameterInt("mb_block_xbar_1", "S03_AXI_TLM_MODE") != 1)
+  {
+    mp_impl->target_3_rd_socket->bind(*(mp_S03_AXI_transactor->rd_socket));
+    mp_impl->target_3_wr_socket->bind(*(mp_S03_AXI_transactor->wr_socket));
+  
+  }
+  else
+  {
+    S03_AXI_transactor_target_wr_socket_stub = new xtlm::xtlm_aximm_target_stub("wr_socket",0);
+    S03_AXI_transactor_target_wr_socket_stub->bind(*(mp_S03_AXI_transactor->wr_socket));
+    S03_AXI_transactor_target_rd_socket_stub = new xtlm::xtlm_aximm_target_stub("rd_socket",0);
+    S03_AXI_transactor_target_rd_socket_stub->bind(*(mp_S03_AXI_transactor->rd_socket));
+    mp_S03_AXI_transactor->disable_transactor();
   }
 
   // configure 'M03_AXI' transactor
@@ -17584,6 +18955,44 @@ mb_block_xbar_1::mb_block_xbar_1(const sc_core::sc_module_name& nm) : mb_block_x
   mp_m_axi_rlast_converter_2 = NULL;
   mp_m_axi_rvalid_converter_2 = NULL;
   mp_m_axi_rready_converter_2 = NULL;
+  mp_S03_AXI_transactor = NULL;
+  mp_s_axi_awid_converter_3 = NULL;
+  mp_s_axi_awaddr_converter_3 = NULL;
+  mp_s_axi_awlen_converter_3 = NULL;
+  mp_s_axi_awsize_converter_3 = NULL;
+  mp_s_axi_awburst_converter_3 = NULL;
+  mp_s_axi_awlock_converter_3 = NULL;
+  mp_s_axi_awcache_converter_3 = NULL;
+  mp_s_axi_awprot_converter_3 = NULL;
+  mp_s_axi_awqos_converter_3 = NULL;
+  mp_s_axi_awvalid_converter_3 = NULL;
+  mp_s_axi_awready_converter_3 = NULL;
+  mp_s_axi_wdata_converter_3 = NULL;
+  mp_s_axi_wstrb_converter_3 = NULL;
+  mp_s_axi_wlast_converter_3 = NULL;
+  mp_s_axi_wvalid_converter_3 = NULL;
+  mp_s_axi_wready_converter_3 = NULL;
+  mp_s_axi_bid_converter_3 = NULL;
+  mp_s_axi_bresp_converter_3 = NULL;
+  mp_s_axi_bvalid_converter_3 = NULL;
+  mp_s_axi_bready_converter_3 = NULL;
+  mp_s_axi_arid_converter_3 = NULL;
+  mp_s_axi_araddr_converter_3 = NULL;
+  mp_s_axi_arlen_converter_3 = NULL;
+  mp_s_axi_arsize_converter_3 = NULL;
+  mp_s_axi_arburst_converter_3 = NULL;
+  mp_s_axi_arlock_converter_3 = NULL;
+  mp_s_axi_arcache_converter_3 = NULL;
+  mp_s_axi_arprot_converter_3 = NULL;
+  mp_s_axi_arqos_converter_3 = NULL;
+  mp_s_axi_arvalid_converter_3 = NULL;
+  mp_s_axi_arready_converter_3 = NULL;
+  mp_s_axi_rid_converter_3 = NULL;
+  mp_s_axi_rdata_converter_3 = NULL;
+  mp_s_axi_rresp_converter_3 = NULL;
+  mp_s_axi_rlast_converter_3 = NULL;
+  mp_s_axi_rvalid_converter_3 = NULL;
+  mp_s_axi_rready_converter_3 = NULL;
   mp_M03_AXI_transactor = NULL;
   mp_m_axi_awid_converter_3 = NULL;
   mp_m_axi_awaddr_converter_3 = NULL;
@@ -17909,7 +19318,7 @@ mb_block_xbar_1::mb_block_xbar_1(const sc_core::sc_module_name& nm) : mb_block_x
     xsc::common_cpp::properties S00_AXI_transactor_param_props;
     S00_AXI_transactor_param_props.addLong("DATA_WIDTH", "32");
     S00_AXI_transactor_param_props.addLong("FREQ_HZ", "83333333");
-    S00_AXI_transactor_param_props.addLong("ID_WIDTH", "2");
+    S00_AXI_transactor_param_props.addLong("ID_WIDTH", "4");
     S00_AXI_transactor_param_props.addLong("ADDR_WIDTH", "32");
     S00_AXI_transactor_param_props.addLong("AWUSER_WIDTH", "0");
     S00_AXI_transactor_param_props.addLong("ARUSER_WIDTH", "0");
@@ -17940,297 +19349,297 @@ mb_block_xbar_1::mb_block_xbar_1(const sc_core::sc_module_name& nm) : mb_block_x
     S00_AXI_transactor_param_props.addString("READ_WRITE_MODE", "READ_WRITE");
     S00_AXI_transactor_param_props.addString("CLK_DOMAIN", "mb_block_mig_7series_0_0_ui_clk");
 
-    mp_S00_AXI_transactor = new xtlm::xaximm_pin2xtlm_t<32,32,2,1,1,1,1,1>("S00_AXI_transactor", S00_AXI_transactor_param_props);
-  mp_s_axi_awid_converter_0 = new xsc::common::vector2vector_converter<6,2>("s_axi_awid_converter_0");
-  mp_s_axi_split_awid = new xsc::xsc_split<6, 3>("s_axi_split_awid");
+    mp_S00_AXI_transactor = new xtlm::xaximm_pin2xtlm_t<32,32,4,1,1,1,1,1>("S00_AXI_transactor", S00_AXI_transactor_param_props);
+  mp_s_axi_awid_converter_0 = new xsc::common::vector2vector_converter<16,4>("s_axi_awid_converter_0");
+  mp_s_axi_split_awid = new xsc::xsc_split<16, 4>("s_axi_split_awid");
   mp_s_axi_split_awid->in_port(s_axi_awid);
   mp_s_axi_split_awid->out_port[0](s_axi_split_awid_out_0);
-    mp_s_axi_split_awid->add_mask(0,2,0);
+    mp_s_axi_split_awid->add_mask(0,4,0);
   mp_s_axi_awid_converter_0->vector_in(s_axi_split_awid_out_0);
   mp_s_axi_awid_converter_0->vector_out(m_s_axi_awid_converter_0_signal);
   mp_S00_AXI_transactor->AWID(m_s_axi_awid_converter_0_signal);
-  mp_s_axi_awaddr_converter_0 = new xsc::common::vector2vector_converter<96,32>("s_axi_awaddr_converter_0");
-  mp_s_axi_split_awaddr = new xsc::xsc_split<96, 3>("s_axi_split_awaddr");
+  mp_s_axi_awaddr_converter_0 = new xsc::common::vector2vector_converter<128,32>("s_axi_awaddr_converter_0");
+  mp_s_axi_split_awaddr = new xsc::xsc_split<128, 4>("s_axi_split_awaddr");
   mp_s_axi_split_awaddr->in_port(s_axi_awaddr);
   mp_s_axi_split_awaddr->out_port[0](s_axi_split_awaddr_out_0);
     mp_s_axi_split_awaddr->add_mask(0,32,0);
   mp_s_axi_awaddr_converter_0->vector_in(s_axi_split_awaddr_out_0);
   mp_s_axi_awaddr_converter_0->vector_out(m_s_axi_awaddr_converter_0_signal);
   mp_S00_AXI_transactor->AWADDR(m_s_axi_awaddr_converter_0_signal);
-  mp_s_axi_awlen_converter_0 = new xsc::common::vector2vector_converter<24,8>("s_axi_awlen_converter_0");
-  mp_s_axi_split_awlen = new xsc::xsc_split<24, 3>("s_axi_split_awlen");
+  mp_s_axi_awlen_converter_0 = new xsc::common::vector2vector_converter<32,8>("s_axi_awlen_converter_0");
+  mp_s_axi_split_awlen = new xsc::xsc_split<32, 4>("s_axi_split_awlen");
   mp_s_axi_split_awlen->in_port(s_axi_awlen);
   mp_s_axi_split_awlen->out_port[0](s_axi_split_awlen_out_0);
     mp_s_axi_split_awlen->add_mask(0,8,0);
   mp_s_axi_awlen_converter_0->vector_in(s_axi_split_awlen_out_0);
   mp_s_axi_awlen_converter_0->vector_out(m_s_axi_awlen_converter_0_signal);
   mp_S00_AXI_transactor->AWLEN(m_s_axi_awlen_converter_0_signal);
-  mp_s_axi_awsize_converter_0 = new xsc::common::vector2vector_converter<9,3>("s_axi_awsize_converter_0");
-  mp_s_axi_split_awsize = new xsc::xsc_split<9, 3>("s_axi_split_awsize");
+  mp_s_axi_awsize_converter_0 = new xsc::common::vector2vector_converter<12,3>("s_axi_awsize_converter_0");
+  mp_s_axi_split_awsize = new xsc::xsc_split<12, 4>("s_axi_split_awsize");
   mp_s_axi_split_awsize->in_port(s_axi_awsize);
   mp_s_axi_split_awsize->out_port[0](s_axi_split_awsize_out_0);
     mp_s_axi_split_awsize->add_mask(0,3,0);
   mp_s_axi_awsize_converter_0->vector_in(s_axi_split_awsize_out_0);
   mp_s_axi_awsize_converter_0->vector_out(m_s_axi_awsize_converter_0_signal);
   mp_S00_AXI_transactor->AWSIZE(m_s_axi_awsize_converter_0_signal);
-  mp_s_axi_awburst_converter_0 = new xsc::common::vector2vector_converter<6,2>("s_axi_awburst_converter_0");
-  mp_s_axi_split_awburst = new xsc::xsc_split<6, 3>("s_axi_split_awburst");
+  mp_s_axi_awburst_converter_0 = new xsc::common::vector2vector_converter<8,2>("s_axi_awburst_converter_0");
+  mp_s_axi_split_awburst = new xsc::xsc_split<8, 4>("s_axi_split_awburst");
   mp_s_axi_split_awburst->in_port(s_axi_awburst);
   mp_s_axi_split_awburst->out_port[0](s_axi_split_awburst_out_0);
     mp_s_axi_split_awburst->add_mask(0,2,0);
   mp_s_axi_awburst_converter_0->vector_in(s_axi_split_awburst_out_0);
   mp_s_axi_awburst_converter_0->vector_out(m_s_axi_awburst_converter_0_signal);
   mp_S00_AXI_transactor->AWBURST(m_s_axi_awburst_converter_0_signal);
-  mp_s_axi_awlock_converter_0 = new xsc::common::vectorN2scalar_converter<3>("s_axi_awlock_converter_0");
-  mp_s_axi_split_awlock = new xsc::xsc_split<3, 3>("s_axi_split_awlock");
+  mp_s_axi_awlock_converter_0 = new xsc::common::vectorN2scalar_converter<4>("s_axi_awlock_converter_0");
+  mp_s_axi_split_awlock = new xsc::xsc_split<4, 4>("s_axi_split_awlock");
   mp_s_axi_split_awlock->in_port(s_axi_awlock);
   mp_s_axi_split_awlock->out_port[0](s_axi_split_awlock_out_0);
     mp_s_axi_split_awlock->add_mask(0,1,0);
   mp_s_axi_awlock_converter_0->vector_in(s_axi_split_awlock_out_0);
   mp_s_axi_awlock_converter_0->scalar_out(m_s_axi_awlock_converter_0_signal);
   mp_S00_AXI_transactor->AWLOCK(m_s_axi_awlock_converter_0_signal);
-  mp_s_axi_awcache_converter_0 = new xsc::common::vector2vector_converter<12,4>("s_axi_awcache_converter_0");
-  mp_s_axi_split_awcache = new xsc::xsc_split<12, 3>("s_axi_split_awcache");
+  mp_s_axi_awcache_converter_0 = new xsc::common::vector2vector_converter<16,4>("s_axi_awcache_converter_0");
+  mp_s_axi_split_awcache = new xsc::xsc_split<16, 4>("s_axi_split_awcache");
   mp_s_axi_split_awcache->in_port(s_axi_awcache);
   mp_s_axi_split_awcache->out_port[0](s_axi_split_awcache_out_0);
     mp_s_axi_split_awcache->add_mask(0,4,0);
   mp_s_axi_awcache_converter_0->vector_in(s_axi_split_awcache_out_0);
   mp_s_axi_awcache_converter_0->vector_out(m_s_axi_awcache_converter_0_signal);
   mp_S00_AXI_transactor->AWCACHE(m_s_axi_awcache_converter_0_signal);
-  mp_s_axi_awprot_converter_0 = new xsc::common::vector2vector_converter<9,3>("s_axi_awprot_converter_0");
-  mp_s_axi_split_awprot = new xsc::xsc_split<9, 3>("s_axi_split_awprot");
+  mp_s_axi_awprot_converter_0 = new xsc::common::vector2vector_converter<12,3>("s_axi_awprot_converter_0");
+  mp_s_axi_split_awprot = new xsc::xsc_split<12, 4>("s_axi_split_awprot");
   mp_s_axi_split_awprot->in_port(s_axi_awprot);
   mp_s_axi_split_awprot->out_port[0](s_axi_split_awprot_out_0);
     mp_s_axi_split_awprot->add_mask(0,3,0);
   mp_s_axi_awprot_converter_0->vector_in(s_axi_split_awprot_out_0);
   mp_s_axi_awprot_converter_0->vector_out(m_s_axi_awprot_converter_0_signal);
   mp_S00_AXI_transactor->AWPROT(m_s_axi_awprot_converter_0_signal);
-  mp_s_axi_awqos_converter_0 = new xsc::common::vector2vector_converter<12,4>("s_axi_awqos_converter_0");
-  mp_s_axi_split_awqos = new xsc::xsc_split<12, 3>("s_axi_split_awqos");
+  mp_s_axi_awqos_converter_0 = new xsc::common::vector2vector_converter<16,4>("s_axi_awqos_converter_0");
+  mp_s_axi_split_awqos = new xsc::xsc_split<16, 4>("s_axi_split_awqos");
   mp_s_axi_split_awqos->in_port(s_axi_awqos);
   mp_s_axi_split_awqos->out_port[0](s_axi_split_awqos_out_0);
     mp_s_axi_split_awqos->add_mask(0,4,0);
   mp_s_axi_awqos_converter_0->vector_in(s_axi_split_awqos_out_0);
   mp_s_axi_awqos_converter_0->vector_out(m_s_axi_awqos_converter_0_signal);
   mp_S00_AXI_transactor->AWQOS(m_s_axi_awqos_converter_0_signal);
-  mp_s_axi_awvalid_converter_0 = new xsc::common::vectorN2scalar_converter<3>("s_axi_awvalid_converter_0");
-  mp_s_axi_split_awvalid = new xsc::xsc_split<3, 3>("s_axi_split_awvalid");
+  mp_s_axi_awvalid_converter_0 = new xsc::common::vectorN2scalar_converter<4>("s_axi_awvalid_converter_0");
+  mp_s_axi_split_awvalid = new xsc::xsc_split<4, 4>("s_axi_split_awvalid");
   mp_s_axi_split_awvalid->in_port(s_axi_awvalid);
   mp_s_axi_split_awvalid->out_port[0](s_axi_split_awvalid_out_0);
     mp_s_axi_split_awvalid->add_mask(0,1,0);
   mp_s_axi_awvalid_converter_0->vector_in(s_axi_split_awvalid_out_0);
   mp_s_axi_awvalid_converter_0->scalar_out(m_s_axi_awvalid_converter_0_signal);
   mp_S00_AXI_transactor->AWVALID(m_s_axi_awvalid_converter_0_signal);
-  mp_s_axi_awready_converter_0 = new xsc::common::scalar2vectorN_converter<3>("s_axi_awready_converter_0");
-  mp_s_axi_concat_awready = new xsc::xsc_concatenator<3, 3>("s_axi_concat_awready");
+  mp_s_axi_awready_converter_0 = new xsc::common::scalar2vectorN_converter<4>("s_axi_awready_converter_0");
+  mp_s_axi_concat_awready = new xsc::xsc_concatenator<4, 4>("s_axi_concat_awready");
   mp_s_axi_concat_awready->in_port[0](s_axi_concat_awready_out_0);
   mp_s_axi_concat_awready->out_port(s_axi_awready);
     mp_s_axi_concat_awready->offset_port(0, 0);
   mp_s_axi_awready_converter_0->scalar_in(m_s_axi_awready_converter_0_signal);
   mp_s_axi_awready_converter_0->vector_out(s_axi_concat_awready_out_0);
   mp_S00_AXI_transactor->AWREADY(m_s_axi_awready_converter_0_signal);
-  mp_s_axi_wdata_converter_0 = new xsc::common::vector2vector_converter<96,32>("s_axi_wdata_converter_0");
-  mp_s_axi_split_wdata = new xsc::xsc_split<96, 3>("s_axi_split_wdata");
+  mp_s_axi_wdata_converter_0 = new xsc::common::vector2vector_converter<128,32>("s_axi_wdata_converter_0");
+  mp_s_axi_split_wdata = new xsc::xsc_split<128, 4>("s_axi_split_wdata");
   mp_s_axi_split_wdata->in_port(s_axi_wdata);
   mp_s_axi_split_wdata->out_port[0](s_axi_split_wdata_out_0);
     mp_s_axi_split_wdata->add_mask(0,32,0);
   mp_s_axi_wdata_converter_0->vector_in(s_axi_split_wdata_out_0);
   mp_s_axi_wdata_converter_0->vector_out(m_s_axi_wdata_converter_0_signal);
   mp_S00_AXI_transactor->WDATA(m_s_axi_wdata_converter_0_signal);
-  mp_s_axi_wstrb_converter_0 = new xsc::common::vector2vector_converter<12,4>("s_axi_wstrb_converter_0");
-  mp_s_axi_split_wstrb = new xsc::xsc_split<12, 3>("s_axi_split_wstrb");
+  mp_s_axi_wstrb_converter_0 = new xsc::common::vector2vector_converter<16,4>("s_axi_wstrb_converter_0");
+  mp_s_axi_split_wstrb = new xsc::xsc_split<16, 4>("s_axi_split_wstrb");
   mp_s_axi_split_wstrb->in_port(s_axi_wstrb);
   mp_s_axi_split_wstrb->out_port[0](s_axi_split_wstrb_out_0);
     mp_s_axi_split_wstrb->add_mask(0,4,0);
   mp_s_axi_wstrb_converter_0->vector_in(s_axi_split_wstrb_out_0);
   mp_s_axi_wstrb_converter_0->vector_out(m_s_axi_wstrb_converter_0_signal);
   mp_S00_AXI_transactor->WSTRB(m_s_axi_wstrb_converter_0_signal);
-  mp_s_axi_wlast_converter_0 = new xsc::common::vectorN2scalar_converter<3>("s_axi_wlast_converter_0");
-  mp_s_axi_split_wlast = new xsc::xsc_split<3, 3>("s_axi_split_wlast");
+  mp_s_axi_wlast_converter_0 = new xsc::common::vectorN2scalar_converter<4>("s_axi_wlast_converter_0");
+  mp_s_axi_split_wlast = new xsc::xsc_split<4, 4>("s_axi_split_wlast");
   mp_s_axi_split_wlast->in_port(s_axi_wlast);
   mp_s_axi_split_wlast->out_port[0](s_axi_split_wlast_out_0);
     mp_s_axi_split_wlast->add_mask(0,1,0);
   mp_s_axi_wlast_converter_0->vector_in(s_axi_split_wlast_out_0);
   mp_s_axi_wlast_converter_0->scalar_out(m_s_axi_wlast_converter_0_signal);
   mp_S00_AXI_transactor->WLAST(m_s_axi_wlast_converter_0_signal);
-  mp_s_axi_wvalid_converter_0 = new xsc::common::vectorN2scalar_converter<3>("s_axi_wvalid_converter_0");
-  mp_s_axi_split_wvalid = new xsc::xsc_split<3, 3>("s_axi_split_wvalid");
+  mp_s_axi_wvalid_converter_0 = new xsc::common::vectorN2scalar_converter<4>("s_axi_wvalid_converter_0");
+  mp_s_axi_split_wvalid = new xsc::xsc_split<4, 4>("s_axi_split_wvalid");
   mp_s_axi_split_wvalid->in_port(s_axi_wvalid);
   mp_s_axi_split_wvalid->out_port[0](s_axi_split_wvalid_out_0);
     mp_s_axi_split_wvalid->add_mask(0,1,0);
   mp_s_axi_wvalid_converter_0->vector_in(s_axi_split_wvalid_out_0);
   mp_s_axi_wvalid_converter_0->scalar_out(m_s_axi_wvalid_converter_0_signal);
   mp_S00_AXI_transactor->WVALID(m_s_axi_wvalid_converter_0_signal);
-  mp_s_axi_wready_converter_0 = new xsc::common::scalar2vectorN_converter<3>("s_axi_wready_converter_0");
-  mp_s_axi_concat_wready = new xsc::xsc_concatenator<3, 3>("s_axi_concat_wready");
+  mp_s_axi_wready_converter_0 = new xsc::common::scalar2vectorN_converter<4>("s_axi_wready_converter_0");
+  mp_s_axi_concat_wready = new xsc::xsc_concatenator<4, 4>("s_axi_concat_wready");
   mp_s_axi_concat_wready->in_port[0](s_axi_concat_wready_out_0);
   mp_s_axi_concat_wready->out_port(s_axi_wready);
     mp_s_axi_concat_wready->offset_port(0, 0);
   mp_s_axi_wready_converter_0->scalar_in(m_s_axi_wready_converter_0_signal);
   mp_s_axi_wready_converter_0->vector_out(s_axi_concat_wready_out_0);
   mp_S00_AXI_transactor->WREADY(m_s_axi_wready_converter_0_signal);
-  mp_s_axi_bid_converter_0 = new xsc::common::vector2vector_converter<2,6>("s_axi_bid_converter_0");
-  mp_s_axi_concat_bid = new xsc::xsc_concatenator<6, 3>("s_axi_concat_bid");
+  mp_s_axi_bid_converter_0 = new xsc::common::vector2vector_converter<4,16>("s_axi_bid_converter_0");
+  mp_s_axi_concat_bid = new xsc::xsc_concatenator<16, 4>("s_axi_concat_bid");
   mp_s_axi_concat_bid->in_port[0](s_axi_concat_bid_out_0);
   mp_s_axi_concat_bid->out_port(s_axi_bid);
     mp_s_axi_concat_bid->offset_port(0, 0);
   mp_s_axi_bid_converter_0->vector_in(m_s_axi_bid_converter_0_signal);
   mp_s_axi_bid_converter_0->vector_out(s_axi_concat_bid_out_0);
   mp_S00_AXI_transactor->BID(m_s_axi_bid_converter_0_signal);
-  mp_s_axi_bresp_converter_0 = new xsc::common::vector2vector_converter<2,6>("s_axi_bresp_converter_0");
-  mp_s_axi_concat_bresp = new xsc::xsc_concatenator<6, 3>("s_axi_concat_bresp");
+  mp_s_axi_bresp_converter_0 = new xsc::common::vector2vector_converter<2,8>("s_axi_bresp_converter_0");
+  mp_s_axi_concat_bresp = new xsc::xsc_concatenator<8, 4>("s_axi_concat_bresp");
   mp_s_axi_concat_bresp->in_port[0](s_axi_concat_bresp_out_0);
   mp_s_axi_concat_bresp->out_port(s_axi_bresp);
     mp_s_axi_concat_bresp->offset_port(0, 0);
   mp_s_axi_bresp_converter_0->vector_in(m_s_axi_bresp_converter_0_signal);
   mp_s_axi_bresp_converter_0->vector_out(s_axi_concat_bresp_out_0);
   mp_S00_AXI_transactor->BRESP(m_s_axi_bresp_converter_0_signal);
-  mp_s_axi_bvalid_converter_0 = new xsc::common::scalar2vectorN_converter<3>("s_axi_bvalid_converter_0");
-  mp_s_axi_concat_bvalid = new xsc::xsc_concatenator<3, 3>("s_axi_concat_bvalid");
+  mp_s_axi_bvalid_converter_0 = new xsc::common::scalar2vectorN_converter<4>("s_axi_bvalid_converter_0");
+  mp_s_axi_concat_bvalid = new xsc::xsc_concatenator<4, 4>("s_axi_concat_bvalid");
   mp_s_axi_concat_bvalid->in_port[0](s_axi_concat_bvalid_out_0);
   mp_s_axi_concat_bvalid->out_port(s_axi_bvalid);
     mp_s_axi_concat_bvalid->offset_port(0, 0);
   mp_s_axi_bvalid_converter_0->scalar_in(m_s_axi_bvalid_converter_0_signal);
   mp_s_axi_bvalid_converter_0->vector_out(s_axi_concat_bvalid_out_0);
   mp_S00_AXI_transactor->BVALID(m_s_axi_bvalid_converter_0_signal);
-  mp_s_axi_bready_converter_0 = new xsc::common::vectorN2scalar_converter<3>("s_axi_bready_converter_0");
-  mp_s_axi_split_bready = new xsc::xsc_split<3, 3>("s_axi_split_bready");
+  mp_s_axi_bready_converter_0 = new xsc::common::vectorN2scalar_converter<4>("s_axi_bready_converter_0");
+  mp_s_axi_split_bready = new xsc::xsc_split<4, 4>("s_axi_split_bready");
   mp_s_axi_split_bready->in_port(s_axi_bready);
   mp_s_axi_split_bready->out_port[0](s_axi_split_bready_out_0);
     mp_s_axi_split_bready->add_mask(0,1,0);
   mp_s_axi_bready_converter_0->vector_in(s_axi_split_bready_out_0);
   mp_s_axi_bready_converter_0->scalar_out(m_s_axi_bready_converter_0_signal);
   mp_S00_AXI_transactor->BREADY(m_s_axi_bready_converter_0_signal);
-  mp_s_axi_arid_converter_0 = new xsc::common::vector2vector_converter<6,2>("s_axi_arid_converter_0");
-  mp_s_axi_split_arid = new xsc::xsc_split<6, 3>("s_axi_split_arid");
+  mp_s_axi_arid_converter_0 = new xsc::common::vector2vector_converter<16,4>("s_axi_arid_converter_0");
+  mp_s_axi_split_arid = new xsc::xsc_split<16, 4>("s_axi_split_arid");
   mp_s_axi_split_arid->in_port(s_axi_arid);
   mp_s_axi_split_arid->out_port[0](s_axi_split_arid_out_0);
-    mp_s_axi_split_arid->add_mask(0,2,0);
+    mp_s_axi_split_arid->add_mask(0,4,0);
   mp_s_axi_arid_converter_0->vector_in(s_axi_split_arid_out_0);
   mp_s_axi_arid_converter_0->vector_out(m_s_axi_arid_converter_0_signal);
   mp_S00_AXI_transactor->ARID(m_s_axi_arid_converter_0_signal);
-  mp_s_axi_araddr_converter_0 = new xsc::common::vector2vector_converter<96,32>("s_axi_araddr_converter_0");
-  mp_s_axi_split_araddr = new xsc::xsc_split<96, 3>("s_axi_split_araddr");
+  mp_s_axi_araddr_converter_0 = new xsc::common::vector2vector_converter<128,32>("s_axi_araddr_converter_0");
+  mp_s_axi_split_araddr = new xsc::xsc_split<128, 4>("s_axi_split_araddr");
   mp_s_axi_split_araddr->in_port(s_axi_araddr);
   mp_s_axi_split_araddr->out_port[0](s_axi_split_araddr_out_0);
     mp_s_axi_split_araddr->add_mask(0,32,0);
   mp_s_axi_araddr_converter_0->vector_in(s_axi_split_araddr_out_0);
   mp_s_axi_araddr_converter_0->vector_out(m_s_axi_araddr_converter_0_signal);
   mp_S00_AXI_transactor->ARADDR(m_s_axi_araddr_converter_0_signal);
-  mp_s_axi_arlen_converter_0 = new xsc::common::vector2vector_converter<24,8>("s_axi_arlen_converter_0");
-  mp_s_axi_split_arlen = new xsc::xsc_split<24, 3>("s_axi_split_arlen");
+  mp_s_axi_arlen_converter_0 = new xsc::common::vector2vector_converter<32,8>("s_axi_arlen_converter_0");
+  mp_s_axi_split_arlen = new xsc::xsc_split<32, 4>("s_axi_split_arlen");
   mp_s_axi_split_arlen->in_port(s_axi_arlen);
   mp_s_axi_split_arlen->out_port[0](s_axi_split_arlen_out_0);
     mp_s_axi_split_arlen->add_mask(0,8,0);
   mp_s_axi_arlen_converter_0->vector_in(s_axi_split_arlen_out_0);
   mp_s_axi_arlen_converter_0->vector_out(m_s_axi_arlen_converter_0_signal);
   mp_S00_AXI_transactor->ARLEN(m_s_axi_arlen_converter_0_signal);
-  mp_s_axi_arsize_converter_0 = new xsc::common::vector2vector_converter<9,3>("s_axi_arsize_converter_0");
-  mp_s_axi_split_arsize = new xsc::xsc_split<9, 3>("s_axi_split_arsize");
+  mp_s_axi_arsize_converter_0 = new xsc::common::vector2vector_converter<12,3>("s_axi_arsize_converter_0");
+  mp_s_axi_split_arsize = new xsc::xsc_split<12, 4>("s_axi_split_arsize");
   mp_s_axi_split_arsize->in_port(s_axi_arsize);
   mp_s_axi_split_arsize->out_port[0](s_axi_split_arsize_out_0);
     mp_s_axi_split_arsize->add_mask(0,3,0);
   mp_s_axi_arsize_converter_0->vector_in(s_axi_split_arsize_out_0);
   mp_s_axi_arsize_converter_0->vector_out(m_s_axi_arsize_converter_0_signal);
   mp_S00_AXI_transactor->ARSIZE(m_s_axi_arsize_converter_0_signal);
-  mp_s_axi_arburst_converter_0 = new xsc::common::vector2vector_converter<6,2>("s_axi_arburst_converter_0");
-  mp_s_axi_split_arburst = new xsc::xsc_split<6, 3>("s_axi_split_arburst");
+  mp_s_axi_arburst_converter_0 = new xsc::common::vector2vector_converter<8,2>("s_axi_arburst_converter_0");
+  mp_s_axi_split_arburst = new xsc::xsc_split<8, 4>("s_axi_split_arburst");
   mp_s_axi_split_arburst->in_port(s_axi_arburst);
   mp_s_axi_split_arburst->out_port[0](s_axi_split_arburst_out_0);
     mp_s_axi_split_arburst->add_mask(0,2,0);
   mp_s_axi_arburst_converter_0->vector_in(s_axi_split_arburst_out_0);
   mp_s_axi_arburst_converter_0->vector_out(m_s_axi_arburst_converter_0_signal);
   mp_S00_AXI_transactor->ARBURST(m_s_axi_arburst_converter_0_signal);
-  mp_s_axi_arlock_converter_0 = new xsc::common::vectorN2scalar_converter<3>("s_axi_arlock_converter_0");
-  mp_s_axi_split_arlock = new xsc::xsc_split<3, 3>("s_axi_split_arlock");
+  mp_s_axi_arlock_converter_0 = new xsc::common::vectorN2scalar_converter<4>("s_axi_arlock_converter_0");
+  mp_s_axi_split_arlock = new xsc::xsc_split<4, 4>("s_axi_split_arlock");
   mp_s_axi_split_arlock->in_port(s_axi_arlock);
   mp_s_axi_split_arlock->out_port[0](s_axi_split_arlock_out_0);
     mp_s_axi_split_arlock->add_mask(0,1,0);
   mp_s_axi_arlock_converter_0->vector_in(s_axi_split_arlock_out_0);
   mp_s_axi_arlock_converter_0->scalar_out(m_s_axi_arlock_converter_0_signal);
   mp_S00_AXI_transactor->ARLOCK(m_s_axi_arlock_converter_0_signal);
-  mp_s_axi_arcache_converter_0 = new xsc::common::vector2vector_converter<12,4>("s_axi_arcache_converter_0");
-  mp_s_axi_split_arcache = new xsc::xsc_split<12, 3>("s_axi_split_arcache");
+  mp_s_axi_arcache_converter_0 = new xsc::common::vector2vector_converter<16,4>("s_axi_arcache_converter_0");
+  mp_s_axi_split_arcache = new xsc::xsc_split<16, 4>("s_axi_split_arcache");
   mp_s_axi_split_arcache->in_port(s_axi_arcache);
   mp_s_axi_split_arcache->out_port[0](s_axi_split_arcache_out_0);
     mp_s_axi_split_arcache->add_mask(0,4,0);
   mp_s_axi_arcache_converter_0->vector_in(s_axi_split_arcache_out_0);
   mp_s_axi_arcache_converter_0->vector_out(m_s_axi_arcache_converter_0_signal);
   mp_S00_AXI_transactor->ARCACHE(m_s_axi_arcache_converter_0_signal);
-  mp_s_axi_arprot_converter_0 = new xsc::common::vector2vector_converter<9,3>("s_axi_arprot_converter_0");
-  mp_s_axi_split_arprot = new xsc::xsc_split<9, 3>("s_axi_split_arprot");
+  mp_s_axi_arprot_converter_0 = new xsc::common::vector2vector_converter<12,3>("s_axi_arprot_converter_0");
+  mp_s_axi_split_arprot = new xsc::xsc_split<12, 4>("s_axi_split_arprot");
   mp_s_axi_split_arprot->in_port(s_axi_arprot);
   mp_s_axi_split_arprot->out_port[0](s_axi_split_arprot_out_0);
     mp_s_axi_split_arprot->add_mask(0,3,0);
   mp_s_axi_arprot_converter_0->vector_in(s_axi_split_arprot_out_0);
   mp_s_axi_arprot_converter_0->vector_out(m_s_axi_arprot_converter_0_signal);
   mp_S00_AXI_transactor->ARPROT(m_s_axi_arprot_converter_0_signal);
-  mp_s_axi_arqos_converter_0 = new xsc::common::vector2vector_converter<12,4>("s_axi_arqos_converter_0");
-  mp_s_axi_split_arqos = new xsc::xsc_split<12, 3>("s_axi_split_arqos");
+  mp_s_axi_arqos_converter_0 = new xsc::common::vector2vector_converter<16,4>("s_axi_arqos_converter_0");
+  mp_s_axi_split_arqos = new xsc::xsc_split<16, 4>("s_axi_split_arqos");
   mp_s_axi_split_arqos->in_port(s_axi_arqos);
   mp_s_axi_split_arqos->out_port[0](s_axi_split_arqos_out_0);
     mp_s_axi_split_arqos->add_mask(0,4,0);
   mp_s_axi_arqos_converter_0->vector_in(s_axi_split_arqos_out_0);
   mp_s_axi_arqos_converter_0->vector_out(m_s_axi_arqos_converter_0_signal);
   mp_S00_AXI_transactor->ARQOS(m_s_axi_arqos_converter_0_signal);
-  mp_s_axi_arvalid_converter_0 = new xsc::common::vectorN2scalar_converter<3>("s_axi_arvalid_converter_0");
-  mp_s_axi_split_arvalid = new xsc::xsc_split<3, 3>("s_axi_split_arvalid");
+  mp_s_axi_arvalid_converter_0 = new xsc::common::vectorN2scalar_converter<4>("s_axi_arvalid_converter_0");
+  mp_s_axi_split_arvalid = new xsc::xsc_split<4, 4>("s_axi_split_arvalid");
   mp_s_axi_split_arvalid->in_port(s_axi_arvalid);
   mp_s_axi_split_arvalid->out_port[0](s_axi_split_arvalid_out_0);
     mp_s_axi_split_arvalid->add_mask(0,1,0);
   mp_s_axi_arvalid_converter_0->vector_in(s_axi_split_arvalid_out_0);
   mp_s_axi_arvalid_converter_0->scalar_out(m_s_axi_arvalid_converter_0_signal);
   mp_S00_AXI_transactor->ARVALID(m_s_axi_arvalid_converter_0_signal);
-  mp_s_axi_arready_converter_0 = new xsc::common::scalar2vectorN_converter<3>("s_axi_arready_converter_0");
-  mp_s_axi_concat_arready = new xsc::xsc_concatenator<3, 3>("s_axi_concat_arready");
+  mp_s_axi_arready_converter_0 = new xsc::common::scalar2vectorN_converter<4>("s_axi_arready_converter_0");
+  mp_s_axi_concat_arready = new xsc::xsc_concatenator<4, 4>("s_axi_concat_arready");
   mp_s_axi_concat_arready->in_port[0](s_axi_concat_arready_out_0);
   mp_s_axi_concat_arready->out_port(s_axi_arready);
     mp_s_axi_concat_arready->offset_port(0, 0);
   mp_s_axi_arready_converter_0->scalar_in(m_s_axi_arready_converter_0_signal);
   mp_s_axi_arready_converter_0->vector_out(s_axi_concat_arready_out_0);
   mp_S00_AXI_transactor->ARREADY(m_s_axi_arready_converter_0_signal);
-  mp_s_axi_rid_converter_0 = new xsc::common::vector2vector_converter<2,6>("s_axi_rid_converter_0");
-  mp_s_axi_concat_rid = new xsc::xsc_concatenator<6, 3>("s_axi_concat_rid");
+  mp_s_axi_rid_converter_0 = new xsc::common::vector2vector_converter<4,16>("s_axi_rid_converter_0");
+  mp_s_axi_concat_rid = new xsc::xsc_concatenator<16, 4>("s_axi_concat_rid");
   mp_s_axi_concat_rid->in_port[0](s_axi_concat_rid_out_0);
   mp_s_axi_concat_rid->out_port(s_axi_rid);
     mp_s_axi_concat_rid->offset_port(0, 0);
   mp_s_axi_rid_converter_0->vector_in(m_s_axi_rid_converter_0_signal);
   mp_s_axi_rid_converter_0->vector_out(s_axi_concat_rid_out_0);
   mp_S00_AXI_transactor->RID(m_s_axi_rid_converter_0_signal);
-  mp_s_axi_rdata_converter_0 = new xsc::common::vector2vector_converter<32,96>("s_axi_rdata_converter_0");
-  mp_s_axi_concat_rdata = new xsc::xsc_concatenator<96, 3>("s_axi_concat_rdata");
+  mp_s_axi_rdata_converter_0 = new xsc::common::vector2vector_converter<32,128>("s_axi_rdata_converter_0");
+  mp_s_axi_concat_rdata = new xsc::xsc_concatenator<128, 4>("s_axi_concat_rdata");
   mp_s_axi_concat_rdata->in_port[0](s_axi_concat_rdata_out_0);
   mp_s_axi_concat_rdata->out_port(s_axi_rdata);
     mp_s_axi_concat_rdata->offset_port(0, 0);
   mp_s_axi_rdata_converter_0->vector_in(m_s_axi_rdata_converter_0_signal);
   mp_s_axi_rdata_converter_0->vector_out(s_axi_concat_rdata_out_0);
   mp_S00_AXI_transactor->RDATA(m_s_axi_rdata_converter_0_signal);
-  mp_s_axi_rresp_converter_0 = new xsc::common::vector2vector_converter<2,6>("s_axi_rresp_converter_0");
-  mp_s_axi_concat_rresp = new xsc::xsc_concatenator<6, 3>("s_axi_concat_rresp");
+  mp_s_axi_rresp_converter_0 = new xsc::common::vector2vector_converter<2,8>("s_axi_rresp_converter_0");
+  mp_s_axi_concat_rresp = new xsc::xsc_concatenator<8, 4>("s_axi_concat_rresp");
   mp_s_axi_concat_rresp->in_port[0](s_axi_concat_rresp_out_0);
   mp_s_axi_concat_rresp->out_port(s_axi_rresp);
     mp_s_axi_concat_rresp->offset_port(0, 0);
   mp_s_axi_rresp_converter_0->vector_in(m_s_axi_rresp_converter_0_signal);
   mp_s_axi_rresp_converter_0->vector_out(s_axi_concat_rresp_out_0);
   mp_S00_AXI_transactor->RRESP(m_s_axi_rresp_converter_0_signal);
-  mp_s_axi_rlast_converter_0 = new xsc::common::scalar2vectorN_converter<3>("s_axi_rlast_converter_0");
-  mp_s_axi_concat_rlast = new xsc::xsc_concatenator<3, 3>("s_axi_concat_rlast");
+  mp_s_axi_rlast_converter_0 = new xsc::common::scalar2vectorN_converter<4>("s_axi_rlast_converter_0");
+  mp_s_axi_concat_rlast = new xsc::xsc_concatenator<4, 4>("s_axi_concat_rlast");
   mp_s_axi_concat_rlast->in_port[0](s_axi_concat_rlast_out_0);
   mp_s_axi_concat_rlast->out_port(s_axi_rlast);
     mp_s_axi_concat_rlast->offset_port(0, 0);
   mp_s_axi_rlast_converter_0->scalar_in(m_s_axi_rlast_converter_0_signal);
   mp_s_axi_rlast_converter_0->vector_out(s_axi_concat_rlast_out_0);
   mp_S00_AXI_transactor->RLAST(m_s_axi_rlast_converter_0_signal);
-  mp_s_axi_rvalid_converter_0 = new xsc::common::scalar2vectorN_converter<3>("s_axi_rvalid_converter_0");
-  mp_s_axi_concat_rvalid = new xsc::xsc_concatenator<3, 3>("s_axi_concat_rvalid");
+  mp_s_axi_rvalid_converter_0 = new xsc::common::scalar2vectorN_converter<4>("s_axi_rvalid_converter_0");
+  mp_s_axi_concat_rvalid = new xsc::xsc_concatenator<4, 4>("s_axi_concat_rvalid");
   mp_s_axi_concat_rvalid->in_port[0](s_axi_concat_rvalid_out_0);
   mp_s_axi_concat_rvalid->out_port(s_axi_rvalid);
     mp_s_axi_concat_rvalid->offset_port(0, 0);
   mp_s_axi_rvalid_converter_0->scalar_in(m_s_axi_rvalid_converter_0_signal);
   mp_s_axi_rvalid_converter_0->vector_out(s_axi_concat_rvalid_out_0);
   mp_S00_AXI_transactor->RVALID(m_s_axi_rvalid_converter_0_signal);
-  mp_s_axi_rready_converter_0 = new xsc::common::vectorN2scalar_converter<3>("s_axi_rready_converter_0");
-  mp_s_axi_split_rready = new xsc::xsc_split<3, 3>("s_axi_split_rready");
+  mp_s_axi_rready_converter_0 = new xsc::common::vectorN2scalar_converter<4>("s_axi_rready_converter_0");
+  mp_s_axi_split_rready = new xsc::xsc_split<4, 4>("s_axi_split_rready");
   mp_s_axi_split_rready->in_port(s_axi_rready);
   mp_s_axi_split_rready->out_port[0](s_axi_split_rready_out_0);
     mp_s_axi_split_rready->add_mask(0,1,0);
@@ -18243,7 +19652,7 @@ mb_block_xbar_1::mb_block_xbar_1(const sc_core::sc_module_name& nm) : mb_block_x
     xsc::common_cpp::properties M00_AXI_transactor_param_props;
     M00_AXI_transactor_param_props.addLong("DATA_WIDTH", "32");
     M00_AXI_transactor_param_props.addLong("FREQ_HZ", "83333333");
-    M00_AXI_transactor_param_props.addLong("ID_WIDTH", "2");
+    M00_AXI_transactor_param_props.addLong("ID_WIDTH", "4");
     M00_AXI_transactor_param_props.addLong("ADDR_WIDTH", "32");
     M00_AXI_transactor_param_props.addLong("AWUSER_WIDTH", "0");
     M00_AXI_transactor_param_props.addLong("ARUSER_WIDTH", "0");
@@ -18259,10 +19668,10 @@ mb_block_xbar_1::mb_block_xbar_1(const sc_core::sc_module_name& nm) : mb_block_x
     M00_AXI_transactor_param_props.addLong("HAS_WSTRB", "1");
     M00_AXI_transactor_param_props.addLong("HAS_BRESP", "1");
     M00_AXI_transactor_param_props.addLong("HAS_RRESP", "1");
-    M00_AXI_transactor_param_props.addLong("SUPPORTS_NARROW_BURST", "0");
+    M00_AXI_transactor_param_props.addLong("SUPPORTS_NARROW_BURST", "1");
     M00_AXI_transactor_param_props.addLong("NUM_READ_OUTSTANDING", "8");
     M00_AXI_transactor_param_props.addLong("NUM_WRITE_OUTSTANDING", "32");
-    M00_AXI_transactor_param_props.addLong("MAX_BURST_LENGTH", "8");
+    M00_AXI_transactor_param_props.addLong("MAX_BURST_LENGTH", "256");
     M00_AXI_transactor_param_props.addLong("NUM_READ_THREADS", "1");
     M00_AXI_transactor_param_props.addLong("NUM_WRITE_THREADS", "1");
     M00_AXI_transactor_param_props.addLong("RUSER_BITS_PER_BYTE", "0");
@@ -18274,9 +19683,9 @@ mb_block_xbar_1::mb_block_xbar_1(const sc_core::sc_module_name& nm) : mb_block_x
     M00_AXI_transactor_param_props.addString("READ_WRITE_MODE", "READ_WRITE");
     M00_AXI_transactor_param_props.addString("CLK_DOMAIN", "mb_block_mig_7series_0_0_ui_clk");
 
-    mp_M00_AXI_transactor = new xtlm::xaximm_xtlm2pin_t<32,32,2,1,1,1,1,1>("M00_AXI_transactor", M00_AXI_transactor_param_props);
-  mp_m_axi_awid_converter_0 = new xsc::common::vector2vector_converter<2,18>("m_axi_awid_converter_0");
-  mp_m_axi_concat_awid = new xsc::xsc_concatenator<18, 9>("m_axi_concat_awid");
+    mp_M00_AXI_transactor = new xtlm::xaximm_xtlm2pin_t<32,32,4,1,1,1,1,1>("M00_AXI_transactor", M00_AXI_transactor_param_props);
+  mp_m_axi_awid_converter_0 = new xsc::common::vector2vector_converter<4,36>("m_axi_awid_converter_0");
+  mp_m_axi_concat_awid = new xsc::xsc_concatenator<36, 9>("m_axi_concat_awid");
   mp_m_axi_concat_awid->in_port[0](m_axi_concat_awid_out_0);
   mp_m_axi_concat_awid->out_port(m_axi_awid);
     mp_m_axi_concat_awid->offset_port(0, 0);
@@ -18411,11 +19820,11 @@ mb_block_xbar_1::mb_block_xbar_1(const sc_core::sc_module_name& nm) : mb_block_x
   mp_m_axi_wready_converter_0->vector_in(m_axi_split_wready_out_0);
   mp_m_axi_wready_converter_0->scalar_out(m_m_axi_wready_converter_0_signal);
   mp_M00_AXI_transactor->WREADY(m_m_axi_wready_converter_0_signal);
-  mp_m_axi_bid_converter_0 = new xsc::common::vector2vector_converter<18,2>("m_axi_bid_converter_0");
-  mp_m_axi_split_bid = new xsc::xsc_split<18, 9>("m_axi_split_bid");
+  mp_m_axi_bid_converter_0 = new xsc::common::vector2vector_converter<36,4>("m_axi_bid_converter_0");
+  mp_m_axi_split_bid = new xsc::xsc_split<36, 9>("m_axi_split_bid");
   mp_m_axi_split_bid->in_port(m_axi_bid);
   mp_m_axi_split_bid->out_port[0](m_axi_split_bid_out_0);
-    mp_m_axi_split_bid->add_mask(0,2,0);
+    mp_m_axi_split_bid->add_mask(0,4,0);
   mp_m_axi_bid_converter_0->vector_in(m_axi_split_bid_out_0);
   mp_m_axi_bid_converter_0->vector_out(m_m_axi_bid_converter_0_signal);
   mp_M00_AXI_transactor->BID(m_m_axi_bid_converter_0_signal);
@@ -18443,8 +19852,8 @@ mb_block_xbar_1::mb_block_xbar_1(const sc_core::sc_module_name& nm) : mb_block_x
   mp_m_axi_bready_converter_0->scalar_in(m_m_axi_bready_converter_0_signal);
   mp_m_axi_bready_converter_0->vector_out(m_axi_concat_bready_out_0);
   mp_M00_AXI_transactor->BREADY(m_m_axi_bready_converter_0_signal);
-  mp_m_axi_arid_converter_0 = new xsc::common::vector2vector_converter<2,18>("m_axi_arid_converter_0");
-  mp_m_axi_concat_arid = new xsc::xsc_concatenator<18, 9>("m_axi_concat_arid");
+  mp_m_axi_arid_converter_0 = new xsc::common::vector2vector_converter<4,36>("m_axi_arid_converter_0");
+  mp_m_axi_concat_arid = new xsc::xsc_concatenator<36, 9>("m_axi_concat_arid");
   mp_m_axi_concat_arid->in_port[0](m_axi_concat_arid_out_0);
   mp_m_axi_concat_arid->out_port(m_axi_arid);
     mp_m_axi_concat_arid->offset_port(0, 0);
@@ -18539,11 +19948,11 @@ mb_block_xbar_1::mb_block_xbar_1(const sc_core::sc_module_name& nm) : mb_block_x
   mp_m_axi_arready_converter_0->vector_in(m_axi_split_arready_out_0);
   mp_m_axi_arready_converter_0->scalar_out(m_m_axi_arready_converter_0_signal);
   mp_M00_AXI_transactor->ARREADY(m_m_axi_arready_converter_0_signal);
-  mp_m_axi_rid_converter_0 = new xsc::common::vector2vector_converter<18,2>("m_axi_rid_converter_0");
-  mp_m_axi_split_rid = new xsc::xsc_split<18, 9>("m_axi_split_rid");
+  mp_m_axi_rid_converter_0 = new xsc::common::vector2vector_converter<36,4>("m_axi_rid_converter_0");
+  mp_m_axi_split_rid = new xsc::xsc_split<36, 9>("m_axi_split_rid");
   mp_m_axi_split_rid->in_port(m_axi_rid);
   mp_m_axi_split_rid->out_port[0](m_axi_split_rid_out_0);
-    mp_m_axi_split_rid->add_mask(0,2,0);
+    mp_m_axi_split_rid->add_mask(0,4,0);
   mp_m_axi_rid_converter_0->vector_in(m_axi_split_rid_out_0);
   mp_m_axi_rid_converter_0->vector_out(m_m_axi_rid_converter_0_signal);
   mp_M00_AXI_transactor->RID(m_m_axi_rid_converter_0_signal);
@@ -18593,7 +20002,7 @@ mb_block_xbar_1::mb_block_xbar_1(const sc_core::sc_module_name& nm) : mb_block_x
     xsc::common_cpp::properties S01_AXI_transactor_param_props;
     S01_AXI_transactor_param_props.addLong("DATA_WIDTH", "32");
     S01_AXI_transactor_param_props.addLong("FREQ_HZ", "83333333");
-    S01_AXI_transactor_param_props.addLong("ID_WIDTH", "2");
+    S01_AXI_transactor_param_props.addLong("ID_WIDTH", "4");
     S01_AXI_transactor_param_props.addLong("ADDR_WIDTH", "32");
     S01_AXI_transactor_param_props.addLong("AWUSER_WIDTH", "0");
     S01_AXI_transactor_param_props.addLong("ARUSER_WIDTH", "0");
@@ -18624,249 +20033,249 @@ mb_block_xbar_1::mb_block_xbar_1(const sc_core::sc_module_name& nm) : mb_block_x
     S01_AXI_transactor_param_props.addString("READ_WRITE_MODE", "READ_WRITE");
     S01_AXI_transactor_param_props.addString("CLK_DOMAIN", "mb_block_mig_7series_0_0_ui_clk");
 
-    mp_S01_AXI_transactor = new xtlm::xaximm_pin2xtlm_t<32,32,2,1,1,1,1,1>("S01_AXI_transactor", S01_AXI_transactor_param_props);
-  mp_s_axi_awid_converter_1 = new xsc::common::vector2vector_converter<6,2>("s_axi_awid_converter_1");
+    mp_S01_AXI_transactor = new xtlm::xaximm_pin2xtlm_t<32,32,4,1,1,1,1,1>("S01_AXI_transactor", S01_AXI_transactor_param_props);
+  mp_s_axi_awid_converter_1 = new xsc::common::vector2vector_converter<16,4>("s_axi_awid_converter_1");
   
   mp_s_axi_split_awid->out_port[1](s_axi_split_awid_out_1);
-    mp_s_axi_split_awid->add_mask(1,4,2);
+    mp_s_axi_split_awid->add_mask(1,8,4);
   mp_s_axi_awid_converter_1->vector_in(s_axi_split_awid_out_1);
   mp_s_axi_awid_converter_1->vector_out(m_s_axi_awid_converter_1_signal);
   mp_S01_AXI_transactor->AWID(m_s_axi_awid_converter_1_signal);
-  mp_s_axi_awaddr_converter_1 = new xsc::common::vector2vector_converter<96,32>("s_axi_awaddr_converter_1");
+  mp_s_axi_awaddr_converter_1 = new xsc::common::vector2vector_converter<128,32>("s_axi_awaddr_converter_1");
   
   mp_s_axi_split_awaddr->out_port[1](s_axi_split_awaddr_out_1);
     mp_s_axi_split_awaddr->add_mask(1,64,32);
   mp_s_axi_awaddr_converter_1->vector_in(s_axi_split_awaddr_out_1);
   mp_s_axi_awaddr_converter_1->vector_out(m_s_axi_awaddr_converter_1_signal);
   mp_S01_AXI_transactor->AWADDR(m_s_axi_awaddr_converter_1_signal);
-  mp_s_axi_awlen_converter_1 = new xsc::common::vector2vector_converter<24,8>("s_axi_awlen_converter_1");
+  mp_s_axi_awlen_converter_1 = new xsc::common::vector2vector_converter<32,8>("s_axi_awlen_converter_1");
   
   mp_s_axi_split_awlen->out_port[1](s_axi_split_awlen_out_1);
     mp_s_axi_split_awlen->add_mask(1,16,8);
   mp_s_axi_awlen_converter_1->vector_in(s_axi_split_awlen_out_1);
   mp_s_axi_awlen_converter_1->vector_out(m_s_axi_awlen_converter_1_signal);
   mp_S01_AXI_transactor->AWLEN(m_s_axi_awlen_converter_1_signal);
-  mp_s_axi_awsize_converter_1 = new xsc::common::vector2vector_converter<9,3>("s_axi_awsize_converter_1");
+  mp_s_axi_awsize_converter_1 = new xsc::common::vector2vector_converter<12,3>("s_axi_awsize_converter_1");
   
   mp_s_axi_split_awsize->out_port[1](s_axi_split_awsize_out_1);
     mp_s_axi_split_awsize->add_mask(1,6,3);
   mp_s_axi_awsize_converter_1->vector_in(s_axi_split_awsize_out_1);
   mp_s_axi_awsize_converter_1->vector_out(m_s_axi_awsize_converter_1_signal);
   mp_S01_AXI_transactor->AWSIZE(m_s_axi_awsize_converter_1_signal);
-  mp_s_axi_awburst_converter_1 = new xsc::common::vector2vector_converter<6,2>("s_axi_awburst_converter_1");
+  mp_s_axi_awburst_converter_1 = new xsc::common::vector2vector_converter<8,2>("s_axi_awburst_converter_1");
   
   mp_s_axi_split_awburst->out_port[1](s_axi_split_awburst_out_1);
     mp_s_axi_split_awburst->add_mask(1,4,2);
   mp_s_axi_awburst_converter_1->vector_in(s_axi_split_awburst_out_1);
   mp_s_axi_awburst_converter_1->vector_out(m_s_axi_awburst_converter_1_signal);
   mp_S01_AXI_transactor->AWBURST(m_s_axi_awburst_converter_1_signal);
-  mp_s_axi_awlock_converter_1 = new xsc::common::vectorN2scalar_converter<3>("s_axi_awlock_converter_1");
+  mp_s_axi_awlock_converter_1 = new xsc::common::vectorN2scalar_converter<4>("s_axi_awlock_converter_1");
   
   mp_s_axi_split_awlock->out_port[1](s_axi_split_awlock_out_1);
     mp_s_axi_split_awlock->add_mask(1,2,1);
   mp_s_axi_awlock_converter_1->vector_in(s_axi_split_awlock_out_1);
   mp_s_axi_awlock_converter_1->scalar_out(m_s_axi_awlock_converter_1_signal);
   mp_S01_AXI_transactor->AWLOCK(m_s_axi_awlock_converter_1_signal);
-  mp_s_axi_awcache_converter_1 = new xsc::common::vector2vector_converter<12,4>("s_axi_awcache_converter_1");
+  mp_s_axi_awcache_converter_1 = new xsc::common::vector2vector_converter<16,4>("s_axi_awcache_converter_1");
   
   mp_s_axi_split_awcache->out_port[1](s_axi_split_awcache_out_1);
     mp_s_axi_split_awcache->add_mask(1,8,4);
   mp_s_axi_awcache_converter_1->vector_in(s_axi_split_awcache_out_1);
   mp_s_axi_awcache_converter_1->vector_out(m_s_axi_awcache_converter_1_signal);
   mp_S01_AXI_transactor->AWCACHE(m_s_axi_awcache_converter_1_signal);
-  mp_s_axi_awprot_converter_1 = new xsc::common::vector2vector_converter<9,3>("s_axi_awprot_converter_1");
+  mp_s_axi_awprot_converter_1 = new xsc::common::vector2vector_converter<12,3>("s_axi_awprot_converter_1");
   
   mp_s_axi_split_awprot->out_port[1](s_axi_split_awprot_out_1);
     mp_s_axi_split_awprot->add_mask(1,6,3);
   mp_s_axi_awprot_converter_1->vector_in(s_axi_split_awprot_out_1);
   mp_s_axi_awprot_converter_1->vector_out(m_s_axi_awprot_converter_1_signal);
   mp_S01_AXI_transactor->AWPROT(m_s_axi_awprot_converter_1_signal);
-  mp_s_axi_awqos_converter_1 = new xsc::common::vector2vector_converter<12,4>("s_axi_awqos_converter_1");
+  mp_s_axi_awqos_converter_1 = new xsc::common::vector2vector_converter<16,4>("s_axi_awqos_converter_1");
   
   mp_s_axi_split_awqos->out_port[1](s_axi_split_awqos_out_1);
     mp_s_axi_split_awqos->add_mask(1,8,4);
   mp_s_axi_awqos_converter_1->vector_in(s_axi_split_awqos_out_1);
   mp_s_axi_awqos_converter_1->vector_out(m_s_axi_awqos_converter_1_signal);
   mp_S01_AXI_transactor->AWQOS(m_s_axi_awqos_converter_1_signal);
-  mp_s_axi_awvalid_converter_1 = new xsc::common::vectorN2scalar_converter<3>("s_axi_awvalid_converter_1");
+  mp_s_axi_awvalid_converter_1 = new xsc::common::vectorN2scalar_converter<4>("s_axi_awvalid_converter_1");
   
   mp_s_axi_split_awvalid->out_port[1](s_axi_split_awvalid_out_1);
     mp_s_axi_split_awvalid->add_mask(1,2,1);
   mp_s_axi_awvalid_converter_1->vector_in(s_axi_split_awvalid_out_1);
   mp_s_axi_awvalid_converter_1->scalar_out(m_s_axi_awvalid_converter_1_signal);
   mp_S01_AXI_transactor->AWVALID(m_s_axi_awvalid_converter_1_signal);
-  mp_s_axi_awready_converter_1 = new xsc::common::scalar2vectorN_converter<3>("s_axi_awready_converter_1");
+  mp_s_axi_awready_converter_1 = new xsc::common::scalar2vectorN_converter<4>("s_axi_awready_converter_1");
   mp_s_axi_concat_awready->in_port[1](s_axi_concat_awready_out_1);
   mp_s_axi_concat_awready->offset_port(1, 1);
   mp_s_axi_awready_converter_1->scalar_in(m_s_axi_awready_converter_1_signal);
   mp_s_axi_awready_converter_1->vector_out(s_axi_concat_awready_out_1);
   mp_S01_AXI_transactor->AWREADY(m_s_axi_awready_converter_1_signal);
-  mp_s_axi_wdata_converter_1 = new xsc::common::vector2vector_converter<96,32>("s_axi_wdata_converter_1");
+  mp_s_axi_wdata_converter_1 = new xsc::common::vector2vector_converter<128,32>("s_axi_wdata_converter_1");
   
   mp_s_axi_split_wdata->out_port[1](s_axi_split_wdata_out_1);
     mp_s_axi_split_wdata->add_mask(1,64,32);
   mp_s_axi_wdata_converter_1->vector_in(s_axi_split_wdata_out_1);
   mp_s_axi_wdata_converter_1->vector_out(m_s_axi_wdata_converter_1_signal);
   mp_S01_AXI_transactor->WDATA(m_s_axi_wdata_converter_1_signal);
-  mp_s_axi_wstrb_converter_1 = new xsc::common::vector2vector_converter<12,4>("s_axi_wstrb_converter_1");
+  mp_s_axi_wstrb_converter_1 = new xsc::common::vector2vector_converter<16,4>("s_axi_wstrb_converter_1");
   
   mp_s_axi_split_wstrb->out_port[1](s_axi_split_wstrb_out_1);
     mp_s_axi_split_wstrb->add_mask(1,8,4);
   mp_s_axi_wstrb_converter_1->vector_in(s_axi_split_wstrb_out_1);
   mp_s_axi_wstrb_converter_1->vector_out(m_s_axi_wstrb_converter_1_signal);
   mp_S01_AXI_transactor->WSTRB(m_s_axi_wstrb_converter_1_signal);
-  mp_s_axi_wlast_converter_1 = new xsc::common::vectorN2scalar_converter<3>("s_axi_wlast_converter_1");
+  mp_s_axi_wlast_converter_1 = new xsc::common::vectorN2scalar_converter<4>("s_axi_wlast_converter_1");
   
   mp_s_axi_split_wlast->out_port[1](s_axi_split_wlast_out_1);
     mp_s_axi_split_wlast->add_mask(1,2,1);
   mp_s_axi_wlast_converter_1->vector_in(s_axi_split_wlast_out_1);
   mp_s_axi_wlast_converter_1->scalar_out(m_s_axi_wlast_converter_1_signal);
   mp_S01_AXI_transactor->WLAST(m_s_axi_wlast_converter_1_signal);
-  mp_s_axi_wvalid_converter_1 = new xsc::common::vectorN2scalar_converter<3>("s_axi_wvalid_converter_1");
+  mp_s_axi_wvalid_converter_1 = new xsc::common::vectorN2scalar_converter<4>("s_axi_wvalid_converter_1");
   
   mp_s_axi_split_wvalid->out_port[1](s_axi_split_wvalid_out_1);
     mp_s_axi_split_wvalid->add_mask(1,2,1);
   mp_s_axi_wvalid_converter_1->vector_in(s_axi_split_wvalid_out_1);
   mp_s_axi_wvalid_converter_1->scalar_out(m_s_axi_wvalid_converter_1_signal);
   mp_S01_AXI_transactor->WVALID(m_s_axi_wvalid_converter_1_signal);
-  mp_s_axi_wready_converter_1 = new xsc::common::scalar2vectorN_converter<3>("s_axi_wready_converter_1");
+  mp_s_axi_wready_converter_1 = new xsc::common::scalar2vectorN_converter<4>("s_axi_wready_converter_1");
   mp_s_axi_concat_wready->in_port[1](s_axi_concat_wready_out_1);
   mp_s_axi_concat_wready->offset_port(1, 1);
   mp_s_axi_wready_converter_1->scalar_in(m_s_axi_wready_converter_1_signal);
   mp_s_axi_wready_converter_1->vector_out(s_axi_concat_wready_out_1);
   mp_S01_AXI_transactor->WREADY(m_s_axi_wready_converter_1_signal);
-  mp_s_axi_bid_converter_1 = new xsc::common::vector2vector_converter<2,6>("s_axi_bid_converter_1");
+  mp_s_axi_bid_converter_1 = new xsc::common::vector2vector_converter<4,16>("s_axi_bid_converter_1");
   mp_s_axi_concat_bid->in_port[1](s_axi_concat_bid_out_1);
-  mp_s_axi_concat_bid->offset_port(1, 2);
+  mp_s_axi_concat_bid->offset_port(1, 4);
   mp_s_axi_bid_converter_1->vector_in(m_s_axi_bid_converter_1_signal);
   mp_s_axi_bid_converter_1->vector_out(s_axi_concat_bid_out_1);
   mp_S01_AXI_transactor->BID(m_s_axi_bid_converter_1_signal);
-  mp_s_axi_bresp_converter_1 = new xsc::common::vector2vector_converter<2,6>("s_axi_bresp_converter_1");
+  mp_s_axi_bresp_converter_1 = new xsc::common::vector2vector_converter<2,8>("s_axi_bresp_converter_1");
   mp_s_axi_concat_bresp->in_port[1](s_axi_concat_bresp_out_1);
   mp_s_axi_concat_bresp->offset_port(1, 2);
   mp_s_axi_bresp_converter_1->vector_in(m_s_axi_bresp_converter_1_signal);
   mp_s_axi_bresp_converter_1->vector_out(s_axi_concat_bresp_out_1);
   mp_S01_AXI_transactor->BRESP(m_s_axi_bresp_converter_1_signal);
-  mp_s_axi_bvalid_converter_1 = new xsc::common::scalar2vectorN_converter<3>("s_axi_bvalid_converter_1");
+  mp_s_axi_bvalid_converter_1 = new xsc::common::scalar2vectorN_converter<4>("s_axi_bvalid_converter_1");
   mp_s_axi_concat_bvalid->in_port[1](s_axi_concat_bvalid_out_1);
   mp_s_axi_concat_bvalid->offset_port(1, 1);
   mp_s_axi_bvalid_converter_1->scalar_in(m_s_axi_bvalid_converter_1_signal);
   mp_s_axi_bvalid_converter_1->vector_out(s_axi_concat_bvalid_out_1);
   mp_S01_AXI_transactor->BVALID(m_s_axi_bvalid_converter_1_signal);
-  mp_s_axi_bready_converter_1 = new xsc::common::vectorN2scalar_converter<3>("s_axi_bready_converter_1");
+  mp_s_axi_bready_converter_1 = new xsc::common::vectorN2scalar_converter<4>("s_axi_bready_converter_1");
   
   mp_s_axi_split_bready->out_port[1](s_axi_split_bready_out_1);
     mp_s_axi_split_bready->add_mask(1,2,1);
   mp_s_axi_bready_converter_1->vector_in(s_axi_split_bready_out_1);
   mp_s_axi_bready_converter_1->scalar_out(m_s_axi_bready_converter_1_signal);
   mp_S01_AXI_transactor->BREADY(m_s_axi_bready_converter_1_signal);
-  mp_s_axi_arid_converter_1 = new xsc::common::vector2vector_converter<6,2>("s_axi_arid_converter_1");
+  mp_s_axi_arid_converter_1 = new xsc::common::vector2vector_converter<16,4>("s_axi_arid_converter_1");
   
   mp_s_axi_split_arid->out_port[1](s_axi_split_arid_out_1);
-    mp_s_axi_split_arid->add_mask(1,4,2);
+    mp_s_axi_split_arid->add_mask(1,8,4);
   mp_s_axi_arid_converter_1->vector_in(s_axi_split_arid_out_1);
   mp_s_axi_arid_converter_1->vector_out(m_s_axi_arid_converter_1_signal);
   mp_S01_AXI_transactor->ARID(m_s_axi_arid_converter_1_signal);
-  mp_s_axi_araddr_converter_1 = new xsc::common::vector2vector_converter<96,32>("s_axi_araddr_converter_1");
+  mp_s_axi_araddr_converter_1 = new xsc::common::vector2vector_converter<128,32>("s_axi_araddr_converter_1");
   
   mp_s_axi_split_araddr->out_port[1](s_axi_split_araddr_out_1);
     mp_s_axi_split_araddr->add_mask(1,64,32);
   mp_s_axi_araddr_converter_1->vector_in(s_axi_split_araddr_out_1);
   mp_s_axi_araddr_converter_1->vector_out(m_s_axi_araddr_converter_1_signal);
   mp_S01_AXI_transactor->ARADDR(m_s_axi_araddr_converter_1_signal);
-  mp_s_axi_arlen_converter_1 = new xsc::common::vector2vector_converter<24,8>("s_axi_arlen_converter_1");
+  mp_s_axi_arlen_converter_1 = new xsc::common::vector2vector_converter<32,8>("s_axi_arlen_converter_1");
   
   mp_s_axi_split_arlen->out_port[1](s_axi_split_arlen_out_1);
     mp_s_axi_split_arlen->add_mask(1,16,8);
   mp_s_axi_arlen_converter_1->vector_in(s_axi_split_arlen_out_1);
   mp_s_axi_arlen_converter_1->vector_out(m_s_axi_arlen_converter_1_signal);
   mp_S01_AXI_transactor->ARLEN(m_s_axi_arlen_converter_1_signal);
-  mp_s_axi_arsize_converter_1 = new xsc::common::vector2vector_converter<9,3>("s_axi_arsize_converter_1");
+  mp_s_axi_arsize_converter_1 = new xsc::common::vector2vector_converter<12,3>("s_axi_arsize_converter_1");
   
   mp_s_axi_split_arsize->out_port[1](s_axi_split_arsize_out_1);
     mp_s_axi_split_arsize->add_mask(1,6,3);
   mp_s_axi_arsize_converter_1->vector_in(s_axi_split_arsize_out_1);
   mp_s_axi_arsize_converter_1->vector_out(m_s_axi_arsize_converter_1_signal);
   mp_S01_AXI_transactor->ARSIZE(m_s_axi_arsize_converter_1_signal);
-  mp_s_axi_arburst_converter_1 = new xsc::common::vector2vector_converter<6,2>("s_axi_arburst_converter_1");
+  mp_s_axi_arburst_converter_1 = new xsc::common::vector2vector_converter<8,2>("s_axi_arburst_converter_1");
   
   mp_s_axi_split_arburst->out_port[1](s_axi_split_arburst_out_1);
     mp_s_axi_split_arburst->add_mask(1,4,2);
   mp_s_axi_arburst_converter_1->vector_in(s_axi_split_arburst_out_1);
   mp_s_axi_arburst_converter_1->vector_out(m_s_axi_arburst_converter_1_signal);
   mp_S01_AXI_transactor->ARBURST(m_s_axi_arburst_converter_1_signal);
-  mp_s_axi_arlock_converter_1 = new xsc::common::vectorN2scalar_converter<3>("s_axi_arlock_converter_1");
+  mp_s_axi_arlock_converter_1 = new xsc::common::vectorN2scalar_converter<4>("s_axi_arlock_converter_1");
   
   mp_s_axi_split_arlock->out_port[1](s_axi_split_arlock_out_1);
     mp_s_axi_split_arlock->add_mask(1,2,1);
   mp_s_axi_arlock_converter_1->vector_in(s_axi_split_arlock_out_1);
   mp_s_axi_arlock_converter_1->scalar_out(m_s_axi_arlock_converter_1_signal);
   mp_S01_AXI_transactor->ARLOCK(m_s_axi_arlock_converter_1_signal);
-  mp_s_axi_arcache_converter_1 = new xsc::common::vector2vector_converter<12,4>("s_axi_arcache_converter_1");
+  mp_s_axi_arcache_converter_1 = new xsc::common::vector2vector_converter<16,4>("s_axi_arcache_converter_1");
   
   mp_s_axi_split_arcache->out_port[1](s_axi_split_arcache_out_1);
     mp_s_axi_split_arcache->add_mask(1,8,4);
   mp_s_axi_arcache_converter_1->vector_in(s_axi_split_arcache_out_1);
   mp_s_axi_arcache_converter_1->vector_out(m_s_axi_arcache_converter_1_signal);
   mp_S01_AXI_transactor->ARCACHE(m_s_axi_arcache_converter_1_signal);
-  mp_s_axi_arprot_converter_1 = new xsc::common::vector2vector_converter<9,3>("s_axi_arprot_converter_1");
+  mp_s_axi_arprot_converter_1 = new xsc::common::vector2vector_converter<12,3>("s_axi_arprot_converter_1");
   
   mp_s_axi_split_arprot->out_port[1](s_axi_split_arprot_out_1);
     mp_s_axi_split_arprot->add_mask(1,6,3);
   mp_s_axi_arprot_converter_1->vector_in(s_axi_split_arprot_out_1);
   mp_s_axi_arprot_converter_1->vector_out(m_s_axi_arprot_converter_1_signal);
   mp_S01_AXI_transactor->ARPROT(m_s_axi_arprot_converter_1_signal);
-  mp_s_axi_arqos_converter_1 = new xsc::common::vector2vector_converter<12,4>("s_axi_arqos_converter_1");
+  mp_s_axi_arqos_converter_1 = new xsc::common::vector2vector_converter<16,4>("s_axi_arqos_converter_1");
   
   mp_s_axi_split_arqos->out_port[1](s_axi_split_arqos_out_1);
     mp_s_axi_split_arqos->add_mask(1,8,4);
   mp_s_axi_arqos_converter_1->vector_in(s_axi_split_arqos_out_1);
   mp_s_axi_arqos_converter_1->vector_out(m_s_axi_arqos_converter_1_signal);
   mp_S01_AXI_transactor->ARQOS(m_s_axi_arqos_converter_1_signal);
-  mp_s_axi_arvalid_converter_1 = new xsc::common::vectorN2scalar_converter<3>("s_axi_arvalid_converter_1");
+  mp_s_axi_arvalid_converter_1 = new xsc::common::vectorN2scalar_converter<4>("s_axi_arvalid_converter_1");
   
   mp_s_axi_split_arvalid->out_port[1](s_axi_split_arvalid_out_1);
     mp_s_axi_split_arvalid->add_mask(1,2,1);
   mp_s_axi_arvalid_converter_1->vector_in(s_axi_split_arvalid_out_1);
   mp_s_axi_arvalid_converter_1->scalar_out(m_s_axi_arvalid_converter_1_signal);
   mp_S01_AXI_transactor->ARVALID(m_s_axi_arvalid_converter_1_signal);
-  mp_s_axi_arready_converter_1 = new xsc::common::scalar2vectorN_converter<3>("s_axi_arready_converter_1");
+  mp_s_axi_arready_converter_1 = new xsc::common::scalar2vectorN_converter<4>("s_axi_arready_converter_1");
   mp_s_axi_concat_arready->in_port[1](s_axi_concat_arready_out_1);
   mp_s_axi_concat_arready->offset_port(1, 1);
   mp_s_axi_arready_converter_1->scalar_in(m_s_axi_arready_converter_1_signal);
   mp_s_axi_arready_converter_1->vector_out(s_axi_concat_arready_out_1);
   mp_S01_AXI_transactor->ARREADY(m_s_axi_arready_converter_1_signal);
-  mp_s_axi_rid_converter_1 = new xsc::common::vector2vector_converter<2,6>("s_axi_rid_converter_1");
+  mp_s_axi_rid_converter_1 = new xsc::common::vector2vector_converter<4,16>("s_axi_rid_converter_1");
   mp_s_axi_concat_rid->in_port[1](s_axi_concat_rid_out_1);
-  mp_s_axi_concat_rid->offset_port(1, 2);
+  mp_s_axi_concat_rid->offset_port(1, 4);
   mp_s_axi_rid_converter_1->vector_in(m_s_axi_rid_converter_1_signal);
   mp_s_axi_rid_converter_1->vector_out(s_axi_concat_rid_out_1);
   mp_S01_AXI_transactor->RID(m_s_axi_rid_converter_1_signal);
-  mp_s_axi_rdata_converter_1 = new xsc::common::vector2vector_converter<32,96>("s_axi_rdata_converter_1");
+  mp_s_axi_rdata_converter_1 = new xsc::common::vector2vector_converter<32,128>("s_axi_rdata_converter_1");
   mp_s_axi_concat_rdata->in_port[1](s_axi_concat_rdata_out_1);
   mp_s_axi_concat_rdata->offset_port(1, 32);
   mp_s_axi_rdata_converter_1->vector_in(m_s_axi_rdata_converter_1_signal);
   mp_s_axi_rdata_converter_1->vector_out(s_axi_concat_rdata_out_1);
   mp_S01_AXI_transactor->RDATA(m_s_axi_rdata_converter_1_signal);
-  mp_s_axi_rresp_converter_1 = new xsc::common::vector2vector_converter<2,6>("s_axi_rresp_converter_1");
+  mp_s_axi_rresp_converter_1 = new xsc::common::vector2vector_converter<2,8>("s_axi_rresp_converter_1");
   mp_s_axi_concat_rresp->in_port[1](s_axi_concat_rresp_out_1);
   mp_s_axi_concat_rresp->offset_port(1, 2);
   mp_s_axi_rresp_converter_1->vector_in(m_s_axi_rresp_converter_1_signal);
   mp_s_axi_rresp_converter_1->vector_out(s_axi_concat_rresp_out_1);
   mp_S01_AXI_transactor->RRESP(m_s_axi_rresp_converter_1_signal);
-  mp_s_axi_rlast_converter_1 = new xsc::common::scalar2vectorN_converter<3>("s_axi_rlast_converter_1");
+  mp_s_axi_rlast_converter_1 = new xsc::common::scalar2vectorN_converter<4>("s_axi_rlast_converter_1");
   mp_s_axi_concat_rlast->in_port[1](s_axi_concat_rlast_out_1);
   mp_s_axi_concat_rlast->offset_port(1, 1);
   mp_s_axi_rlast_converter_1->scalar_in(m_s_axi_rlast_converter_1_signal);
   mp_s_axi_rlast_converter_1->vector_out(s_axi_concat_rlast_out_1);
   mp_S01_AXI_transactor->RLAST(m_s_axi_rlast_converter_1_signal);
-  mp_s_axi_rvalid_converter_1 = new xsc::common::scalar2vectorN_converter<3>("s_axi_rvalid_converter_1");
+  mp_s_axi_rvalid_converter_1 = new xsc::common::scalar2vectorN_converter<4>("s_axi_rvalid_converter_1");
   mp_s_axi_concat_rvalid->in_port[1](s_axi_concat_rvalid_out_1);
   mp_s_axi_concat_rvalid->offset_port(1, 1);
   mp_s_axi_rvalid_converter_1->scalar_in(m_s_axi_rvalid_converter_1_signal);
   mp_s_axi_rvalid_converter_1->vector_out(s_axi_concat_rvalid_out_1);
   mp_S01_AXI_transactor->RVALID(m_s_axi_rvalid_converter_1_signal);
-  mp_s_axi_rready_converter_1 = new xsc::common::vectorN2scalar_converter<3>("s_axi_rready_converter_1");
+  mp_s_axi_rready_converter_1 = new xsc::common::vectorN2scalar_converter<4>("s_axi_rready_converter_1");
   
   mp_s_axi_split_rready->out_port[1](s_axi_split_rready_out_1);
     mp_s_axi_split_rready->add_mask(1,2,1);
@@ -18879,7 +20288,7 @@ mb_block_xbar_1::mb_block_xbar_1(const sc_core::sc_module_name& nm) : mb_block_x
     xsc::common_cpp::properties M01_AXI_transactor_param_props;
     M01_AXI_transactor_param_props.addLong("DATA_WIDTH", "32");
     M01_AXI_transactor_param_props.addLong("FREQ_HZ", "83333333");
-    M01_AXI_transactor_param_props.addLong("ID_WIDTH", "2");
+    M01_AXI_transactor_param_props.addLong("ID_WIDTH", "4");
     M01_AXI_transactor_param_props.addLong("ADDR_WIDTH", "32");
     M01_AXI_transactor_param_props.addLong("AWUSER_WIDTH", "0");
     M01_AXI_transactor_param_props.addLong("ARUSER_WIDTH", "0");
@@ -18895,10 +20304,10 @@ mb_block_xbar_1::mb_block_xbar_1(const sc_core::sc_module_name& nm) : mb_block_x
     M01_AXI_transactor_param_props.addLong("HAS_WSTRB", "1");
     M01_AXI_transactor_param_props.addLong("HAS_BRESP", "1");
     M01_AXI_transactor_param_props.addLong("HAS_RRESP", "1");
-    M01_AXI_transactor_param_props.addLong("SUPPORTS_NARROW_BURST", "0");
+    M01_AXI_transactor_param_props.addLong("SUPPORTS_NARROW_BURST", "1");
     M01_AXI_transactor_param_props.addLong("NUM_READ_OUTSTANDING", "8");
     M01_AXI_transactor_param_props.addLong("NUM_WRITE_OUTSTANDING", "32");
-    M01_AXI_transactor_param_props.addLong("MAX_BURST_LENGTH", "8");
+    M01_AXI_transactor_param_props.addLong("MAX_BURST_LENGTH", "256");
     M01_AXI_transactor_param_props.addLong("NUM_READ_THREADS", "1");
     M01_AXI_transactor_param_props.addLong("NUM_WRITE_THREADS", "1");
     M01_AXI_transactor_param_props.addLong("RUSER_BITS_PER_BYTE", "0");
@@ -18910,10 +20319,10 @@ mb_block_xbar_1::mb_block_xbar_1(const sc_core::sc_module_name& nm) : mb_block_x
     M01_AXI_transactor_param_props.addString("READ_WRITE_MODE", "READ_WRITE");
     M01_AXI_transactor_param_props.addString("CLK_DOMAIN", "mb_block_mig_7series_0_0_ui_clk");
 
-    mp_M01_AXI_transactor = new xtlm::xaximm_xtlm2pin_t<32,32,2,1,1,1,1,1>("M01_AXI_transactor", M01_AXI_transactor_param_props);
-  mp_m_axi_awid_converter_1 = new xsc::common::vector2vector_converter<2,18>("m_axi_awid_converter_1");
+    mp_M01_AXI_transactor = new xtlm::xaximm_xtlm2pin_t<32,32,4,1,1,1,1,1>("M01_AXI_transactor", M01_AXI_transactor_param_props);
+  mp_m_axi_awid_converter_1 = new xsc::common::vector2vector_converter<4,36>("m_axi_awid_converter_1");
   mp_m_axi_concat_awid->in_port[1](m_axi_concat_awid_out_1);
-  mp_m_axi_concat_awid->offset_port(1, 2);
+  mp_m_axi_concat_awid->offset_port(1, 4);
   mp_m_axi_awid_converter_1->vector_in(m_m_axi_awid_converter_1_signal);
   mp_m_axi_awid_converter_1->vector_out(m_axi_concat_awid_out_1);
   mp_M01_AXI_transactor->AWID(m_m_axi_awid_converter_1_signal);
@@ -19015,10 +20424,10 @@ mb_block_xbar_1::mb_block_xbar_1(const sc_core::sc_module_name& nm) : mb_block_x
   mp_m_axi_wready_converter_1->vector_in(m_axi_split_wready_out_1);
   mp_m_axi_wready_converter_1->scalar_out(m_m_axi_wready_converter_1_signal);
   mp_M01_AXI_transactor->WREADY(m_m_axi_wready_converter_1_signal);
-  mp_m_axi_bid_converter_1 = new xsc::common::vector2vector_converter<18,2>("m_axi_bid_converter_1");
+  mp_m_axi_bid_converter_1 = new xsc::common::vector2vector_converter<36,4>("m_axi_bid_converter_1");
   
   mp_m_axi_split_bid->out_port[1](m_axi_split_bid_out_1);
-    mp_m_axi_split_bid->add_mask(1,4,2);
+    mp_m_axi_split_bid->add_mask(1,8,4);
   mp_m_axi_bid_converter_1->vector_in(m_axi_split_bid_out_1);
   mp_m_axi_bid_converter_1->vector_out(m_m_axi_bid_converter_1_signal);
   mp_M01_AXI_transactor->BID(m_m_axi_bid_converter_1_signal);
@@ -19042,9 +20451,9 @@ mb_block_xbar_1::mb_block_xbar_1(const sc_core::sc_module_name& nm) : mb_block_x
   mp_m_axi_bready_converter_1->scalar_in(m_m_axi_bready_converter_1_signal);
   mp_m_axi_bready_converter_1->vector_out(m_axi_concat_bready_out_1);
   mp_M01_AXI_transactor->BREADY(m_m_axi_bready_converter_1_signal);
-  mp_m_axi_arid_converter_1 = new xsc::common::vector2vector_converter<2,18>("m_axi_arid_converter_1");
+  mp_m_axi_arid_converter_1 = new xsc::common::vector2vector_converter<4,36>("m_axi_arid_converter_1");
   mp_m_axi_concat_arid->in_port[1](m_axi_concat_arid_out_1);
-  mp_m_axi_concat_arid->offset_port(1, 2);
+  mp_m_axi_concat_arid->offset_port(1, 4);
   mp_m_axi_arid_converter_1->vector_in(m_m_axi_arid_converter_1_signal);
   mp_m_axi_arid_converter_1->vector_out(m_axi_concat_arid_out_1);
   mp_M01_AXI_transactor->ARID(m_m_axi_arid_converter_1_signal);
@@ -19115,10 +20524,10 @@ mb_block_xbar_1::mb_block_xbar_1(const sc_core::sc_module_name& nm) : mb_block_x
   mp_m_axi_arready_converter_1->vector_in(m_axi_split_arready_out_1);
   mp_m_axi_arready_converter_1->scalar_out(m_m_axi_arready_converter_1_signal);
   mp_M01_AXI_transactor->ARREADY(m_m_axi_arready_converter_1_signal);
-  mp_m_axi_rid_converter_1 = new xsc::common::vector2vector_converter<18,2>("m_axi_rid_converter_1");
+  mp_m_axi_rid_converter_1 = new xsc::common::vector2vector_converter<36,4>("m_axi_rid_converter_1");
   
   mp_m_axi_split_rid->out_port[1](m_axi_split_rid_out_1);
-    mp_m_axi_split_rid->add_mask(1,4,2);
+    mp_m_axi_split_rid->add_mask(1,8,4);
   mp_m_axi_rid_converter_1->vector_in(m_axi_split_rid_out_1);
   mp_m_axi_rid_converter_1->vector_out(m_m_axi_rid_converter_1_signal);
   mp_M01_AXI_transactor->RID(m_m_axi_rid_converter_1_signal);
@@ -19162,7 +20571,7 @@ mb_block_xbar_1::mb_block_xbar_1(const sc_core::sc_module_name& nm) : mb_block_x
     xsc::common_cpp::properties S02_AXI_transactor_param_props;
     S02_AXI_transactor_param_props.addLong("DATA_WIDTH", "32");
     S02_AXI_transactor_param_props.addLong("FREQ_HZ", "83333333");
-    S02_AXI_transactor_param_props.addLong("ID_WIDTH", "2");
+    S02_AXI_transactor_param_props.addLong("ID_WIDTH", "4");
     S02_AXI_transactor_param_props.addLong("ADDR_WIDTH", "32");
     S02_AXI_transactor_param_props.addLong("AWUSER_WIDTH", "0");
     S02_AXI_transactor_param_props.addLong("ARUSER_WIDTH", "0");
@@ -19193,249 +20602,249 @@ mb_block_xbar_1::mb_block_xbar_1(const sc_core::sc_module_name& nm) : mb_block_x
     S02_AXI_transactor_param_props.addString("READ_WRITE_MODE", "READ_WRITE");
     S02_AXI_transactor_param_props.addString("CLK_DOMAIN", "mb_block_mig_7series_0_0_ui_clk");
 
-    mp_S02_AXI_transactor = new xtlm::xaximm_pin2xtlm_t<32,32,2,1,1,1,1,1>("S02_AXI_transactor", S02_AXI_transactor_param_props);
-  mp_s_axi_awid_converter_2 = new xsc::common::vector2vector_converter<6,2>("s_axi_awid_converter_2");
+    mp_S02_AXI_transactor = new xtlm::xaximm_pin2xtlm_t<32,32,4,1,1,1,1,1>("S02_AXI_transactor", S02_AXI_transactor_param_props);
+  mp_s_axi_awid_converter_2 = new xsc::common::vector2vector_converter<16,4>("s_axi_awid_converter_2");
   
   mp_s_axi_split_awid->out_port[2](s_axi_split_awid_out_2);
-    mp_s_axi_split_awid->add_mask(2,6,4);
+    mp_s_axi_split_awid->add_mask(2,12,8);
   mp_s_axi_awid_converter_2->vector_in(s_axi_split_awid_out_2);
   mp_s_axi_awid_converter_2->vector_out(m_s_axi_awid_converter_2_signal);
   mp_S02_AXI_transactor->AWID(m_s_axi_awid_converter_2_signal);
-  mp_s_axi_awaddr_converter_2 = new xsc::common::vector2vector_converter<96,32>("s_axi_awaddr_converter_2");
+  mp_s_axi_awaddr_converter_2 = new xsc::common::vector2vector_converter<128,32>("s_axi_awaddr_converter_2");
   
   mp_s_axi_split_awaddr->out_port[2](s_axi_split_awaddr_out_2);
     mp_s_axi_split_awaddr->add_mask(2,96,64);
   mp_s_axi_awaddr_converter_2->vector_in(s_axi_split_awaddr_out_2);
   mp_s_axi_awaddr_converter_2->vector_out(m_s_axi_awaddr_converter_2_signal);
   mp_S02_AXI_transactor->AWADDR(m_s_axi_awaddr_converter_2_signal);
-  mp_s_axi_awlen_converter_2 = new xsc::common::vector2vector_converter<24,8>("s_axi_awlen_converter_2");
+  mp_s_axi_awlen_converter_2 = new xsc::common::vector2vector_converter<32,8>("s_axi_awlen_converter_2");
   
   mp_s_axi_split_awlen->out_port[2](s_axi_split_awlen_out_2);
     mp_s_axi_split_awlen->add_mask(2,24,16);
   mp_s_axi_awlen_converter_2->vector_in(s_axi_split_awlen_out_2);
   mp_s_axi_awlen_converter_2->vector_out(m_s_axi_awlen_converter_2_signal);
   mp_S02_AXI_transactor->AWLEN(m_s_axi_awlen_converter_2_signal);
-  mp_s_axi_awsize_converter_2 = new xsc::common::vector2vector_converter<9,3>("s_axi_awsize_converter_2");
+  mp_s_axi_awsize_converter_2 = new xsc::common::vector2vector_converter<12,3>("s_axi_awsize_converter_2");
   
   mp_s_axi_split_awsize->out_port[2](s_axi_split_awsize_out_2);
     mp_s_axi_split_awsize->add_mask(2,9,6);
   mp_s_axi_awsize_converter_2->vector_in(s_axi_split_awsize_out_2);
   mp_s_axi_awsize_converter_2->vector_out(m_s_axi_awsize_converter_2_signal);
   mp_S02_AXI_transactor->AWSIZE(m_s_axi_awsize_converter_2_signal);
-  mp_s_axi_awburst_converter_2 = new xsc::common::vector2vector_converter<6,2>("s_axi_awburst_converter_2");
+  mp_s_axi_awburst_converter_2 = new xsc::common::vector2vector_converter<8,2>("s_axi_awburst_converter_2");
   
   mp_s_axi_split_awburst->out_port[2](s_axi_split_awburst_out_2);
     mp_s_axi_split_awburst->add_mask(2,6,4);
   mp_s_axi_awburst_converter_2->vector_in(s_axi_split_awburst_out_2);
   mp_s_axi_awburst_converter_2->vector_out(m_s_axi_awburst_converter_2_signal);
   mp_S02_AXI_transactor->AWBURST(m_s_axi_awburst_converter_2_signal);
-  mp_s_axi_awlock_converter_2 = new xsc::common::vectorN2scalar_converter<3>("s_axi_awlock_converter_2");
+  mp_s_axi_awlock_converter_2 = new xsc::common::vectorN2scalar_converter<4>("s_axi_awlock_converter_2");
   
   mp_s_axi_split_awlock->out_port[2](s_axi_split_awlock_out_2);
     mp_s_axi_split_awlock->add_mask(2,3,2);
   mp_s_axi_awlock_converter_2->vector_in(s_axi_split_awlock_out_2);
   mp_s_axi_awlock_converter_2->scalar_out(m_s_axi_awlock_converter_2_signal);
   mp_S02_AXI_transactor->AWLOCK(m_s_axi_awlock_converter_2_signal);
-  mp_s_axi_awcache_converter_2 = new xsc::common::vector2vector_converter<12,4>("s_axi_awcache_converter_2");
+  mp_s_axi_awcache_converter_2 = new xsc::common::vector2vector_converter<16,4>("s_axi_awcache_converter_2");
   
   mp_s_axi_split_awcache->out_port[2](s_axi_split_awcache_out_2);
     mp_s_axi_split_awcache->add_mask(2,12,8);
   mp_s_axi_awcache_converter_2->vector_in(s_axi_split_awcache_out_2);
   mp_s_axi_awcache_converter_2->vector_out(m_s_axi_awcache_converter_2_signal);
   mp_S02_AXI_transactor->AWCACHE(m_s_axi_awcache_converter_2_signal);
-  mp_s_axi_awprot_converter_2 = new xsc::common::vector2vector_converter<9,3>("s_axi_awprot_converter_2");
+  mp_s_axi_awprot_converter_2 = new xsc::common::vector2vector_converter<12,3>("s_axi_awprot_converter_2");
   
   mp_s_axi_split_awprot->out_port[2](s_axi_split_awprot_out_2);
     mp_s_axi_split_awprot->add_mask(2,9,6);
   mp_s_axi_awprot_converter_2->vector_in(s_axi_split_awprot_out_2);
   mp_s_axi_awprot_converter_2->vector_out(m_s_axi_awprot_converter_2_signal);
   mp_S02_AXI_transactor->AWPROT(m_s_axi_awprot_converter_2_signal);
-  mp_s_axi_awqos_converter_2 = new xsc::common::vector2vector_converter<12,4>("s_axi_awqos_converter_2");
+  mp_s_axi_awqos_converter_2 = new xsc::common::vector2vector_converter<16,4>("s_axi_awqos_converter_2");
   
   mp_s_axi_split_awqos->out_port[2](s_axi_split_awqos_out_2);
     mp_s_axi_split_awqos->add_mask(2,12,8);
   mp_s_axi_awqos_converter_2->vector_in(s_axi_split_awqos_out_2);
   mp_s_axi_awqos_converter_2->vector_out(m_s_axi_awqos_converter_2_signal);
   mp_S02_AXI_transactor->AWQOS(m_s_axi_awqos_converter_2_signal);
-  mp_s_axi_awvalid_converter_2 = new xsc::common::vectorN2scalar_converter<3>("s_axi_awvalid_converter_2");
+  mp_s_axi_awvalid_converter_2 = new xsc::common::vectorN2scalar_converter<4>("s_axi_awvalid_converter_2");
   
   mp_s_axi_split_awvalid->out_port[2](s_axi_split_awvalid_out_2);
     mp_s_axi_split_awvalid->add_mask(2,3,2);
   mp_s_axi_awvalid_converter_2->vector_in(s_axi_split_awvalid_out_2);
   mp_s_axi_awvalid_converter_2->scalar_out(m_s_axi_awvalid_converter_2_signal);
   mp_S02_AXI_transactor->AWVALID(m_s_axi_awvalid_converter_2_signal);
-  mp_s_axi_awready_converter_2 = new xsc::common::scalar2vectorN_converter<3>("s_axi_awready_converter_2");
+  mp_s_axi_awready_converter_2 = new xsc::common::scalar2vectorN_converter<4>("s_axi_awready_converter_2");
   mp_s_axi_concat_awready->in_port[2](s_axi_concat_awready_out_2);
   mp_s_axi_concat_awready->offset_port(2, 2);
   mp_s_axi_awready_converter_2->scalar_in(m_s_axi_awready_converter_2_signal);
   mp_s_axi_awready_converter_2->vector_out(s_axi_concat_awready_out_2);
   mp_S02_AXI_transactor->AWREADY(m_s_axi_awready_converter_2_signal);
-  mp_s_axi_wdata_converter_2 = new xsc::common::vector2vector_converter<96,32>("s_axi_wdata_converter_2");
+  mp_s_axi_wdata_converter_2 = new xsc::common::vector2vector_converter<128,32>("s_axi_wdata_converter_2");
   
   mp_s_axi_split_wdata->out_port[2](s_axi_split_wdata_out_2);
     mp_s_axi_split_wdata->add_mask(2,96,64);
   mp_s_axi_wdata_converter_2->vector_in(s_axi_split_wdata_out_2);
   mp_s_axi_wdata_converter_2->vector_out(m_s_axi_wdata_converter_2_signal);
   mp_S02_AXI_transactor->WDATA(m_s_axi_wdata_converter_2_signal);
-  mp_s_axi_wstrb_converter_2 = new xsc::common::vector2vector_converter<12,4>("s_axi_wstrb_converter_2");
+  mp_s_axi_wstrb_converter_2 = new xsc::common::vector2vector_converter<16,4>("s_axi_wstrb_converter_2");
   
   mp_s_axi_split_wstrb->out_port[2](s_axi_split_wstrb_out_2);
     mp_s_axi_split_wstrb->add_mask(2,12,8);
   mp_s_axi_wstrb_converter_2->vector_in(s_axi_split_wstrb_out_2);
   mp_s_axi_wstrb_converter_2->vector_out(m_s_axi_wstrb_converter_2_signal);
   mp_S02_AXI_transactor->WSTRB(m_s_axi_wstrb_converter_2_signal);
-  mp_s_axi_wlast_converter_2 = new xsc::common::vectorN2scalar_converter<3>("s_axi_wlast_converter_2");
+  mp_s_axi_wlast_converter_2 = new xsc::common::vectorN2scalar_converter<4>("s_axi_wlast_converter_2");
   
   mp_s_axi_split_wlast->out_port[2](s_axi_split_wlast_out_2);
     mp_s_axi_split_wlast->add_mask(2,3,2);
   mp_s_axi_wlast_converter_2->vector_in(s_axi_split_wlast_out_2);
   mp_s_axi_wlast_converter_2->scalar_out(m_s_axi_wlast_converter_2_signal);
   mp_S02_AXI_transactor->WLAST(m_s_axi_wlast_converter_2_signal);
-  mp_s_axi_wvalid_converter_2 = new xsc::common::vectorN2scalar_converter<3>("s_axi_wvalid_converter_2");
+  mp_s_axi_wvalid_converter_2 = new xsc::common::vectorN2scalar_converter<4>("s_axi_wvalid_converter_2");
   
   mp_s_axi_split_wvalid->out_port[2](s_axi_split_wvalid_out_2);
     mp_s_axi_split_wvalid->add_mask(2,3,2);
   mp_s_axi_wvalid_converter_2->vector_in(s_axi_split_wvalid_out_2);
   mp_s_axi_wvalid_converter_2->scalar_out(m_s_axi_wvalid_converter_2_signal);
   mp_S02_AXI_transactor->WVALID(m_s_axi_wvalid_converter_2_signal);
-  mp_s_axi_wready_converter_2 = new xsc::common::scalar2vectorN_converter<3>("s_axi_wready_converter_2");
+  mp_s_axi_wready_converter_2 = new xsc::common::scalar2vectorN_converter<4>("s_axi_wready_converter_2");
   mp_s_axi_concat_wready->in_port[2](s_axi_concat_wready_out_2);
   mp_s_axi_concat_wready->offset_port(2, 2);
   mp_s_axi_wready_converter_2->scalar_in(m_s_axi_wready_converter_2_signal);
   mp_s_axi_wready_converter_2->vector_out(s_axi_concat_wready_out_2);
   mp_S02_AXI_transactor->WREADY(m_s_axi_wready_converter_2_signal);
-  mp_s_axi_bid_converter_2 = new xsc::common::vector2vector_converter<2,6>("s_axi_bid_converter_2");
+  mp_s_axi_bid_converter_2 = new xsc::common::vector2vector_converter<4,16>("s_axi_bid_converter_2");
   mp_s_axi_concat_bid->in_port[2](s_axi_concat_bid_out_2);
-  mp_s_axi_concat_bid->offset_port(2, 4);
+  mp_s_axi_concat_bid->offset_port(2, 8);
   mp_s_axi_bid_converter_2->vector_in(m_s_axi_bid_converter_2_signal);
   mp_s_axi_bid_converter_2->vector_out(s_axi_concat_bid_out_2);
   mp_S02_AXI_transactor->BID(m_s_axi_bid_converter_2_signal);
-  mp_s_axi_bresp_converter_2 = new xsc::common::vector2vector_converter<2,6>("s_axi_bresp_converter_2");
+  mp_s_axi_bresp_converter_2 = new xsc::common::vector2vector_converter<2,8>("s_axi_bresp_converter_2");
   mp_s_axi_concat_bresp->in_port[2](s_axi_concat_bresp_out_2);
   mp_s_axi_concat_bresp->offset_port(2, 4);
   mp_s_axi_bresp_converter_2->vector_in(m_s_axi_bresp_converter_2_signal);
   mp_s_axi_bresp_converter_2->vector_out(s_axi_concat_bresp_out_2);
   mp_S02_AXI_transactor->BRESP(m_s_axi_bresp_converter_2_signal);
-  mp_s_axi_bvalid_converter_2 = new xsc::common::scalar2vectorN_converter<3>("s_axi_bvalid_converter_2");
+  mp_s_axi_bvalid_converter_2 = new xsc::common::scalar2vectorN_converter<4>("s_axi_bvalid_converter_2");
   mp_s_axi_concat_bvalid->in_port[2](s_axi_concat_bvalid_out_2);
   mp_s_axi_concat_bvalid->offset_port(2, 2);
   mp_s_axi_bvalid_converter_2->scalar_in(m_s_axi_bvalid_converter_2_signal);
   mp_s_axi_bvalid_converter_2->vector_out(s_axi_concat_bvalid_out_2);
   mp_S02_AXI_transactor->BVALID(m_s_axi_bvalid_converter_2_signal);
-  mp_s_axi_bready_converter_2 = new xsc::common::vectorN2scalar_converter<3>("s_axi_bready_converter_2");
+  mp_s_axi_bready_converter_2 = new xsc::common::vectorN2scalar_converter<4>("s_axi_bready_converter_2");
   
   mp_s_axi_split_bready->out_port[2](s_axi_split_bready_out_2);
     mp_s_axi_split_bready->add_mask(2,3,2);
   mp_s_axi_bready_converter_2->vector_in(s_axi_split_bready_out_2);
   mp_s_axi_bready_converter_2->scalar_out(m_s_axi_bready_converter_2_signal);
   mp_S02_AXI_transactor->BREADY(m_s_axi_bready_converter_2_signal);
-  mp_s_axi_arid_converter_2 = new xsc::common::vector2vector_converter<6,2>("s_axi_arid_converter_2");
+  mp_s_axi_arid_converter_2 = new xsc::common::vector2vector_converter<16,4>("s_axi_arid_converter_2");
   
   mp_s_axi_split_arid->out_port[2](s_axi_split_arid_out_2);
-    mp_s_axi_split_arid->add_mask(2,6,4);
+    mp_s_axi_split_arid->add_mask(2,12,8);
   mp_s_axi_arid_converter_2->vector_in(s_axi_split_arid_out_2);
   mp_s_axi_arid_converter_2->vector_out(m_s_axi_arid_converter_2_signal);
   mp_S02_AXI_transactor->ARID(m_s_axi_arid_converter_2_signal);
-  mp_s_axi_araddr_converter_2 = new xsc::common::vector2vector_converter<96,32>("s_axi_araddr_converter_2");
+  mp_s_axi_araddr_converter_2 = new xsc::common::vector2vector_converter<128,32>("s_axi_araddr_converter_2");
   
   mp_s_axi_split_araddr->out_port[2](s_axi_split_araddr_out_2);
     mp_s_axi_split_araddr->add_mask(2,96,64);
   mp_s_axi_araddr_converter_2->vector_in(s_axi_split_araddr_out_2);
   mp_s_axi_araddr_converter_2->vector_out(m_s_axi_araddr_converter_2_signal);
   mp_S02_AXI_transactor->ARADDR(m_s_axi_araddr_converter_2_signal);
-  mp_s_axi_arlen_converter_2 = new xsc::common::vector2vector_converter<24,8>("s_axi_arlen_converter_2");
+  mp_s_axi_arlen_converter_2 = new xsc::common::vector2vector_converter<32,8>("s_axi_arlen_converter_2");
   
   mp_s_axi_split_arlen->out_port[2](s_axi_split_arlen_out_2);
     mp_s_axi_split_arlen->add_mask(2,24,16);
   mp_s_axi_arlen_converter_2->vector_in(s_axi_split_arlen_out_2);
   mp_s_axi_arlen_converter_2->vector_out(m_s_axi_arlen_converter_2_signal);
   mp_S02_AXI_transactor->ARLEN(m_s_axi_arlen_converter_2_signal);
-  mp_s_axi_arsize_converter_2 = new xsc::common::vector2vector_converter<9,3>("s_axi_arsize_converter_2");
+  mp_s_axi_arsize_converter_2 = new xsc::common::vector2vector_converter<12,3>("s_axi_arsize_converter_2");
   
   mp_s_axi_split_arsize->out_port[2](s_axi_split_arsize_out_2);
     mp_s_axi_split_arsize->add_mask(2,9,6);
   mp_s_axi_arsize_converter_2->vector_in(s_axi_split_arsize_out_2);
   mp_s_axi_arsize_converter_2->vector_out(m_s_axi_arsize_converter_2_signal);
   mp_S02_AXI_transactor->ARSIZE(m_s_axi_arsize_converter_2_signal);
-  mp_s_axi_arburst_converter_2 = new xsc::common::vector2vector_converter<6,2>("s_axi_arburst_converter_2");
+  mp_s_axi_arburst_converter_2 = new xsc::common::vector2vector_converter<8,2>("s_axi_arburst_converter_2");
   
   mp_s_axi_split_arburst->out_port[2](s_axi_split_arburst_out_2);
     mp_s_axi_split_arburst->add_mask(2,6,4);
   mp_s_axi_arburst_converter_2->vector_in(s_axi_split_arburst_out_2);
   mp_s_axi_arburst_converter_2->vector_out(m_s_axi_arburst_converter_2_signal);
   mp_S02_AXI_transactor->ARBURST(m_s_axi_arburst_converter_2_signal);
-  mp_s_axi_arlock_converter_2 = new xsc::common::vectorN2scalar_converter<3>("s_axi_arlock_converter_2");
+  mp_s_axi_arlock_converter_2 = new xsc::common::vectorN2scalar_converter<4>("s_axi_arlock_converter_2");
   
   mp_s_axi_split_arlock->out_port[2](s_axi_split_arlock_out_2);
     mp_s_axi_split_arlock->add_mask(2,3,2);
   mp_s_axi_arlock_converter_2->vector_in(s_axi_split_arlock_out_2);
   mp_s_axi_arlock_converter_2->scalar_out(m_s_axi_arlock_converter_2_signal);
   mp_S02_AXI_transactor->ARLOCK(m_s_axi_arlock_converter_2_signal);
-  mp_s_axi_arcache_converter_2 = new xsc::common::vector2vector_converter<12,4>("s_axi_arcache_converter_2");
+  mp_s_axi_arcache_converter_2 = new xsc::common::vector2vector_converter<16,4>("s_axi_arcache_converter_2");
   
   mp_s_axi_split_arcache->out_port[2](s_axi_split_arcache_out_2);
     mp_s_axi_split_arcache->add_mask(2,12,8);
   mp_s_axi_arcache_converter_2->vector_in(s_axi_split_arcache_out_2);
   mp_s_axi_arcache_converter_2->vector_out(m_s_axi_arcache_converter_2_signal);
   mp_S02_AXI_transactor->ARCACHE(m_s_axi_arcache_converter_2_signal);
-  mp_s_axi_arprot_converter_2 = new xsc::common::vector2vector_converter<9,3>("s_axi_arprot_converter_2");
+  mp_s_axi_arprot_converter_2 = new xsc::common::vector2vector_converter<12,3>("s_axi_arprot_converter_2");
   
   mp_s_axi_split_arprot->out_port[2](s_axi_split_arprot_out_2);
     mp_s_axi_split_arprot->add_mask(2,9,6);
   mp_s_axi_arprot_converter_2->vector_in(s_axi_split_arprot_out_2);
   mp_s_axi_arprot_converter_2->vector_out(m_s_axi_arprot_converter_2_signal);
   mp_S02_AXI_transactor->ARPROT(m_s_axi_arprot_converter_2_signal);
-  mp_s_axi_arqos_converter_2 = new xsc::common::vector2vector_converter<12,4>("s_axi_arqos_converter_2");
+  mp_s_axi_arqos_converter_2 = new xsc::common::vector2vector_converter<16,4>("s_axi_arqos_converter_2");
   
   mp_s_axi_split_arqos->out_port[2](s_axi_split_arqos_out_2);
     mp_s_axi_split_arqos->add_mask(2,12,8);
   mp_s_axi_arqos_converter_2->vector_in(s_axi_split_arqos_out_2);
   mp_s_axi_arqos_converter_2->vector_out(m_s_axi_arqos_converter_2_signal);
   mp_S02_AXI_transactor->ARQOS(m_s_axi_arqos_converter_2_signal);
-  mp_s_axi_arvalid_converter_2 = new xsc::common::vectorN2scalar_converter<3>("s_axi_arvalid_converter_2");
+  mp_s_axi_arvalid_converter_2 = new xsc::common::vectorN2scalar_converter<4>("s_axi_arvalid_converter_2");
   
   mp_s_axi_split_arvalid->out_port[2](s_axi_split_arvalid_out_2);
     mp_s_axi_split_arvalid->add_mask(2,3,2);
   mp_s_axi_arvalid_converter_2->vector_in(s_axi_split_arvalid_out_2);
   mp_s_axi_arvalid_converter_2->scalar_out(m_s_axi_arvalid_converter_2_signal);
   mp_S02_AXI_transactor->ARVALID(m_s_axi_arvalid_converter_2_signal);
-  mp_s_axi_arready_converter_2 = new xsc::common::scalar2vectorN_converter<3>("s_axi_arready_converter_2");
+  mp_s_axi_arready_converter_2 = new xsc::common::scalar2vectorN_converter<4>("s_axi_arready_converter_2");
   mp_s_axi_concat_arready->in_port[2](s_axi_concat_arready_out_2);
   mp_s_axi_concat_arready->offset_port(2, 2);
   mp_s_axi_arready_converter_2->scalar_in(m_s_axi_arready_converter_2_signal);
   mp_s_axi_arready_converter_2->vector_out(s_axi_concat_arready_out_2);
   mp_S02_AXI_transactor->ARREADY(m_s_axi_arready_converter_2_signal);
-  mp_s_axi_rid_converter_2 = new xsc::common::vector2vector_converter<2,6>("s_axi_rid_converter_2");
+  mp_s_axi_rid_converter_2 = new xsc::common::vector2vector_converter<4,16>("s_axi_rid_converter_2");
   mp_s_axi_concat_rid->in_port[2](s_axi_concat_rid_out_2);
-  mp_s_axi_concat_rid->offset_port(2, 4);
+  mp_s_axi_concat_rid->offset_port(2, 8);
   mp_s_axi_rid_converter_2->vector_in(m_s_axi_rid_converter_2_signal);
   mp_s_axi_rid_converter_2->vector_out(s_axi_concat_rid_out_2);
   mp_S02_AXI_transactor->RID(m_s_axi_rid_converter_2_signal);
-  mp_s_axi_rdata_converter_2 = new xsc::common::vector2vector_converter<32,96>("s_axi_rdata_converter_2");
+  mp_s_axi_rdata_converter_2 = new xsc::common::vector2vector_converter<32,128>("s_axi_rdata_converter_2");
   mp_s_axi_concat_rdata->in_port[2](s_axi_concat_rdata_out_2);
   mp_s_axi_concat_rdata->offset_port(2, 64);
   mp_s_axi_rdata_converter_2->vector_in(m_s_axi_rdata_converter_2_signal);
   mp_s_axi_rdata_converter_2->vector_out(s_axi_concat_rdata_out_2);
   mp_S02_AXI_transactor->RDATA(m_s_axi_rdata_converter_2_signal);
-  mp_s_axi_rresp_converter_2 = new xsc::common::vector2vector_converter<2,6>("s_axi_rresp_converter_2");
+  mp_s_axi_rresp_converter_2 = new xsc::common::vector2vector_converter<2,8>("s_axi_rresp_converter_2");
   mp_s_axi_concat_rresp->in_port[2](s_axi_concat_rresp_out_2);
   mp_s_axi_concat_rresp->offset_port(2, 4);
   mp_s_axi_rresp_converter_2->vector_in(m_s_axi_rresp_converter_2_signal);
   mp_s_axi_rresp_converter_2->vector_out(s_axi_concat_rresp_out_2);
   mp_S02_AXI_transactor->RRESP(m_s_axi_rresp_converter_2_signal);
-  mp_s_axi_rlast_converter_2 = new xsc::common::scalar2vectorN_converter<3>("s_axi_rlast_converter_2");
+  mp_s_axi_rlast_converter_2 = new xsc::common::scalar2vectorN_converter<4>("s_axi_rlast_converter_2");
   mp_s_axi_concat_rlast->in_port[2](s_axi_concat_rlast_out_2);
   mp_s_axi_concat_rlast->offset_port(2, 2);
   mp_s_axi_rlast_converter_2->scalar_in(m_s_axi_rlast_converter_2_signal);
   mp_s_axi_rlast_converter_2->vector_out(s_axi_concat_rlast_out_2);
   mp_S02_AXI_transactor->RLAST(m_s_axi_rlast_converter_2_signal);
-  mp_s_axi_rvalid_converter_2 = new xsc::common::scalar2vectorN_converter<3>("s_axi_rvalid_converter_2");
+  mp_s_axi_rvalid_converter_2 = new xsc::common::scalar2vectorN_converter<4>("s_axi_rvalid_converter_2");
   mp_s_axi_concat_rvalid->in_port[2](s_axi_concat_rvalid_out_2);
   mp_s_axi_concat_rvalid->offset_port(2, 2);
   mp_s_axi_rvalid_converter_2->scalar_in(m_s_axi_rvalid_converter_2_signal);
   mp_s_axi_rvalid_converter_2->vector_out(s_axi_concat_rvalid_out_2);
   mp_S02_AXI_transactor->RVALID(m_s_axi_rvalid_converter_2_signal);
-  mp_s_axi_rready_converter_2 = new xsc::common::vectorN2scalar_converter<3>("s_axi_rready_converter_2");
+  mp_s_axi_rready_converter_2 = new xsc::common::vectorN2scalar_converter<4>("s_axi_rready_converter_2");
   
   mp_s_axi_split_rready->out_port[2](s_axi_split_rready_out_2);
     mp_s_axi_split_rready->add_mask(2,3,2);
@@ -19448,7 +20857,7 @@ mb_block_xbar_1::mb_block_xbar_1(const sc_core::sc_module_name& nm) : mb_block_x
     xsc::common_cpp::properties M02_AXI_transactor_param_props;
     M02_AXI_transactor_param_props.addLong("DATA_WIDTH", "32");
     M02_AXI_transactor_param_props.addLong("FREQ_HZ", "83333333");
-    M02_AXI_transactor_param_props.addLong("ID_WIDTH", "2");
+    M02_AXI_transactor_param_props.addLong("ID_WIDTH", "4");
     M02_AXI_transactor_param_props.addLong("ADDR_WIDTH", "32");
     M02_AXI_transactor_param_props.addLong("AWUSER_WIDTH", "0");
     M02_AXI_transactor_param_props.addLong("ARUSER_WIDTH", "0");
@@ -19464,10 +20873,10 @@ mb_block_xbar_1::mb_block_xbar_1(const sc_core::sc_module_name& nm) : mb_block_x
     M02_AXI_transactor_param_props.addLong("HAS_WSTRB", "1");
     M02_AXI_transactor_param_props.addLong("HAS_BRESP", "1");
     M02_AXI_transactor_param_props.addLong("HAS_RRESP", "1");
-    M02_AXI_transactor_param_props.addLong("SUPPORTS_NARROW_BURST", "0");
+    M02_AXI_transactor_param_props.addLong("SUPPORTS_NARROW_BURST", "1");
     M02_AXI_transactor_param_props.addLong("NUM_READ_OUTSTANDING", "8");
     M02_AXI_transactor_param_props.addLong("NUM_WRITE_OUTSTANDING", "32");
-    M02_AXI_transactor_param_props.addLong("MAX_BURST_LENGTH", "8");
+    M02_AXI_transactor_param_props.addLong("MAX_BURST_LENGTH", "256");
     M02_AXI_transactor_param_props.addLong("NUM_READ_THREADS", "1");
     M02_AXI_transactor_param_props.addLong("NUM_WRITE_THREADS", "1");
     M02_AXI_transactor_param_props.addLong("RUSER_BITS_PER_BYTE", "0");
@@ -19479,10 +20888,10 @@ mb_block_xbar_1::mb_block_xbar_1(const sc_core::sc_module_name& nm) : mb_block_x
     M02_AXI_transactor_param_props.addString("READ_WRITE_MODE", "READ_WRITE");
     M02_AXI_transactor_param_props.addString("CLK_DOMAIN", "mb_block_mig_7series_0_0_ui_clk");
 
-    mp_M02_AXI_transactor = new xtlm::xaximm_xtlm2pin_t<32,32,2,1,1,1,1,1>("M02_AXI_transactor", M02_AXI_transactor_param_props);
-  mp_m_axi_awid_converter_2 = new xsc::common::vector2vector_converter<2,18>("m_axi_awid_converter_2");
+    mp_M02_AXI_transactor = new xtlm::xaximm_xtlm2pin_t<32,32,4,1,1,1,1,1>("M02_AXI_transactor", M02_AXI_transactor_param_props);
+  mp_m_axi_awid_converter_2 = new xsc::common::vector2vector_converter<4,36>("m_axi_awid_converter_2");
   mp_m_axi_concat_awid->in_port[2](m_axi_concat_awid_out_2);
-  mp_m_axi_concat_awid->offset_port(2, 4);
+  mp_m_axi_concat_awid->offset_port(2, 8);
   mp_m_axi_awid_converter_2->vector_in(m_m_axi_awid_converter_2_signal);
   mp_m_axi_awid_converter_2->vector_out(m_axi_concat_awid_out_2);
   mp_M02_AXI_transactor->AWID(m_m_axi_awid_converter_2_signal);
@@ -19584,10 +20993,10 @@ mb_block_xbar_1::mb_block_xbar_1(const sc_core::sc_module_name& nm) : mb_block_x
   mp_m_axi_wready_converter_2->vector_in(m_axi_split_wready_out_2);
   mp_m_axi_wready_converter_2->scalar_out(m_m_axi_wready_converter_2_signal);
   mp_M02_AXI_transactor->WREADY(m_m_axi_wready_converter_2_signal);
-  mp_m_axi_bid_converter_2 = new xsc::common::vector2vector_converter<18,2>("m_axi_bid_converter_2");
+  mp_m_axi_bid_converter_2 = new xsc::common::vector2vector_converter<36,4>("m_axi_bid_converter_2");
   
   mp_m_axi_split_bid->out_port[2](m_axi_split_bid_out_2);
-    mp_m_axi_split_bid->add_mask(2,6,4);
+    mp_m_axi_split_bid->add_mask(2,12,8);
   mp_m_axi_bid_converter_2->vector_in(m_axi_split_bid_out_2);
   mp_m_axi_bid_converter_2->vector_out(m_m_axi_bid_converter_2_signal);
   mp_M02_AXI_transactor->BID(m_m_axi_bid_converter_2_signal);
@@ -19611,9 +21020,9 @@ mb_block_xbar_1::mb_block_xbar_1(const sc_core::sc_module_name& nm) : mb_block_x
   mp_m_axi_bready_converter_2->scalar_in(m_m_axi_bready_converter_2_signal);
   mp_m_axi_bready_converter_2->vector_out(m_axi_concat_bready_out_2);
   mp_M02_AXI_transactor->BREADY(m_m_axi_bready_converter_2_signal);
-  mp_m_axi_arid_converter_2 = new xsc::common::vector2vector_converter<2,18>("m_axi_arid_converter_2");
+  mp_m_axi_arid_converter_2 = new xsc::common::vector2vector_converter<4,36>("m_axi_arid_converter_2");
   mp_m_axi_concat_arid->in_port[2](m_axi_concat_arid_out_2);
-  mp_m_axi_concat_arid->offset_port(2, 4);
+  mp_m_axi_concat_arid->offset_port(2, 8);
   mp_m_axi_arid_converter_2->vector_in(m_m_axi_arid_converter_2_signal);
   mp_m_axi_arid_converter_2->vector_out(m_axi_concat_arid_out_2);
   mp_M02_AXI_transactor->ARID(m_m_axi_arid_converter_2_signal);
@@ -19684,10 +21093,10 @@ mb_block_xbar_1::mb_block_xbar_1(const sc_core::sc_module_name& nm) : mb_block_x
   mp_m_axi_arready_converter_2->vector_in(m_axi_split_arready_out_2);
   mp_m_axi_arready_converter_2->scalar_out(m_m_axi_arready_converter_2_signal);
   mp_M02_AXI_transactor->ARREADY(m_m_axi_arready_converter_2_signal);
-  mp_m_axi_rid_converter_2 = new xsc::common::vector2vector_converter<18,2>("m_axi_rid_converter_2");
+  mp_m_axi_rid_converter_2 = new xsc::common::vector2vector_converter<36,4>("m_axi_rid_converter_2");
   
   mp_m_axi_split_rid->out_port[2](m_axi_split_rid_out_2);
-    mp_m_axi_split_rid->add_mask(2,6,4);
+    mp_m_axi_split_rid->add_mask(2,12,8);
   mp_m_axi_rid_converter_2->vector_in(m_axi_split_rid_out_2);
   mp_m_axi_rid_converter_2->vector_out(m_m_axi_rid_converter_2_signal);
   mp_M02_AXI_transactor->RID(m_m_axi_rid_converter_2_signal);
@@ -19727,11 +21136,297 @@ mb_block_xbar_1::mb_block_xbar_1(const sc_core::sc_module_name& nm) : mb_block_x
   mp_M02_AXI_transactor->RREADY(m_m_axi_rready_converter_2_signal);
   mp_M02_AXI_transactor->CLK(aclk);
   mp_M02_AXI_transactor->RST(aresetn);
+  // configure S03_AXI_transactor
+    xsc::common_cpp::properties S03_AXI_transactor_param_props;
+    S03_AXI_transactor_param_props.addLong("DATA_WIDTH", "32");
+    S03_AXI_transactor_param_props.addLong("FREQ_HZ", "83333333");
+    S03_AXI_transactor_param_props.addLong("ID_WIDTH", "4");
+    S03_AXI_transactor_param_props.addLong("ADDR_WIDTH", "32");
+    S03_AXI_transactor_param_props.addLong("AWUSER_WIDTH", "0");
+    S03_AXI_transactor_param_props.addLong("ARUSER_WIDTH", "0");
+    S03_AXI_transactor_param_props.addLong("WUSER_WIDTH", "0");
+    S03_AXI_transactor_param_props.addLong("RUSER_WIDTH", "0");
+    S03_AXI_transactor_param_props.addLong("BUSER_WIDTH", "0");
+    S03_AXI_transactor_param_props.addLong("HAS_BURST", "1");
+    S03_AXI_transactor_param_props.addLong("HAS_LOCK", "1");
+    S03_AXI_transactor_param_props.addLong("HAS_PROT", "1");
+    S03_AXI_transactor_param_props.addLong("HAS_CACHE", "1");
+    S03_AXI_transactor_param_props.addLong("HAS_QOS", "1");
+    S03_AXI_transactor_param_props.addLong("HAS_REGION", "0");
+    S03_AXI_transactor_param_props.addLong("HAS_WSTRB", "1");
+    S03_AXI_transactor_param_props.addLong("HAS_BRESP", "1");
+    S03_AXI_transactor_param_props.addLong("HAS_RRESP", "1");
+    S03_AXI_transactor_param_props.addLong("SUPPORTS_NARROW_BURST", "1");
+    S03_AXI_transactor_param_props.addLong("NUM_READ_OUTSTANDING", "2");
+    S03_AXI_transactor_param_props.addLong("NUM_WRITE_OUTSTANDING", "2");
+    S03_AXI_transactor_param_props.addLong("MAX_BURST_LENGTH", "256");
+    S03_AXI_transactor_param_props.addLong("NUM_READ_THREADS", "1");
+    S03_AXI_transactor_param_props.addLong("NUM_WRITE_THREADS", "1");
+    S03_AXI_transactor_param_props.addLong("RUSER_BITS_PER_BYTE", "0");
+    S03_AXI_transactor_param_props.addLong("WUSER_BITS_PER_BYTE", "0");
+    S03_AXI_transactor_param_props.addLong("HAS_SIZE", "1");
+    S03_AXI_transactor_param_props.addLong("HAS_RESET", "1");
+    S03_AXI_transactor_param_props.addFloat("PHASE", "0");
+    S03_AXI_transactor_param_props.addString("PROTOCOL", "AXI4");
+    S03_AXI_transactor_param_props.addString("READ_WRITE_MODE", "READ_WRITE");
+    S03_AXI_transactor_param_props.addString("CLK_DOMAIN", "mb_block_mig_7series_0_0_ui_clk");
+
+    mp_S03_AXI_transactor = new xtlm::xaximm_pin2xtlm_t<32,32,4,1,1,1,1,1>("S03_AXI_transactor", S03_AXI_transactor_param_props);
+  mp_s_axi_awid_converter_3 = new xsc::common::vector2vector_converter<16,4>("s_axi_awid_converter_3");
+  
+  mp_s_axi_split_awid->out_port[3](s_axi_split_awid_out_3);
+    mp_s_axi_split_awid->add_mask(3,16,12);
+  mp_s_axi_awid_converter_3->vector_in(s_axi_split_awid_out_3);
+  mp_s_axi_awid_converter_3->vector_out(m_s_axi_awid_converter_3_signal);
+  mp_S03_AXI_transactor->AWID(m_s_axi_awid_converter_3_signal);
+  mp_s_axi_awaddr_converter_3 = new xsc::common::vector2vector_converter<128,32>("s_axi_awaddr_converter_3");
+  
+  mp_s_axi_split_awaddr->out_port[3](s_axi_split_awaddr_out_3);
+    mp_s_axi_split_awaddr->add_mask(3,128,96);
+  mp_s_axi_awaddr_converter_3->vector_in(s_axi_split_awaddr_out_3);
+  mp_s_axi_awaddr_converter_3->vector_out(m_s_axi_awaddr_converter_3_signal);
+  mp_S03_AXI_transactor->AWADDR(m_s_axi_awaddr_converter_3_signal);
+  mp_s_axi_awlen_converter_3 = new xsc::common::vector2vector_converter<32,8>("s_axi_awlen_converter_3");
+  
+  mp_s_axi_split_awlen->out_port[3](s_axi_split_awlen_out_3);
+    mp_s_axi_split_awlen->add_mask(3,32,24);
+  mp_s_axi_awlen_converter_3->vector_in(s_axi_split_awlen_out_3);
+  mp_s_axi_awlen_converter_3->vector_out(m_s_axi_awlen_converter_3_signal);
+  mp_S03_AXI_transactor->AWLEN(m_s_axi_awlen_converter_3_signal);
+  mp_s_axi_awsize_converter_3 = new xsc::common::vector2vector_converter<12,3>("s_axi_awsize_converter_3");
+  
+  mp_s_axi_split_awsize->out_port[3](s_axi_split_awsize_out_3);
+    mp_s_axi_split_awsize->add_mask(3,12,9);
+  mp_s_axi_awsize_converter_3->vector_in(s_axi_split_awsize_out_3);
+  mp_s_axi_awsize_converter_3->vector_out(m_s_axi_awsize_converter_3_signal);
+  mp_S03_AXI_transactor->AWSIZE(m_s_axi_awsize_converter_3_signal);
+  mp_s_axi_awburst_converter_3 = new xsc::common::vector2vector_converter<8,2>("s_axi_awburst_converter_3");
+  
+  mp_s_axi_split_awburst->out_port[3](s_axi_split_awburst_out_3);
+    mp_s_axi_split_awburst->add_mask(3,8,6);
+  mp_s_axi_awburst_converter_3->vector_in(s_axi_split_awburst_out_3);
+  mp_s_axi_awburst_converter_3->vector_out(m_s_axi_awburst_converter_3_signal);
+  mp_S03_AXI_transactor->AWBURST(m_s_axi_awburst_converter_3_signal);
+  mp_s_axi_awlock_converter_3 = new xsc::common::vectorN2scalar_converter<4>("s_axi_awlock_converter_3");
+  
+  mp_s_axi_split_awlock->out_port[3](s_axi_split_awlock_out_3);
+    mp_s_axi_split_awlock->add_mask(3,4,3);
+  mp_s_axi_awlock_converter_3->vector_in(s_axi_split_awlock_out_3);
+  mp_s_axi_awlock_converter_3->scalar_out(m_s_axi_awlock_converter_3_signal);
+  mp_S03_AXI_transactor->AWLOCK(m_s_axi_awlock_converter_3_signal);
+  mp_s_axi_awcache_converter_3 = new xsc::common::vector2vector_converter<16,4>("s_axi_awcache_converter_3");
+  
+  mp_s_axi_split_awcache->out_port[3](s_axi_split_awcache_out_3);
+    mp_s_axi_split_awcache->add_mask(3,16,12);
+  mp_s_axi_awcache_converter_3->vector_in(s_axi_split_awcache_out_3);
+  mp_s_axi_awcache_converter_3->vector_out(m_s_axi_awcache_converter_3_signal);
+  mp_S03_AXI_transactor->AWCACHE(m_s_axi_awcache_converter_3_signal);
+  mp_s_axi_awprot_converter_3 = new xsc::common::vector2vector_converter<12,3>("s_axi_awprot_converter_3");
+  
+  mp_s_axi_split_awprot->out_port[3](s_axi_split_awprot_out_3);
+    mp_s_axi_split_awprot->add_mask(3,12,9);
+  mp_s_axi_awprot_converter_3->vector_in(s_axi_split_awprot_out_3);
+  mp_s_axi_awprot_converter_3->vector_out(m_s_axi_awprot_converter_3_signal);
+  mp_S03_AXI_transactor->AWPROT(m_s_axi_awprot_converter_3_signal);
+  mp_s_axi_awqos_converter_3 = new xsc::common::vector2vector_converter<16,4>("s_axi_awqos_converter_3");
+  
+  mp_s_axi_split_awqos->out_port[3](s_axi_split_awqos_out_3);
+    mp_s_axi_split_awqos->add_mask(3,16,12);
+  mp_s_axi_awqos_converter_3->vector_in(s_axi_split_awqos_out_3);
+  mp_s_axi_awqos_converter_3->vector_out(m_s_axi_awqos_converter_3_signal);
+  mp_S03_AXI_transactor->AWQOS(m_s_axi_awqos_converter_3_signal);
+  mp_s_axi_awvalid_converter_3 = new xsc::common::vectorN2scalar_converter<4>("s_axi_awvalid_converter_3");
+  
+  mp_s_axi_split_awvalid->out_port[3](s_axi_split_awvalid_out_3);
+    mp_s_axi_split_awvalid->add_mask(3,4,3);
+  mp_s_axi_awvalid_converter_3->vector_in(s_axi_split_awvalid_out_3);
+  mp_s_axi_awvalid_converter_3->scalar_out(m_s_axi_awvalid_converter_3_signal);
+  mp_S03_AXI_transactor->AWVALID(m_s_axi_awvalid_converter_3_signal);
+  mp_s_axi_awready_converter_3 = new xsc::common::scalar2vectorN_converter<4>("s_axi_awready_converter_3");
+  mp_s_axi_concat_awready->in_port[3](s_axi_concat_awready_out_3);
+  mp_s_axi_concat_awready->offset_port(3, 3);
+  mp_s_axi_awready_converter_3->scalar_in(m_s_axi_awready_converter_3_signal);
+  mp_s_axi_awready_converter_3->vector_out(s_axi_concat_awready_out_3);
+  mp_S03_AXI_transactor->AWREADY(m_s_axi_awready_converter_3_signal);
+  mp_s_axi_wdata_converter_3 = new xsc::common::vector2vector_converter<128,32>("s_axi_wdata_converter_3");
+  
+  mp_s_axi_split_wdata->out_port[3](s_axi_split_wdata_out_3);
+    mp_s_axi_split_wdata->add_mask(3,128,96);
+  mp_s_axi_wdata_converter_3->vector_in(s_axi_split_wdata_out_3);
+  mp_s_axi_wdata_converter_3->vector_out(m_s_axi_wdata_converter_3_signal);
+  mp_S03_AXI_transactor->WDATA(m_s_axi_wdata_converter_3_signal);
+  mp_s_axi_wstrb_converter_3 = new xsc::common::vector2vector_converter<16,4>("s_axi_wstrb_converter_3");
+  
+  mp_s_axi_split_wstrb->out_port[3](s_axi_split_wstrb_out_3);
+    mp_s_axi_split_wstrb->add_mask(3,16,12);
+  mp_s_axi_wstrb_converter_3->vector_in(s_axi_split_wstrb_out_3);
+  mp_s_axi_wstrb_converter_3->vector_out(m_s_axi_wstrb_converter_3_signal);
+  mp_S03_AXI_transactor->WSTRB(m_s_axi_wstrb_converter_3_signal);
+  mp_s_axi_wlast_converter_3 = new xsc::common::vectorN2scalar_converter<4>("s_axi_wlast_converter_3");
+  
+  mp_s_axi_split_wlast->out_port[3](s_axi_split_wlast_out_3);
+    mp_s_axi_split_wlast->add_mask(3,4,3);
+  mp_s_axi_wlast_converter_3->vector_in(s_axi_split_wlast_out_3);
+  mp_s_axi_wlast_converter_3->scalar_out(m_s_axi_wlast_converter_3_signal);
+  mp_S03_AXI_transactor->WLAST(m_s_axi_wlast_converter_3_signal);
+  mp_s_axi_wvalid_converter_3 = new xsc::common::vectorN2scalar_converter<4>("s_axi_wvalid_converter_3");
+  
+  mp_s_axi_split_wvalid->out_port[3](s_axi_split_wvalid_out_3);
+    mp_s_axi_split_wvalid->add_mask(3,4,3);
+  mp_s_axi_wvalid_converter_3->vector_in(s_axi_split_wvalid_out_3);
+  mp_s_axi_wvalid_converter_3->scalar_out(m_s_axi_wvalid_converter_3_signal);
+  mp_S03_AXI_transactor->WVALID(m_s_axi_wvalid_converter_3_signal);
+  mp_s_axi_wready_converter_3 = new xsc::common::scalar2vectorN_converter<4>("s_axi_wready_converter_3");
+  mp_s_axi_concat_wready->in_port[3](s_axi_concat_wready_out_3);
+  mp_s_axi_concat_wready->offset_port(3, 3);
+  mp_s_axi_wready_converter_3->scalar_in(m_s_axi_wready_converter_3_signal);
+  mp_s_axi_wready_converter_3->vector_out(s_axi_concat_wready_out_3);
+  mp_S03_AXI_transactor->WREADY(m_s_axi_wready_converter_3_signal);
+  mp_s_axi_bid_converter_3 = new xsc::common::vector2vector_converter<4,16>("s_axi_bid_converter_3");
+  mp_s_axi_concat_bid->in_port[3](s_axi_concat_bid_out_3);
+  mp_s_axi_concat_bid->offset_port(3, 12);
+  mp_s_axi_bid_converter_3->vector_in(m_s_axi_bid_converter_3_signal);
+  mp_s_axi_bid_converter_3->vector_out(s_axi_concat_bid_out_3);
+  mp_S03_AXI_transactor->BID(m_s_axi_bid_converter_3_signal);
+  mp_s_axi_bresp_converter_3 = new xsc::common::vector2vector_converter<2,8>("s_axi_bresp_converter_3");
+  mp_s_axi_concat_bresp->in_port[3](s_axi_concat_bresp_out_3);
+  mp_s_axi_concat_bresp->offset_port(3, 6);
+  mp_s_axi_bresp_converter_3->vector_in(m_s_axi_bresp_converter_3_signal);
+  mp_s_axi_bresp_converter_3->vector_out(s_axi_concat_bresp_out_3);
+  mp_S03_AXI_transactor->BRESP(m_s_axi_bresp_converter_3_signal);
+  mp_s_axi_bvalid_converter_3 = new xsc::common::scalar2vectorN_converter<4>("s_axi_bvalid_converter_3");
+  mp_s_axi_concat_bvalid->in_port[3](s_axi_concat_bvalid_out_3);
+  mp_s_axi_concat_bvalid->offset_port(3, 3);
+  mp_s_axi_bvalid_converter_3->scalar_in(m_s_axi_bvalid_converter_3_signal);
+  mp_s_axi_bvalid_converter_3->vector_out(s_axi_concat_bvalid_out_3);
+  mp_S03_AXI_transactor->BVALID(m_s_axi_bvalid_converter_3_signal);
+  mp_s_axi_bready_converter_3 = new xsc::common::vectorN2scalar_converter<4>("s_axi_bready_converter_3");
+  
+  mp_s_axi_split_bready->out_port[3](s_axi_split_bready_out_3);
+    mp_s_axi_split_bready->add_mask(3,4,3);
+  mp_s_axi_bready_converter_3->vector_in(s_axi_split_bready_out_3);
+  mp_s_axi_bready_converter_3->scalar_out(m_s_axi_bready_converter_3_signal);
+  mp_S03_AXI_transactor->BREADY(m_s_axi_bready_converter_3_signal);
+  mp_s_axi_arid_converter_3 = new xsc::common::vector2vector_converter<16,4>("s_axi_arid_converter_3");
+  
+  mp_s_axi_split_arid->out_port[3](s_axi_split_arid_out_3);
+    mp_s_axi_split_arid->add_mask(3,16,12);
+  mp_s_axi_arid_converter_3->vector_in(s_axi_split_arid_out_3);
+  mp_s_axi_arid_converter_3->vector_out(m_s_axi_arid_converter_3_signal);
+  mp_S03_AXI_transactor->ARID(m_s_axi_arid_converter_3_signal);
+  mp_s_axi_araddr_converter_3 = new xsc::common::vector2vector_converter<128,32>("s_axi_araddr_converter_3");
+  
+  mp_s_axi_split_araddr->out_port[3](s_axi_split_araddr_out_3);
+    mp_s_axi_split_araddr->add_mask(3,128,96);
+  mp_s_axi_araddr_converter_3->vector_in(s_axi_split_araddr_out_3);
+  mp_s_axi_araddr_converter_3->vector_out(m_s_axi_araddr_converter_3_signal);
+  mp_S03_AXI_transactor->ARADDR(m_s_axi_araddr_converter_3_signal);
+  mp_s_axi_arlen_converter_3 = new xsc::common::vector2vector_converter<32,8>("s_axi_arlen_converter_3");
+  
+  mp_s_axi_split_arlen->out_port[3](s_axi_split_arlen_out_3);
+    mp_s_axi_split_arlen->add_mask(3,32,24);
+  mp_s_axi_arlen_converter_3->vector_in(s_axi_split_arlen_out_3);
+  mp_s_axi_arlen_converter_3->vector_out(m_s_axi_arlen_converter_3_signal);
+  mp_S03_AXI_transactor->ARLEN(m_s_axi_arlen_converter_3_signal);
+  mp_s_axi_arsize_converter_3 = new xsc::common::vector2vector_converter<12,3>("s_axi_arsize_converter_3");
+  
+  mp_s_axi_split_arsize->out_port[3](s_axi_split_arsize_out_3);
+    mp_s_axi_split_arsize->add_mask(3,12,9);
+  mp_s_axi_arsize_converter_3->vector_in(s_axi_split_arsize_out_3);
+  mp_s_axi_arsize_converter_3->vector_out(m_s_axi_arsize_converter_3_signal);
+  mp_S03_AXI_transactor->ARSIZE(m_s_axi_arsize_converter_3_signal);
+  mp_s_axi_arburst_converter_3 = new xsc::common::vector2vector_converter<8,2>("s_axi_arburst_converter_3");
+  
+  mp_s_axi_split_arburst->out_port[3](s_axi_split_arburst_out_3);
+    mp_s_axi_split_arburst->add_mask(3,8,6);
+  mp_s_axi_arburst_converter_3->vector_in(s_axi_split_arburst_out_3);
+  mp_s_axi_arburst_converter_3->vector_out(m_s_axi_arburst_converter_3_signal);
+  mp_S03_AXI_transactor->ARBURST(m_s_axi_arburst_converter_3_signal);
+  mp_s_axi_arlock_converter_3 = new xsc::common::vectorN2scalar_converter<4>("s_axi_arlock_converter_3");
+  
+  mp_s_axi_split_arlock->out_port[3](s_axi_split_arlock_out_3);
+    mp_s_axi_split_arlock->add_mask(3,4,3);
+  mp_s_axi_arlock_converter_3->vector_in(s_axi_split_arlock_out_3);
+  mp_s_axi_arlock_converter_3->scalar_out(m_s_axi_arlock_converter_3_signal);
+  mp_S03_AXI_transactor->ARLOCK(m_s_axi_arlock_converter_3_signal);
+  mp_s_axi_arcache_converter_3 = new xsc::common::vector2vector_converter<16,4>("s_axi_arcache_converter_3");
+  
+  mp_s_axi_split_arcache->out_port[3](s_axi_split_arcache_out_3);
+    mp_s_axi_split_arcache->add_mask(3,16,12);
+  mp_s_axi_arcache_converter_3->vector_in(s_axi_split_arcache_out_3);
+  mp_s_axi_arcache_converter_3->vector_out(m_s_axi_arcache_converter_3_signal);
+  mp_S03_AXI_transactor->ARCACHE(m_s_axi_arcache_converter_3_signal);
+  mp_s_axi_arprot_converter_3 = new xsc::common::vector2vector_converter<12,3>("s_axi_arprot_converter_3");
+  
+  mp_s_axi_split_arprot->out_port[3](s_axi_split_arprot_out_3);
+    mp_s_axi_split_arprot->add_mask(3,12,9);
+  mp_s_axi_arprot_converter_3->vector_in(s_axi_split_arprot_out_3);
+  mp_s_axi_arprot_converter_3->vector_out(m_s_axi_arprot_converter_3_signal);
+  mp_S03_AXI_transactor->ARPROT(m_s_axi_arprot_converter_3_signal);
+  mp_s_axi_arqos_converter_3 = new xsc::common::vector2vector_converter<16,4>("s_axi_arqos_converter_3");
+  
+  mp_s_axi_split_arqos->out_port[3](s_axi_split_arqos_out_3);
+    mp_s_axi_split_arqos->add_mask(3,16,12);
+  mp_s_axi_arqos_converter_3->vector_in(s_axi_split_arqos_out_3);
+  mp_s_axi_arqos_converter_3->vector_out(m_s_axi_arqos_converter_3_signal);
+  mp_S03_AXI_transactor->ARQOS(m_s_axi_arqos_converter_3_signal);
+  mp_s_axi_arvalid_converter_3 = new xsc::common::vectorN2scalar_converter<4>("s_axi_arvalid_converter_3");
+  
+  mp_s_axi_split_arvalid->out_port[3](s_axi_split_arvalid_out_3);
+    mp_s_axi_split_arvalid->add_mask(3,4,3);
+  mp_s_axi_arvalid_converter_3->vector_in(s_axi_split_arvalid_out_3);
+  mp_s_axi_arvalid_converter_3->scalar_out(m_s_axi_arvalid_converter_3_signal);
+  mp_S03_AXI_transactor->ARVALID(m_s_axi_arvalid_converter_3_signal);
+  mp_s_axi_arready_converter_3 = new xsc::common::scalar2vectorN_converter<4>("s_axi_arready_converter_3");
+  mp_s_axi_concat_arready->in_port[3](s_axi_concat_arready_out_3);
+  mp_s_axi_concat_arready->offset_port(3, 3);
+  mp_s_axi_arready_converter_3->scalar_in(m_s_axi_arready_converter_3_signal);
+  mp_s_axi_arready_converter_3->vector_out(s_axi_concat_arready_out_3);
+  mp_S03_AXI_transactor->ARREADY(m_s_axi_arready_converter_3_signal);
+  mp_s_axi_rid_converter_3 = new xsc::common::vector2vector_converter<4,16>("s_axi_rid_converter_3");
+  mp_s_axi_concat_rid->in_port[3](s_axi_concat_rid_out_3);
+  mp_s_axi_concat_rid->offset_port(3, 12);
+  mp_s_axi_rid_converter_3->vector_in(m_s_axi_rid_converter_3_signal);
+  mp_s_axi_rid_converter_3->vector_out(s_axi_concat_rid_out_3);
+  mp_S03_AXI_transactor->RID(m_s_axi_rid_converter_3_signal);
+  mp_s_axi_rdata_converter_3 = new xsc::common::vector2vector_converter<32,128>("s_axi_rdata_converter_3");
+  mp_s_axi_concat_rdata->in_port[3](s_axi_concat_rdata_out_3);
+  mp_s_axi_concat_rdata->offset_port(3, 96);
+  mp_s_axi_rdata_converter_3->vector_in(m_s_axi_rdata_converter_3_signal);
+  mp_s_axi_rdata_converter_3->vector_out(s_axi_concat_rdata_out_3);
+  mp_S03_AXI_transactor->RDATA(m_s_axi_rdata_converter_3_signal);
+  mp_s_axi_rresp_converter_3 = new xsc::common::vector2vector_converter<2,8>("s_axi_rresp_converter_3");
+  mp_s_axi_concat_rresp->in_port[3](s_axi_concat_rresp_out_3);
+  mp_s_axi_concat_rresp->offset_port(3, 6);
+  mp_s_axi_rresp_converter_3->vector_in(m_s_axi_rresp_converter_3_signal);
+  mp_s_axi_rresp_converter_3->vector_out(s_axi_concat_rresp_out_3);
+  mp_S03_AXI_transactor->RRESP(m_s_axi_rresp_converter_3_signal);
+  mp_s_axi_rlast_converter_3 = new xsc::common::scalar2vectorN_converter<4>("s_axi_rlast_converter_3");
+  mp_s_axi_concat_rlast->in_port[3](s_axi_concat_rlast_out_3);
+  mp_s_axi_concat_rlast->offset_port(3, 3);
+  mp_s_axi_rlast_converter_3->scalar_in(m_s_axi_rlast_converter_3_signal);
+  mp_s_axi_rlast_converter_3->vector_out(s_axi_concat_rlast_out_3);
+  mp_S03_AXI_transactor->RLAST(m_s_axi_rlast_converter_3_signal);
+  mp_s_axi_rvalid_converter_3 = new xsc::common::scalar2vectorN_converter<4>("s_axi_rvalid_converter_3");
+  mp_s_axi_concat_rvalid->in_port[3](s_axi_concat_rvalid_out_3);
+  mp_s_axi_concat_rvalid->offset_port(3, 3);
+  mp_s_axi_rvalid_converter_3->scalar_in(m_s_axi_rvalid_converter_3_signal);
+  mp_s_axi_rvalid_converter_3->vector_out(s_axi_concat_rvalid_out_3);
+  mp_S03_AXI_transactor->RVALID(m_s_axi_rvalid_converter_3_signal);
+  mp_s_axi_rready_converter_3 = new xsc::common::vectorN2scalar_converter<4>("s_axi_rready_converter_3");
+  
+  mp_s_axi_split_rready->out_port[3](s_axi_split_rready_out_3);
+    mp_s_axi_split_rready->add_mask(3,4,3);
+  mp_s_axi_rready_converter_3->vector_in(s_axi_split_rready_out_3);
+  mp_s_axi_rready_converter_3->scalar_out(m_s_axi_rready_converter_3_signal);
+  mp_S03_AXI_transactor->RREADY(m_s_axi_rready_converter_3_signal);
+  mp_S03_AXI_transactor->CLK(aclk);
+  mp_S03_AXI_transactor->RST(aresetn);
   // configure M03_AXI_transactor
     xsc::common_cpp::properties M03_AXI_transactor_param_props;
     M03_AXI_transactor_param_props.addLong("DATA_WIDTH", "32");
     M03_AXI_transactor_param_props.addLong("FREQ_HZ", "83333333");
-    M03_AXI_transactor_param_props.addLong("ID_WIDTH", "2");
+    M03_AXI_transactor_param_props.addLong("ID_WIDTH", "4");
     M03_AXI_transactor_param_props.addLong("ADDR_WIDTH", "32");
     M03_AXI_transactor_param_props.addLong("AWUSER_WIDTH", "0");
     M03_AXI_transactor_param_props.addLong("ARUSER_WIDTH", "0");
@@ -19747,10 +21442,10 @@ mb_block_xbar_1::mb_block_xbar_1(const sc_core::sc_module_name& nm) : mb_block_x
     M03_AXI_transactor_param_props.addLong("HAS_WSTRB", "1");
     M03_AXI_transactor_param_props.addLong("HAS_BRESP", "1");
     M03_AXI_transactor_param_props.addLong("HAS_RRESP", "1");
-    M03_AXI_transactor_param_props.addLong("SUPPORTS_NARROW_BURST", "0");
+    M03_AXI_transactor_param_props.addLong("SUPPORTS_NARROW_BURST", "1");
     M03_AXI_transactor_param_props.addLong("NUM_READ_OUTSTANDING", "8");
     M03_AXI_transactor_param_props.addLong("NUM_WRITE_OUTSTANDING", "32");
-    M03_AXI_transactor_param_props.addLong("MAX_BURST_LENGTH", "8");
+    M03_AXI_transactor_param_props.addLong("MAX_BURST_LENGTH", "256");
     M03_AXI_transactor_param_props.addLong("NUM_READ_THREADS", "1");
     M03_AXI_transactor_param_props.addLong("NUM_WRITE_THREADS", "1");
     M03_AXI_transactor_param_props.addLong("RUSER_BITS_PER_BYTE", "0");
@@ -19762,10 +21457,10 @@ mb_block_xbar_1::mb_block_xbar_1(const sc_core::sc_module_name& nm) : mb_block_x
     M03_AXI_transactor_param_props.addString("READ_WRITE_MODE", "READ_WRITE");
     M03_AXI_transactor_param_props.addString("CLK_DOMAIN", "mb_block_mig_7series_0_0_ui_clk");
 
-    mp_M03_AXI_transactor = new xtlm::xaximm_xtlm2pin_t<32,32,2,1,1,1,1,1>("M03_AXI_transactor", M03_AXI_transactor_param_props);
-  mp_m_axi_awid_converter_3 = new xsc::common::vector2vector_converter<2,18>("m_axi_awid_converter_3");
+    mp_M03_AXI_transactor = new xtlm::xaximm_xtlm2pin_t<32,32,4,1,1,1,1,1>("M03_AXI_transactor", M03_AXI_transactor_param_props);
+  mp_m_axi_awid_converter_3 = new xsc::common::vector2vector_converter<4,36>("m_axi_awid_converter_3");
   mp_m_axi_concat_awid->in_port[3](m_axi_concat_awid_out_3);
-  mp_m_axi_concat_awid->offset_port(3, 6);
+  mp_m_axi_concat_awid->offset_port(3, 12);
   mp_m_axi_awid_converter_3->vector_in(m_m_axi_awid_converter_3_signal);
   mp_m_axi_awid_converter_3->vector_out(m_axi_concat_awid_out_3);
   mp_M03_AXI_transactor->AWID(m_m_axi_awid_converter_3_signal);
@@ -19867,10 +21562,10 @@ mb_block_xbar_1::mb_block_xbar_1(const sc_core::sc_module_name& nm) : mb_block_x
   mp_m_axi_wready_converter_3->vector_in(m_axi_split_wready_out_3);
   mp_m_axi_wready_converter_3->scalar_out(m_m_axi_wready_converter_3_signal);
   mp_M03_AXI_transactor->WREADY(m_m_axi_wready_converter_3_signal);
-  mp_m_axi_bid_converter_3 = new xsc::common::vector2vector_converter<18,2>("m_axi_bid_converter_3");
+  mp_m_axi_bid_converter_3 = new xsc::common::vector2vector_converter<36,4>("m_axi_bid_converter_3");
   
   mp_m_axi_split_bid->out_port[3](m_axi_split_bid_out_3);
-    mp_m_axi_split_bid->add_mask(3,8,6);
+    mp_m_axi_split_bid->add_mask(3,16,12);
   mp_m_axi_bid_converter_3->vector_in(m_axi_split_bid_out_3);
   mp_m_axi_bid_converter_3->vector_out(m_m_axi_bid_converter_3_signal);
   mp_M03_AXI_transactor->BID(m_m_axi_bid_converter_3_signal);
@@ -19894,9 +21589,9 @@ mb_block_xbar_1::mb_block_xbar_1(const sc_core::sc_module_name& nm) : mb_block_x
   mp_m_axi_bready_converter_3->scalar_in(m_m_axi_bready_converter_3_signal);
   mp_m_axi_bready_converter_3->vector_out(m_axi_concat_bready_out_3);
   mp_M03_AXI_transactor->BREADY(m_m_axi_bready_converter_3_signal);
-  mp_m_axi_arid_converter_3 = new xsc::common::vector2vector_converter<2,18>("m_axi_arid_converter_3");
+  mp_m_axi_arid_converter_3 = new xsc::common::vector2vector_converter<4,36>("m_axi_arid_converter_3");
   mp_m_axi_concat_arid->in_port[3](m_axi_concat_arid_out_3);
-  mp_m_axi_concat_arid->offset_port(3, 6);
+  mp_m_axi_concat_arid->offset_port(3, 12);
   mp_m_axi_arid_converter_3->vector_in(m_m_axi_arid_converter_3_signal);
   mp_m_axi_arid_converter_3->vector_out(m_axi_concat_arid_out_3);
   mp_M03_AXI_transactor->ARID(m_m_axi_arid_converter_3_signal);
@@ -19967,10 +21662,10 @@ mb_block_xbar_1::mb_block_xbar_1(const sc_core::sc_module_name& nm) : mb_block_x
   mp_m_axi_arready_converter_3->vector_in(m_axi_split_arready_out_3);
   mp_m_axi_arready_converter_3->scalar_out(m_m_axi_arready_converter_3_signal);
   mp_M03_AXI_transactor->ARREADY(m_m_axi_arready_converter_3_signal);
-  mp_m_axi_rid_converter_3 = new xsc::common::vector2vector_converter<18,2>("m_axi_rid_converter_3");
+  mp_m_axi_rid_converter_3 = new xsc::common::vector2vector_converter<36,4>("m_axi_rid_converter_3");
   
   mp_m_axi_split_rid->out_port[3](m_axi_split_rid_out_3);
-    mp_m_axi_split_rid->add_mask(3,8,6);
+    mp_m_axi_split_rid->add_mask(3,16,12);
   mp_m_axi_rid_converter_3->vector_in(m_axi_split_rid_out_3);
   mp_m_axi_rid_converter_3->vector_out(m_m_axi_rid_converter_3_signal);
   mp_M03_AXI_transactor->RID(m_m_axi_rid_converter_3_signal);
@@ -20014,7 +21709,7 @@ mb_block_xbar_1::mb_block_xbar_1(const sc_core::sc_module_name& nm) : mb_block_x
     xsc::common_cpp::properties M04_AXI_transactor_param_props;
     M04_AXI_transactor_param_props.addLong("DATA_WIDTH", "32");
     M04_AXI_transactor_param_props.addLong("FREQ_HZ", "83333333");
-    M04_AXI_transactor_param_props.addLong("ID_WIDTH", "2");
+    M04_AXI_transactor_param_props.addLong("ID_WIDTH", "4");
     M04_AXI_transactor_param_props.addLong("ADDR_WIDTH", "32");
     M04_AXI_transactor_param_props.addLong("AWUSER_WIDTH", "0");
     M04_AXI_transactor_param_props.addLong("ARUSER_WIDTH", "0");
@@ -20030,10 +21725,10 @@ mb_block_xbar_1::mb_block_xbar_1(const sc_core::sc_module_name& nm) : mb_block_x
     M04_AXI_transactor_param_props.addLong("HAS_WSTRB", "1");
     M04_AXI_transactor_param_props.addLong("HAS_BRESP", "1");
     M04_AXI_transactor_param_props.addLong("HAS_RRESP", "1");
-    M04_AXI_transactor_param_props.addLong("SUPPORTS_NARROW_BURST", "0");
+    M04_AXI_transactor_param_props.addLong("SUPPORTS_NARROW_BURST", "1");
     M04_AXI_transactor_param_props.addLong("NUM_READ_OUTSTANDING", "8");
     M04_AXI_transactor_param_props.addLong("NUM_WRITE_OUTSTANDING", "32");
-    M04_AXI_transactor_param_props.addLong("MAX_BURST_LENGTH", "8");
+    M04_AXI_transactor_param_props.addLong("MAX_BURST_LENGTH", "256");
     M04_AXI_transactor_param_props.addLong("NUM_READ_THREADS", "1");
     M04_AXI_transactor_param_props.addLong("NUM_WRITE_THREADS", "1");
     M04_AXI_transactor_param_props.addLong("RUSER_BITS_PER_BYTE", "0");
@@ -20045,10 +21740,10 @@ mb_block_xbar_1::mb_block_xbar_1(const sc_core::sc_module_name& nm) : mb_block_x
     M04_AXI_transactor_param_props.addString("READ_WRITE_MODE", "READ_WRITE");
     M04_AXI_transactor_param_props.addString("CLK_DOMAIN", "mb_block_mig_7series_0_0_ui_clk");
 
-    mp_M04_AXI_transactor = new xtlm::xaximm_xtlm2pin_t<32,32,2,1,1,1,1,1>("M04_AXI_transactor", M04_AXI_transactor_param_props);
-  mp_m_axi_awid_converter_4 = new xsc::common::vector2vector_converter<2,18>("m_axi_awid_converter_4");
+    mp_M04_AXI_transactor = new xtlm::xaximm_xtlm2pin_t<32,32,4,1,1,1,1,1>("M04_AXI_transactor", M04_AXI_transactor_param_props);
+  mp_m_axi_awid_converter_4 = new xsc::common::vector2vector_converter<4,36>("m_axi_awid_converter_4");
   mp_m_axi_concat_awid->in_port[4](m_axi_concat_awid_out_4);
-  mp_m_axi_concat_awid->offset_port(4, 8);
+  mp_m_axi_concat_awid->offset_port(4, 16);
   mp_m_axi_awid_converter_4->vector_in(m_m_axi_awid_converter_4_signal);
   mp_m_axi_awid_converter_4->vector_out(m_axi_concat_awid_out_4);
   mp_M04_AXI_transactor->AWID(m_m_axi_awid_converter_4_signal);
@@ -20150,10 +21845,10 @@ mb_block_xbar_1::mb_block_xbar_1(const sc_core::sc_module_name& nm) : mb_block_x
   mp_m_axi_wready_converter_4->vector_in(m_axi_split_wready_out_4);
   mp_m_axi_wready_converter_4->scalar_out(m_m_axi_wready_converter_4_signal);
   mp_M04_AXI_transactor->WREADY(m_m_axi_wready_converter_4_signal);
-  mp_m_axi_bid_converter_4 = new xsc::common::vector2vector_converter<18,2>("m_axi_bid_converter_4");
+  mp_m_axi_bid_converter_4 = new xsc::common::vector2vector_converter<36,4>("m_axi_bid_converter_4");
   
   mp_m_axi_split_bid->out_port[4](m_axi_split_bid_out_4);
-    mp_m_axi_split_bid->add_mask(4,10,8);
+    mp_m_axi_split_bid->add_mask(4,20,16);
   mp_m_axi_bid_converter_4->vector_in(m_axi_split_bid_out_4);
   mp_m_axi_bid_converter_4->vector_out(m_m_axi_bid_converter_4_signal);
   mp_M04_AXI_transactor->BID(m_m_axi_bid_converter_4_signal);
@@ -20177,9 +21872,9 @@ mb_block_xbar_1::mb_block_xbar_1(const sc_core::sc_module_name& nm) : mb_block_x
   mp_m_axi_bready_converter_4->scalar_in(m_m_axi_bready_converter_4_signal);
   mp_m_axi_bready_converter_4->vector_out(m_axi_concat_bready_out_4);
   mp_M04_AXI_transactor->BREADY(m_m_axi_bready_converter_4_signal);
-  mp_m_axi_arid_converter_4 = new xsc::common::vector2vector_converter<2,18>("m_axi_arid_converter_4");
+  mp_m_axi_arid_converter_4 = new xsc::common::vector2vector_converter<4,36>("m_axi_arid_converter_4");
   mp_m_axi_concat_arid->in_port[4](m_axi_concat_arid_out_4);
-  mp_m_axi_concat_arid->offset_port(4, 8);
+  mp_m_axi_concat_arid->offset_port(4, 16);
   mp_m_axi_arid_converter_4->vector_in(m_m_axi_arid_converter_4_signal);
   mp_m_axi_arid_converter_4->vector_out(m_axi_concat_arid_out_4);
   mp_M04_AXI_transactor->ARID(m_m_axi_arid_converter_4_signal);
@@ -20250,10 +21945,10 @@ mb_block_xbar_1::mb_block_xbar_1(const sc_core::sc_module_name& nm) : mb_block_x
   mp_m_axi_arready_converter_4->vector_in(m_axi_split_arready_out_4);
   mp_m_axi_arready_converter_4->scalar_out(m_m_axi_arready_converter_4_signal);
   mp_M04_AXI_transactor->ARREADY(m_m_axi_arready_converter_4_signal);
-  mp_m_axi_rid_converter_4 = new xsc::common::vector2vector_converter<18,2>("m_axi_rid_converter_4");
+  mp_m_axi_rid_converter_4 = new xsc::common::vector2vector_converter<36,4>("m_axi_rid_converter_4");
   
   mp_m_axi_split_rid->out_port[4](m_axi_split_rid_out_4);
-    mp_m_axi_split_rid->add_mask(4,10,8);
+    mp_m_axi_split_rid->add_mask(4,20,16);
   mp_m_axi_rid_converter_4->vector_in(m_axi_split_rid_out_4);
   mp_m_axi_rid_converter_4->vector_out(m_m_axi_rid_converter_4_signal);
   mp_M04_AXI_transactor->RID(m_m_axi_rid_converter_4_signal);
@@ -20297,7 +21992,7 @@ mb_block_xbar_1::mb_block_xbar_1(const sc_core::sc_module_name& nm) : mb_block_x
     xsc::common_cpp::properties M05_AXI_transactor_param_props;
     M05_AXI_transactor_param_props.addLong("DATA_WIDTH", "32");
     M05_AXI_transactor_param_props.addLong("FREQ_HZ", "83333333");
-    M05_AXI_transactor_param_props.addLong("ID_WIDTH", "2");
+    M05_AXI_transactor_param_props.addLong("ID_WIDTH", "4");
     M05_AXI_transactor_param_props.addLong("ADDR_WIDTH", "32");
     M05_AXI_transactor_param_props.addLong("AWUSER_WIDTH", "0");
     M05_AXI_transactor_param_props.addLong("ARUSER_WIDTH", "0");
@@ -20313,10 +22008,10 @@ mb_block_xbar_1::mb_block_xbar_1(const sc_core::sc_module_name& nm) : mb_block_x
     M05_AXI_transactor_param_props.addLong("HAS_WSTRB", "1");
     M05_AXI_transactor_param_props.addLong("HAS_BRESP", "1");
     M05_AXI_transactor_param_props.addLong("HAS_RRESP", "1");
-    M05_AXI_transactor_param_props.addLong("SUPPORTS_NARROW_BURST", "0");
+    M05_AXI_transactor_param_props.addLong("SUPPORTS_NARROW_BURST", "1");
     M05_AXI_transactor_param_props.addLong("NUM_READ_OUTSTANDING", "8");
     M05_AXI_transactor_param_props.addLong("NUM_WRITE_OUTSTANDING", "8");
-    M05_AXI_transactor_param_props.addLong("MAX_BURST_LENGTH", "8");
+    M05_AXI_transactor_param_props.addLong("MAX_BURST_LENGTH", "256");
     M05_AXI_transactor_param_props.addLong("NUM_READ_THREADS", "1");
     M05_AXI_transactor_param_props.addLong("NUM_WRITE_THREADS", "1");
     M05_AXI_transactor_param_props.addLong("RUSER_BITS_PER_BYTE", "0");
@@ -20328,10 +22023,10 @@ mb_block_xbar_1::mb_block_xbar_1(const sc_core::sc_module_name& nm) : mb_block_x
     M05_AXI_transactor_param_props.addString("READ_WRITE_MODE", "READ_WRITE");
     M05_AXI_transactor_param_props.addString("CLK_DOMAIN", "mb_block_mig_7series_0_0_ui_clk");
 
-    mp_M05_AXI_transactor = new xtlm::xaximm_xtlm2pin_t<32,32,2,1,1,1,1,1>("M05_AXI_transactor", M05_AXI_transactor_param_props);
-  mp_m_axi_awid_converter_5 = new xsc::common::vector2vector_converter<2,18>("m_axi_awid_converter_5");
+    mp_M05_AXI_transactor = new xtlm::xaximm_xtlm2pin_t<32,32,4,1,1,1,1,1>("M05_AXI_transactor", M05_AXI_transactor_param_props);
+  mp_m_axi_awid_converter_5 = new xsc::common::vector2vector_converter<4,36>("m_axi_awid_converter_5");
   mp_m_axi_concat_awid->in_port[5](m_axi_concat_awid_out_5);
-  mp_m_axi_concat_awid->offset_port(5, 10);
+  mp_m_axi_concat_awid->offset_port(5, 20);
   mp_m_axi_awid_converter_5->vector_in(m_m_axi_awid_converter_5_signal);
   mp_m_axi_awid_converter_5->vector_out(m_axi_concat_awid_out_5);
   mp_M05_AXI_transactor->AWID(m_m_axi_awid_converter_5_signal);
@@ -20433,10 +22128,10 @@ mb_block_xbar_1::mb_block_xbar_1(const sc_core::sc_module_name& nm) : mb_block_x
   mp_m_axi_wready_converter_5->vector_in(m_axi_split_wready_out_5);
   mp_m_axi_wready_converter_5->scalar_out(m_m_axi_wready_converter_5_signal);
   mp_M05_AXI_transactor->WREADY(m_m_axi_wready_converter_5_signal);
-  mp_m_axi_bid_converter_5 = new xsc::common::vector2vector_converter<18,2>("m_axi_bid_converter_5");
+  mp_m_axi_bid_converter_5 = new xsc::common::vector2vector_converter<36,4>("m_axi_bid_converter_5");
   
   mp_m_axi_split_bid->out_port[5](m_axi_split_bid_out_5);
-    mp_m_axi_split_bid->add_mask(5,12,10);
+    mp_m_axi_split_bid->add_mask(5,24,20);
   mp_m_axi_bid_converter_5->vector_in(m_axi_split_bid_out_5);
   mp_m_axi_bid_converter_5->vector_out(m_m_axi_bid_converter_5_signal);
   mp_M05_AXI_transactor->BID(m_m_axi_bid_converter_5_signal);
@@ -20460,9 +22155,9 @@ mb_block_xbar_1::mb_block_xbar_1(const sc_core::sc_module_name& nm) : mb_block_x
   mp_m_axi_bready_converter_5->scalar_in(m_m_axi_bready_converter_5_signal);
   mp_m_axi_bready_converter_5->vector_out(m_axi_concat_bready_out_5);
   mp_M05_AXI_transactor->BREADY(m_m_axi_bready_converter_5_signal);
-  mp_m_axi_arid_converter_5 = new xsc::common::vector2vector_converter<2,18>("m_axi_arid_converter_5");
+  mp_m_axi_arid_converter_5 = new xsc::common::vector2vector_converter<4,36>("m_axi_arid_converter_5");
   mp_m_axi_concat_arid->in_port[5](m_axi_concat_arid_out_5);
-  mp_m_axi_concat_arid->offset_port(5, 10);
+  mp_m_axi_concat_arid->offset_port(5, 20);
   mp_m_axi_arid_converter_5->vector_in(m_m_axi_arid_converter_5_signal);
   mp_m_axi_arid_converter_5->vector_out(m_axi_concat_arid_out_5);
   mp_M05_AXI_transactor->ARID(m_m_axi_arid_converter_5_signal);
@@ -20533,10 +22228,10 @@ mb_block_xbar_1::mb_block_xbar_1(const sc_core::sc_module_name& nm) : mb_block_x
   mp_m_axi_arready_converter_5->vector_in(m_axi_split_arready_out_5);
   mp_m_axi_arready_converter_5->scalar_out(m_m_axi_arready_converter_5_signal);
   mp_M05_AXI_transactor->ARREADY(m_m_axi_arready_converter_5_signal);
-  mp_m_axi_rid_converter_5 = new xsc::common::vector2vector_converter<18,2>("m_axi_rid_converter_5");
+  mp_m_axi_rid_converter_5 = new xsc::common::vector2vector_converter<36,4>("m_axi_rid_converter_5");
   
   mp_m_axi_split_rid->out_port[5](m_axi_split_rid_out_5);
-    mp_m_axi_split_rid->add_mask(5,12,10);
+    mp_m_axi_split_rid->add_mask(5,24,20);
   mp_m_axi_rid_converter_5->vector_in(m_axi_split_rid_out_5);
   mp_m_axi_rid_converter_5->vector_out(m_m_axi_rid_converter_5_signal);
   mp_M05_AXI_transactor->RID(m_m_axi_rid_converter_5_signal);
@@ -20580,7 +22275,7 @@ mb_block_xbar_1::mb_block_xbar_1(const sc_core::sc_module_name& nm) : mb_block_x
     xsc::common_cpp::properties M06_AXI_transactor_param_props;
     M06_AXI_transactor_param_props.addLong("DATA_WIDTH", "32");
     M06_AXI_transactor_param_props.addLong("FREQ_HZ", "83333333");
-    M06_AXI_transactor_param_props.addLong("ID_WIDTH", "2");
+    M06_AXI_transactor_param_props.addLong("ID_WIDTH", "4");
     M06_AXI_transactor_param_props.addLong("ADDR_WIDTH", "32");
     M06_AXI_transactor_param_props.addLong("AWUSER_WIDTH", "0");
     M06_AXI_transactor_param_props.addLong("ARUSER_WIDTH", "0");
@@ -20596,10 +22291,10 @@ mb_block_xbar_1::mb_block_xbar_1(const sc_core::sc_module_name& nm) : mb_block_x
     M06_AXI_transactor_param_props.addLong("HAS_WSTRB", "1");
     M06_AXI_transactor_param_props.addLong("HAS_BRESP", "1");
     M06_AXI_transactor_param_props.addLong("HAS_RRESP", "1");
-    M06_AXI_transactor_param_props.addLong("SUPPORTS_NARROW_BURST", "0");
+    M06_AXI_transactor_param_props.addLong("SUPPORTS_NARROW_BURST", "1");
     M06_AXI_transactor_param_props.addLong("NUM_READ_OUTSTANDING", "8");
     M06_AXI_transactor_param_props.addLong("NUM_WRITE_OUTSTANDING", "32");
-    M06_AXI_transactor_param_props.addLong("MAX_BURST_LENGTH", "8");
+    M06_AXI_transactor_param_props.addLong("MAX_BURST_LENGTH", "256");
     M06_AXI_transactor_param_props.addLong("NUM_READ_THREADS", "1");
     M06_AXI_transactor_param_props.addLong("NUM_WRITE_THREADS", "1");
     M06_AXI_transactor_param_props.addLong("RUSER_BITS_PER_BYTE", "0");
@@ -20611,10 +22306,10 @@ mb_block_xbar_1::mb_block_xbar_1(const sc_core::sc_module_name& nm) : mb_block_x
     M06_AXI_transactor_param_props.addString("READ_WRITE_MODE", "READ_WRITE");
     M06_AXI_transactor_param_props.addString("CLK_DOMAIN", "mb_block_mig_7series_0_0_ui_clk");
 
-    mp_M06_AXI_transactor = new xtlm::xaximm_xtlm2pin_t<32,32,2,1,1,1,1,1>("M06_AXI_transactor", M06_AXI_transactor_param_props);
-  mp_m_axi_awid_converter_6 = new xsc::common::vector2vector_converter<2,18>("m_axi_awid_converter_6");
+    mp_M06_AXI_transactor = new xtlm::xaximm_xtlm2pin_t<32,32,4,1,1,1,1,1>("M06_AXI_transactor", M06_AXI_transactor_param_props);
+  mp_m_axi_awid_converter_6 = new xsc::common::vector2vector_converter<4,36>("m_axi_awid_converter_6");
   mp_m_axi_concat_awid->in_port[6](m_axi_concat_awid_out_6);
-  mp_m_axi_concat_awid->offset_port(6, 12);
+  mp_m_axi_concat_awid->offset_port(6, 24);
   mp_m_axi_awid_converter_6->vector_in(m_m_axi_awid_converter_6_signal);
   mp_m_axi_awid_converter_6->vector_out(m_axi_concat_awid_out_6);
   mp_M06_AXI_transactor->AWID(m_m_axi_awid_converter_6_signal);
@@ -20716,10 +22411,10 @@ mb_block_xbar_1::mb_block_xbar_1(const sc_core::sc_module_name& nm) : mb_block_x
   mp_m_axi_wready_converter_6->vector_in(m_axi_split_wready_out_6);
   mp_m_axi_wready_converter_6->scalar_out(m_m_axi_wready_converter_6_signal);
   mp_M06_AXI_transactor->WREADY(m_m_axi_wready_converter_6_signal);
-  mp_m_axi_bid_converter_6 = new xsc::common::vector2vector_converter<18,2>("m_axi_bid_converter_6");
+  mp_m_axi_bid_converter_6 = new xsc::common::vector2vector_converter<36,4>("m_axi_bid_converter_6");
   
   mp_m_axi_split_bid->out_port[6](m_axi_split_bid_out_6);
-    mp_m_axi_split_bid->add_mask(6,14,12);
+    mp_m_axi_split_bid->add_mask(6,28,24);
   mp_m_axi_bid_converter_6->vector_in(m_axi_split_bid_out_6);
   mp_m_axi_bid_converter_6->vector_out(m_m_axi_bid_converter_6_signal);
   mp_M06_AXI_transactor->BID(m_m_axi_bid_converter_6_signal);
@@ -20743,9 +22438,9 @@ mb_block_xbar_1::mb_block_xbar_1(const sc_core::sc_module_name& nm) : mb_block_x
   mp_m_axi_bready_converter_6->scalar_in(m_m_axi_bready_converter_6_signal);
   mp_m_axi_bready_converter_6->vector_out(m_axi_concat_bready_out_6);
   mp_M06_AXI_transactor->BREADY(m_m_axi_bready_converter_6_signal);
-  mp_m_axi_arid_converter_6 = new xsc::common::vector2vector_converter<2,18>("m_axi_arid_converter_6");
+  mp_m_axi_arid_converter_6 = new xsc::common::vector2vector_converter<4,36>("m_axi_arid_converter_6");
   mp_m_axi_concat_arid->in_port[6](m_axi_concat_arid_out_6);
-  mp_m_axi_concat_arid->offset_port(6, 12);
+  mp_m_axi_concat_arid->offset_port(6, 24);
   mp_m_axi_arid_converter_6->vector_in(m_m_axi_arid_converter_6_signal);
   mp_m_axi_arid_converter_6->vector_out(m_axi_concat_arid_out_6);
   mp_M06_AXI_transactor->ARID(m_m_axi_arid_converter_6_signal);
@@ -20816,10 +22511,10 @@ mb_block_xbar_1::mb_block_xbar_1(const sc_core::sc_module_name& nm) : mb_block_x
   mp_m_axi_arready_converter_6->vector_in(m_axi_split_arready_out_6);
   mp_m_axi_arready_converter_6->scalar_out(m_m_axi_arready_converter_6_signal);
   mp_M06_AXI_transactor->ARREADY(m_m_axi_arready_converter_6_signal);
-  mp_m_axi_rid_converter_6 = new xsc::common::vector2vector_converter<18,2>("m_axi_rid_converter_6");
+  mp_m_axi_rid_converter_6 = new xsc::common::vector2vector_converter<36,4>("m_axi_rid_converter_6");
   
   mp_m_axi_split_rid->out_port[6](m_axi_split_rid_out_6);
-    mp_m_axi_split_rid->add_mask(6,14,12);
+    mp_m_axi_split_rid->add_mask(6,28,24);
   mp_m_axi_rid_converter_6->vector_in(m_axi_split_rid_out_6);
   mp_m_axi_rid_converter_6->vector_out(m_m_axi_rid_converter_6_signal);
   mp_M06_AXI_transactor->RID(m_m_axi_rid_converter_6_signal);
@@ -20863,7 +22558,7 @@ mb_block_xbar_1::mb_block_xbar_1(const sc_core::sc_module_name& nm) : mb_block_x
     xsc::common_cpp::properties M07_AXI_transactor_param_props;
     M07_AXI_transactor_param_props.addLong("DATA_WIDTH", "32");
     M07_AXI_transactor_param_props.addLong("FREQ_HZ", "83333333");
-    M07_AXI_transactor_param_props.addLong("ID_WIDTH", "2");
+    M07_AXI_transactor_param_props.addLong("ID_WIDTH", "4");
     M07_AXI_transactor_param_props.addLong("ADDR_WIDTH", "32");
     M07_AXI_transactor_param_props.addLong("AWUSER_WIDTH", "0");
     M07_AXI_transactor_param_props.addLong("ARUSER_WIDTH", "0");
@@ -20879,10 +22574,10 @@ mb_block_xbar_1::mb_block_xbar_1(const sc_core::sc_module_name& nm) : mb_block_x
     M07_AXI_transactor_param_props.addLong("HAS_WSTRB", "1");
     M07_AXI_transactor_param_props.addLong("HAS_BRESP", "1");
     M07_AXI_transactor_param_props.addLong("HAS_RRESP", "1");
-    M07_AXI_transactor_param_props.addLong("SUPPORTS_NARROW_BURST", "0");
+    M07_AXI_transactor_param_props.addLong("SUPPORTS_NARROW_BURST", "1");
     M07_AXI_transactor_param_props.addLong("NUM_READ_OUTSTANDING", "8");
     M07_AXI_transactor_param_props.addLong("NUM_WRITE_OUTSTANDING", "32");
-    M07_AXI_transactor_param_props.addLong("MAX_BURST_LENGTH", "8");
+    M07_AXI_transactor_param_props.addLong("MAX_BURST_LENGTH", "256");
     M07_AXI_transactor_param_props.addLong("NUM_READ_THREADS", "1");
     M07_AXI_transactor_param_props.addLong("NUM_WRITE_THREADS", "1");
     M07_AXI_transactor_param_props.addLong("RUSER_BITS_PER_BYTE", "0");
@@ -20894,10 +22589,10 @@ mb_block_xbar_1::mb_block_xbar_1(const sc_core::sc_module_name& nm) : mb_block_x
     M07_AXI_transactor_param_props.addString("READ_WRITE_MODE", "READ_WRITE");
     M07_AXI_transactor_param_props.addString("CLK_DOMAIN", "mb_block_mig_7series_0_0_ui_clk");
 
-    mp_M07_AXI_transactor = new xtlm::xaximm_xtlm2pin_t<32,32,2,1,1,1,1,1>("M07_AXI_transactor", M07_AXI_transactor_param_props);
-  mp_m_axi_awid_converter_7 = new xsc::common::vector2vector_converter<2,18>("m_axi_awid_converter_7");
+    mp_M07_AXI_transactor = new xtlm::xaximm_xtlm2pin_t<32,32,4,1,1,1,1,1>("M07_AXI_transactor", M07_AXI_transactor_param_props);
+  mp_m_axi_awid_converter_7 = new xsc::common::vector2vector_converter<4,36>("m_axi_awid_converter_7");
   mp_m_axi_concat_awid->in_port[7](m_axi_concat_awid_out_7);
-  mp_m_axi_concat_awid->offset_port(7, 14);
+  mp_m_axi_concat_awid->offset_port(7, 28);
   mp_m_axi_awid_converter_7->vector_in(m_m_axi_awid_converter_7_signal);
   mp_m_axi_awid_converter_7->vector_out(m_axi_concat_awid_out_7);
   mp_M07_AXI_transactor->AWID(m_m_axi_awid_converter_7_signal);
@@ -20999,10 +22694,10 @@ mb_block_xbar_1::mb_block_xbar_1(const sc_core::sc_module_name& nm) : mb_block_x
   mp_m_axi_wready_converter_7->vector_in(m_axi_split_wready_out_7);
   mp_m_axi_wready_converter_7->scalar_out(m_m_axi_wready_converter_7_signal);
   mp_M07_AXI_transactor->WREADY(m_m_axi_wready_converter_7_signal);
-  mp_m_axi_bid_converter_7 = new xsc::common::vector2vector_converter<18,2>("m_axi_bid_converter_7");
+  mp_m_axi_bid_converter_7 = new xsc::common::vector2vector_converter<36,4>("m_axi_bid_converter_7");
   
   mp_m_axi_split_bid->out_port[7](m_axi_split_bid_out_7);
-    mp_m_axi_split_bid->add_mask(7,16,14);
+    mp_m_axi_split_bid->add_mask(7,32,28);
   mp_m_axi_bid_converter_7->vector_in(m_axi_split_bid_out_7);
   mp_m_axi_bid_converter_7->vector_out(m_m_axi_bid_converter_7_signal);
   mp_M07_AXI_transactor->BID(m_m_axi_bid_converter_7_signal);
@@ -21026,9 +22721,9 @@ mb_block_xbar_1::mb_block_xbar_1(const sc_core::sc_module_name& nm) : mb_block_x
   mp_m_axi_bready_converter_7->scalar_in(m_m_axi_bready_converter_7_signal);
   mp_m_axi_bready_converter_7->vector_out(m_axi_concat_bready_out_7);
   mp_M07_AXI_transactor->BREADY(m_m_axi_bready_converter_7_signal);
-  mp_m_axi_arid_converter_7 = new xsc::common::vector2vector_converter<2,18>("m_axi_arid_converter_7");
+  mp_m_axi_arid_converter_7 = new xsc::common::vector2vector_converter<4,36>("m_axi_arid_converter_7");
   mp_m_axi_concat_arid->in_port[7](m_axi_concat_arid_out_7);
-  mp_m_axi_concat_arid->offset_port(7, 14);
+  mp_m_axi_concat_arid->offset_port(7, 28);
   mp_m_axi_arid_converter_7->vector_in(m_m_axi_arid_converter_7_signal);
   mp_m_axi_arid_converter_7->vector_out(m_axi_concat_arid_out_7);
   mp_M07_AXI_transactor->ARID(m_m_axi_arid_converter_7_signal);
@@ -21099,10 +22794,10 @@ mb_block_xbar_1::mb_block_xbar_1(const sc_core::sc_module_name& nm) : mb_block_x
   mp_m_axi_arready_converter_7->vector_in(m_axi_split_arready_out_7);
   mp_m_axi_arready_converter_7->scalar_out(m_m_axi_arready_converter_7_signal);
   mp_M07_AXI_transactor->ARREADY(m_m_axi_arready_converter_7_signal);
-  mp_m_axi_rid_converter_7 = new xsc::common::vector2vector_converter<18,2>("m_axi_rid_converter_7");
+  mp_m_axi_rid_converter_7 = new xsc::common::vector2vector_converter<36,4>("m_axi_rid_converter_7");
   
   mp_m_axi_split_rid->out_port[7](m_axi_split_rid_out_7);
-    mp_m_axi_split_rid->add_mask(7,16,14);
+    mp_m_axi_split_rid->add_mask(7,32,28);
   mp_m_axi_rid_converter_7->vector_in(m_axi_split_rid_out_7);
   mp_m_axi_rid_converter_7->vector_out(m_m_axi_rid_converter_7_signal);
   mp_M07_AXI_transactor->RID(m_m_axi_rid_converter_7_signal);
@@ -21146,7 +22841,7 @@ mb_block_xbar_1::mb_block_xbar_1(const sc_core::sc_module_name& nm) : mb_block_x
     xsc::common_cpp::properties M08_AXI_transactor_param_props;
     M08_AXI_transactor_param_props.addLong("DATA_WIDTH", "32");
     M08_AXI_transactor_param_props.addLong("FREQ_HZ", "83333333");
-    M08_AXI_transactor_param_props.addLong("ID_WIDTH", "2");
+    M08_AXI_transactor_param_props.addLong("ID_WIDTH", "4");
     M08_AXI_transactor_param_props.addLong("ADDR_WIDTH", "32");
     M08_AXI_transactor_param_props.addLong("AWUSER_WIDTH", "0");
     M08_AXI_transactor_param_props.addLong("ARUSER_WIDTH", "0");
@@ -21162,10 +22857,10 @@ mb_block_xbar_1::mb_block_xbar_1(const sc_core::sc_module_name& nm) : mb_block_x
     M08_AXI_transactor_param_props.addLong("HAS_WSTRB", "1");
     M08_AXI_transactor_param_props.addLong("HAS_BRESP", "1");
     M08_AXI_transactor_param_props.addLong("HAS_RRESP", "1");
-    M08_AXI_transactor_param_props.addLong("SUPPORTS_NARROW_BURST", "0");
+    M08_AXI_transactor_param_props.addLong("SUPPORTS_NARROW_BURST", "1");
     M08_AXI_transactor_param_props.addLong("NUM_READ_OUTSTANDING", "8");
     M08_AXI_transactor_param_props.addLong("NUM_WRITE_OUTSTANDING", "32");
-    M08_AXI_transactor_param_props.addLong("MAX_BURST_LENGTH", "8");
+    M08_AXI_transactor_param_props.addLong("MAX_BURST_LENGTH", "256");
     M08_AXI_transactor_param_props.addLong("NUM_READ_THREADS", "1");
     M08_AXI_transactor_param_props.addLong("NUM_WRITE_THREADS", "1");
     M08_AXI_transactor_param_props.addLong("RUSER_BITS_PER_BYTE", "0");
@@ -21177,10 +22872,10 @@ mb_block_xbar_1::mb_block_xbar_1(const sc_core::sc_module_name& nm) : mb_block_x
     M08_AXI_transactor_param_props.addString("READ_WRITE_MODE", "READ_WRITE");
     M08_AXI_transactor_param_props.addString("CLK_DOMAIN", "mb_block_mig_7series_0_0_ui_clk");
 
-    mp_M08_AXI_transactor = new xtlm::xaximm_xtlm2pin_t<32,32,2,1,1,1,1,1>("M08_AXI_transactor", M08_AXI_transactor_param_props);
-  mp_m_axi_awid_converter_8 = new xsc::common::vector2vector_converter<2,18>("m_axi_awid_converter_8");
+    mp_M08_AXI_transactor = new xtlm::xaximm_xtlm2pin_t<32,32,4,1,1,1,1,1>("M08_AXI_transactor", M08_AXI_transactor_param_props);
+  mp_m_axi_awid_converter_8 = new xsc::common::vector2vector_converter<4,36>("m_axi_awid_converter_8");
   mp_m_axi_concat_awid->in_port[8](m_axi_concat_awid_out_8);
-  mp_m_axi_concat_awid->offset_port(8, 16);
+  mp_m_axi_concat_awid->offset_port(8, 32);
   mp_m_axi_awid_converter_8->vector_in(m_m_axi_awid_converter_8_signal);
   mp_m_axi_awid_converter_8->vector_out(m_axi_concat_awid_out_8);
   mp_M08_AXI_transactor->AWID(m_m_axi_awid_converter_8_signal);
@@ -21282,10 +22977,10 @@ mb_block_xbar_1::mb_block_xbar_1(const sc_core::sc_module_name& nm) : mb_block_x
   mp_m_axi_wready_converter_8->vector_in(m_axi_split_wready_out_8);
   mp_m_axi_wready_converter_8->scalar_out(m_m_axi_wready_converter_8_signal);
   mp_M08_AXI_transactor->WREADY(m_m_axi_wready_converter_8_signal);
-  mp_m_axi_bid_converter_8 = new xsc::common::vector2vector_converter<18,2>("m_axi_bid_converter_8");
+  mp_m_axi_bid_converter_8 = new xsc::common::vector2vector_converter<36,4>("m_axi_bid_converter_8");
   
   mp_m_axi_split_bid->out_port[8](m_axi_split_bid_out_8);
-    mp_m_axi_split_bid->add_mask(8,18,16);
+    mp_m_axi_split_bid->add_mask(8,36,32);
   mp_m_axi_bid_converter_8->vector_in(m_axi_split_bid_out_8);
   mp_m_axi_bid_converter_8->vector_out(m_m_axi_bid_converter_8_signal);
   mp_M08_AXI_transactor->BID(m_m_axi_bid_converter_8_signal);
@@ -21309,9 +23004,9 @@ mb_block_xbar_1::mb_block_xbar_1(const sc_core::sc_module_name& nm) : mb_block_x
   mp_m_axi_bready_converter_8->scalar_in(m_m_axi_bready_converter_8_signal);
   mp_m_axi_bready_converter_8->vector_out(m_axi_concat_bready_out_8);
   mp_M08_AXI_transactor->BREADY(m_m_axi_bready_converter_8_signal);
-  mp_m_axi_arid_converter_8 = new xsc::common::vector2vector_converter<2,18>("m_axi_arid_converter_8");
+  mp_m_axi_arid_converter_8 = new xsc::common::vector2vector_converter<4,36>("m_axi_arid_converter_8");
   mp_m_axi_concat_arid->in_port[8](m_axi_concat_arid_out_8);
-  mp_m_axi_concat_arid->offset_port(8, 16);
+  mp_m_axi_concat_arid->offset_port(8, 32);
   mp_m_axi_arid_converter_8->vector_in(m_m_axi_arid_converter_8_signal);
   mp_m_axi_arid_converter_8->vector_out(m_axi_concat_arid_out_8);
   mp_M08_AXI_transactor->ARID(m_m_axi_arid_converter_8_signal);
@@ -21382,10 +23077,10 @@ mb_block_xbar_1::mb_block_xbar_1(const sc_core::sc_module_name& nm) : mb_block_x
   mp_m_axi_arready_converter_8->vector_in(m_axi_split_arready_out_8);
   mp_m_axi_arready_converter_8->scalar_out(m_m_axi_arready_converter_8_signal);
   mp_M08_AXI_transactor->ARREADY(m_m_axi_arready_converter_8_signal);
-  mp_m_axi_rid_converter_8 = new xsc::common::vector2vector_converter<18,2>("m_axi_rid_converter_8");
+  mp_m_axi_rid_converter_8 = new xsc::common::vector2vector_converter<36,4>("m_axi_rid_converter_8");
   
   mp_m_axi_split_rid->out_port[8](m_axi_split_rid_out_8);
-    mp_m_axi_split_rid->add_mask(8,18,16);
+    mp_m_axi_split_rid->add_mask(8,36,32);
   mp_m_axi_rid_converter_8->vector_in(m_axi_split_rid_out_8);
   mp_m_axi_rid_converter_8->vector_out(m_m_axi_rid_converter_8_signal);
   mp_M08_AXI_transactor->RID(m_m_axi_rid_converter_8_signal);
@@ -21439,6 +23134,8 @@ mb_block_xbar_1::mb_block_xbar_1(const sc_core::sc_module_name& nm) : mb_block_x
   S02_AXI_transactor_target_rd_socket_stub = nullptr;
   M02_AXI_transactor_initiator_wr_socket_stub = nullptr;
   M02_AXI_transactor_initiator_rd_socket_stub = nullptr;
+  S03_AXI_transactor_target_wr_socket_stub = nullptr;
+  S03_AXI_transactor_target_rd_socket_stub = nullptr;
   M03_AXI_transactor_initiator_wr_socket_stub = nullptr;
   M03_AXI_transactor_initiator_rd_socket_stub = nullptr;
   M04_AXI_transactor_initiator_wr_socket_stub = nullptr;
@@ -21550,6 +23247,22 @@ void mb_block_xbar_1::before_end_of_elaboration()
     M02_AXI_transactor_initiator_rd_socket_stub = new xtlm::xtlm_aximm_initiator_stub("rd_socket",0);
     M02_AXI_transactor_initiator_rd_socket_stub->bind(*(mp_M02_AXI_transactor->rd_socket));
     mp_M02_AXI_transactor->disable_transactor();
+  }
+
+  // configure 'S03_AXI' transactor
+  if (xsc::utils::xsc_sim_manager::getInstanceParameterInt("mb_block_xbar_1", "S03_AXI_TLM_MODE") != 1)
+  {
+    mp_impl->target_3_rd_socket->bind(*(mp_S03_AXI_transactor->rd_socket));
+    mp_impl->target_3_wr_socket->bind(*(mp_S03_AXI_transactor->wr_socket));
+  
+  }
+  else
+  {
+    S03_AXI_transactor_target_wr_socket_stub = new xtlm::xtlm_aximm_target_stub("wr_socket",0);
+    S03_AXI_transactor_target_wr_socket_stub->bind(*(mp_S03_AXI_transactor->wr_socket));
+    S03_AXI_transactor_target_rd_socket_stub = new xtlm::xtlm_aximm_target_stub("rd_socket",0);
+    S03_AXI_transactor_target_rd_socket_stub->bind(*(mp_S03_AXI_transactor->rd_socket));
+    mp_S03_AXI_transactor->disable_transactor();
   }
 
   // configure 'M03_AXI' transactor
@@ -21896,6 +23609,45 @@ mb_block_xbar_1::~mb_block_xbar_1()
   delete mp_m_axi_rlast_converter_2;
   delete mp_m_axi_rvalid_converter_2;
   delete mp_m_axi_rready_converter_2;
+
+  delete mp_S03_AXI_transactor;
+  delete mp_s_axi_awid_converter_3;
+  delete mp_s_axi_awaddr_converter_3;
+  delete mp_s_axi_awlen_converter_3;
+  delete mp_s_axi_awsize_converter_3;
+  delete mp_s_axi_awburst_converter_3;
+  delete mp_s_axi_awlock_converter_3;
+  delete mp_s_axi_awcache_converter_3;
+  delete mp_s_axi_awprot_converter_3;
+  delete mp_s_axi_awqos_converter_3;
+  delete mp_s_axi_awvalid_converter_3;
+  delete mp_s_axi_awready_converter_3;
+  delete mp_s_axi_wdata_converter_3;
+  delete mp_s_axi_wstrb_converter_3;
+  delete mp_s_axi_wlast_converter_3;
+  delete mp_s_axi_wvalid_converter_3;
+  delete mp_s_axi_wready_converter_3;
+  delete mp_s_axi_bid_converter_3;
+  delete mp_s_axi_bresp_converter_3;
+  delete mp_s_axi_bvalid_converter_3;
+  delete mp_s_axi_bready_converter_3;
+  delete mp_s_axi_arid_converter_3;
+  delete mp_s_axi_araddr_converter_3;
+  delete mp_s_axi_arlen_converter_3;
+  delete mp_s_axi_arsize_converter_3;
+  delete mp_s_axi_arburst_converter_3;
+  delete mp_s_axi_arlock_converter_3;
+  delete mp_s_axi_arcache_converter_3;
+  delete mp_s_axi_arprot_converter_3;
+  delete mp_s_axi_arqos_converter_3;
+  delete mp_s_axi_arvalid_converter_3;
+  delete mp_s_axi_arready_converter_3;
+  delete mp_s_axi_rid_converter_3;
+  delete mp_s_axi_rdata_converter_3;
+  delete mp_s_axi_rresp_converter_3;
+  delete mp_s_axi_rlast_converter_3;
+  delete mp_s_axi_rvalid_converter_3;
+  delete mp_s_axi_rready_converter_3;
 
   delete mp_M03_AXI_transactor;
   delete mp_m_axi_awid_converter_3;

@@ -1,7 +1,7 @@
 //Copyright 1986-2022 Xilinx, Inc. All Rights Reserved.
 //--------------------------------------------------------------------------------
 //Tool Version: Vivado v.2022.2 (win64) Build 3671981 Fri Oct 14 05:00:03 MDT 2022
-//Date        : Mon Nov 23 17:32:44 2026
+//Date        : Sat Nov 28 00:34:57 2026
 //Host        : Taiseer-Laptop running 64-bit major release  (build 9200)
 //Command     : generate_target mb_block_wrapper.bd
 //Design      : mb_block_wrapper
@@ -32,9 +32,48 @@ module mb_block_wrapper
     gpio_usb_keycode_0_tri_o,
     gpio_usb_keycode_1_tri_io,
     gpio_usb_rst_tri_o,
+    img_axi_araddr,
+    img_axi_arburst,
+    img_axi_arcache,
+    img_axi_arid,
+    img_axi_arlen,
+    img_axi_arlock,
+    img_axi_arprot,
+    img_axi_arqos,
+    img_axi_arready,
+    img_axi_arsize,
+    img_axi_arvalid,
+    img_axi_awaddr,
+    img_axi_awburst,
+    img_axi_awcache,
+    img_axi_awid,
+    img_axi_awlen,
+    img_axi_awlock,
+    img_axi_awprot,
+    img_axi_awqos,
+    img_axi_awready,
+    img_axi_awsize,
+    img_axi_awvalid,
+    img_axi_bid,
+    img_axi_bready,
+    img_axi_bresp,
+    img_axi_bvalid,
+    img_axi_rdata,
+    img_axi_rid,
+    img_axi_rlast,
+    img_axi_rready,
+    img_axi_rresp,
+    img_axi_rvalid,
+    img_axi_wdata,
+    img_axi_wlast,
+    img_axi_wready,
+    img_axi_wstrb,
+    img_axi_wvalid,
     reset_rtl_0,
     uart_rxd,
     uart_txd,
+    ui_aresetn,
+    ui_clk,
     usb_spi_miso,
     usb_spi_mosi,
     usb_spi_sclk,
@@ -61,9 +100,48 @@ module mb_block_wrapper
   output [31:0]gpio_usb_keycode_0_tri_o;
   inout [31:0]gpio_usb_keycode_1_tri_io;
   output [0:0]gpio_usb_rst_tri_o;
+  input [31:0]img_axi_araddr;
+  input [1:0]img_axi_arburst;
+  input [3:0]img_axi_arcache;
+  input [3:0]img_axi_arid;
+  input [7:0]img_axi_arlen;
+  input [0:0]img_axi_arlock;
+  input [2:0]img_axi_arprot;
+  input [3:0]img_axi_arqos;
+  output [0:0]img_axi_arready;
+  input [2:0]img_axi_arsize;
+  input [0:0]img_axi_arvalid;
+  input [31:0]img_axi_awaddr;
+  input [1:0]img_axi_awburst;
+  input [3:0]img_axi_awcache;
+  input [3:0]img_axi_awid;
+  input [7:0]img_axi_awlen;
+  input [0:0]img_axi_awlock;
+  input [2:0]img_axi_awprot;
+  input [3:0]img_axi_awqos;
+  output [0:0]img_axi_awready;
+  input [2:0]img_axi_awsize;
+  input [0:0]img_axi_awvalid;
+  output [3:0]img_axi_bid;
+  input [0:0]img_axi_bready;
+  output [1:0]img_axi_bresp;
+  output [0:0]img_axi_bvalid;
+  output [31:0]img_axi_rdata;
+  output [3:0]img_axi_rid;
+  output [0:0]img_axi_rlast;
+  input [0:0]img_axi_rready;
+  output [1:0]img_axi_rresp;
+  output [0:0]img_axi_rvalid;
+  input [31:0]img_axi_wdata;
+  input [0:0]img_axi_wlast;
+  output [0:0]img_axi_wready;
+  input [3:0]img_axi_wstrb;
+  input [0:0]img_axi_wvalid;
   input reset_rtl_0;
   input uart_rxd;
   output uart_txd;
+  output [0:0]ui_aresetn;
+  output ui_clk;
   input usb_spi_miso;
   output usb_spi_mosi;
   output usb_spi_sclk;
@@ -218,9 +296,48 @@ module mb_block_wrapper
   wire [8:8]gpio_usb_keycode_1_tri_t_8;
   wire [9:9]gpio_usb_keycode_1_tri_t_9;
   wire [0:0]gpio_usb_rst_tri_o;
+  wire [31:0]img_axi_araddr;
+  wire [1:0]img_axi_arburst;
+  wire [3:0]img_axi_arcache;
+  wire [3:0]img_axi_arid;
+  wire [7:0]img_axi_arlen;
+  wire [0:0]img_axi_arlock;
+  wire [2:0]img_axi_arprot;
+  wire [3:0]img_axi_arqos;
+  wire [0:0]img_axi_arready;
+  wire [2:0]img_axi_arsize;
+  wire [0:0]img_axi_arvalid;
+  wire [31:0]img_axi_awaddr;
+  wire [1:0]img_axi_awburst;
+  wire [3:0]img_axi_awcache;
+  wire [3:0]img_axi_awid;
+  wire [7:0]img_axi_awlen;
+  wire [0:0]img_axi_awlock;
+  wire [2:0]img_axi_awprot;
+  wire [3:0]img_axi_awqos;
+  wire [0:0]img_axi_awready;
+  wire [2:0]img_axi_awsize;
+  wire [0:0]img_axi_awvalid;
+  wire [3:0]img_axi_bid;
+  wire [0:0]img_axi_bready;
+  wire [1:0]img_axi_bresp;
+  wire [0:0]img_axi_bvalid;
+  wire [31:0]img_axi_rdata;
+  wire [3:0]img_axi_rid;
+  wire [0:0]img_axi_rlast;
+  wire [0:0]img_axi_rready;
+  wire [1:0]img_axi_rresp;
+  wire [0:0]img_axi_rvalid;
+  wire [31:0]img_axi_wdata;
+  wire [0:0]img_axi_wlast;
+  wire [0:0]img_axi_wready;
+  wire [3:0]img_axi_wstrb;
+  wire [0:0]img_axi_wvalid;
   wire reset_rtl_0;
   wire uart_rxd;
   wire uart_txd;
+  wire [0:0]ui_aresetn;
+  wire ui_clk;
   wire usb_spi_miso;
   wire usb_spi_mosi;
   wire usb_spi_sclk;
@@ -411,9 +528,48 @@ module mb_block_wrapper
         .gpio_usb_keycode_1_tri_o({gpio_usb_keycode_1_tri_o_31,gpio_usb_keycode_1_tri_o_30,gpio_usb_keycode_1_tri_o_29,gpio_usb_keycode_1_tri_o_28,gpio_usb_keycode_1_tri_o_27,gpio_usb_keycode_1_tri_o_26,gpio_usb_keycode_1_tri_o_25,gpio_usb_keycode_1_tri_o_24,gpio_usb_keycode_1_tri_o_23,gpio_usb_keycode_1_tri_o_22,gpio_usb_keycode_1_tri_o_21,gpio_usb_keycode_1_tri_o_20,gpio_usb_keycode_1_tri_o_19,gpio_usb_keycode_1_tri_o_18,gpio_usb_keycode_1_tri_o_17,gpio_usb_keycode_1_tri_o_16,gpio_usb_keycode_1_tri_o_15,gpio_usb_keycode_1_tri_o_14,gpio_usb_keycode_1_tri_o_13,gpio_usb_keycode_1_tri_o_12,gpio_usb_keycode_1_tri_o_11,gpio_usb_keycode_1_tri_o_10,gpio_usb_keycode_1_tri_o_9,gpio_usb_keycode_1_tri_o_8,gpio_usb_keycode_1_tri_o_7,gpio_usb_keycode_1_tri_o_6,gpio_usb_keycode_1_tri_o_5,gpio_usb_keycode_1_tri_o_4,gpio_usb_keycode_1_tri_o_3,gpio_usb_keycode_1_tri_o_2,gpio_usb_keycode_1_tri_o_1,gpio_usb_keycode_1_tri_o_0}),
         .gpio_usb_keycode_1_tri_t({gpio_usb_keycode_1_tri_t_31,gpio_usb_keycode_1_tri_t_30,gpio_usb_keycode_1_tri_t_29,gpio_usb_keycode_1_tri_t_28,gpio_usb_keycode_1_tri_t_27,gpio_usb_keycode_1_tri_t_26,gpio_usb_keycode_1_tri_t_25,gpio_usb_keycode_1_tri_t_24,gpio_usb_keycode_1_tri_t_23,gpio_usb_keycode_1_tri_t_22,gpio_usb_keycode_1_tri_t_21,gpio_usb_keycode_1_tri_t_20,gpio_usb_keycode_1_tri_t_19,gpio_usb_keycode_1_tri_t_18,gpio_usb_keycode_1_tri_t_17,gpio_usb_keycode_1_tri_t_16,gpio_usb_keycode_1_tri_t_15,gpio_usb_keycode_1_tri_t_14,gpio_usb_keycode_1_tri_t_13,gpio_usb_keycode_1_tri_t_12,gpio_usb_keycode_1_tri_t_11,gpio_usb_keycode_1_tri_t_10,gpio_usb_keycode_1_tri_t_9,gpio_usb_keycode_1_tri_t_8,gpio_usb_keycode_1_tri_t_7,gpio_usb_keycode_1_tri_t_6,gpio_usb_keycode_1_tri_t_5,gpio_usb_keycode_1_tri_t_4,gpio_usb_keycode_1_tri_t_3,gpio_usb_keycode_1_tri_t_2,gpio_usb_keycode_1_tri_t_1,gpio_usb_keycode_1_tri_t_0}),
         .gpio_usb_rst_tri_o(gpio_usb_rst_tri_o),
+        .img_axi_araddr(img_axi_araddr),
+        .img_axi_arburst(img_axi_arburst),
+        .img_axi_arcache(img_axi_arcache),
+        .img_axi_arid(img_axi_arid),
+        .img_axi_arlen(img_axi_arlen),
+        .img_axi_arlock(img_axi_arlock),
+        .img_axi_arprot(img_axi_arprot),
+        .img_axi_arqos(img_axi_arqos),
+        .img_axi_arready(img_axi_arready),
+        .img_axi_arsize(img_axi_arsize),
+        .img_axi_arvalid(img_axi_arvalid),
+        .img_axi_awaddr(img_axi_awaddr),
+        .img_axi_awburst(img_axi_awburst),
+        .img_axi_awcache(img_axi_awcache),
+        .img_axi_awid(img_axi_awid),
+        .img_axi_awlen(img_axi_awlen),
+        .img_axi_awlock(img_axi_awlock),
+        .img_axi_awprot(img_axi_awprot),
+        .img_axi_awqos(img_axi_awqos),
+        .img_axi_awready(img_axi_awready),
+        .img_axi_awsize(img_axi_awsize),
+        .img_axi_awvalid(img_axi_awvalid),
+        .img_axi_bid(img_axi_bid),
+        .img_axi_bready(img_axi_bready),
+        .img_axi_bresp(img_axi_bresp),
+        .img_axi_bvalid(img_axi_bvalid),
+        .img_axi_rdata(img_axi_rdata),
+        .img_axi_rid(img_axi_rid),
+        .img_axi_rlast(img_axi_rlast),
+        .img_axi_rready(img_axi_rready),
+        .img_axi_rresp(img_axi_rresp),
+        .img_axi_rvalid(img_axi_rvalid),
+        .img_axi_wdata(img_axi_wdata),
+        .img_axi_wlast(img_axi_wlast),
+        .img_axi_wready(img_axi_wready),
+        .img_axi_wstrb(img_axi_wstrb),
+        .img_axi_wvalid(img_axi_wvalid),
         .reset_rtl_0(reset_rtl_0),
         .uart_rxd(uart_rxd),
         .uart_txd(uart_txd),
+        .ui_aresetn(ui_aresetn),
+        .ui_clk(ui_clk),
         .usb_spi_miso(usb_spi_miso),
         .usb_spi_mosi(usb_spi_mosi),
         .usb_spi_sclk(usb_spi_sclk),

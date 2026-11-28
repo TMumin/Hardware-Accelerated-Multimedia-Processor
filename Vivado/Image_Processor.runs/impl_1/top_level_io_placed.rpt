@@ -1,7 +1,7 @@
 Copyright 1986-2022 Xilinx, Inc. All Rights Reserved.
 -------------------------------------------------------------------------------------------------
 | Tool Version              : Vivado v.2022.2 (win64) Build 3671981 Fri Oct 14 05:00:03 MDT 2022
-| Date                      : Tue Nov 24 20:40:50 2026
+| Date                      : Sat Nov 28 09:38:51 2026
 | Host                      : Taiseer-Laptop running 64-bit major release  (build 9200)
 | Command                   : report_io -file top_level_io_placed.rpt
 | Design                    : top_level
@@ -25,7 +25,7 @@ Table of Contents
 +---------------+
 | Total User IO |
 +---------------+
-|            66 |
+|            70 |
 +---------------+
 
 
@@ -248,7 +248,7 @@ Table of Contents
 | M13        |                       | High Range | IO_L6P_T0_FCS_B_14           | User IO     |              |      14 |            |      |                      |                      |         |            |           |          |          |                  |              |                   |              |
 | M14        |                       | High Range | IO_L5P_T0_D06_14             | User IO     |              |      14 |            |      |                      |                      |         |            |           |          |          |                  |              |                   |              |
 | M15        |                       | High Range | IO_L2N_T0_D03_14             | User IO     |              |      14 |            |      |                      |                      |         |            |           |          |          |                  |              |                   |              |
-| M16        |                       | High Range | IO_L7P_T1_D09_14             | User IO     |              |      14 |            |      |                      |                      |         |            |           |          |          |                  |              |                   |              |
+| M16        | sd_miso               | High Range | IO_L7P_T1_D09_14             | INPUT       | LVCMOS33     |      14 |            |      |                      |                 NONE |         | FIXED      | PULLUP    |          |          | NONE             |              |                   |              |
 | M17        |                       | High Range | IO_L7N_T1_D10_14             | User IO     |              |      14 |            |      |                      |                      |         |            |           |          |          |                  |              |                   |              |
 | M18        |                       | High Range | IO_L8P_T1_D11_14             | User IO     |              |      14 |            |      |                      |                      |         |            |           |          |          |                  |              |                   |              |
 | N1         | ddr3_dq[11]           | High Range | IO_L8N_T1_34                 | BIDIR       | SSTL135      |      34 |            | FAST |     UNTUNED_SPLIT_50 |            FP_VTT_50 |         | FIXED      |           |          | Internal | NONE             |              |                   |              |
@@ -268,7 +268,7 @@ Table of Contents
 | N15        | Clk                   | High Range | IO_L12P_T1_MRCC_14           | INPUT       | LVCMOS33     |      14 |            |      |                      |                 NONE |         | FIXED      |           |          |          | NONE             |              |                   |              |
 | N16        |                       |            | GND                          | GND         |              |         |            |      |                      |                      |     0.0 |            |           |          |          |                  |              |                   |              |
 | N17        |                       | High Range | VCCO_14                      | VCCO        |              |      14 |            |      |                      |                      |    3.30 |            |           |          |          |                  |              |                   |              |
-| N18        |                       | High Range | IO_L8N_T1_D12_14             | User IO     |              |      14 |            |      |                      |                      |         |            |           |          |          |                  |              |                   |              |
+| N18        | sd_cs_n               | High Range | IO_L8N_T1_D12_14             | OUTPUT      | LVCMOS33     |      14 |         12 | SLOW |                      |            FP_VTT_50 |         | FIXED      |           |          |          | NONE             |              |                   |              |
 | P1         | ddr3_dq[10]           | High Range | IO_L11N_T1_SRCC_34           | BIDIR       | SSTL135      |      34 |            | FAST |     UNTUNED_SPLIT_50 |            FP_VTT_50 |         | FIXED      |           |          | Internal | NONE             |              |                   |              |
 | P2         | ddr3_dq[14]           | High Range | IO_L11P_T1_SRCC_34           | BIDIR       | SSTL135      |      34 |            | FAST |     UNTUNED_SPLIT_50 |            FP_VTT_50 |         | FIXED      |           |          | Internal | NONE             |              |                   |              |
 | P3         |                       |            | GND                          | GND         |              |         |            |      |                      |                      |     0.0 |            |           |          |          |                  |              |                   |              |
@@ -285,8 +285,8 @@ Table of Contents
 | P14        |                       | High Range | IO_L11P_T1_SRCC_14           | User IO     |              |      14 |            |      |                      |                      |         |            |           |          |          |                  |              |                   |              |
 | P15        |                       | High Range | IO_L11N_T1_SRCC_14           | User IO     |              |      14 |            |      |                      |                      |         |            |           |          |          |                  |              |                   |              |
 | P16        |                       | High Range | IO_L12N_T1_MRCC_14           | User IO     |              |      14 |            |      |                      |                      |         |            |           |          |          |                  |              |                   |              |
-| P17        |                       | High Range | IO_L9P_T1_DQS_14             | User IO     |              |      14 |            |      |                      |                      |         |            |           |          |          |                  |              |                   |              |
-| P18        |                       | High Range | IO_L9N_T1_DQS_D13_14         | User IO     |              |      14 |            |      |                      |                      |         |            |           |          |          |                  |              |                   |              |
+| P17        | sd_mosi               | High Range | IO_L9P_T1_DQS_14             | OUTPUT      | LVCMOS33     |      14 |         12 | SLOW |                      |            FP_VTT_50 |         | FIXED      |           |          |          | NONE             |              |                   |              |
+| P18        | sd_sclk               | High Range | IO_L9N_T1_DQS_D13_14         | OUTPUT      | LVCMOS33     |      14 |         12 | SLOW |                      |            FP_VTT_50 |         | FIXED      |           |          |          | NONE             |              |                   |              |
 | R1         |                       | High Range | IO_L12N_T1_MRCC_34           | User IO     |              |      34 |            |      |                      |                      |         |            |           |          |          |                  |              |                   |              |
 | R2         | ddr3_dq[12]           | High Range | IO_L12P_T1_MRCC_34           | BIDIR       | SSTL135      |      34 |            | FAST |     UNTUNED_SPLIT_50 |            FP_VTT_50 |         | FIXED      |           |          | Internal | NONE             |              |                   |              |
 | R3         | ddr3_ba[2]            | High Range | IO_L13P_T2_MRCC_34           | OUTPUT      | SSTL135      |      34 |            | FAST |                      |            FP_VTT_50 |         | FIXED      |           |          |          | NONE             |              |                   |              |

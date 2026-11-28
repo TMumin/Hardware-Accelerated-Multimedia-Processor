@@ -68,44 +68,44 @@ typedef bit bit_as_bool;
 module mb_block_xbar_1 (
   input bit_as_bool aclk,
   input bit_as_bool aresetn,
-  input bit [5 : 0] s_axi_awid,
-  input bit [95 : 0] s_axi_awaddr,
-  input bit [23 : 0] s_axi_awlen,
-  input bit [8 : 0] s_axi_awsize,
-  input bit [5 : 0] s_axi_awburst,
-  input bit [2 : 0] s_axi_awlock,
-  input bit [11 : 0] s_axi_awcache,
-  input bit [8 : 0] s_axi_awprot,
-  input bit [11 : 0] s_axi_awqos,
-  input bit [2 : 0] s_axi_awvalid,
-  output bit [2 : 0] s_axi_awready,
-  input bit [95 : 0] s_axi_wdata,
-  input bit [11 : 0] s_axi_wstrb,
-  input bit [2 : 0] s_axi_wlast,
-  input bit [2 : 0] s_axi_wvalid,
-  output bit [2 : 0] s_axi_wready,
-  output bit [5 : 0] s_axi_bid,
-  output bit [5 : 0] s_axi_bresp,
-  output bit [2 : 0] s_axi_bvalid,
-  input bit [2 : 0] s_axi_bready,
-  input bit [5 : 0] s_axi_arid,
-  input bit [95 : 0] s_axi_araddr,
-  input bit [23 : 0] s_axi_arlen,
-  input bit [8 : 0] s_axi_arsize,
-  input bit [5 : 0] s_axi_arburst,
-  input bit [2 : 0] s_axi_arlock,
-  input bit [11 : 0] s_axi_arcache,
-  input bit [8 : 0] s_axi_arprot,
-  input bit [11 : 0] s_axi_arqos,
-  input bit [2 : 0] s_axi_arvalid,
-  output bit [2 : 0] s_axi_arready,
-  output bit [5 : 0] s_axi_rid,
-  output bit [95 : 0] s_axi_rdata,
-  output bit [5 : 0] s_axi_rresp,
-  output bit [2 : 0] s_axi_rlast,
-  output bit [2 : 0] s_axi_rvalid,
-  input bit [2 : 0] s_axi_rready,
-  output bit [17 : 0] m_axi_awid,
+  input bit [15 : 0] s_axi_awid,
+  input bit [127 : 0] s_axi_awaddr,
+  input bit [31 : 0] s_axi_awlen,
+  input bit [11 : 0] s_axi_awsize,
+  input bit [7 : 0] s_axi_awburst,
+  input bit [3 : 0] s_axi_awlock,
+  input bit [15 : 0] s_axi_awcache,
+  input bit [11 : 0] s_axi_awprot,
+  input bit [15 : 0] s_axi_awqos,
+  input bit [3 : 0] s_axi_awvalid,
+  output bit [3 : 0] s_axi_awready,
+  input bit [127 : 0] s_axi_wdata,
+  input bit [15 : 0] s_axi_wstrb,
+  input bit [3 : 0] s_axi_wlast,
+  input bit [3 : 0] s_axi_wvalid,
+  output bit [3 : 0] s_axi_wready,
+  output bit [15 : 0] s_axi_bid,
+  output bit [7 : 0] s_axi_bresp,
+  output bit [3 : 0] s_axi_bvalid,
+  input bit [3 : 0] s_axi_bready,
+  input bit [15 : 0] s_axi_arid,
+  input bit [127 : 0] s_axi_araddr,
+  input bit [31 : 0] s_axi_arlen,
+  input bit [11 : 0] s_axi_arsize,
+  input bit [7 : 0] s_axi_arburst,
+  input bit [3 : 0] s_axi_arlock,
+  input bit [15 : 0] s_axi_arcache,
+  input bit [11 : 0] s_axi_arprot,
+  input bit [15 : 0] s_axi_arqos,
+  input bit [3 : 0] s_axi_arvalid,
+  output bit [3 : 0] s_axi_arready,
+  output bit [15 : 0] s_axi_rid,
+  output bit [127 : 0] s_axi_rdata,
+  output bit [7 : 0] s_axi_rresp,
+  output bit [3 : 0] s_axi_rlast,
+  output bit [3 : 0] s_axi_rvalid,
+  input bit [3 : 0] s_axi_rready,
+  output bit [35 : 0] m_axi_awid,
   output bit [287 : 0] m_axi_awaddr,
   output bit [71 : 0] m_axi_awlen,
   output bit [26 : 0] m_axi_awsize,
@@ -122,11 +122,11 @@ module mb_block_xbar_1 (
   output bit [8 : 0] m_axi_wlast,
   output bit [8 : 0] m_axi_wvalid,
   input bit [8 : 0] m_axi_wready,
-  input bit [17 : 0] m_axi_bid,
+  input bit [35 : 0] m_axi_bid,
   input bit [17 : 0] m_axi_bresp,
   input bit [8 : 0] m_axi_bvalid,
   output bit [8 : 0] m_axi_bready,
-  output bit [17 : 0] m_axi_arid,
+  output bit [35 : 0] m_axi_arid,
   output bit [287 : 0] m_axi_araddr,
   output bit [71 : 0] m_axi_arlen,
   output bit [26 : 0] m_axi_arsize,
@@ -138,7 +138,7 @@ module mb_block_xbar_1 (
   output bit [35 : 0] m_axi_arqos,
   output bit [8 : 0] m_axi_arvalid,
   input bit [8 : 0] m_axi_arready,
-  input bit [17 : 0] m_axi_rid,
+  input bit [35 : 0] m_axi_rid,
   input bit [287 : 0] m_axi_rdata,
   input bit [17 : 0] m_axi_rresp,
   input bit [8 : 0] m_axi_rlast,
@@ -155,44 +155,44 @@ module mb_block_xbar_1 (aclk,aresetn,s_axi_awid,s_axi_awaddr,s_axi_awlen,s_axi_a
 *);
   input bit aclk;
   input bit aresetn;
-  input bit [5 : 0] s_axi_awid;
-  input bit [95 : 0] s_axi_awaddr;
-  input bit [23 : 0] s_axi_awlen;
-  input bit [8 : 0] s_axi_awsize;
-  input bit [5 : 0] s_axi_awburst;
-  input bit [2 : 0] s_axi_awlock;
-  input bit [11 : 0] s_axi_awcache;
-  input bit [8 : 0] s_axi_awprot;
-  input bit [11 : 0] s_axi_awqos;
-  input bit [2 : 0] s_axi_awvalid;
-  output wire [2 : 0] s_axi_awready;
-  input bit [95 : 0] s_axi_wdata;
-  input bit [11 : 0] s_axi_wstrb;
-  input bit [2 : 0] s_axi_wlast;
-  input bit [2 : 0] s_axi_wvalid;
-  output wire [2 : 0] s_axi_wready;
-  output wire [5 : 0] s_axi_bid;
-  output wire [5 : 0] s_axi_bresp;
-  output wire [2 : 0] s_axi_bvalid;
-  input bit [2 : 0] s_axi_bready;
-  input bit [5 : 0] s_axi_arid;
-  input bit [95 : 0] s_axi_araddr;
-  input bit [23 : 0] s_axi_arlen;
-  input bit [8 : 0] s_axi_arsize;
-  input bit [5 : 0] s_axi_arburst;
-  input bit [2 : 0] s_axi_arlock;
-  input bit [11 : 0] s_axi_arcache;
-  input bit [8 : 0] s_axi_arprot;
-  input bit [11 : 0] s_axi_arqos;
-  input bit [2 : 0] s_axi_arvalid;
-  output wire [2 : 0] s_axi_arready;
-  output wire [5 : 0] s_axi_rid;
-  output wire [95 : 0] s_axi_rdata;
-  output wire [5 : 0] s_axi_rresp;
-  output wire [2 : 0] s_axi_rlast;
-  output wire [2 : 0] s_axi_rvalid;
-  input bit [2 : 0] s_axi_rready;
-  output wire [17 : 0] m_axi_awid;
+  input bit [15 : 0] s_axi_awid;
+  input bit [127 : 0] s_axi_awaddr;
+  input bit [31 : 0] s_axi_awlen;
+  input bit [11 : 0] s_axi_awsize;
+  input bit [7 : 0] s_axi_awburst;
+  input bit [3 : 0] s_axi_awlock;
+  input bit [15 : 0] s_axi_awcache;
+  input bit [11 : 0] s_axi_awprot;
+  input bit [15 : 0] s_axi_awqos;
+  input bit [3 : 0] s_axi_awvalid;
+  output wire [3 : 0] s_axi_awready;
+  input bit [127 : 0] s_axi_wdata;
+  input bit [15 : 0] s_axi_wstrb;
+  input bit [3 : 0] s_axi_wlast;
+  input bit [3 : 0] s_axi_wvalid;
+  output wire [3 : 0] s_axi_wready;
+  output wire [15 : 0] s_axi_bid;
+  output wire [7 : 0] s_axi_bresp;
+  output wire [3 : 0] s_axi_bvalid;
+  input bit [3 : 0] s_axi_bready;
+  input bit [15 : 0] s_axi_arid;
+  input bit [127 : 0] s_axi_araddr;
+  input bit [31 : 0] s_axi_arlen;
+  input bit [11 : 0] s_axi_arsize;
+  input bit [7 : 0] s_axi_arburst;
+  input bit [3 : 0] s_axi_arlock;
+  input bit [15 : 0] s_axi_arcache;
+  input bit [11 : 0] s_axi_arprot;
+  input bit [15 : 0] s_axi_arqos;
+  input bit [3 : 0] s_axi_arvalid;
+  output wire [3 : 0] s_axi_arready;
+  output wire [15 : 0] s_axi_rid;
+  output wire [127 : 0] s_axi_rdata;
+  output wire [7 : 0] s_axi_rresp;
+  output wire [3 : 0] s_axi_rlast;
+  output wire [3 : 0] s_axi_rvalid;
+  input bit [3 : 0] s_axi_rready;
+  output wire [35 : 0] m_axi_awid;
   output wire [287 : 0] m_axi_awaddr;
   output wire [71 : 0] m_axi_awlen;
   output wire [26 : 0] m_axi_awsize;
@@ -209,11 +209,11 @@ module mb_block_xbar_1 (aclk,aresetn,s_axi_awid,s_axi_awaddr,s_axi_awlen,s_axi_a
   output wire [8 : 0] m_axi_wlast;
   output wire [8 : 0] m_axi_wvalid;
   input bit [8 : 0] m_axi_wready;
-  input bit [17 : 0] m_axi_bid;
+  input bit [35 : 0] m_axi_bid;
   input bit [17 : 0] m_axi_bresp;
   input bit [8 : 0] m_axi_bvalid;
   output wire [8 : 0] m_axi_bready;
-  output wire [17 : 0] m_axi_arid;
+  output wire [35 : 0] m_axi_arid;
   output wire [287 : 0] m_axi_araddr;
   output wire [71 : 0] m_axi_arlen;
   output wire [26 : 0] m_axi_arsize;
@@ -225,7 +225,7 @@ module mb_block_xbar_1 (aclk,aresetn,s_axi_awid,s_axi_awaddr,s_axi_awlen,s_axi_a
   output wire [35 : 0] m_axi_arqos;
   output wire [8 : 0] m_axi_arvalid;
   input bit [8 : 0] m_axi_arready;
-  input bit [17 : 0] m_axi_rid;
+  input bit [35 : 0] m_axi_rid;
   input bit [287 : 0] m_axi_rdata;
   input bit [17 : 0] m_axi_rresp;
   input bit [8 : 0] m_axi_rlast;

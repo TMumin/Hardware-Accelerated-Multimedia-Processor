@@ -1,6 +1,6 @@
-20:51:06 **** Incremental Build of configuration Debug for project processor_system ****
+13:19:07 **** Incremental Build of configuration Debug for project processor_system ****
 make all 
 Skipping SD card image generation. Reason: "The system project only has applications for microblaze processors."
 
-20:51:06 Build Finished (took 205ms)
+13:19:08 Build Finished (took 225ms)
 
