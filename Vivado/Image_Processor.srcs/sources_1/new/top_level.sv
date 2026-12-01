@@ -1,4 +1,5 @@
 `timescale 1ns / 1ps
+// Module Name: top_level
 `define CONV_GPIO
 
 module top_level(
@@ -89,8 +90,9 @@ module top_level(
     logic [9:0]  drawX_n, drawY_n;
     logic [11:0] pix_w;
     
-    assign drawX_n = (drawX == 10'd639) ? 10'd639 : drawX + 10'd1;
-    assign drawY_n = (drawY == 10'd479) ? 10'd479 : drawY + 10'd1;
+    logic en_w, shift_w;                        // window enables, aligned with the look-ahead pixel (t=1)
+    window_feed window_feed_i(.clk(clk_25MHz), .drawX(drawX), .drawY(drawY),
+                              .drawX_n(drawX_n), .drawY_n(drawY_n), .en_w(en_w), .shift_w(shift_w));
     
     // AXI master to DDR3 (through the block design interconnect)
     logic        ui_clk, ui_aresetn;
@@ -218,12 +220,12 @@ module top_level(
     
     logic [7:0] keycode, keycode_meta, keycode_last, keycode_prev;
     // ---- SD gallery: 10 images (keys 1..9,0), 640x480, loaded from the SD card into DDR3 at boot ----
-    logic        sd_push_en, sd_push_full, sd_done, sd_error, img_ready;
+    logic        sd_push_en, sd_push_full, sd_done, sd_error, img_ready, img_restart;
     logic [31:0] sd_push_data;
     logic [3:0]  img_sel = 4'd0;                 // default: image 1
 
     sd_image_loader #(.NIMG(10), .SECT_PER_IMG(1200), .BASE_SECTOR(32'd0), .SDHC(1'b1)) sd_loader_i (
-        .clk(clk_25MHz), .rst(reset_ah | ~locked),
+        .clk(clk_25MHz), .rst(reset_ah | ~locked | img_restart),    // restart the load if the DDR side was reset
         .push_en(sd_push_en), .push_data(sd_push_data), .full(sd_push_full),
         .done(sd_done), .error(sd_error),
         .sd_cs_n(sd_cs_n), .sd_sclk(sd_sclk), .sd_mosi(sd_mosi), .sd_miso(sd_miso)
@@ -232,7 +234,7 @@ module top_level(
     ddr_image_src #(.NIMG(10), .IMG_BASE(32'h8700_0000)) img_src_i (
         .clk_vid(clk_25MHz), .rst_vid(reset_ah | ~locked),
         .drawX(drawX), .drawX_n(drawX_n), .drawY(drawY), .drawY_n(drawY_n),
-        .img_sel(img_sel), .pix(pix), .pix_w(pix_w), .ready(img_ready),
+        .img_sel(img_sel), .pix(pix), .pix_w(pix_w), .ready(img_ready), .restart(img_restart),
         .push_en(sd_push_en), .push_data(sd_push_data), .push_full(sd_push_full),
         .aclk(ui_clk), .aresetn(ui_aresetn),
         .m_axi_awaddr(img_axi_awaddr), .m_axi_awlen(img_axi_awlen), .m_axi_awsize(img_axi_awsize), .m_axi_awburst(img_axi_awburst),
@@ -286,7 +288,7 @@ module top_level(
     window_generator window_generator_i(
         .clk(clk_25MHz),
         .rst(reset_ah),
-        .en(vde_1),
+        .en(en_w), .shift_en(shift_w),
         .din(gray_d),
         .p0(p0_s),
         .p1(p1_s),
@@ -321,7 +323,7 @@ module top_level(
     
     //Final edge processing for Sobel
     always_ff @(posedge clk_25MHz) begin
-        border <= (drawX_d < 2) || (drawY_d < 2);
+        border <= 1'b0;                                  // edges are replicated now, no pass-through border
     end
     
     assign edge_actual = border ? 0 : edge_out;
@@ -335,7 +337,7 @@ module top_level(
     window_generator window_generator_r(
         .clk(clk_25MHz),
         .rst(reset_ah),
-        .en(vde_1),
+        .en(en_w), .shift_en(shift_w),
         .din(pix_w[11:8]),
         .p0(p0_r),
         .p1(p1_r),
@@ -350,7 +352,7 @@ module top_level(
     window_generator window_generator_g(
         .clk(clk_25MHz),
         .rst(reset_ah),
-        .en(vde_1),
+        .en(en_w), .shift_en(shift_w),
         .din(pix_w[7:4]),
         .p0(p0_g),
         .p1(p1_g),
@@ -365,7 +367,7 @@ module top_level(
     window_generator window_generator_b(
         .clk(clk_25MHz),
         .rst(reset_ah),
-        .en(vde_1),
+        .en(en_w), .shift_en(shift_w),
         .din(pix_w[3:0]),
         .p0(p0_b),
         .p1(p1_b),

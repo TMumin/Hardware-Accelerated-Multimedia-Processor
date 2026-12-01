@@ -14,6 +14,7 @@ module ddr_image_src #(
     input  logic [3:0]  img_sel,
     output logic [11:0] pix, pix_w,
     output logic        ready,                            // selected image is fully in DDR3
+    output logic        restart,                          // DDR-side reset seen: the loader must start over
     // loader side (clk_vid)
     input  logic        push_en,
     input  logic [31:0] push_data,
@@ -35,8 +36,14 @@ module ddr_image_src #(
     logic rst_ui;
     assign rst_ui = ~aresetn;
 
+    // If the DDR-side reset fires at any time (e.g. when Vitis resets the MicroBlaze system), everything already
+    // written is lost, so the SD load has to restart from the beginning. Held in reset while aresetn is low.
+    (* ASYNC_REG = "TRUE" *) logic [1:0] ur_s = 2'b11;
+    always_ff @(posedge clk_vid) ur_s <= {ur_s[0], ~aresetn};
+    assign restart = ur_s[1];
+
     async_fifo #(.DW(32), .AW(8)) wr_fifo (
-        .wclk(clk_vid), .wrst(rst_vid), .wr_en(push_en), .wr_data(push_data), .full(push_full),
+        .wclk(clk_vid), .wrst(rst_vid | restart), .wr_en(push_en), .wr_data(push_data), .full(push_full),
         .rclk(aclk), .rrst(rst_ui), .rd_en(ff_rd), .rd_data(ff_data), .empty(ff_empty), .rd_level(ff_level)
     );
 
@@ -65,22 +72,22 @@ module ddr_image_src #(
     );
 
     // ---------------- line requests (clk_vid -> aclk) ----------------
-    // At the start of display line y, fetch image line y+2 (mod 525) if it is a visible line (0..479).
-    // That also preloads lines 0 and 1 during the last two blanking lines.
+    // At the start of display line y, fetch image line y+2 (y = 0..477). Rows 0 and 1 are preloaded earlier, at
+    // lines 520 and 521, because the window feed reads row 0 during the two priming lines 523/524.
     logic [3:0]  sel_frame;
     logic        req_tog;
     logic [8:0]  req_line_v;
     logic [3:0]  req_img_v;
     wire         ls = (drawX == 10'd0);
-    wire [10:0]  t0 = {1'b0, drawY} + 11'd2;
-    wire [10:0]  tgt = (t0 >= 11'd525) ? (t0 - 11'd525) : t0;
+    wire [10:0]  tgt   = (drawY == 10'd520) ? 11'd0 : (drawY == 10'd521) ? 11'd1 : ({1'b0, drawY} + 11'd2);
+    wire         do_rq = (drawY == 10'd520) || (drawY == 10'd521) || (drawY <= 10'd477);
 
     always_ff @(posedge clk_vid) begin
         if (rst_vid) begin
             sel_frame <= 4'd0; req_tog <= 1'b0; req_line_v <= '0; req_img_v <= '0;
         end else if (ls) begin
-            if (drawY == 10'd522) sel_frame <= (img_sel >= NIMG[3:0]) ? 4'd0 : img_sel;
-            if (tgt < 11'd480) begin
+            if (drawY == 10'd519) sel_frame <= (img_sel >= NIMG[3:0]) ? 4'd0 : img_sel;
+            if (do_rq) begin
                 req_line_v <= tgt[8:0];
                 req_img_v  <= sel_frame;
                 req_tog    <= ~req_tog;

@@ -451,3 +451,407 @@ con
 13:19:07 INFO  : The hardware specification used by project 'processor' is out of sync with the platform. Resource files extracted from the hardware specification will be updated.
 13:19:07 INFO  : The file 'C:\Users\taise\Desktop\Homework\SEM_3\ECE_385\Image_Processor\Vitis\processor\_ide\bitstream\top_level.bit' stored in project is removed.
 13:19:07 INFO  : The updated bitstream files are copied from platform to folder 'C:\Users\taise\Desktop\Homework\SEM_3\ECE_385\Image_Processor\Vitis\processor\_ide\bitstream' in project 'processor'.
+17:21:37 DEBUG : Logs will be stored at 'C:/Users/taise/Desktop/Homework/SEM_3/ECE_385/Image_Processor/Vitis/IDE.log'.
+17:21:38 INFO  : Launching XSCT server: xsct.bat -n  -interactive C:\Users\taise\Desktop\Homework\SEM_3\ECE_385\Image_Processor\Vitis\temp_xsdb_launch_script.tcl
+17:21:43 INFO  : Registering command handlers for Vitis TCF services
+17:21:43 INFO  : Platform repository initialization has completed.
+17:21:44 INFO  : XSCT server has started successfully.
+17:21:44 INFO  : Successfully done setting XSCT server connection channel  
+17:21:44 INFO  : plnx-install-location is set to ''
+17:21:52 INFO  : Successfully done setting workspace for the tool. 
+17:21:52 INFO  : Successfully done query RDI_DATADIR 
+17:26:44 INFO  : Connected to target on host '127.0.0.1' and port '3121'.
+17:26:44 INFO  : Jtag cable 'RealDigital Boo 887100000004A' is selected.
+17:26:44 INFO  : 'jtag frequency' command is executed.
+17:26:45 INFO  : 'targets -set -filter {jtag_cable_name =~ "RealDigital Boo 887100000004A" && level==0 && jtag_device_ctx=="jsn1-0362f093-0"}' command is executed.
+17:26:46 INFO  : Device configured successfully with "C:/Users/taise/Desktop/Homework/SEM_3/ECE_385/Image_Processor/Vitis/processor/_ide/bitstream/top_level.bit"
+17:26:46 INFO  : Context for processor 'microblaze_0' is selected.
+17:26:46 INFO  : Hardware design and registers information is loaded from 'C:/Users/taise/Desktop/Homework/SEM_3/ECE_385/Image_Processor/Vitis/top_level/export/top_level/hw/top_level.xsa'.
+17:26:46 INFO  : 'configparams mdm-detect-bscan-mask 2' command is executed.
+17:26:46 INFO  : Context for processor 'microblaze_0' is selected.
+17:26:46 INFO  : System reset is completed.
+17:26:49 INFO  : 'after 3000' command is executed.
+17:26:49 INFO  : Context for processor 'microblaze_0' is selected.
+17:26:50 INFO  : The application 'C:/Users/taise/Desktop/Homework/SEM_3/ECE_385/Image_Processor/Vitis/processor/Debug/processor.elf' is downloaded to processor 'microblaze_0'.
+17:26:50 INFO  : ----------------XSDB Script----------------
+connect -url tcp:127.0.0.1:3121
+targets -set -filter {jtag_cable_name =~ "RealDigital Boo 887100000004A" && level==0 && jtag_device_ctx=="jsn1-0362f093-0"}
+fpga -file C:/Users/taise/Desktop/Homework/SEM_3/ECE_385/Image_Processor/Vitis/processor/_ide/bitstream/top_level.bit
+targets -set -nocase -filter {name =~ "*microblaze*#0" && bscan=="USER2" }
+loadhw -hw C:/Users/taise/Desktop/Homework/SEM_3/ECE_385/Image_Processor/Vitis/top_level/export/top_level/hw/top_level.xsa -regs
+configparams mdm-detect-bscan-mask 2
+targets -set -nocase -filter {name =~ "*microblaze*#0" && bscan=="USER2" }
+rst -system
+after 3000
+targets -set -nocase -filter {name =~ "*microblaze*#0" && bscan=="USER2" }
+dow C:/Users/taise/Desktop/Homework/SEM_3/ECE_385/Image_Processor/Vitis/processor/Debug/processor.elf
+----------------End of Script----------------
+
+17:26:50 INFO  : Context for processor 'microblaze_0' is selected.
+17:26:50 INFO  : 'con' command is executed.
+17:26:50 INFO  : ----------------XSDB Script (After Launch)----------------
+targets -set -nocase -filter {name =~ "*microblaze*#0" && bscan=="USER2" }
+con
+----------------End of Script----------------
+
+17:26:50 INFO  : Disconnected from the channel tcfchan#1.
+17:27:58 INFO  : Connected to target on host '127.0.0.1' and port '3121'.
+17:27:58 INFO  : Jtag cable 'RealDigital Boo 887100000004A' is selected.
+17:27:58 INFO  : 'jtag frequency' command is executed.
+17:27:58 INFO  : 'targets -set -filter {jtag_cable_name =~ "RealDigital Boo 887100000004A" && level==0 && jtag_device_ctx=="jsn1-0362f093-0"}' command is executed.
+17:27:59 INFO  : Device configured successfully with "C:/Users/taise/Desktop/Homework/SEM_3/ECE_385/Image_Processor/Vitis/processor/_ide/bitstream/top_level.bit"
+17:27:59 INFO  : Context for processor 'microblaze_0' is selected.
+17:28:00 INFO  : Hardware design and registers information is loaded from 'C:/Users/taise/Desktop/Homework/SEM_3/ECE_385/Image_Processor/Vitis/top_level/export/top_level/hw/top_level.xsa'.
+17:28:00 INFO  : 'configparams mdm-detect-bscan-mask 2' command is executed.
+17:28:00 INFO  : Context for processor 'microblaze_0' is selected.
+17:28:00 INFO  : System reset is completed.
+17:28:03 INFO  : 'after 3000' command is executed.
+17:28:03 INFO  : Context for processor 'microblaze_0' is selected.
+17:28:04 INFO  : The application 'C:/Users/taise/Desktop/Homework/SEM_3/ECE_385/Image_Processor/Vitis/processor/Debug/processor.elf' is downloaded to processor 'microblaze_0'.
+17:28:04 INFO  : ----------------XSDB Script----------------
+connect -url tcp:127.0.0.1:3121
+targets -set -filter {jtag_cable_name =~ "RealDigital Boo 887100000004A" && level==0 && jtag_device_ctx=="jsn1-0362f093-0"}
+fpga -file C:/Users/taise/Desktop/Homework/SEM_3/ECE_385/Image_Processor/Vitis/processor/_ide/bitstream/top_level.bit
+targets -set -nocase -filter {name =~ "*microblaze*#0" && bscan=="USER2" }
+loadhw -hw C:/Users/taise/Desktop/Homework/SEM_3/ECE_385/Image_Processor/Vitis/top_level/export/top_level/hw/top_level.xsa -regs
+configparams mdm-detect-bscan-mask 2
+targets -set -nocase -filter {name =~ "*microblaze*#0" && bscan=="USER2" }
+rst -system
+after 3000
+targets -set -nocase -filter {name =~ "*microblaze*#0" && bscan=="USER2" }
+dow C:/Users/taise/Desktop/Homework/SEM_3/ECE_385/Image_Processor/Vitis/processor/Debug/processor.elf
+----------------End of Script----------------
+
+17:28:04 INFO  : Context for processor 'microblaze_0' is selected.
+17:28:04 INFO  : 'con' command is executed.
+17:28:04 INFO  : ----------------XSDB Script (After Launch)----------------
+targets -set -nocase -filter {name =~ "*microblaze*#0" && bscan=="USER2" }
+con
+----------------End of Script----------------
+
+17:28:04 INFO  : Disconnected from the channel tcfchan#2.
+17:28:43 DEBUG : Logs will be stored at 'C:/Users/taise/Desktop/Homework/SEM_3/ECE_385/Image_Processor/Vitis/IDE.log'.
+17:28:44 INFO  : Launching XSCT server: xsct.bat -n  -interactive C:\Users\taise\Desktop\Homework\SEM_3\ECE_385\Image_Processor\Vitis\temp_xsdb_launch_script.tcl
+17:28:48 INFO  : XSCT server has started successfully.
+17:28:48 INFO  : Successfully done setting XSCT server connection channel  
+17:28:48 INFO  : plnx-install-location is set to ''
+17:28:48 INFO  : Successfully done setting workspace for the tool. 
+17:28:49 INFO  : Registering command handlers for Vitis TCF services
+17:28:50 INFO  : Platform repository initialization has completed.
+17:28:50 INFO  : Successfully done query RDI_DATADIR 
+17:29:04 INFO  : Hardware specification for platform project 'top_level' is updated.
+17:29:25 INFO  : Result from executing command 'getProjects': top_level
+17:29:25 INFO  : Result from executing command 'getPlatforms': top_level|C:/Users/taise/Desktop/Homework/SEM_3/ECE_385/Image_Processor/Vitis/top_level/export/top_level/top_level.xpfm
+17:29:25 INFO  : Checking for BSP changes to sync application flags for project 'processor'...
+17:30:20 INFO  : Connected to target on host '127.0.0.1' and port '3121'.
+17:30:21 INFO  : Jtag cable 'RealDigital Boo 887100000004A' is selected.
+17:30:21 INFO  : 'jtag frequency' command is executed.
+17:30:21 INFO  : 'targets -set -filter {jtag_cable_name =~ "RealDigital Boo 887100000004A" && level==0 && jtag_device_ctx=="jsn1-0362f093-0"}' command is executed.
+17:30:22 INFO  : Device configured successfully with "C:/Users/taise/Desktop/Homework/SEM_3/ECE_385/Image_Processor/Vitis/processor/_ide/bitstream/top_level.bit"
+17:30:22 INFO  : Context for processor 'microblaze_0' is selected.
+17:30:22 INFO  : Hardware design and registers information is loaded from 'C:/Users/taise/Desktop/Homework/SEM_3/ECE_385/Image_Processor/Vitis/top_level/export/top_level/hw/top_level.xsa'.
+17:30:22 INFO  : 'configparams mdm-detect-bscan-mask 2' command is executed.
+17:30:22 INFO  : Context for processor 'microblaze_0' is selected.
+17:30:22 INFO  : System reset is completed.
+17:30:25 INFO  : 'after 3000' command is executed.
+17:30:25 INFO  : Context for processor 'microblaze_0' is selected.
+17:30:26 INFO  : The application 'C:/Users/taise/Desktop/Homework/SEM_3/ECE_385/Image_Processor/Vitis/processor/Debug/processor.elf' is downloaded to processor 'microblaze_0'.
+17:30:26 INFO  : ----------------XSDB Script----------------
+connect -url tcp:127.0.0.1:3121
+targets -set -filter {jtag_cable_name =~ "RealDigital Boo 887100000004A" && level==0 && jtag_device_ctx=="jsn1-0362f093-0"}
+fpga -file C:/Users/taise/Desktop/Homework/SEM_3/ECE_385/Image_Processor/Vitis/processor/_ide/bitstream/top_level.bit
+targets -set -nocase -filter {name =~ "*microblaze*#0" && bscan=="USER2" }
+loadhw -hw C:/Users/taise/Desktop/Homework/SEM_3/ECE_385/Image_Processor/Vitis/top_level/export/top_level/hw/top_level.xsa -regs
+configparams mdm-detect-bscan-mask 2
+targets -set -nocase -filter {name =~ "*microblaze*#0" && bscan=="USER2" }
+rst -system
+after 3000
+targets -set -nocase -filter {name =~ "*microblaze*#0" && bscan=="USER2" }
+dow C:/Users/taise/Desktop/Homework/SEM_3/ECE_385/Image_Processor/Vitis/processor/Debug/processor.elf
+----------------End of Script----------------
+
+17:30:26 INFO  : Context for processor 'microblaze_0' is selected.
+17:30:26 INFO  : 'con' command is executed.
+17:30:26 INFO  : ----------------XSDB Script (After Launch)----------------
+targets -set -nocase -filter {name =~ "*microblaze*#0" && bscan=="USER2" }
+con
+----------------End of Script----------------
+
+17:30:26 INFO  : Disconnected from the channel tcfchan#2.
+18:02:23 INFO  : Connected to target on host '127.0.0.1' and port '3121'.
+18:02:23 INFO  : Jtag cable 'RealDigital Boo 887100000004A' is selected.
+18:02:23 INFO  : 'jtag frequency' command is executed.
+18:02:24 INFO  : 'targets -set -filter {jtag_cable_name =~ "RealDigital Boo 887100000004A" && level==0 && jtag_device_ctx=="jsn1-0362f093-0"}' command is executed.
+18:02:25 INFO  : Device configured successfully with "C:/Users/taise/Desktop/Homework/SEM_3/ECE_385/Image_Processor/Vitis/processor/_ide/bitstream/top_level.bit"
+18:02:25 INFO  : Context for processor 'microblaze_0' is selected.
+18:02:25 INFO  : Hardware design and registers information is loaded from 'C:/Users/taise/Desktop/Homework/SEM_3/ECE_385/Image_Processor/Vitis/top_level/export/top_level/hw/top_level.xsa'.
+18:02:25 INFO  : 'configparams mdm-detect-bscan-mask 2' command is executed.
+18:02:25 INFO  : Context for processor 'microblaze_0' is selected.
+18:02:25 INFO  : System reset is completed.
+18:02:28 INFO  : 'after 3000' command is executed.
+18:02:28 INFO  : Context for processor 'microblaze_0' is selected.
+18:02:29 INFO  : The application 'C:/Users/taise/Desktop/Homework/SEM_3/ECE_385/Image_Processor/Vitis/processor/Debug/processor.elf' is downloaded to processor 'microblaze_0'.
+18:02:29 INFO  : ----------------XSDB Script----------------
+connect -url tcp:127.0.0.1:3121
+targets -set -filter {jtag_cable_name =~ "RealDigital Boo 887100000004A" && level==0 && jtag_device_ctx=="jsn1-0362f093-0"}
+fpga -file C:/Users/taise/Desktop/Homework/SEM_3/ECE_385/Image_Processor/Vitis/processor/_ide/bitstream/top_level.bit
+targets -set -nocase -filter {name =~ "*microblaze*#0" && bscan=="USER2" }
+loadhw -hw C:/Users/taise/Desktop/Homework/SEM_3/ECE_385/Image_Processor/Vitis/top_level/export/top_level/hw/top_level.xsa -regs
+configparams mdm-detect-bscan-mask 2
+targets -set -nocase -filter {name =~ "*microblaze*#0" && bscan=="USER2" }
+rst -system
+after 3000
+targets -set -nocase -filter {name =~ "*microblaze*#0" && bscan=="USER2" }
+dow C:/Users/taise/Desktop/Homework/SEM_3/ECE_385/Image_Processor/Vitis/processor/Debug/processor.elf
+----------------End of Script----------------
+
+18:02:29 INFO  : Context for processor 'microblaze_0' is selected.
+18:02:29 INFO  : 'con' command is executed.
+18:02:29 INFO  : ----------------XSDB Script (After Launch)----------------
+targets -set -nocase -filter {name =~ "*microblaze*#0" && bscan=="USER2" }
+con
+----------------End of Script----------------
+
+18:02:29 INFO  : Disconnected from the channel tcfchan#3.
+18:09:23 INFO  : Connected to target on host '127.0.0.1' and port '3121'.
+18:09:23 INFO  : Jtag cable 'RealDigital Boo 887100000004A' is selected.
+18:09:23 INFO  : 'jtag frequency' command is executed.
+18:09:24 INFO  : 'targets -set -filter {jtag_cable_name =~ "RealDigital Boo 887100000004A" && level==0 && jtag_device_ctx=="jsn1-0362f093-0"}' command is executed.
+18:09:25 INFO  : Device configured successfully with "C:/Users/taise/Desktop/Homework/SEM_3/ECE_385/Image_Processor/Vitis/processor/_ide/bitstream/top_level.bit"
+18:09:25 INFO  : Context for processor 'microblaze_0' is selected.
+18:09:25 INFO  : Hardware design and registers information is loaded from 'C:/Users/taise/Desktop/Homework/SEM_3/ECE_385/Image_Processor/Vitis/top_level/export/top_level/hw/top_level.xsa'.
+18:09:25 INFO  : 'configparams mdm-detect-bscan-mask 2' command is executed.
+18:09:25 INFO  : Context for processor 'microblaze_0' is selected.
+18:09:25 INFO  : System reset is completed.
+18:09:28 INFO  : 'after 3000' command is executed.
+18:09:28 INFO  : Context for processor 'microblaze_0' is selected.
+18:09:29 INFO  : The application 'C:/Users/taise/Desktop/Homework/SEM_3/ECE_385/Image_Processor/Vitis/processor/Debug/processor.elf' is downloaded to processor 'microblaze_0'.
+18:09:29 INFO  : ----------------XSDB Script----------------
+connect -url tcp:127.0.0.1:3121
+targets -set -filter {jtag_cable_name =~ "RealDigital Boo 887100000004A" && level==0 && jtag_device_ctx=="jsn1-0362f093-0"}
+fpga -file C:/Users/taise/Desktop/Homework/SEM_3/ECE_385/Image_Processor/Vitis/processor/_ide/bitstream/top_level.bit
+targets -set -nocase -filter {name =~ "*microblaze*#0" && bscan=="USER2" }
+loadhw -hw C:/Users/taise/Desktop/Homework/SEM_3/ECE_385/Image_Processor/Vitis/top_level/export/top_level/hw/top_level.xsa -regs
+configparams mdm-detect-bscan-mask 2
+targets -set -nocase -filter {name =~ "*microblaze*#0" && bscan=="USER2" }
+rst -system
+after 3000
+targets -set -nocase -filter {name =~ "*microblaze*#0" && bscan=="USER2" }
+dow C:/Users/taise/Desktop/Homework/SEM_3/ECE_385/Image_Processor/Vitis/processor/Debug/processor.elf
+----------------End of Script----------------
+
+18:09:29 INFO  : Context for processor 'microblaze_0' is selected.
+18:09:29 INFO  : 'con' command is executed.
+18:09:29 INFO  : ----------------XSDB Script (After Launch)----------------
+targets -set -nocase -filter {name =~ "*microblaze*#0" && bscan=="USER2" }
+con
+----------------End of Script----------------
+
+18:09:29 INFO  : Disconnected from the channel tcfchan#4.
+18:51:43 DEBUG : Logs will be stored at 'C:/Users/taise/Desktop/Homework/SEM_3/ECE_385/Image_Processor/Vitis/IDE.log'.
+18:51:45 INFO  : Launching XSCT server: xsct.bat -n  -interactive C:\Users\taise\Desktop\Homework\SEM_3\ECE_385\Image_Processor\Vitis\temp_xsdb_launch_script.tcl
+18:51:51 INFO  : XSCT server has started successfully.
+18:51:51 INFO  : plnx-install-location is set to ''
+18:51:51 INFO  : Successfully done setting XSCT server connection channel  
+18:51:51 INFO  : Successfully done setting workspace for the tool. 
+18:51:55 INFO  : Registering command handlers for Vitis TCF services
+18:51:55 INFO  : Platform repository initialization has completed.
+18:52:03 INFO  : Successfully done query RDI_DATADIR 
+18:52:43 INFO  : Hardware specification for platform project 'top_level' is updated.
+18:53:08 INFO  : Result from executing command 'getProjects': top_level
+18:53:08 INFO  : Result from executing command 'getPlatforms': top_level|C:/Users/taise/Desktop/Homework/SEM_3/ECE_385/Image_Processor/Vitis/top_level/export/top_level/top_level.xpfm
+18:53:08 INFO  : Checking for BSP changes to sync application flags for project 'processor'...
+18:53:16 INFO  : The hardware specification used by project 'processor' is out of sync with the platform. Resource files extracted from the hardware specification will be updated.
+18:53:16 INFO  : The file 'C:\Users\taise\Desktop\Homework\SEM_3\ECE_385\Image_Processor\Vitis\processor\_ide\bitstream\top_level.bit' stored in project is removed.
+18:53:16 INFO  : The updated bitstream files are copied from platform to folder 'C:\Users\taise\Desktop\Homework\SEM_3\ECE_385\Image_Processor\Vitis\processor\_ide\bitstream' in project 'processor'.
+18:53:47 INFO  : Connected to target on host '127.0.0.1' and port '3121'.
+18:53:47 INFO  : Jtag cable 'RealDigital Boo 887100000004A' is selected.
+18:53:47 INFO  : 'jtag frequency' command is executed.
+18:53:47 INFO  : 'targets -set -filter {jtag_cable_name =~ "RealDigital Boo 887100000004A" && level==0 && jtag_device_ctx=="jsn1-0362f093-0"}' command is executed.
+18:53:49 INFO  : Device configured successfully with "C:/Users/taise/Desktop/Homework/SEM_3/ECE_385/Image_Processor/Vitis/processor/_ide/bitstream/top_level.bit"
+18:53:49 INFO  : Context for processor 'microblaze_0' is selected.
+18:53:49 INFO  : Hardware design and registers information is loaded from 'C:/Users/taise/Desktop/Homework/SEM_3/ECE_385/Image_Processor/Vitis/top_level/export/top_level/hw/top_level.xsa'.
+18:53:49 INFO  : 'configparams mdm-detect-bscan-mask 2' command is executed.
+18:53:49 INFO  : Context for processor 'microblaze_0' is selected.
+18:53:49 INFO  : System reset is completed.
+18:53:52 INFO  : 'after 3000' command is executed.
+18:53:52 INFO  : Context for processor 'microblaze_0' is selected.
+18:53:53 INFO  : The application 'C:/Users/taise/Desktop/Homework/SEM_3/ECE_385/Image_Processor/Vitis/processor/Debug/processor.elf' is downloaded to processor 'microblaze_0'.
+18:53:53 INFO  : ----------------XSDB Script----------------
+connect -url tcp:127.0.0.1:3121
+targets -set -filter {jtag_cable_name =~ "RealDigital Boo 887100000004A" && level==0 && jtag_device_ctx=="jsn1-0362f093-0"}
+fpga -file C:/Users/taise/Desktop/Homework/SEM_3/ECE_385/Image_Processor/Vitis/processor/_ide/bitstream/top_level.bit
+targets -set -nocase -filter {name =~ "*microblaze*#0" && bscan=="USER2" }
+loadhw -hw C:/Users/taise/Desktop/Homework/SEM_3/ECE_385/Image_Processor/Vitis/top_level/export/top_level/hw/top_level.xsa -regs
+configparams mdm-detect-bscan-mask 2
+targets -set -nocase -filter {name =~ "*microblaze*#0" && bscan=="USER2" }
+rst -system
+after 3000
+targets -set -nocase -filter {name =~ "*microblaze*#0" && bscan=="USER2" }
+dow C:/Users/taise/Desktop/Homework/SEM_3/ECE_385/Image_Processor/Vitis/processor/Debug/processor.elf
+----------------End of Script----------------
+
+18:53:53 INFO  : Context for processor 'microblaze_0' is selected.
+18:53:53 INFO  : 'con' command is executed.
+18:53:53 INFO  : ----------------XSDB Script (After Launch)----------------
+targets -set -nocase -filter {name =~ "*microblaze*#0" && bscan=="USER2" }
+con
+----------------End of Script----------------
+
+18:53:53 INFO  : Disconnected from the channel tcfchan#2.
+18:54:12 INFO  : Connected to target on host '127.0.0.1' and port '3121'.
+18:54:13 INFO  : Jtag cable 'RealDigital Boo 887100000004A' is selected.
+18:54:13 INFO  : 'jtag frequency' command is executed.
+18:54:13 INFO  : 'targets -set -filter {jtag_cable_name =~ "RealDigital Boo 887100000004A" && level==0 && jtag_device_ctx=="jsn1-0362f093-0"}' command is executed.
+18:54:14 INFO  : Device configured successfully with "C:/Users/taise/Desktop/Homework/SEM_3/ECE_385/Image_Processor/Vitis/processor/_ide/bitstream/top_level.bit"
+18:54:14 INFO  : Context for processor 'microblaze_0' is selected.
+18:54:14 INFO  : Hardware design and registers information is loaded from 'C:/Users/taise/Desktop/Homework/SEM_3/ECE_385/Image_Processor/Vitis/top_level/export/top_level/hw/top_level.xsa'.
+18:54:14 INFO  : 'configparams mdm-detect-bscan-mask 2' command is executed.
+18:54:14 INFO  : Context for processor 'microblaze_0' is selected.
+18:54:14 INFO  : System reset is completed.
+18:54:17 INFO  : 'after 3000' command is executed.
+18:54:17 INFO  : Context for processor 'microblaze_0' is selected.
+18:54:18 INFO  : The application 'C:/Users/taise/Desktop/Homework/SEM_3/ECE_385/Image_Processor/Vitis/processor/Debug/processor.elf' is downloaded to processor 'microblaze_0'.
+18:54:18 INFO  : ----------------XSDB Script----------------
+connect -url tcp:127.0.0.1:3121
+targets -set -filter {jtag_cable_name =~ "RealDigital Boo 887100000004A" && level==0 && jtag_device_ctx=="jsn1-0362f093-0"}
+fpga -file C:/Users/taise/Desktop/Homework/SEM_3/ECE_385/Image_Processor/Vitis/processor/_ide/bitstream/top_level.bit
+targets -set -nocase -filter {name =~ "*microblaze*#0" && bscan=="USER2" }
+loadhw -hw C:/Users/taise/Desktop/Homework/SEM_3/ECE_385/Image_Processor/Vitis/top_level/export/top_level/hw/top_level.xsa -regs
+configparams mdm-detect-bscan-mask 2
+targets -set -nocase -filter {name =~ "*microblaze*#0" && bscan=="USER2" }
+rst -system
+after 3000
+targets -set -nocase -filter {name =~ "*microblaze*#0" && bscan=="USER2" }
+dow C:/Users/taise/Desktop/Homework/SEM_3/ECE_385/Image_Processor/Vitis/processor/Debug/processor.elf
+----------------End of Script----------------
+
+18:54:18 INFO  : Context for processor 'microblaze_0' is selected.
+18:54:18 INFO  : 'con' command is executed.
+18:54:18 INFO  : ----------------XSDB Script (After Launch)----------------
+targets -set -nocase -filter {name =~ "*microblaze*#0" && bscan=="USER2" }
+con
+----------------End of Script----------------
+
+18:54:18 INFO  : Disconnected from the channel tcfchan#3.
+18:54:53 INFO  : Connected to target on host '127.0.0.1' and port '3121'.
+18:54:54 INFO  : Jtag cable 'RealDigital Boo 887100000004A' is selected.
+18:54:54 INFO  : 'jtag frequency' command is executed.
+18:54:54 INFO  : 'targets -set -filter {jtag_cable_name =~ "RealDigital Boo 887100000004A" && level==0 && jtag_device_ctx=="jsn1-0362f093-0"}' command is executed.
+18:54:55 INFO  : Device configured successfully with "C:/Users/taise/Desktop/Homework/SEM_3/ECE_385/Image_Processor/Vitis/processor/_ide/bitstream/top_level.bit"
+18:54:55 INFO  : Context for processor 'microblaze_0' is selected.
+18:54:55 INFO  : Hardware design and registers information is loaded from 'C:/Users/taise/Desktop/Homework/SEM_3/ECE_385/Image_Processor/Vitis/top_level/export/top_level/hw/top_level.xsa'.
+18:54:55 INFO  : 'configparams mdm-detect-bscan-mask 2' command is executed.
+18:54:55 INFO  : Context for processor 'microblaze_0' is selected.
+18:54:55 INFO  : System reset is completed.
+18:54:58 INFO  : 'after 3000' command is executed.
+18:54:58 INFO  : Context for processor 'microblaze_0' is selected.
+18:54:59 INFO  : The application 'C:/Users/taise/Desktop/Homework/SEM_3/ECE_385/Image_Processor/Vitis/processor/Debug/processor.elf' is downloaded to processor 'microblaze_0'.
+18:54:59 INFO  : ----------------XSDB Script----------------
+connect -url tcp:127.0.0.1:3121
+targets -set -filter {jtag_cable_name =~ "RealDigital Boo 887100000004A" && level==0 && jtag_device_ctx=="jsn1-0362f093-0"}
+fpga -file C:/Users/taise/Desktop/Homework/SEM_3/ECE_385/Image_Processor/Vitis/processor/_ide/bitstream/top_level.bit
+targets -set -nocase -filter {name =~ "*microblaze*#0" && bscan=="USER2" }
+loadhw -hw C:/Users/taise/Desktop/Homework/SEM_3/ECE_385/Image_Processor/Vitis/top_level/export/top_level/hw/top_level.xsa -regs
+configparams mdm-detect-bscan-mask 2
+targets -set -nocase -filter {name =~ "*microblaze*#0" && bscan=="USER2" }
+rst -system
+after 3000
+targets -set -nocase -filter {name =~ "*microblaze*#0" && bscan=="USER2" }
+dow C:/Users/taise/Desktop/Homework/SEM_3/ECE_385/Image_Processor/Vitis/processor/Debug/processor.elf
+----------------End of Script----------------
+
+18:54:59 INFO  : Context for processor 'microblaze_0' is selected.
+18:54:59 INFO  : 'con' command is executed.
+18:54:59 INFO  : ----------------XSDB Script (After Launch)----------------
+targets -set -nocase -filter {name =~ "*microblaze*#0" && bscan=="USER2" }
+con
+----------------End of Script----------------
+
+18:54:59 INFO  : Disconnected from the channel tcfchan#4.
+18:56:42 INFO  : Connected to target on host '127.0.0.1' and port '3121'.
+18:56:42 INFO  : Jtag cable 'RealDigital Boo 887100000004A' is selected.
+18:56:42 INFO  : 'jtag frequency' command is executed.
+18:56:42 INFO  : 'targets -set -filter {jtag_cable_name =~ "RealDigital Boo 887100000004A" && level==0 && jtag_device_ctx=="jsn1-0362f093-0"}' command is executed.
+18:56:44 INFO  : Device configured successfully with "C:/Users/taise/Desktop/Homework/SEM_3/ECE_385/Image_Processor/Vitis/processor/_ide/bitstream/top_level.bit"
+18:56:44 INFO  : Context for processor 'microblaze_0' is selected.
+18:56:44 INFO  : Hardware design and registers information is loaded from 'C:/Users/taise/Desktop/Homework/SEM_3/ECE_385/Image_Processor/Vitis/top_level/export/top_level/hw/top_level.xsa'.
+18:56:44 INFO  : 'configparams mdm-detect-bscan-mask 2' command is executed.
+18:56:44 INFO  : Context for processor 'microblaze_0' is selected.
+18:56:44 INFO  : System reset is completed.
+18:56:47 INFO  : 'after 3000' command is executed.
+18:56:47 INFO  : Context for processor 'microblaze_0' is selected.
+18:56:48 INFO  : The application 'C:/Users/taise/Desktop/Homework/SEM_3/ECE_385/Image_Processor/Vitis/processor/Debug/processor.elf' is downloaded to processor 'microblaze_0'.
+18:56:48 INFO  : ----------------XSDB Script----------------
+connect -url tcp:127.0.0.1:3121
+targets -set -filter {jtag_cable_name =~ "RealDigital Boo 887100000004A" && level==0 && jtag_device_ctx=="jsn1-0362f093-0"}
+fpga -file C:/Users/taise/Desktop/Homework/SEM_3/ECE_385/Image_Processor/Vitis/processor/_ide/bitstream/top_level.bit
+targets -set -nocase -filter {name =~ "*microblaze*#0" && bscan=="USER2" }
+loadhw -hw C:/Users/taise/Desktop/Homework/SEM_3/ECE_385/Image_Processor/Vitis/top_level/export/top_level/hw/top_level.xsa -regs
+configparams mdm-detect-bscan-mask 2
+targets -set -nocase -filter {name =~ "*microblaze*#0" && bscan=="USER2" }
+rst -system
+after 3000
+targets -set -nocase -filter {name =~ "*microblaze*#0" && bscan=="USER2" }
+dow C:/Users/taise/Desktop/Homework/SEM_3/ECE_385/Image_Processor/Vitis/processor/Debug/processor.elf
+----------------End of Script----------------
+
+18:56:48 INFO  : Context for processor 'microblaze_0' is selected.
+18:56:48 INFO  : 'con' command is executed.
+18:56:48 INFO  : ----------------XSDB Script (After Launch)----------------
+targets -set -nocase -filter {name =~ "*microblaze*#0" && bscan=="USER2" }
+con
+----------------End of Script----------------
+
+18:56:48 INFO  : Disconnected from the channel tcfchan#5.
+22:12:05 DEBUG : Logs will be stored at 'C:/Users/taise/Desktop/Homework/SEM_3/ECE_385/Image_Processor/Vitis/IDE.log'.
+22:12:06 INFO  : Launching XSCT server: xsct.bat -n  -interactive C:\Users\taise\Desktop\Homework\SEM_3\ECE_385\Image_Processor\Vitis\temp_xsdb_launch_script.tcl
+22:12:12 INFO  : XSCT server has started successfully.
+22:12:12 INFO  : plnx-install-location is set to ''
+22:12:12 INFO  : Successfully done setting XSCT server connection channel  
+22:12:12 INFO  : Successfully done setting workspace for the tool. 
+22:12:13 INFO  : Registering command handlers for Vitis TCF services
+22:12:14 INFO  : Platform repository initialization has completed.
+22:12:19 INFO  : Successfully done query RDI_DATADIR 
+22:13:05 INFO  : Hardware specification for platform project 'top_level' is updated.
+22:13:27 INFO  : Result from executing command 'getProjects': top_level
+22:13:27 INFO  : Result from executing command 'getPlatforms': top_level|C:/Users/taise/Desktop/Homework/SEM_3/ECE_385/Image_Processor/Vitis/top_level/export/top_level/top_level.xpfm
+22:13:27 INFO  : Checking for BSP changes to sync application flags for project 'processor'...
+22:13:35 INFO  : The hardware specification used by project 'processor' is out of sync with the platform. Resource files extracted from the hardware specification will be updated.
+22:13:35 INFO  : The file 'C:\Users\taise\Desktop\Homework\SEM_3\ECE_385\Image_Processor\Vitis\processor\_ide\bitstream\top_level.bit' stored in project is removed.
+22:13:35 INFO  : The updated bitstream files are copied from platform to folder 'C:\Users\taise\Desktop\Homework\SEM_3\ECE_385\Image_Processor\Vitis\processor\_ide\bitstream' in project 'processor'.
+22:13:54 INFO  : Connected to target on host '127.0.0.1' and port '3121'.
+22:13:54 INFO  : Jtag cable 'RealDigital Boo 887100000004A' is selected.
+22:13:54 INFO  : 'jtag frequency' command is executed.
+22:13:54 INFO  : 'targets -set -filter {jtag_cable_name =~ "RealDigital Boo 887100000004A" && level==0 && jtag_device_ctx=="jsn1-0362f093-0"}' command is executed.
+22:13:56 INFO  : Device configured successfully with "C:/Users/taise/Desktop/Homework/SEM_3/ECE_385/Image_Processor/Vitis/processor/_ide/bitstream/top_level.bit"
+22:13:56 INFO  : Context for processor 'microblaze_0' is selected.
+22:13:56 INFO  : Hardware design and registers information is loaded from 'C:/Users/taise/Desktop/Homework/SEM_3/ECE_385/Image_Processor/Vitis/top_level/export/top_level/hw/top_level.xsa'.
+22:13:56 INFO  : 'configparams mdm-detect-bscan-mask 2' command is executed.
+22:13:56 INFO  : Context for processor 'microblaze_0' is selected.
+22:13:56 INFO  : System reset is completed.
+22:13:59 INFO  : 'after 3000' command is executed.
+22:13:59 INFO  : Context for processor 'microblaze_0' is selected.
+22:14:00 INFO  : The application 'C:/Users/taise/Desktop/Homework/SEM_3/ECE_385/Image_Processor/Vitis/processor/Debug/processor.elf' is downloaded to processor 'microblaze_0'.
+22:14:00 INFO  : ----------------XSDB Script----------------
+connect -url tcp:127.0.0.1:3121
+targets -set -filter {jtag_cable_name =~ "RealDigital Boo 887100000004A" && level==0 && jtag_device_ctx=="jsn1-0362f093-0"}
+fpga -file C:/Users/taise/Desktop/Homework/SEM_3/ECE_385/Image_Processor/Vitis/processor/_ide/bitstream/top_level.bit
+targets -set -nocase -filter {name =~ "*microblaze*#0" && bscan=="USER2" }
+loadhw -hw C:/Users/taise/Desktop/Homework/SEM_3/ECE_385/Image_Processor/Vitis/top_level/export/top_level/hw/top_level.xsa -regs
+configparams mdm-detect-bscan-mask 2
+targets -set -nocase -filter {name =~ "*microblaze*#0" && bscan=="USER2" }
+rst -system
+after 3000
+targets -set -nocase -filter {name =~ "*microblaze*#0" && bscan=="USER2" }
+dow C:/Users/taise/Desktop/Homework/SEM_3/ECE_385/Image_Processor/Vitis/processor/Debug/processor.elf
+----------------End of Script----------------
+
+22:14:00 INFO  : Context for processor 'microblaze_0' is selected.
+22:14:00 INFO  : 'con' command is executed.
+22:14:00 INFO  : ----------------XSDB Script (After Launch)----------------
+targets -set -nocase -filter {name =~ "*microblaze*#0" && bscan=="USER2" }
+con
+----------------End of Script----------------
+
+22:14:00 INFO  : Disconnected from the channel tcfchan#2.

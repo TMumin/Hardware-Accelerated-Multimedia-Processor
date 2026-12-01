@@ -40,9 +40,10 @@ module sd_image_loader #(
     logic [7:0]  hi_byte, lo_byte;
     logic [15:0] pix0;
     logic        phase;               // 0: first pixel of a pair, 1: second
-
+    logic        rd_q;                // read command was presented last cycle
+    logic [16:0] init_wait;           // settle time after reset before trusting sd_busy
     assign sd_next   = (state == S_HI_ACK) || (state == S_LO_ACK);
-    assign sd_rd     = (state == S_READBLK) && (blk != TOTAL[13:0]);
+    assign sd_rd     = (state == S_READBLK) && (blk != TOTAL[13:0]) && !sd_busy;   // only ask while idle
     assign sd_cont   = (blk != 14'd0);                     // first block: explicit address, then continue
     assign sd_addr   = SDHC ? BASE_SECTOR : (BASE_SECTOR << 9);
     assign push_en   = (state == S_PIX) && phase && !full;
@@ -52,18 +53,20 @@ module sd_image_loader #(
 
     always_ff @(posedge clk) begin
         if (rst) begin
-            state <= S_INIT; blk <= '0; phase <= 1'b0;
+            state <= S_INIT; blk <= '0; phase <= 1'b0; rd_q <= 1'b0; init_wait <= '0;
             hi_byte <= '0; lo_byte <= '0; pix0 <= '0;
         end else begin
+            rd_q <= sd_rd;
+            if (!init_wait[16]) init_wait <= init_wait + 17'd1;
             case (state)
-                S_INIT: begin
+                S_INIT: if (init_wait[16]) begin             // ~5 ms after reset the controller is surely initializing
                     if (!sd_busy && sd_err != 16'h0000) state <= S_ERROR;
                     else if (!sd_busy)                  state <= S_READBLK;
                 end
                 S_READBLK: begin
                     if (blk == TOTAL[13:0] && !sd_busy)  state <= S_DONE;
                     else if (sd_err != 16'h0000)         state <= S_ERROR;
-                    else if (blk != TOTAL[13:0] && sd_busy) begin blk <= blk + 14'd1; state <= S_HI_WAIT; end
+                    else if (rd_q && sd_busy) begin blk <= blk + 14'd1; state <= S_HI_WAIT; end   // our read started
                 end
                 S_HI_WAIT: begin
                     if (sd_err != 16'h0000) state <= S_ERROR;
