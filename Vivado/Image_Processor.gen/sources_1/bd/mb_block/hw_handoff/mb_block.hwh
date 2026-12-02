@@ -1,5 +1,5 @@
 ﻿<?xml version="1.0" encoding="UTF-8" standalone="no" ?>
-<EDKSYSTEM EDWVERSION="1.2" TIMESTAMP="Sat Nov 28 00:35:27 2026" VIVADOVERSION="2022.2">
+<EDKSYSTEM EDWVERSION="1.2" TIMESTAMP="Tue Dec  1 18:49:27 2026" VIVADOVERSION="2022.2">
 
   <SYSTEMINFO ARCH="spartan7" DEVICE="7s50" NAME="mb_block" PACKAGE="csga324" SPEEDGRADE="-1"/>
 
@@ -352,6 +352,11 @@
     <PORT DIR="O" LEFT="0" NAME="ui_aresetn" POLARITY="ACTIVE_LOW" RIGHT="0" SIGIS="rst" SIGNAME="rst_mig_7series_0_83M_peripheral_aresetn">
       <CONNECTIONS>
         <CONNECTION INSTANCE="rst_mig_7series_0_83M" PORT="peripheral_aresetn"/>
+      </CONNECTIONS>
+    </PORT>
+    <PORT DIR="I" LEFT="11" NAME="device_temp_i" RIGHT="0" SIGIS="undef" SIGNAME="External_Ports_device_temp_i">
+      <CONNECTIONS>
+        <CONNECTION INSTANCE="mig_7series_0" PORT="device_temp_i"/>
       </CONNECTIONS>
     </PORT>
   </EXTERNALPORTS>
@@ -7600,7 +7605,7 @@
         <PARAMETER NAME="COMBINED_INTERFACE" VALUE="0"/>
         <PARAMETER NAME="REFCLK_TYPE" VALUE="NOBUF"/>
         <PARAMETER NAME="MEM_TYPE" VALUE="DDR3"/>
-        <PARAMETER NAME="TEMP_MON_CONTROL" VALUE="INTERNAL"/>
+        <PARAMETER NAME="TEMP_MON_CONTROL" VALUE="EXTERNAL"/>
         <PARAMETER NAME="POLARITY" VALUE="ACTIVE_LOW"/>
         <PARAMETER NAME="IS_CLK_SHARED" VALUE="FALSE"/>
         <PARAMETER NAME="SYSCLK_TYPE" VALUE="DIFF"/>
@@ -8743,7 +8748,7 @@
         <PARAMETER NAME="C7_RLDIII_ADDR_WIDTH" VALUE="29"/>
         <PARAMETER NAME="C7_RLDIII_nCK_PER_CLK" VALUE="1"/>
         <PARAMETER NAME="C7_POLARITY" VALUE="ACTIVE_LOW"/>
-        <PARAMETER NAME="XML_INPUT_FILE" VALUE="mig_a.prj"/>
+        <PARAMETER NAME="XML_INPUT_FILE" VALUE="mig_b.prj"/>
         <PARAMETER NAME="RESET_BOARD_INTERFACE" VALUE="Custom"/>
         <PARAMETER NAME="MIG_DONT_TOUCH_PARAM" VALUE="Custom"/>
         <PARAMETER NAME="BOARD_MIG_PARAM" VALUE="Custom"/>
@@ -8754,6 +8759,11 @@
         <PARAMETER NAME="C_HIGHADDR" VALUE="0x87FFFFFF"/>
       </PARAMETERS>
       <PORTS>
+        <PORT DIR="I" LEFT="11" NAME="device_temp_i" RIGHT="0" SIGIS="undef" SIGNAME="External_Ports_device_temp_i">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="External_Ports" PORT="device_temp_i"/>
+          </CONNECTIONS>
+        </PORT>
         <PORT DIR="I" NAME="sys_rst" POLARITY="ACTIVE_LOW" SIGIS="rst" SIGNAME="External_Ports_reset_rtl_0">
           <CONNECTIONS>
             <CONNECTION INSTANCE="External_Ports" PORT="reset_rtl_0"/>

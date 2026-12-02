@@ -499,6 +499,8 @@ module sim_tb_top;
     
      .clk_ref_i            (clk_ref_i),
     
+     .device_temp_i        (12'b0),
+    
       .init_calib_complete (init_calib_complete),
       .tg_compare_error    (tg_compare_error),
       .sys_rst             (sys_rst)

@@ -148,6 +148,7 @@
     .sys_clk_n                       (sys_clk_n),  // input				sys_clk_n
     // Reference Clock Ports
     .clk_ref_i                      (clk_ref_i),
+    .device_temp_i                  (device_temp_i),  // input [11:0]			device_temp_i
     .sys_rst                        (sys_rst) // input sys_rst
     );
 

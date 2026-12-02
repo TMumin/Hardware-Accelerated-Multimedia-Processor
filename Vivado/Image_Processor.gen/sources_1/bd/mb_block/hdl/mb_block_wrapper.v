@@ -1,7 +1,7 @@
 //Copyright 1986-2022 Xilinx, Inc. All Rights Reserved.
 //--------------------------------------------------------------------------------
 //Tool Version: Vivado v.2022.2 (win64) Build 3671981 Fri Oct 14 05:00:03 MDT 2022
-//Date        : Sat Nov 28 00:34:57 2026
+//Date        : Tue Dec  1 18:49:24 2026
 //Host        : Taiseer-Laptop running 64-bit major release  (build 9200)
 //Command     : generate_target mb_block_wrapper.bd
 //Design      : mb_block_wrapper
@@ -26,6 +26,7 @@ module mb_block_wrapper
     ddr3_ras_n,
     ddr3_reset_n,
     ddr3_we_n,
+    device_temp_i,
     gpio_conv_ctl_tri_o,
     gpio_conv_data_tri_o,
     gpio_usb_int_tri_i,
@@ -94,6 +95,7 @@ module mb_block_wrapper
   output ddr3_ras_n;
   output ddr3_reset_n;
   output ddr3_we_n;
+  input [11:0]device_temp_i;
   output [31:0]gpio_conv_ctl_tri_o;
   output [31:0]gpio_conv_data_tri_o;
   input [0:0]gpio_usb_int_tri_i;
@@ -163,6 +165,7 @@ module mb_block_wrapper
   wire ddr3_ras_n;
   wire ddr3_reset_n;
   wire ddr3_we_n;
+  wire [11:0]device_temp_i;
   wire [31:0]gpio_conv_ctl_tri_o;
   wire [31:0]gpio_conv_data_tri_o;
   wire [0:0]gpio_usb_int_tri_i;
@@ -520,6 +523,7 @@ module mb_block_wrapper
         .ddr3_ras_n(ddr3_ras_n),
         .ddr3_reset_n(ddr3_reset_n),
         .ddr3_we_n(ddr3_we_n),
+        .device_temp_i(device_temp_i),
         .gpio_conv_ctl_tri_o(gpio_conv_ctl_tri_o),
         .gpio_conv_data_tri_o(gpio_conv_data_tri_o),
         .gpio_usb_int_tri_i(gpio_usb_int_tri_i),

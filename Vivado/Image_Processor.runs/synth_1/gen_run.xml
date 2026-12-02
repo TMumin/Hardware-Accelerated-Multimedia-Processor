@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<GenRun Id="synth_1" LaunchPart="xc7s50csga324-1" LaunchTime="1796097278" LaunchIncrCheckpoint="$PSRCDIR/utils_1/imports/synth_1/top_level.dcp">
+<GenRun Id="synth_1" LaunchPart="xc7s50csga324-1" LaunchTime="1796172569" LaunchIncrCheckpoint="$PSRCDIR/utils_1/imports/synth_1/top_level.dcp">
   <File Type="PA-TCL" Name="top_level.tcl"/>
   <File Type="RDS-PROPCONSTRS" Name="top_level_drc_synth.rpt"/>
   <File Type="REPORTS-TCL" Name="top_level_reports.tcl"/>
@@ -127,6 +127,15 @@
         <Attr Name="UsedIn" Val="simulation"/>
       </FileInfo>
     </File>
+    <File Path="$PSRCDIR/sources_1/imports/Downloads/pot_adc.sv">
+      <FileInfo>
+        <Attr Name="ImportPath" Val="$PPRDIR/../../../../../../Downloads/pot_adc.sv"/>
+        <Attr Name="ImportTime" Val="1796099322"/>
+        <Attr Name="UsedIn" Val="synthesis"/>
+        <Attr Name="UsedIn" Val="implementation"/>
+        <Attr Name="UsedIn" Val="simulation"/>
+      </FileInfo>
+    </File>
     <File Path="$PSRCDIR/sources_1/imports/Downloads/sd_image_loader.sv">
       <FileInfo>
         <Attr Name="ImportPath" Val="$PPRDIR/../../../../../../Downloads/sd_image_loader.sv"/>
@@ -204,6 +213,12 @@
         <Attr Name="UsedIn" Val="simulation"/>
       </FileInfo>
     </File>
+    <File Path="$PSRCDIR/sources_1/bd/mb_block/ip/mb_block_mig_7series_0_0/mig_b.prj">
+      <FileInfo>
+        <Attr Name="UsedIn" Val="synthesis"/>
+        <Attr Name="ScopedToCell" Val="mb_block_mig_7series_0_0"/>
+      </FileInfo>
+    </File>
     <Config>
       <Option Name="DesignMode" Val="RTL"/>
       <Option Name="TopModule" Val="top_level"/>
@@ -248,25 +263,5 @@
     <Step Id="synth_design"/>
   </Strategy>
   <BlockFileSet Type="BlockSrcs" Name="clk_wiz_0"/>
-  <BlockFileSet Type="BlockSrcs" Name="mb_block_axi_gpio_0_2"/>
-  <BlockFileSet Type="BlockSrcs" Name="mb_block_auto_pc_4"/>
   <BlockFileSet Type="BlockSrcs" Name="hdmi_tx_0"/>
-  <BlockFileSet Type="BlockSrcs" Name="mb_block_auto_pc_6"/>
-  <BlockFileSet Type="BlockSrcs" Name="mb_block_axi_timer_0_0"/>
-  <BlockFileSet Type="BlockSrcs" Name="mb_block_axi_gpio_0_1"/>
-  <BlockFileSet Type="BlockSrcs" Name="mb_block_rst_mig_7series_0_83M_0"/>
-  <BlockFileSet Type="BlockSrcs" Name="mb_block_axi_quad_spi_0_0"/>
-  <BlockFileSet Type="BlockSrcs" Name="mb_block_axi_gpio_0_0"/>
-  <BlockFileSet Type="BlockSrcs" Name="mb_block_axi_gpio_0_3"/>
-  <BlockFileSet Type="BlockSrcs" Name="mb_block_microblaze_0_1"/>
-  <BlockFileSet Type="BlockSrcs" Name="mb_block_xbar_1"/>
-  <BlockFileSet Type="BlockSrcs" Name="mb_block_mig_7series_0_0"/>
-  <BlockFileSet Type="BlockSrcs" Name="mb_block_microblaze_0_axi_intc_1"/>
-  <BlockFileSet Type="BlockSrcs" Name="mb_block_axi_uartlite_0_0"/>
-  <BlockFileSet Type="BlockSrcs" Name="mb_block_auto_pc_0"/>
-  <BlockFileSet Type="BlockSrcs" Name="mb_block_auto_pc_1"/>
-  <BlockFileSet Type="BlockSrcs" Name="mb_block_auto_pc_3"/>
-  <BlockFileSet Type="BlockSrcs" Name="mb_block_auto_pc_2"/>
-  <BlockFileSet Type="BlockSrcs" Name="mb_block_auto_pc_5"/>
-  <BlockFileSet Type="BlockSrcs" Name="mb_block_auto_pc_7"/>
 </GenRun>

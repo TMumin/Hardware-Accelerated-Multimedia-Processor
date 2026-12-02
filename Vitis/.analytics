@@ -80,3 +80,9 @@ timestamp=[2026-11-30 22:12:14], mode=PLATFORM_REPOSITORY_INIT, duration=0:00:01
 timestamp=[2026-11-30 22:13:27], mode=PLATFORM_GENERATION, duration=0:00:14.927, duration_ms=14927, data={name=top_level}
 timestamp=[2026-11-30 22:13:34], mode=BUILD, duration=0:00:06.402, duration_ms=6402, data={name=processor, configuration=Debug, clean_build=false}
 timestamp=[2026-11-30 22:13:35], mode=BUILD, duration=0:00:00.236, duration_ms=236, data={name=processor_system, configuration=Debug, clean_build=false}
+timestamp=[2026-12-01 19:15:33], mode=WORKBENCH_START, duration=0:00:10.152, duration_ms=10152, data={}
+timestamp=[2026-12-01 19:15:34], mode=WORKBENCH_UI_INIT, duration=0:00:01.181, duration_ms=1181, data={editors_count=7, platform_editors_count=0, projects_count=4, platform_projects_count=1, active_platform_editor=false, projects=RemoteSystemsTempFiles,processor,processor_system,top_level}
+timestamp=[2026-12-01 19:15:35], mode=PLATFORM_REPOSITORY_INIT, duration=0:00:01.184, duration_ms=1184, data={}
+timestamp=[2026-12-01 19:18:05], mode=PLATFORM_GENERATION, duration=0:00:19.163, duration_ms=19163, data={name=top_level}
+timestamp=[2026-12-01 19:18:14], mode=BUILD, duration=0:00:07.149, duration_ms=7149, data={name=processor, configuration=Debug, clean_build=false}
+timestamp=[2026-12-01 19:18:15], mode=BUILD, duration=0:00:00.275, duration_ms=275, data={name=processor_system, configuration=Debug, clean_build=false}

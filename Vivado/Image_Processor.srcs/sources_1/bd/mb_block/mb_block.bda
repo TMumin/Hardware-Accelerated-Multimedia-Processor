@@ -23,16 +23,20 @@
   <key id="VT" for="node" attr.name="vert_type" attr.type="string"/>
   <graph id="G" edgedefault="undirected" parse.nodeids="canonical" parse.edgeids="canonical" parse.order="nodesfirst">
     <node id="n0">
+      <data key="VM">mb_block</data>
+      <data key="VT">BC</data>
+    </node>
+    <node id="n1">
       <data key="BA">0x44A00000</data>
       <data key="BP">C_BASEADDR</data>
       <data key="HA">0x44A0FFFF</data>
       <data key="HP">C_HIGHADDR</data>
-      <data key="MA">Instruction</data>
+      <data key="MA">Data</data>
       <data key="MX">/microblaze_0</data>
-      <data key="MI">M_AXI_IC</data>
+      <data key="MI">M_AXI_DP</data>
       <data key="MS">SEG_spi_usb_Reg</data>
       <data key="MV">xilinx.com:ip:microblaze:11.0</data>
-      <data key="TM">instruction</data>
+      <data key="TM">data</data>
       <data key="SX">/spi_usb</data>
       <data key="SI">AXI_LITE</data>
       <data key="SS">Reg</data>
@@ -40,46 +44,42 @@
       <data key="TU">register</data>
       <data key="VT">AC</data>
     </node>
-    <node id="n1">
-      <data key="VH">2</data>
-      <data key="VM">mb_block</data>
-      <data key="VT">VR</data>
-    </node>
     <node id="n2">
       <data key="BA">0x40010000</data>
       <data key="BP">C_BASEADDR</data>
       <data key="HA">0x4001FFFF</data>
       <data key="HP">C_HIGHADDR</data>
-      <data key="MA">img_axi</data>
-      <data key="MX">/</data>
-      <data key="MI">img_axi</data>
+      <data key="MA">Instruction</data>
+      <data key="MX">/microblaze_0</data>
+      <data key="MI">M_AXI_IC</data>
       <data key="MS">SEG_gpio_usb_keycode_Reg</data>
-      <data key="MV">:::</data>
-      <data key="TM">both</data>
+      <data key="MV">xilinx.com:ip:microblaze:11.0</data>
+      <data key="TM">instruction</data>
       <data key="SX">/gpio_usb_keycode</data>
       <data key="SI">S_AXI</data>
       <data key="SS">Reg</data>
       <data key="SV">xilinx.com:ip:axi_gpio:2.0</data>
       <data key="TU">register</data>
-      <data key="VT">ACE</data>
+      <data key="VT">AC</data>
     </node>
     <node id="n3">
-      <data key="BA">0x40020000</data>
+      <data key="BA">0x41200000</data>
       <data key="BP">C_BASEADDR</data>
-      <data key="HA">0x4002FFFF</data>
+      <data key="HA">0x4120FFFF</data>
       <data key="HP">C_HIGHADDR</data>
-      <data key="MA">img_axi</data>
-      <data key="MX">/</data>
-      <data key="MI">img_axi</data>
-      <data key="MS">SEG_gpio_usb_rst_Reg</data>
-      <data key="MV">:::</data>
-      <data key="TM">both</data>
-      <data key="SX">/gpio_usb_rst</data>
-      <data key="SI">S_AXI</data>
+      <data key="MA">Data</data>
+      <data key="MX">/microblaze_0</data>
+      <data key="MI">M_AXI_DP</data>
+      <data key="MS">SEG_microblaze_0_axi_intc_Reg</data>
+      <data key="MV">xilinx.com:ip:microblaze:11.0</data>
+      <data key="TM">data</data>
+      <data key="SX">/microblaze_0_axi_intc</data>
+      <data key="SI">s_axi</data>
+      <data key="MM">S_AXI</data>
       <data key="SS">Reg</data>
-      <data key="SV">xilinx.com:ip:axi_gpio:2.0</data>
+      <data key="SV">xilinx.com:ip:axi_intc:4.1</data>
       <data key="TU">register</data>
-      <data key="VT">ACE</data>
+      <data key="VT">AC</data>
     </node>
     <node id="n4">
       <data key="BA">0x80000000</data>
@@ -101,6 +101,234 @@
       <data key="VT">AC</data>
     </node>
     <node id="n5">
+      <data key="VH">2</data>
+      <data key="VM">mb_block</data>
+      <data key="VT">VR</data>
+    </node>
+    <node id="n6">
+      <data key="BA">0x44A00000</data>
+      <data key="BP">C_BASEADDR</data>
+      <data key="HA">0x44A0FFFF</data>
+      <data key="HP">C_HIGHADDR</data>
+      <data key="MA">Instruction</data>
+      <data key="MX">/microblaze_0</data>
+      <data key="MI">M_AXI_IC</data>
+      <data key="MS">SEG_spi_usb_Reg</data>
+      <data key="MV">xilinx.com:ip:microblaze:11.0</data>
+      <data key="TM">instruction</data>
+      <data key="SX">/spi_usb</data>
+      <data key="SI">AXI_LITE</data>
+      <data key="SS">Reg</data>
+      <data key="SV">xilinx.com:ip:axi_quad_spi:3.2</data>
+      <data key="TU">register</data>
+      <data key="VT">AC</data>
+    </node>
+    <node id="n7">
+      <data key="BA">0x40600000</data>
+      <data key="BP">C_BASEADDR</data>
+      <data key="HA">0x4060FFFF</data>
+      <data key="HP">C_HIGHADDR</data>
+      <data key="MA">Data</data>
+      <data key="MX">/microblaze_0</data>
+      <data key="MI">M_AXI_DP</data>
+      <data key="MS">SEG_axi_uartlite_0_Reg</data>
+      <data key="MV">xilinx.com:ip:microblaze:11.0</data>
+      <data key="TM">data</data>
+      <data key="SX">/axi_uartlite_0</data>
+      <data key="SI">S_AXI</data>
+      <data key="SS">Reg</data>
+      <data key="SV">xilinx.com:ip:axi_uartlite:2.0</data>
+      <data key="TU">register</data>
+      <data key="VT">AC</data>
+    </node>
+    <node id="n8">
+      <data key="BA">0x40000000</data>
+      <data key="BP">C_BASEADDR</data>
+      <data key="HA">0x4000FFFF</data>
+      <data key="HP">C_HIGHADDR</data>
+      <data key="MA">img_axi</data>
+      <data key="MX">/</data>
+      <data key="MI">img_axi</data>
+      <data key="MS">SEG_gpio_usb_int_Reg</data>
+      <data key="MV">:::</data>
+      <data key="TM">both</data>
+      <data key="SX">/gpio_usb_int</data>
+      <data key="SI">S_AXI</data>
+      <data key="SS">Reg</data>
+      <data key="SV">xilinx.com:ip:axi_gpio:2.0</data>
+      <data key="TU">register</data>
+      <data key="VT">ACE</data>
+    </node>
+    <node id="n9">
+      <data key="BA">0x40020000</data>
+      <data key="BP">C_BASEADDR</data>
+      <data key="HA">0x4002FFFF</data>
+      <data key="HP">C_HIGHADDR</data>
+      <data key="MA">img_axi</data>
+      <data key="MX">/</data>
+      <data key="MI">img_axi</data>
+      <data key="MS">SEG_gpio_usb_rst_Reg</data>
+      <data key="MV">:::</data>
+      <data key="TM">both</data>
+      <data key="SX">/gpio_usb_rst</data>
+      <data key="SI">S_AXI</data>
+      <data key="SS">Reg</data>
+      <data key="SV">xilinx.com:ip:axi_gpio:2.0</data>
+      <data key="TU">register</data>
+      <data key="VT">ACE</data>
+    </node>
+    <node id="n10">
+      <data key="BA">0x40030000</data>
+      <data key="BP">C_BASEADDR</data>
+      <data key="HA">0x4003FFFF</data>
+      <data key="HP">C_HIGHADDR</data>
+      <data key="MA">Instruction</data>
+      <data key="MX">/microblaze_0</data>
+      <data key="MI">M_AXI_IC</data>
+      <data key="MS">SEG_axi_gpio_conv_Reg</data>
+      <data key="MV">xilinx.com:ip:microblaze:11.0</data>
+      <data key="TM">instruction</data>
+      <data key="SX">/axi_gpio_conv</data>
+      <data key="SI">S_AXI</data>
+      <data key="SS">Reg</data>
+      <data key="SV">xilinx.com:ip:axi_gpio:2.0</data>
+      <data key="TU">register</data>
+      <data key="VT">AC</data>
+    </node>
+    <node id="n11">
+      <data key="BA">0x80000000</data>
+      <data key="BP">C_BASEADDR</data>
+      <data key="HA">0x87FFFFFF</data>
+      <data key="HP">C_HIGHADDR</data>
+      <data key="MA">Data</data>
+      <data key="MX">/microblaze_0</data>
+      <data key="MI">M_AXI_DP</data>
+      <data key="MS">SEG_mig_7series_0_memaddr</data>
+      <data key="MV">xilinx.com:ip:microblaze:11.0</data>
+      <data key="TM">data</data>
+      <data key="SX">/mig_7series_0</data>
+      <data key="SI">S_AXI</data>
+      <data key="MM">memmap</data>
+      <data key="SS">memaddr</data>
+      <data key="SV">xilinx.com:ip:mig_7series:4.2</data>
+      <data key="TU">memory</data>
+      <data key="VT">AC</data>
+    </node>
+    <node id="n12">
+      <data key="BA">0x40000000</data>
+      <data key="BP">C_BASEADDR</data>
+      <data key="HA">0x4000FFFF</data>
+      <data key="HP">C_HIGHADDR</data>
+      <data key="MA">Data</data>
+      <data key="MX">/microblaze_0</data>
+      <data key="MI">M_AXI_DP</data>
+      <data key="MS">SEG_gpio_usb_int_Reg</data>
+      <data key="MV">xilinx.com:ip:microblaze:11.0</data>
+      <data key="TM">data</data>
+      <data key="SX">/gpio_usb_int</data>
+      <data key="SI">S_AXI</data>
+      <data key="SS">Reg</data>
+      <data key="SV">xilinx.com:ip:axi_gpio:2.0</data>
+      <data key="TU">register</data>
+      <data key="VT">AC</data>
+    </node>
+    <node id="n13">
+      <data key="BA">0x80000000</data>
+      <data key="BP">C_BASEADDR</data>
+      <data key="HA">0x87FFFFFF</data>
+      <data key="HP">C_HIGHADDR</data>
+      <data key="MA">Instruction</data>
+      <data key="MX">/microblaze_0</data>
+      <data key="MI">M_AXI_IC</data>
+      <data key="MS">SEG_mig_7series_0_memaddr</data>
+      <data key="MV">xilinx.com:ip:microblaze:11.0</data>
+      <data key="TM">instruction</data>
+      <data key="SX">/mig_7series_0</data>
+      <data key="SI">S_AXI</data>
+      <data key="MM">memmap</data>
+      <data key="SS">memaddr</data>
+      <data key="SV">xilinx.com:ip:mig_7series:4.2</data>
+      <data key="TU">memory</data>
+      <data key="VT">AC</data>
+    </node>
+    <node id="n14">
+      <data key="BA">0x41C00000</data>
+      <data key="BP">C_BASEADDR</data>
+      <data key="HA">0x41C0FFFF</data>
+      <data key="HP">C_HIGHADDR</data>
+      <data key="MA">img_axi</data>
+      <data key="MX">/</data>
+      <data key="MI">img_axi</data>
+      <data key="MS">SEG_timer_usb_axi_Reg</data>
+      <data key="MV">:::</data>
+      <data key="TM">both</data>
+      <data key="SX">/timer_usb_axi</data>
+      <data key="SI">S_AXI</data>
+      <data key="SS">Reg</data>
+      <data key="SV">xilinx.com:ip:axi_timer:2.0</data>
+      <data key="TU">register</data>
+      <data key="VT">ACE</data>
+    </node>
+    <node id="n15">
+      <data key="BA">0x41C00000</data>
+      <data key="BP">C_BASEADDR</data>
+      <data key="HA">0x41C0FFFF</data>
+      <data key="HP">C_HIGHADDR</data>
+      <data key="MA">Data</data>
+      <data key="MX">/microblaze_0</data>
+      <data key="MI">M_AXI_DP</data>
+      <data key="MS">SEG_timer_usb_axi_Reg</data>
+      <data key="MV">xilinx.com:ip:microblaze:11.0</data>
+      <data key="TM">data</data>
+      <data key="SX">/timer_usb_axi</data>
+      <data key="SI">S_AXI</data>
+      <data key="SS">Reg</data>
+      <data key="SV">xilinx.com:ip:axi_timer:2.0</data>
+      <data key="TU">register</data>
+      <data key="VT">AC</data>
+    </node>
+    <node id="n16">
+      <data key="TU">active</data>
+      <data key="VH">2</data>
+      <data key="VT">PM</data>
+    </node>
+    <node id="n17">
+      <data key="BA">0x40010000</data>
+      <data key="BP">C_BASEADDR</data>
+      <data key="HA">0x4001FFFF</data>
+      <data key="HP">C_HIGHADDR</data>
+      <data key="MA">Data</data>
+      <data key="MX">/microblaze_0</data>
+      <data key="MI">M_AXI_DP</data>
+      <data key="MS">SEG_gpio_usb_keycode_Reg</data>
+      <data key="MV">xilinx.com:ip:microblaze:11.0</data>
+      <data key="TM">data</data>
+      <data key="SX">/gpio_usb_keycode</data>
+      <data key="SI">S_AXI</data>
+      <data key="SS">Reg</data>
+      <data key="SV">xilinx.com:ip:axi_gpio:2.0</data>
+      <data key="TU">register</data>
+      <data key="VT">AC</data>
+    </node>
+    <node id="n18">
+      <data key="BA">0x44A00000</data>
+      <data key="BP">C_BASEADDR</data>
+      <data key="HA">0x44A0FFFF</data>
+      <data key="HP">C_HIGHADDR</data>
+      <data key="MA">img_axi</data>
+      <data key="MX">/</data>
+      <data key="MI">img_axi</data>
+      <data key="MS">SEG_spi_usb_Reg</data>
+      <data key="MV">:::</data>
+      <data key="TM">both</data>
+      <data key="SX">/spi_usb</data>
+      <data key="SI">AXI_LITE</data>
+      <data key="SS">Reg</data>
+      <data key="SV">xilinx.com:ip:axi_quad_spi:3.2</data>
+      <data key="TU">register</data>
+      <data key="VT">ACE</data>
+    </node>
+    <node id="n19">
       <data key="BA">0x40020000</data>
       <data key="BP">C_BASEADDR</data>
       <data key="HA">0x4002FFFF</data>
@@ -118,332 +346,91 @@
       <data key="TU">register</data>
       <data key="VT">AC</data>
     </node>
-    <node id="n6">
-      <data key="BA">0x40030000</data>
-      <data key="BP">C_BASEADDR</data>
-      <data key="HA">0x4003FFFF</data>
-      <data key="HP">C_HIGHADDR</data>
-      <data key="MA">Instruction</data>
-      <data key="MX">/microblaze_0</data>
-      <data key="MI">M_AXI_IC</data>
-      <data key="MS">SEG_axi_gpio_conv_Reg</data>
-      <data key="MV">xilinx.com:ip:microblaze:11.0</data>
-      <data key="TM">instruction</data>
-      <data key="SX">/axi_gpio_conv</data>
-      <data key="SI">S_AXI</data>
-      <data key="SS">Reg</data>
-      <data key="SV">xilinx.com:ip:axi_gpio:2.0</data>
-      <data key="TU">register</data>
-      <data key="VT">AC</data>
-    </node>
-    <node id="n7">
-      <data key="BA">0x40000000</data>
-      <data key="BP">C_BASEADDR</data>
-      <data key="HA">0x4000FFFF</data>
-      <data key="HP">C_HIGHADDR</data>
-      <data key="MA">Instruction</data>
-      <data key="MX">/microblaze_0</data>
-      <data key="MI">M_AXI_IC</data>
-      <data key="MS">SEG_gpio_usb_int_Reg</data>
-      <data key="MV">xilinx.com:ip:microblaze:11.0</data>
-      <data key="TM">instruction</data>
-      <data key="SX">/gpio_usb_int</data>
-      <data key="SI">S_AXI</data>
-      <data key="SS">Reg</data>
-      <data key="SV">xilinx.com:ip:axi_gpio:2.0</data>
-      <data key="TU">register</data>
-      <data key="VT">AC</data>
-    </node>
-    <node id="n8">
-      <data key="BA">0x41200000</data>
-      <data key="BP">C_BASEADDR</data>
-      <data key="HA">0x4120FFFF</data>
-      <data key="HP">C_HIGHADDR</data>
-      <data key="MA">img_axi</data>
-      <data key="MX">/</data>
-      <data key="MI">img_axi</data>
-      <data key="MS">SEG_microblaze_0_axi_intc_Reg</data>
-      <data key="MV">:::</data>
-      <data key="TM">both</data>
-      <data key="SX">/microblaze_0_axi_intc</data>
-      <data key="SI">s_axi</data>
-      <data key="MM">S_AXI</data>
-      <data key="SS">Reg</data>
-      <data key="SV">xilinx.com:ip:axi_intc:4.1</data>
-      <data key="TU">register</data>
-      <data key="VT">ACE</data>
-    </node>
-    <node id="n9">
-      <data key="VM">mb_block</data>
-      <data key="VT">BC</data>
-    </node>
-    <node id="n10">
-      <data key="BA">0x41200000</data>
-      <data key="BP">C_BASEADDR</data>
-      <data key="HA">0x4120FFFF</data>
-      <data key="HP">C_HIGHADDR</data>
-      <data key="MA">Instruction</data>
-      <data key="MX">/microblaze_0</data>
-      <data key="MI">M_AXI_IC</data>
-      <data key="MS">SEG_microblaze_0_axi_intc_Reg</data>
-      <data key="MV">xilinx.com:ip:microblaze:11.0</data>
-      <data key="TM">instruction</data>
-      <data key="SX">/microblaze_0_axi_intc</data>
-      <data key="SI">s_axi</data>
-      <data key="MM">S_AXI</data>
-      <data key="SS">Reg</data>
-      <data key="SV">xilinx.com:ip:axi_intc:4.1</data>
-      <data key="TU">register</data>
-      <data key="VT">AC</data>
-    </node>
-    <node id="n11">
-      <data key="BA">0x41C00000</data>
-      <data key="BP">C_BASEADDR</data>
-      <data key="HA">0x41C0FFFF</data>
-      <data key="HP">C_HIGHADDR</data>
-      <data key="MA">Instruction</data>
-      <data key="MX">/microblaze_0</data>
-      <data key="MI">M_AXI_IC</data>
-      <data key="MS">SEG_timer_usb_axi_Reg</data>
-      <data key="MV">xilinx.com:ip:microblaze:11.0</data>
-      <data key="TM">instruction</data>
-      <data key="SX">/timer_usb_axi</data>
-      <data key="SI">S_AXI</data>
-      <data key="SS">Reg</data>
-      <data key="SV">xilinx.com:ip:axi_timer:2.0</data>
-      <data key="TU">register</data>
-      <data key="VT">AC</data>
-    </node>
-    <node id="n12">
-      <data key="BA">0x40600000</data>
-      <data key="BP">C_BASEADDR</data>
-      <data key="HA">0x4060FFFF</data>
-      <data key="HP">C_HIGHADDR</data>
-      <data key="MA">img_axi</data>
-      <data key="MX">/</data>
-      <data key="MI">img_axi</data>
-      <data key="MS">SEG_axi_uartlite_0_Reg</data>
-      <data key="MV">:::</data>
-      <data key="TM">both</data>
-      <data key="SX">/axi_uartlite_0</data>
-      <data key="SI">S_AXI</data>
-      <data key="SS">Reg</data>
-      <data key="SV">xilinx.com:ip:axi_uartlite:2.0</data>
-      <data key="TU">register</data>
-      <data key="VT">ACE</data>
-    </node>
-    <node id="n13">
-      <data key="BA">0x40010000</data>
-      <data key="BP">C_BASEADDR</data>
-      <data key="HA">0x4001FFFF</data>
-      <data key="HP">C_HIGHADDR</data>
-      <data key="MA">Instruction</data>
-      <data key="MX">/microblaze_0</data>
-      <data key="MI">M_AXI_IC</data>
-      <data key="MS">SEG_gpio_usb_keycode_Reg</data>
-      <data key="MV">xilinx.com:ip:microblaze:11.0</data>
-      <data key="TM">instruction</data>
-      <data key="SX">/gpio_usb_keycode</data>
-      <data key="SI">S_AXI</data>
-      <data key="SS">Reg</data>
-      <data key="SV">xilinx.com:ip:axi_gpio:2.0</data>
-      <data key="TU">register</data>
-      <data key="VT">AC</data>
-    </node>
-    <node id="n14">
-      <data key="BA">0x40600000</data>
-      <data key="BP">C_BASEADDR</data>
-      <data key="HA">0x4060FFFF</data>
-      <data key="HP">C_HIGHADDR</data>
-      <data key="MA">Data</data>
-      <data key="MX">/microblaze_0</data>
-      <data key="MI">M_AXI_DP</data>
-      <data key="MS">SEG_axi_uartlite_0_Reg</data>
-      <data key="MV">xilinx.com:ip:microblaze:11.0</data>
-      <data key="TM">data</data>
-      <data key="SX">/axi_uartlite_0</data>
-      <data key="SI">S_AXI</data>
-      <data key="SS">Reg</data>
-      <data key="SV">xilinx.com:ip:axi_uartlite:2.0</data>
-      <data key="TU">register</data>
-      <data key="VT">AC</data>
-    </node>
-    <node id="n15">
-      <data key="BA">0x40000000</data>
-      <data key="BP">C_BASEADDR</data>
-      <data key="HA">0x4000FFFF</data>
-      <data key="HP">C_HIGHADDR</data>
-      <data key="MA">Data</data>
-      <data key="MX">/microblaze_0</data>
-      <data key="MI">M_AXI_DP</data>
-      <data key="MS">SEG_gpio_usb_int_Reg</data>
-      <data key="MV">xilinx.com:ip:microblaze:11.0</data>
-      <data key="TM">data</data>
-      <data key="SX">/gpio_usb_int</data>
-      <data key="SI">S_AXI</data>
-      <data key="SS">Reg</data>
-      <data key="SV">xilinx.com:ip:axi_gpio:2.0</data>
-      <data key="TU">register</data>
-      <data key="VT">AC</data>
-    </node>
-    <node id="n16">
-      <data key="BA">0x80000000</data>
-      <data key="BP">C_BASEADDR</data>
-      <data key="HA">0x87FFFFFF</data>
-      <data key="HP">C_HIGHADDR</data>
-      <data key="MA">Data</data>
-      <data key="MX">/microblaze_0</data>
-      <data key="MI">M_AXI_DP</data>
-      <data key="MS">SEG_mig_7series_0_memaddr</data>
-      <data key="MV">xilinx.com:ip:microblaze:11.0</data>
-      <data key="TM">data</data>
-      <data key="SX">/mig_7series_0</data>
-      <data key="SI">S_AXI</data>
-      <data key="MM">memmap</data>
-      <data key="SS">memaddr</data>
-      <data key="SV">xilinx.com:ip:mig_7series:4.2</data>
-      <data key="TU">memory</data>
-      <data key="VT">AC</data>
-    </node>
-    <node id="n17">
-      <data key="BA">0x80000000</data>
-      <data key="BP">C_BASEADDR</data>
-      <data key="HA">0x87FFFFFF</data>
-      <data key="HP">C_HIGHADDR</data>
-      <data key="MA">Instruction</data>
-      <data key="MX">/microblaze_0</data>
-      <data key="MI">M_AXI_IC</data>
-      <data key="MS">SEG_mig_7series_0_memaddr</data>
-      <data key="MV">xilinx.com:ip:microblaze:11.0</data>
-      <data key="TM">instruction</data>
-      <data key="SX">/mig_7series_0</data>
-      <data key="SI">S_AXI</data>
-      <data key="MM">memmap</data>
-      <data key="SS">memaddr</data>
-      <data key="SV">xilinx.com:ip:mig_7series:4.2</data>
-      <data key="TU">memory</data>
-      <data key="VT">AC</data>
-    </node>
-    <node id="n18">
-      <data key="BA">0x41C00000</data>
-      <data key="BP">C_BASEADDR</data>
-      <data key="HA">0x41C0FFFF</data>
-      <data key="HP">C_HIGHADDR</data>
-      <data key="MA">Data</data>
-      <data key="MX">/microblaze_0</data>
-      <data key="MI">M_AXI_DP</data>
-      <data key="MS">SEG_timer_usb_axi_Reg</data>
-      <data key="MV">xilinx.com:ip:microblaze:11.0</data>
-      <data key="TM">data</data>
-      <data key="SX">/timer_usb_axi</data>
-      <data key="SI">S_AXI</data>
-      <data key="SS">Reg</data>
-      <data key="SV">xilinx.com:ip:axi_timer:2.0</data>
-      <data key="TU">register</data>
-      <data key="VT">AC</data>
-    </node>
-    <node id="n19">
-      <data key="BA">0x40600000</data>
-      <data key="BP">C_BASEADDR</data>
-      <data key="HA">0x4060FFFF</data>
-      <data key="HP">C_HIGHADDR</data>
-      <data key="MA">Instruction</data>
-      <data key="MX">/microblaze_0</data>
-      <data key="MI">M_AXI_IC</data>
-      <data key="MS">SEG_axi_uartlite_0_Reg</data>
-      <data key="MV">xilinx.com:ip:microblaze:11.0</data>
-      <data key="TM">instruction</data>
-      <data key="SX">/axi_uartlite_0</data>
-      <data key="SI">S_AXI</data>
-      <data key="SS">Reg</data>
-      <data key="SV">xilinx.com:ip:axi_uartlite:2.0</data>
-      <data key="TU">register</data>
-      <data key="VT">AC</data>
-    </node>
     <node id="n20">
-      <data key="BA">0x40010000</data>
+      <data key="BA">0x41C00000</data>
       <data key="BP">C_BASEADDR</data>
-      <data key="HA">0x4001FFFF</data>
+      <data key="HA">0x41C0FFFF</data>
       <data key="HP">C_HIGHADDR</data>
-      <data key="MA">Data</data>
+      <data key="MA">Instruction</data>
       <data key="MX">/microblaze_0</data>
-      <data key="MI">M_AXI_DP</data>
-      <data key="MS">SEG_gpio_usb_keycode_Reg</data>
+      <data key="MI">M_AXI_IC</data>
+      <data key="MS">SEG_timer_usb_axi_Reg</data>
       <data key="MV">xilinx.com:ip:microblaze:11.0</data>
-      <data key="TM">data</data>
-      <data key="SX">/gpio_usb_keycode</data>
+      <data key="TM">instruction</data>
+      <data key="SX">/timer_usb_axi</data>
       <data key="SI">S_AXI</data>
       <data key="SS">Reg</data>
-      <data key="SV">xilinx.com:ip:axi_gpio:2.0</data>
+      <data key="SV">xilinx.com:ip:axi_timer:2.0</data>
       <data key="TU">register</data>
       <data key="VT">AC</data>
     </node>
     <node id="n21">
-      <data key="BA">0x44A00000</data>
+      <data key="BA">0x40600000</data>
       <data key="BP">C_BASEADDR</data>
-      <data key="HA">0x44A0FFFF</data>
+      <data key="HA">0x4060FFFF</data>
       <data key="HP">C_HIGHADDR</data>
-      <data key="MA">Data</data>
+      <data key="MA">Instruction</data>
       <data key="MX">/microblaze_0</data>
-      <data key="MI">M_AXI_DP</data>
-      <data key="MS">SEG_spi_usb_Reg</data>
+      <data key="MI">M_AXI_IC</data>
+      <data key="MS">SEG_axi_uartlite_0_Reg</data>
       <data key="MV">xilinx.com:ip:microblaze:11.0</data>
-      <data key="TM">data</data>
-      <data key="SX">/spi_usb</data>
-      <data key="SI">AXI_LITE</data>
+      <data key="TM">instruction</data>
+      <data key="SX">/axi_uartlite_0</data>
+      <data key="SI">S_AXI</data>
       <data key="SS">Reg</data>
-      <data key="SV">xilinx.com:ip:axi_quad_spi:3.2</data>
+      <data key="SV">xilinx.com:ip:axi_uartlite:2.0</data>
       <data key="TU">register</data>
       <data key="VT">AC</data>
     </node>
     <node id="n22">
+      <data key="BA">0x40600000</data>
+      <data key="BP">C_BASEADDR</data>
+      <data key="HA">0x4060FFFF</data>
+      <data key="HP">C_HIGHADDR</data>
+      <data key="MA">img_axi</data>
+      <data key="MX">/</data>
+      <data key="MI">img_axi</data>
+      <data key="MS">SEG_axi_uartlite_0_Reg</data>
+      <data key="MV">:::</data>
+      <data key="TM">both</data>
+      <data key="SX">/axi_uartlite_0</data>
+      <data key="SI">S_AXI</data>
+      <data key="SS">Reg</data>
+      <data key="SV">xilinx.com:ip:axi_uartlite:2.0</data>
+      <data key="TU">register</data>
+      <data key="VT">ACE</data>
+    </node>
+    <node id="n23">
+      <data key="BA">0x41200000</data>
+      <data key="BP">C_BASEADDR</data>
+      <data key="HA">0x4120FFFF</data>
+      <data key="HP">C_HIGHADDR</data>
+      <data key="MA">Instruction</data>
+      <data key="MX">/microblaze_0</data>
+      <data key="MI">M_AXI_IC</data>
+      <data key="MS">SEG_microblaze_0_axi_intc_Reg</data>
+      <data key="MV">xilinx.com:ip:microblaze:11.0</data>
+      <data key="TM">instruction</data>
+      <data key="SX">/microblaze_0_axi_intc</data>
+      <data key="SI">s_axi</data>
+      <data key="MM">S_AXI</data>
+      <data key="SS">Reg</data>
+      <data key="SV">xilinx.com:ip:axi_intc:4.1</data>
+      <data key="TU">register</data>
+      <data key="VT">AC</data>
+    </node>
+    <node id="n24">
       <data key="BA">0x40030000</data>
       <data key="BP">C_BASEADDR</data>
       <data key="HA">0x4003FFFF</data>
       <data key="HP">C_HIGHADDR</data>
-      <data key="MA">Data</data>
-      <data key="MX">/microblaze_0</data>
-      <data key="MI">M_AXI_DP</data>
+      <data key="MA">img_axi</data>
+      <data key="MX">/</data>
+      <data key="MI">img_axi</data>
       <data key="MS">SEG_axi_gpio_conv_Reg</data>
-      <data key="MV">xilinx.com:ip:microblaze:11.0</data>
-      <data key="TM">data</data>
+      <data key="MV">:::</data>
+      <data key="TM">both</data>
       <data key="SX">/axi_gpio_conv</data>
-      <data key="SI">S_AXI</data>
-      <data key="SS">Reg</data>
-      <data key="SV">xilinx.com:ip:axi_gpio:2.0</data>
-      <data key="TU">register</data>
-      <data key="VT">AC</data>
-    </node>
-    <node id="n23">
-      <data key="BA">0x41C00000</data>
-      <data key="BP">C_BASEADDR</data>
-      <data key="HA">0x41C0FFFF</data>
-      <data key="HP">C_HIGHADDR</data>
-      <data key="MA">img_axi</data>
-      <data key="MX">/</data>
-      <data key="MI">img_axi</data>
-      <data key="MS">SEG_timer_usb_axi_Reg</data>
-      <data key="MV">:::</data>
-      <data key="TM">both</data>
-      <data key="SX">/timer_usb_axi</data>
-      <data key="SI">S_AXI</data>
-      <data key="SS">Reg</data>
-      <data key="SV">xilinx.com:ip:axi_timer:2.0</data>
-      <data key="TU">register</data>
-      <data key="VT">ACE</data>
-    </node>
-    <node id="n24">
-      <data key="BA">0x40000000</data>
-      <data key="BP">C_BASEADDR</data>
-      <data key="HA">0x4000FFFF</data>
-      <data key="HP">C_HIGHADDR</data>
-      <data key="MA">img_axi</data>
-      <data key="MX">/</data>
-      <data key="MI">img_axi</data>
-      <data key="MS">SEG_gpio_usb_int_Reg</data>
-      <data key="MV">:::</data>
-      <data key="TM">both</data>
-      <data key="SX">/gpio_usb_int</data>
       <data key="SI">S_AXI</data>
       <data key="SS">Reg</data>
       <data key="SV">xilinx.com:ip:axi_gpio:2.0</data>
@@ -451,66 +438,24 @@
       <data key="VT">ACE</data>
     </node>
     <node id="n25">
-      <data key="TU">active</data>
-      <data key="VH">2</data>
-      <data key="VT">PM</data>
-    </node>
-    <node id="n26">
-      <data key="BA">0x44A00000</data>
+      <data key="BA">0x40010000</data>
       <data key="BP">C_BASEADDR</data>
-      <data key="HA">0x44A0FFFF</data>
+      <data key="HA">0x4001FFFF</data>
       <data key="HP">C_HIGHADDR</data>
       <data key="MA">img_axi</data>
       <data key="MX">/</data>
       <data key="MI">img_axi</data>
-      <data key="MS">SEG_spi_usb_Reg</data>
+      <data key="MS">SEG_gpio_usb_keycode_Reg</data>
       <data key="MV">:::</data>
       <data key="TM">both</data>
-      <data key="SX">/spi_usb</data>
-      <data key="SI">AXI_LITE</data>
-      <data key="SS">Reg</data>
-      <data key="SV">xilinx.com:ip:axi_quad_spi:3.2</data>
-      <data key="TU">register</data>
-      <data key="VT">ACE</data>
-    </node>
-    <node id="n27">
-      <data key="BA">0x41200000</data>
-      <data key="BP">C_BASEADDR</data>
-      <data key="HA">0x4120FFFF</data>
-      <data key="HP">C_HIGHADDR</data>
-      <data key="MA">Data</data>
-      <data key="MX">/microblaze_0</data>
-      <data key="MI">M_AXI_DP</data>
-      <data key="MS">SEG_microblaze_0_axi_intc_Reg</data>
-      <data key="MV">xilinx.com:ip:microblaze:11.0</data>
-      <data key="TM">data</data>
-      <data key="SX">/microblaze_0_axi_intc</data>
-      <data key="SI">s_axi</data>
-      <data key="MM">S_AXI</data>
-      <data key="SS">Reg</data>
-      <data key="SV">xilinx.com:ip:axi_intc:4.1</data>
-      <data key="TU">register</data>
-      <data key="VT">AC</data>
-    </node>
-    <node id="n28">
-      <data key="BA">0x40030000</data>
-      <data key="BP">C_BASEADDR</data>
-      <data key="HA">0x4003FFFF</data>
-      <data key="HP">C_HIGHADDR</data>
-      <data key="MA">img_axi</data>
-      <data key="MX">/</data>
-      <data key="MI">img_axi</data>
-      <data key="MS">SEG_axi_gpio_conv_Reg</data>
-      <data key="MV">:::</data>
-      <data key="TM">both</data>
-      <data key="SX">/axi_gpio_conv</data>
+      <data key="SX">/gpio_usb_keycode</data>
       <data key="SI">S_AXI</data>
       <data key="SS">Reg</data>
       <data key="SV">xilinx.com:ip:axi_gpio:2.0</data>
       <data key="TU">register</data>
       <data key="VT">ACE</data>
     </node>
-    <node id="n29">
+    <node id="n26">
       <data key="BA">0x40020000</data>
       <data key="BP">C_BASEADDR</data>
       <data key="HA">0x4002FFFF</data>
@@ -528,87 +473,142 @@
       <data key="TU">register</data>
       <data key="VT">AC</data>
     </node>
-    <edge id="e0" source="n9" target="n1"/>
-    <edge id="e1" source="n1" target="n25"/>
-    <edge id="e2" source="n27" target="n25">
+    <node id="n27">
+      <data key="BA">0x41200000</data>
+      <data key="BP">C_BASEADDR</data>
+      <data key="HA">0x4120FFFF</data>
+      <data key="HP">C_HIGHADDR</data>
+      <data key="MA">img_axi</data>
+      <data key="MX">/</data>
+      <data key="MI">img_axi</data>
+      <data key="MS">SEG_microblaze_0_axi_intc_Reg</data>
+      <data key="MV">:::</data>
+      <data key="TM">both</data>
+      <data key="SX">/microblaze_0_axi_intc</data>
+      <data key="SI">s_axi</data>
+      <data key="MM">S_AXI</data>
+      <data key="SS">Reg</data>
+      <data key="SV">xilinx.com:ip:axi_intc:4.1</data>
+      <data key="TU">register</data>
+      <data key="VT">ACE</data>
+    </node>
+    <node id="n28">
+      <data key="BA">0x40030000</data>
+      <data key="BP">C_BASEADDR</data>
+      <data key="HA">0x4003FFFF</data>
+      <data key="HP">C_HIGHADDR</data>
+      <data key="MA">Data</data>
+      <data key="MX">/microblaze_0</data>
+      <data key="MI">M_AXI_DP</data>
+      <data key="MS">SEG_axi_gpio_conv_Reg</data>
+      <data key="MV">xilinx.com:ip:microblaze:11.0</data>
+      <data key="TM">data</data>
+      <data key="SX">/axi_gpio_conv</data>
+      <data key="SI">S_AXI</data>
+      <data key="SS">Reg</data>
+      <data key="SV">xilinx.com:ip:axi_gpio:2.0</data>
+      <data key="TU">register</data>
+      <data key="VT">AC</data>
+    </node>
+    <node id="n29">
+      <data key="BA">0x40000000</data>
+      <data key="BP">C_BASEADDR</data>
+      <data key="HA">0x4000FFFF</data>
+      <data key="HP">C_HIGHADDR</data>
+      <data key="MA">Instruction</data>
+      <data key="MX">/microblaze_0</data>
+      <data key="MI">M_AXI_IC</data>
+      <data key="MS">SEG_gpio_usb_int_Reg</data>
+      <data key="MV">xilinx.com:ip:microblaze:11.0</data>
+      <data key="TM">instruction</data>
+      <data key="SX">/gpio_usb_int</data>
+      <data key="SI">S_AXI</data>
+      <data key="SS">Reg</data>
+      <data key="SV">xilinx.com:ip:axi_gpio:2.0</data>
+      <data key="TU">register</data>
+      <data key="VT">AC</data>
+    </node>
+    <edge id="e0" source="n0" target="n5"/>
+    <edge id="e1" source="n5" target="n16"/>
+    <edge id="e2" source="n3" target="n16">
       <data key="EH">2</data>
     </edge>
-    <edge id="e3" source="n14" target="n25">
+    <edge id="e3" source="n7" target="n16">
       <data key="EH">2</data>
     </edge>
-    <edge id="e4" source="n15" target="n25">
+    <edge id="e4" source="n12" target="n16">
       <data key="EH">2</data>
     </edge>
-    <edge id="e5" source="n20" target="n25">
+    <edge id="e5" source="n17" target="n16">
       <data key="EH">2</data>
     </edge>
-    <edge id="e6" source="n5" target="n25">
+    <edge id="e6" source="n19" target="n16">
       <data key="EH">2</data>
     </edge>
-    <edge id="e7" source="n16" target="n25">
+    <edge id="e7" source="n11" target="n16">
       <data key="EH">2</data>
     </edge>
-    <edge id="e8" source="n21" target="n25">
+    <edge id="e8" source="n1" target="n16">
       <data key="EH">2</data>
     </edge>
-    <edge id="e9" source="n18" target="n25">
+    <edge id="e9" source="n15" target="n16">
       <data key="EH">2</data>
     </edge>
-    <edge id="e10" source="n19" target="n25">
+    <edge id="e10" source="n21" target="n16">
       <data key="EH">2</data>
     </edge>
-    <edge id="e11" source="n7" target="n25">
+    <edge id="e11" source="n29" target="n16">
       <data key="EH">2</data>
     </edge>
-    <edge id="e12" source="n13" target="n25">
+    <edge id="e12" source="n2" target="n16">
       <data key="EH">2</data>
     </edge>
-    <edge id="e13" source="n29" target="n25">
+    <edge id="e13" source="n26" target="n16">
       <data key="EH">2</data>
     </edge>
-    <edge id="e14" source="n10" target="n25">
+    <edge id="e14" source="n23" target="n16">
       <data key="EH">2</data>
     </edge>
-    <edge id="e15" source="n17" target="n25">
+    <edge id="e15" source="n13" target="n16">
       <data key="EH">2</data>
     </edge>
-    <edge id="e16" source="n0" target="n25">
+    <edge id="e16" source="n6" target="n16">
       <data key="EH">2</data>
     </edge>
-    <edge id="e17" source="n11" target="n25">
+    <edge id="e17" source="n20" target="n16">
       <data key="EH">2</data>
     </edge>
-    <edge id="e18" source="n22" target="n25">
+    <edge id="e18" source="n28" target="n16">
       <data key="EH">2</data>
     </edge>
-    <edge id="e19" source="n6" target="n25">
+    <edge id="e19" source="n10" target="n16">
       <data key="EH">2</data>
     </edge>
-    <edge id="e20" source="n8" target="n25">
+    <edge id="e20" source="n27" target="n16">
       <data key="EH">2</data>
     </edge>
-    <edge id="e21" source="n12" target="n25">
+    <edge id="e21" source="n22" target="n16">
       <data key="EH">2</data>
     </edge>
-    <edge id="e22" source="n24" target="n25">
+    <edge id="e22" source="n8" target="n16">
       <data key="EH">2</data>
     </edge>
-    <edge id="e23" source="n2" target="n25">
+    <edge id="e23" source="n25" target="n16">
       <data key="EH">2</data>
     </edge>
-    <edge id="e24" source="n3" target="n25">
+    <edge id="e24" source="n9" target="n16">
       <data key="EH">2</data>
     </edge>
-    <edge id="e25" source="n4" target="n25">
+    <edge id="e25" source="n4" target="n16">
       <data key="EH">2</data>
     </edge>
-    <edge id="e26" source="n26" target="n25">
+    <edge id="e26" source="n18" target="n16">
       <data key="EH">2</data>
     </edge>
-    <edge id="e27" source="n23" target="n25">
+    <edge id="e27" source="n14" target="n16">
       <data key="EH">2</data>
     </edge>
-    <edge id="e28" source="n28" target="n25">
+    <edge id="e28" source="n24" target="n16">
       <data key="EH">2</data>
     </edge>
   </graph>

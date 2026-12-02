@@ -1,7 +1,7 @@
 Copyright 1986-2022 Xilinx, Inc. All Rights Reserved.
 -------------------------------------------------------------------------------------------------
 | Tool Version              : Vivado v.2022.2 (win64) Build 3671981 Fri Oct 14 05:00:03 MDT 2022
-| Date                      : Mon Nov 30 22:02:32 2026
+| Date                      : Tue Dec  1 19:04:59 2026
 | Host                      : Taiseer-Laptop running 64-bit major release  (build 9200)
 | Command                   : report_io -file top_level_io_placed.rpt
 | Design                    : top_level
@@ -25,7 +25,7 @@ Table of Contents
 +---------------+
 | Total User IO |
 +---------------+
-|            70 |
+|            72 |
 +---------------+
 
 
@@ -188,7 +188,7 @@ Table of Contents
 | J7         |                       |            | VCCINT                       | VCCINT      |              |         |            |      |                      |                      |         |            |           |          |          |                  |              |                   |              |
 | J8         |                       |            | GND                          | GND         |              |         |            |      |                      |                      |     0.0 |            |           |          |          |                  |              |                   |              |
 | J9         |                       | Dedicated  | VREFN_0                      | XADC        |              |       0 |            |      |                      |                      |         |            |           |          |          |                  |              |                   |              |
-| J10        |                       | Dedicated  | VP_0                         | XADC        |              |       0 |            |      |                      |                      |         |            |           |          |          |                  |              |                   |              |
+| J10        | vp_in                 | Dedicated  | VP_0                         | INPUT       | LVCMOS18*    |       0 |            |      |                      |                 NONE |         | FIXED      |           |          |          | NONE             |              |                   |              |
 | J11        |                       |            | VCCINT                       | VCCINT      |              |         |            |      |                      |                      |         |            |           |          |          |                  |              |                   |              |
 | J12        |                       |            | GND                          | GND         |              |         |            |      |                      |                      |     0.0 |            |           |          |          |                  |              |                   |              |
 | J13        |                       | High Range | IO_L24P_T3_RS1_15            | User IO     |              |      15 |            |      |                      |                      |         |            |           |          |          |                  |              |                   |              |
@@ -205,7 +205,7 @@ Table of Contents
 | K6         | ddr3_dq[7]            | High Range | IO_L4P_T0_34                 | BIDIR       | SSTL135      |      34 |            | FAST |     UNTUNED_SPLIT_50 |            FP_VTT_50 |         | FIXED      |           |          | Internal | NONE             |              |                   |              |
 | K7         |                       |            | GND                          | GND         |              |         |            |      |                      |                      |     0.0 |            |           |          |          |                  |              |                   |              |
 | K8         |                       |            | VCCINT                       | VCCINT      |              |         |            |      |                      |                      |         |            |           |          |          |                  |              |                   |              |
-| K9         |                       | Dedicated  | VN_0                         | XADC        |              |       0 |            |      |                      |                      |         |            |           |          |          |                  |              |                   |              |
+| K9         | vn_in                 | Dedicated  | VN_0                         | INPUT       | LVCMOS18*    |       0 |            |      |                      |                 NONE |         | FIXED      |           |          |          | NONE             |              |                   |              |
 | K10        |                       | Dedicated  | VREFP_0                      | XADC        |              |       0 |            |      |                      |                      |         |            |           |          |          |                  |              |                   |              |
 | K11        |                       |            | GND                          | GND         |              |         |            |      |                      |                      |     0.0 |            |           |          |          |                  |              |                   |              |
 | K12        |                       |            | VCCAUX                       | VCCAUX      |              |         |            |      |                      |                      |    1.80 |            |           |          |          |                  |              |                   |              |

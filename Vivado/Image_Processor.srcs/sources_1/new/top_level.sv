@@ -48,7 +48,11 @@ module top_level(
     output logic sd_cs_n,
     output logic sd_mosi,
     output logic sd_sclk,
-    input  logic sd_miso
+    input  logic sd_miso,
+
+    //Onboard potentiometer (XADC dedicated analog inputs)
+    input  logic vp_in,
+    input  logic vn_in
     );
     
     logic [31:0] keycode0_gpio, keycode1_gpio;  // keycode1_gpio unused
@@ -96,6 +100,7 @@ module top_level(
     
     // AXI master to DDR3 (through the block design interconnect)
     logic        ui_clk, ui_aresetn;
+    logic [11:0] device_temp;                   // XADC temperature for the MIG (its own XADC is disabled)
     logic [31:0] img_axi_awaddr, img_axi_wdata, img_axi_araddr, img_axi_rdata;
     logic [7:0]  img_axi_awlen, img_axi_arlen;
     logic [2:0]  img_axi_awsize, img_axi_awprot, img_axi_arsize, img_axi_arprot;
@@ -110,6 +115,7 @@ module top_level(
         .SYS_CLK_clk_n(SYS_CLK_clk_n),
         .SYS_CLK_clk_p(SYS_CLK_clk_p),
         .ui_clk(ui_clk),
+        .device_temp_i(device_temp),
         .ui_aresetn(ui_aresetn),
         .img_axi_awaddr(img_axi_awaddr), .img_axi_awlen(img_axi_awlen), .img_axi_awsize(img_axi_awsize),
         .img_axi_awburst(img_axi_awburst), .img_axi_awlock(img_axi_awlock), .img_axi_awcache(img_axi_awcache),
@@ -262,6 +268,21 @@ module top_level(
         error_s1   <= sd_error;   error_s2 <= error_s1;
     end
 
+    // ---- onboard potentiometer: gain of the R/G/B filters (key R/T/Y) and Sobel threshold (key U) ----
+    logic [11:0] pot_raw;
+    logic [6:0]  pot7;
+    pot_adc pot_adc_i(.clk_ui(ui_clk), .rst_ui(~ui_aresetn), .clk_vid(clk_25MHz), .vp_in(vp_in), .vn_in(vn_in),
+                      .device_temp(device_temp), .pot(pot_raw), .pot7(pot7));
+
+    // gain = pot7 / 64 : mid position = 1x, full = about 2x, zero = off (saturates at 15)
+    logic [10:0] r_g, g_g, b_g;
+    logic [3:0]  red_gain, green_gain, blue_gain;
+    always_comb begin
+        r_g = red_raw   * pot7;   red_gain   = (r_g[10:6] > 5'd15) ? 4'hF : r_g[9:6];
+        g_g = green_raw * pot7;   green_gain = (g_g[10:6] > 5'd15) ? 4'hF : g_g[9:6];
+        b_g = blue_raw  * pot7;   blue_gain  = (b_g[10:6] > 5'd15) ? 4'hF : b_g[9:6];
+    end
+
     logic [3:0] gray;
     
     //Grayscale Module for regular filter
@@ -303,17 +324,10 @@ module top_level(
     
     logic edge_out;
     
-    //Sobel Module
+    //Sobel Module (threshold set by the potentiometer)
     sobel sobel_i(
-        .p0(p0_s),
-        .p1(p1_s),
-        .p2(p2_s),
-        .p3(p3_s),
-        .p4(p4_s),
-        .p5(p5_s),
-        .p6(p6_s),
-        .p7(p7_s),
-        .p8(p8_s),
+        .p0(p0_s), .p1(p1_s), .p2(p2_s), .p3(p3_s), .p4(p4_s), .p5(p5_s), .p6(p6_s), .p7(p7_s), .p8(p8_s),
+        .thr(pot7),
         .edge_out(edge_out)
     );
     
@@ -621,9 +635,9 @@ module top_level(
             8'h14: {red_mux, green_mux, blue_mux} = {red_raw, green_raw, blue_raw};
             8'h1a: {red_mux, green_mux, blue_mux} = {gray, gray, gray};
             8'h08: {red_mux, green_mux, blue_mux} = {~red_raw, ~green_raw, ~blue_raw};
-            8'h15: {red_mux, green_mux, blue_mux} = {red_raw, 4'h0, 4'h0};
-            8'h17: {red_mux, green_mux, blue_mux} = {4'h0, green_raw, 4'h0};
-            8'h1c: {red_mux, green_mux, blue_mux} = {4'h0, 4'h0, blue_raw};
+            8'h15: {red_mux, green_mux, blue_mux} = {red_gain, 4'h0, 4'h0};
+            8'h17: {red_mux, green_mux, blue_mux} = {4'h0, green_gain, 4'h0};
+            8'h1c: {red_mux, green_mux, blue_mux} = {4'h0, 4'h0, blue_gain};
             8'h18: {red_mux, green_mux, blue_mux} = {sobel_color, sobel_color, sobel_color};
             8'h0c: {red_mux, green_mux, blue_mux} = border ? {red_raw, green_raw, blue_raw} : {red_blur, green_blur, blue_blur};
             8'h12: {red_mux, green_mux, blue_mux} = border ? {red_raw, green_raw, blue_raw} : {red_sharp, green_sharp, blue_sharp};

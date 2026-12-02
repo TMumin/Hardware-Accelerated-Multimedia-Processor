@@ -1,12 +1,12 @@
 {
   "design": {
     "design_info": {
-      "boundary_crc": "0x1E80A2FA642814EE",
+      "boundary_crc": "0x54E8BDB8DD14CDDB",
       "device": "xc7s50csga324-1",
       "gen_directory": "../../../../Image_Processor.gen/sources_1/bd/mb_block",
       "name": "mb_block",
       "rev_ctrl_bd_flag": "RevCtrlBdOff",
-      "synth_flow_mode": "Hierarchical",
+      "synth_flow_mode": "None",
       "tool_version": "2022.2",
       "validated": "true"
     },
@@ -729,6 +729,11 @@
             "value": "ACTIVE_LOW"
           }
         }
+      },
+      "device_temp_i": {
+        "direction": "I",
+        "left": "11",
+        "right": "0"
       }
     },
     "components": {
@@ -825,11 +830,14 @@
           "BOARD_MIG_PARAM": {
             "value": "Custom"
           },
+          "MIG_DONT_TOUCH_PARAM": {
+            "value": "Custom"
+          },
           "RESET_BOARD_INTERFACE": {
             "value": "Custom"
           },
           "XML_INPUT_FILE": {
-            "value": "mig_a.prj"
+            "value": "mig_b.prj"
           }
         }
       },
@@ -2869,6 +2877,12 @@
         "ports": [
           "axi_uartlite_0/interrupt",
           "xlconcat_0/In1"
+        ]
+      },
+      "device_temp_i_0_1": {
+        "ports": [
+          "device_temp_i",
+          "mig_7series_0/device_temp_i"
         ]
       },
       "gpio_usb_int_ip2intc_irpt": {

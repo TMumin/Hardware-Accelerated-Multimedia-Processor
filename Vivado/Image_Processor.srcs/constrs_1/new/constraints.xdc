@@ -142,3 +142,9 @@ create_clock -period 40.000 -name cam_pclk [get_ports cam_pclk]
 # so they only need a bounded datapath delay, not a synchronous timing check.
 set_max_delay -datapath_only -from [get_clocks clk_out1_clk_wiz_0] -to [get_clocks clk_pll_i] 10.0
 set_max_delay -datapath_only -from [get_clocks clk_pll_i] -to [get_clocks clk_out1_clk_wiz_0] 10.0
+
+# Onboard potentiometer: XADC dedicated analog inputs (package pins from the Urbana schematic, page 11).
+# If Vivado reports an error on these two lines, delete them: the dedicated VP/VN pads are placed automatically.
+set_property PACKAGE_PIN J10 [get_ports vp_in]
+set_property PACKAGE_PIN K9  [get_ports vn_in]
+

@@ -581,7 +581,7 @@ module mb_block_mig_7series_0_0_mig #
    //***************************************************************************
    // Temparature monitor parameter
    //***************************************************************************
-   parameter TEMP_MON_CONTROL      = "INTERNAL",
+   parameter TEMP_MON_CONTROL      = "EXTERNAL",
                                      // # = "INTERNAL", "EXTERNAL"
    //***************************************************************************
    // FPGA Voltage Type parameter
@@ -691,7 +691,10 @@ module mb_block_mig_7series_0_0_mig #
       
    
    output                                       init_calib_complete,
-   
+   input  [11:0]                                device_temp_i,
+                      // The 12 MSB bits of the temperature sensor transfer
+                      // function need to be connected to this port. This port
+                      // will be synchronized w.r.t. to fabric clock internally.
    output [11:0]                                 device_temp,
 `ifdef SKIP_CALIB
    output                                      calib_tap_req,
@@ -808,7 +811,6 @@ module mb_block_mig_7series_0_0_mig #
   wire                              clk_ref_p;
   wire                              clk_ref_n;
   wire [11:0]                       device_temp_s;
-  wire [11:0]                       device_temp_i;
 
   // Debug port signals
   wire                              dbg_idel_down_all;

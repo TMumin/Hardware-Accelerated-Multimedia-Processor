@@ -17,7 +17,7 @@ FPGA Options:
    Debug Port                      : OFF
    Internal Vref                   : enabled
    IO Power Reduction              : ON
-   XADC instantiation in MIG       : Enabled
+   XADC instantiation in MIG       : Disabled
 
 Extended FPGA Options:
    DCI for DQ,DQS/DQS#,DM          : enabled

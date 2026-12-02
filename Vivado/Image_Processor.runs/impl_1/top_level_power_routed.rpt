@@ -1,7 +1,7 @@
 Copyright 1986-2022 Xilinx, Inc. All Rights Reserved.
 -------------------------------------------------------------------------------------------------------------------------------------------------
 | Tool Version     : Vivado v.2022.2 (win64) Build 3671981 Fri Oct 14 05:00:03 MDT 2022
-| Date             : Mon Nov 30 22:06:35 2026
+| Date             : Tue Dec  1 19:08:38 2026
 | Host             : Taiseer-Laptop running 64-bit major release  (build 9200)
 | Command          : report_power -file top_level_power_routed.rpt -pb top_level_power_summary_routed.pb -rpx top_level_power_routed.rpx
 | Design           : top_level
@@ -30,10 +30,10 @@ Table of Contents
 ----------
 
 +--------------------------+--------------+
-| Total On-Chip Power (W)  | 1.051        |
+| Total On-Chip Power (W)  | 1.049        |
 | Design Power Budget (W)  | Unspecified* |
 | Power Budget Margin (W)  | NA           |
-| Dynamic (W)              | 0.973        |
+| Dynamic (W)              | 0.971        |
 | Device Static (W)        | 0.078        |
 | Effective TJA (C/W)      | 4.9          |
 | Max Ambient (C)          | 79.8         |
@@ -53,24 +53,24 @@ Table of Contents
 | On-Chip                  | Power (W) | Used     | Available | Utilization (%) |
 +--------------------------+-----------+----------+-----------+-----------------+
 | Clocks                   |     0.052 |       28 |       --- |             --- |
-| Slice Logic              |     0.030 |    39760 |       --- |             --- |
-|   LUT as Logic           |     0.026 |    16132 |     32600 |           49.48 |
-|   CARRY4                 |     0.001 |      858 |      8150 |           10.53 |
-|   Register               |     0.001 |    14483 |     65200 |           22.21 |
+| Slice Logic              |     0.031 |    39483 |       --- |             --- |
+|   LUT as Logic           |     0.027 |    16033 |     32600 |           49.18 |
+|   CARRY4                 |     0.001 |      869 |      8150 |           10.66 |
+|   Register               |     0.001 |    14322 |     65200 |           21.97 |
 |   LUT as Distributed RAM |    <0.001 |     1140 |      9600 |           11.88 |
-|   F7/F8 Muxes            |    <0.001 |      241 |     32600 |            0.74 |
-|   LUT as Shift Register  |    <0.001 |      759 |      9600 |            7.91 |
-|   Others                 |    <0.001 |     1676 |       --- |             --- |
-| Signals                  |     0.037 |    30292 |       --- |             --- |
-| Block RAM                |     0.013 |        7 |        75 |            9.33 |
+|   F7/F8 Muxes            |    <0.001 |      232 |     32600 |            0.71 |
+|   LUT as Shift Register  |    <0.001 |      753 |      9600 |            7.84 |
+|   Others                 |    <0.001 |     1665 |       --- |             --- |
+| Signals                  |     0.037 |    30012 |       --- |             --- |
+| Block RAM                |     0.014 |        7 |        75 |            9.33 |
 | MMCM                     |     0.205 |        2 |         5 |           40.00 |
 | PLL                      |     0.116 |        1 |         5 |           20.00 |
 | DSPs                     |     0.004 |        7 |       120 |            5.83 |
 | I/O                      |     0.398 |       70 |       210 |           33.33 |
 | PHASER                   |     0.113 |       14 |       --- |             --- |
-| XADC                     |     0.004 |        1 |       --- |             --- |
+| XADC                     |     0.002 |        1 |       --- |             --- |
 | Static Power             |     0.078 |          |           |                 |
-| Total                    |     1.051 |          |           |                 |
+| Total                    |     1.049 |          |           |                 |
 +--------------------------+-----------+----------+-----------+-----------------+
 
 
@@ -90,7 +90,7 @@ Table of Contents
 | Vcco12    |       1.200 |     0.000 |       0.000 |      0.000 |       NA    | Unspecified | NA         |
 | Vccaux_io |       1.800 |     0.000 |       0.000 |      0.000 |       NA    | Unspecified | NA         |
 | Vccbram   |       1.000 |     0.001 |       0.001 |      0.000 |       NA    | Unspecified | NA         |
-| Vccadc    |       1.800 |     0.022 |       0.002 |      0.020 |       NA    | Unspecified | NA         |
+| Vccadc    |       1.800 |     0.021 |       0.001 |      0.020 |       NA    | Unspecified | NA         |
 +-----------+-------------+-----------+-------------+------------+-------------+-------------+------------+
 
 
@@ -172,40 +172,42 @@ Table of Contents
 +--------------------------------------+-----------+
 | Name                                 | Power (W) |
 +--------------------------------------+-----------+
-| top_level                            |     0.973 |
+| top_level                            |     0.971 |
 |   clk_wiz                            |     0.106 |
 |     inst                             |     0.106 |
 |   conv_regs_i                        |     0.001 |
 |   img_src_i                          |     0.005 |
-|   mb_block_i                         |     0.713 |
-|     gpio_usb_keycode                 |     0.002 |
-|       U0                             |     0.002 |
-|     microblaze_0                     |     0.038 |
-|       U0                             |     0.038 |
+|     axi_i                            |     0.001 |
+|   mb_block_i                         |     0.709 |
+|     gpio_usb_keycode                 |     0.001 |
+|       U0                             |     0.001 |
+|     microblaze_0                     |     0.039 |
+|       U0                             |     0.039 |
 |     microblaze_0_axi_intc            |     0.001 |
 |       U0                             |     0.001 |
-|     microblaze_0_axi_periph          |     0.023 |
+|     microblaze_0_axi_periph          |     0.024 |
 |       m00_couplers                   |     0.003 |
 |       m01_couplers                   |     0.001 |
-|       m02_couplers                   |     0.002 |
+|       m02_couplers                   |     0.003 |
 |       m03_couplers                   |     0.002 |
 |       m04_couplers                   |     0.002 |
 |       m06_couplers                   |     0.002 |
 |       m07_couplers                   |     0.002 |
 |       m08_couplers                   |     0.002 |
 |       xbar                           |     0.006 |
-|     mig_7series_0                    |     0.640 |
-|       u_mb_block_mig_7series_0_0_mig |     0.640 |
+|     mig_7series_0                    |     0.635 |
+|       u_mb_block_mig_7series_0_0_mig |     0.635 |
 |     spi_usb                          |     0.003 |
 |       U0                             |     0.003 |
 |     timer_usb_axi                    |     0.002 |
 |       U0                             |     0.002 |
+|   pot_adc_i                          |     0.002 |
 |   vga_to_hdmi                        |     0.132 |
 |     inst                             |     0.132 |
-|   window_generator_b                 |     0.003 |
-|   window_generator_g                 |     0.003 |
+|   window_generator_b                 |     0.002 |
+|   window_generator_g                 |     0.002 |
 |   window_generator_i                 |     0.002 |
-|   window_generator_r                 |     0.003 |
+|   window_generator_r                 |     0.002 |
 +--------------------------------------+-----------+
 
 

@@ -279,7 +279,10 @@ module example_top #
 
    output                                       tg_compare_error,
    output                                       init_calib_complete,
-   
+   input  [11:0]                                device_temp_i,
+                      // The 12 MSB bits of the temperature sensor transfer
+                      // function need to be connected to this port. This port
+                      // will be synchronized w.r.t. to fabric clock internally.
       
 
    // System reset - Default polarity of sys_rst pin is Active Low.
@@ -521,6 +524,7 @@ function integer clogb2 (input integer size);
        .sys_clk_n                       (sys_clk_n),
 // Reference Clock Ports
        .clk_ref_i                      (clk_ref_i),
+       .device_temp_i                  (device_temp_i),
        .device_temp            (device_temp),
        `ifdef SKIP_CALIB
        .calib_tap_req                    (calib_tap_req),

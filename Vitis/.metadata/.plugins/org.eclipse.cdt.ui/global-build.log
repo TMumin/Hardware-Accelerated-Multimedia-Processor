@@ -1,5 +1,5 @@
-22:13:12 **** Incremental Build of project top_level ****
-buildplatform.bat 63941 top_level no_domain_build 
+19:17:46 **** Incremental Build of project top_level ****
+buildplatform.bat 60026 top_level no_domain_build 
 XSDB Server Channel: tcfchan#1
 C:/Xilinx/Vitis/2022.2/gnu/microblaze/nt
 Building the BSP Library for domain  - standalone_microblaze_0 on processor microblaze_0
@@ -25,12 +25,12 @@ tterns"
 
 "Running Make include in microblaze_0/libsrc/intc_v3_15/src"
 
+"Running Make include in microblaze_0/libsrc/spi_v4_9/src"
+
 make -C microblaze_0/libsrc/intc_v3_15/src -s include  "SHELL=CMD" "COMPILER=mb-gcc" "ASSEMBLER=mb-as" "ARCHIVER=mb-ar" "COMPIL
 ER_FLAGS=  -O2 -c -mcpu=v11.0 -mhard-float -mlittle-endian -mno-xl-soft-div -mno-xl-soft-mul -mxl-barrel-shift -mxl-multiply-hi
 gh -mxl-pattern-compare" "EXTRA_COMPILER_FLAGS=-g -ffunction-sections -fdata-sections -Wall -Wextra -fno-tree-loop-distribute-p
 atterns"
-
-"Running Make include in microblaze_0/libsrc/spi_v4_9/src"
 
 make -C microblaze_0/libsrc/spi_v4_9/src -s include  "SHELL=CMD" "COMPILER=mb-gcc" "ASSEMBLER=mb-as" "ARCHIVER=mb-ar" "COMPILER
 _FLAGS=  -O2 -c -mcpu=v11.0 -mhard-float -mlittle-endian -mno-xl-soft-div -mno-xl-soft-mul -mxl-barrel-shift -mxl-multiply-high
@@ -39,12 +39,12 @@ terns"
 
 "Running Make include in microblaze_0/libsrc/standalone_v8_0/src"
 
+"Running Make include in microblaze_0/libsrc/tmrctr_v4_9/src"
+
 make -C microblaze_0/libsrc/standalone_v8_0/src -s include  "SHELL=CMD" "COMPILER=mb-gcc" "ASSEMBLER=mb-as" "ARCHIVER=mb-ar" "C
 OMPILER_FLAGS=  -O2 -c -mcpu=v11.0 -mhard-float -mlittle-endian -mno-xl-soft-div -mno-xl-soft-mul -mxl-barrel-shift -mxl-multip
 ly-high -mxl-pattern-compare" "EXTRA_COMPILER_FLAGS=-g -ffunction-sections -fdata-sections -Wall -Wextra -fno-tree-loop-distrib
 ute-patterns"
-
-"Running Make include in microblaze_0/libsrc/tmrctr_v4_9/src"
 
 make -C microblaze_0/libsrc/tmrctr_v4_9/src -s include  "SHELL=CMD" "COMPILER=mb-gcc" "ASSEMBLER=mb-as" "ARCHIVER=mb-ar" "COMPI
 LER_FLAGS=  -O2 -c -mcpu=v11.0 -mhard-float -mlittle-endian -mno-xl-soft-div -mno-xl-soft-mul -mxl-barrel-shift -mxl-multiply-h
@@ -144,7 +144,7 @@ ib/xuartlite_l.o microblaze_0/lib/xuartlite_selftest.o microblaze_0/lib/xuartlit
 mb-ar: creating microblaze_0/lib/libxil.a
 'Finished building libraries'
 
-22:13:28 **** Incremental Build of configuration Debug for project processor ****
+19:18:07 **** Incremental Build of configuration Debug for project processor ****
 make all 
 'Building file: ../src/lw_usb/MAX3421E.c'
 'Invoking: MicroBlaze gcc compiler'
@@ -224,6 +224,6 @@ mb-size processor.elf  |tee "processor.elf.size"
  133732	   2004	   2832	 138568	  21d48	processor.elf
 'Finished building: processor.elf.size'
 ' '
-22:13:35 **** Incremental Build of configuration Debug for project processor_system ****
+19:18:15 **** Incremental Build of configuration Debug for project processor_system ****
 make all 
 Skipping SD card image generation. Reason: "The system project only has applications for microblaze processors."

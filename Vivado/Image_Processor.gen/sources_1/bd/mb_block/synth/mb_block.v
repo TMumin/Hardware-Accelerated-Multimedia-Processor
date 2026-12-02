@@ -1,7 +1,7 @@
 //Copyright 1986-2022 Xilinx, Inc. All Rights Reserved.
 //--------------------------------------------------------------------------------
 //Tool Version: Vivado v.2022.2 (win64) Build 3671981 Fri Oct 14 05:00:03 MDT 2022
-//Date        : Sat Nov 28 00:34:57 2026
+//Date        : Tue Dec  1 18:49:23 2026
 //Host        : Taiseer-Laptop running 64-bit major release  (build 9200)
 //Command     : generate_target mb_block.bd
 //Design      : mb_block
@@ -2681,7 +2681,7 @@ module m08_couplers_imp_1XO1QIY
         .s_axi_wvalid(m08_couplers_to_auto_pc_WVALID));
 endmodule
 
-(* CORE_GENERATION_INFO = "mb_block,IP_Integrator,{x_ipVendor=xilinx.com,x_ipLibrary=BlockDiagram,x_ipName=mb_block,x_ipVersion=1.00.a,x_ipLanguage=VERILOG,numBlks=37,numReposBlks=23,numNonXlnxBlks=0,numHierBlks=14,maxHierDepth=0,numSysgenBlks=0,numHlsBlks=0,numHdlrefBlks=0,numPkgbdBlks=0,bdsource=USER,da_axi4_cnt=26,da_board_cnt=12,da_clkrst_cnt=1,da_mb_cnt=2,synth_mode=OOC_per_IP}" *) (* HW_HANDOFF = "mb_block.hwdef" *) 
+(* CORE_GENERATION_INFO = "mb_block,IP_Integrator,{x_ipVendor=xilinx.com,x_ipLibrary=BlockDiagram,x_ipName=mb_block,x_ipVersion=1.00.a,x_ipLanguage=VERILOG,numBlks=37,numReposBlks=23,numNonXlnxBlks=0,numHierBlks=14,maxHierDepth=0,numSysgenBlks=0,numHlsBlks=0,numHdlrefBlks=0,numPkgbdBlks=0,bdsource=USER,da_axi4_cnt=26,da_board_cnt=12,da_clkrst_cnt=1,da_mb_cnt=2,synth_mode=Global}" *) (* HW_HANDOFF = "mb_block.hwdef" *) 
 module mb_block
    (SYS_CLK_clk_n,
     SYS_CLK_clk_p,
@@ -2699,6 +2699,7 @@ module mb_block
     ddr3_ras_n,
     ddr3_reset_n,
     ddr3_we_n,
+    device_temp_i,
     gpio_conv_ctl_tri_o,
     gpio_conv_data_tri_o,
     gpio_usb_int_tri_i,
@@ -2769,6 +2770,7 @@ module mb_block
   (* X_INTERFACE_INFO = "xilinx.com:interface:ddrx:1.0 ddr3 RAS_N" *) output ddr3_ras_n;
   (* X_INTERFACE_INFO = "xilinx.com:interface:ddrx:1.0 ddr3 RESET_N" *) output ddr3_reset_n;
   (* X_INTERFACE_INFO = "xilinx.com:interface:ddrx:1.0 ddr3 WE_N" *) output ddr3_we_n;
+  input [11:0]device_temp_i;
   (* X_INTERFACE_INFO = "xilinx.com:interface:gpio:1.0 gpio_conv_ctl TRI_O" *) output [31:0]gpio_conv_ctl_tri_o;
   (* X_INTERFACE_INFO = "xilinx.com:interface:gpio:1.0 gpio_conv_data TRI_O" *) output [31:0]gpio_conv_data_tri_o;
   (* X_INTERFACE_INFO = "xilinx.com:interface:gpio:1.0 gpio_usb_int TRI_I" *) input [0:0]gpio_usb_int_tri_i;
@@ -2868,6 +2870,7 @@ module mb_block
   wire axi_uartlite_0_UART_RxD;
   wire axi_uartlite_0_UART_TxD;
   wire axi_uartlite_0_interrupt;
+  wire [11:0]device_temp_i_0_1;
   wire [0:0]gpio_usb_int_GPIO_TRI_I;
   wire gpio_usb_int_ip2intc_irpt;
   wire [31:0]gpio_usb_keycode_GPIO2_TRI_I;
@@ -3223,6 +3226,7 @@ module mb_block
   assign ddr3_ras_n = mig_7series_0_DDR3_RAS_N;
   assign ddr3_reset_n = mig_7series_0_DDR3_RESET_N;
   assign ddr3_we_n = mig_7series_0_DDR3_WE_N;
+  assign device_temp_i_0_1 = device_temp_i[11:0];
   assign gpio_conv_ctl_tri_o[31:0] = axi_gpio_conv_GPIO2_TRI_O;
   assign gpio_conv_data_tri_o[31:0] = axi_gpio_conv_GPIO_TRI_O;
   assign gpio_usb_int_GPIO_TRI_I = gpio_usb_int_tri_i[0];
@@ -3856,6 +3860,7 @@ module mb_block
         .ddr3_ras_n(mig_7series_0_DDR3_RAS_N),
         .ddr3_reset_n(mig_7series_0_DDR3_RESET_N),
         .ddr3_we_n(mig_7series_0_DDR3_WE_N),
+        .device_temp_i(device_temp_i_0_1),
         .mmcm_locked(mig_7series_0_mmcm_locked),
         .s_axi_araddr(microblaze_0_axi_periph_M05_AXI_ARADDR[26:0]),
         .s_axi_arburst(microblaze_0_axi_periph_M05_AXI_ARBURST),
