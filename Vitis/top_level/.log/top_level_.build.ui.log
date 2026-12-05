@@ -1,5 +1,5 @@
-2026-12-01T19:17:46.540599400255-19:17:46 **** Incremental Build of project top_level ****
-000-buildplatform.bat 60026 top_level no_domain_build 
+2026-12-04T18:51:07.162148800255-18:51:07 **** Incremental Build of project top_level ****
+000-buildplatform.bat 57248 top_level no_domain_build 
 000-XSDB Server Channel: tcfchan#1
 000-C:/Xilinx/Vitis/2022.2/gnu/microblaze/nt
 000-Building the BSP Library for domain  - standalone_microblaze_0 on processor microblaze_0
@@ -25,12 +25,12 @@
 000-
 000-"Running Make include in microblaze_0/libsrc/intc_v3_15/src"
 000-
-000-"Running Make include in microblaze_0/libsrc/spi_v4_9/src"
-000-
 000-make -C microblaze_0/libsrc/intc_v3_15/src -s include  "SHELL=CMD" "COMPILER=mb-gcc" "ASSEMBLER=mb-as" "ARCHIVER=mb-ar" "COMPIL
 000-ER_FLAGS=  -O2 -c -mcpu=v11.0 -mhard-float -mlittle-endian -mno-xl-soft-div -mno-xl-soft-mul -mxl-barrel-shift -mxl-multiply-hi
 000-gh -mxl-pattern-compare" "EXTRA_COMPILER_FLAGS=-g -ffunction-sections -fdata-sections -Wall -Wextra -fno-tree-loop-distribute-p
 000-atterns"
+000-
+000-"Running Make include in microblaze_0/libsrc/spi_v4_9/src"
 000-
 000-make -C microblaze_0/libsrc/spi_v4_9/src -s include  "SHELL=CMD" "COMPILER=mb-gcc" "ASSEMBLER=mb-as" "ARCHIVER=mb-ar" "COMPILER
 000-_FLAGS=  -O2 -c -mcpu=v11.0 -mhard-float -mlittle-endian -mno-xl-soft-div -mno-xl-soft-mul -mxl-barrel-shift -mxl-multiply-high
@@ -39,12 +39,12 @@
 000-
 000-"Running Make include in microblaze_0/libsrc/standalone_v8_0/src"
 000-
-000-"Running Make include in microblaze_0/libsrc/tmrctr_v4_9/src"
-000-
 000-make -C microblaze_0/libsrc/standalone_v8_0/src -s include  "SHELL=CMD" "COMPILER=mb-gcc" "ASSEMBLER=mb-as" "ARCHIVER=mb-ar" "C
 000-OMPILER_FLAGS=  -O2 -c -mcpu=v11.0 -mhard-float -mlittle-endian -mno-xl-soft-div -mno-xl-soft-mul -mxl-barrel-shift -mxl-multip
 000-ly-high -mxl-pattern-compare" "EXTRA_COMPILER_FLAGS=-g -ffunction-sections -fdata-sections -Wall -Wextra -fno-tree-loop-distrib
 000-ute-patterns"
+000-
+000-"Running Make include in microblaze_0/libsrc/tmrctr_v4_9/src"
 000-
 000-make -C microblaze_0/libsrc/tmrctr_v4_9/src -s include  "SHELL=CMD" "COMPILER=mb-gcc" "ASSEMBLER=mb-as" "ARCHIVER=mb-ar" "COMPI
 000-LER_FLAGS=  -O2 -c -mcpu=v11.0 -mhard-float -mlittle-endian -mno-xl-soft-div -mno-xl-soft-mul -mxl-barrel-shift -mxl-multiply-h
@@ -145,5 +145,5 @@
 000-'Finished building libraries'
 000-
 00255-
-19:18:05 Build Finished (took 18s.878ms)
+18:51:18 Build Finished (took 11s.418ms)
 

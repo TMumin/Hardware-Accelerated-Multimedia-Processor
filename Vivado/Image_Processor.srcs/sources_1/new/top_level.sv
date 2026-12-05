@@ -1,5 +1,8 @@
 `timescale 1ns / 1ps
 // Module Name: top_level
+//
+// CONV_GPIO: uncomment the next line AFTER adding the dual-channel AXI GPIO (axi_gpio_conv) to the block
+// design and making its two channels external as gpio_conv_data and gpio_conv_ctl.
 `define CONV_GPIO
 
 module top_level(
@@ -52,7 +55,16 @@ module top_level(
 
     //Onboard potentiometer (XADC dedicated analog inputs)
     input  logic vp_in,
-    input  logic vn_in
+    input  logic vn_in,
+
+    // OV7670 camera (Pmod A = cam_d, Pmod B = control)
+    input  logic [7:0] cam_d,
+    input  logic       cam_pclk,
+    input  logic       cam_vsync,
+    input  logic       cam_href,
+    output logic       cam_xclk,
+    output logic       cam_sioc,
+    inout  wire        cam_siod
     );
     
     logic [31:0] keycode0_gpio, keycode1_gpio;  // keycode1_gpio unused
@@ -237,10 +249,28 @@ module top_level(
         .sd_cs_n(sd_cs_n), .sd_sclk(sd_sclk), .sd_mosi(sd_mosi), .sd_miso(sd_miso)
     );
 
+    // ---- OV7670 camera: XCLK = 25 MHz, SCCB register setup, RGB565 capture -> DDR3 frame buffers ----
+    logic cam_mode = 1'b0;                       // 0 = image mode (default), 1 = camera mode ('\\' key)
+    logic cam_sda_low, cam_cfg_done;
+    logic        cam_wr_en, cam_full;
+    logic [33:0] cam_wr_data;
+    wire         cam_pclk_g;
+    BUFG cam_pclk_bufg (.I(cam_pclk), .O(cam_pclk_g));
+    ODDR #(.DDR_CLK_EDGE("SAME_EDGE"), .INIT(1'b0), .SRTYPE("SYNC")) cam_xclk_oddr (
+        .Q(cam_xclk), .C(clk_25MHz), .CE(1'b1), .D1(1'b1), .D2(1'b0), .R(1'b0), .S(1'b0));
+    ov7670_cfg cam_cfg_i (.clk(clk_25MHz), .rst(reset_ah | ~locked), .sioc(cam_sioc), .sda_low(cam_sda_low), .done(cam_cfg_done));
+    assign cam_siod = cam_sda_low ? 1'b0 : 1'bz;
+    ov7670_capture cam_cap_i (
+        .pclk(cam_pclk_g), .rst_async(reset_ah | ~locked | img_restart),
+        .cam_vsync(cam_vsync), .cam_href(cam_href), .cam_d(cam_d),
+        .fifo_full(cam_full), .wr_en(cam_wr_en), .wr_data(cam_wr_data)
+    );
+
     ddr_image_src #(.NIMG(10), .IMG_BASE(32'h8700_0000)) img_src_i (
         .clk_vid(clk_25MHz), .rst_vid(reset_ah | ~locked),
         .drawX(drawX), .drawX_n(drawX_n), .drawY(drawY), .drawY_n(drawY_n),
-        .img_sel(img_sel), .pix(pix), .pix_w(pix_w), .ready(img_ready), .restart(img_restart),
+        .img_sel(img_sel), .cam_mode(cam_mode), .cam_pclk(cam_pclk_g),
+        .cam_wr_en(cam_wr_en), .cam_wr_data(cam_wr_data), .cam_full(cam_full), .pix(pix), .pix_w(pix_w), .ready(img_ready), .restart(img_restart),
         .push_en(sd_push_en), .push_data(sd_push_data), .push_full(sd_push_full),
         .aclk(ui_clk), .aresetn(ui_aresetn),
         .m_axi_awaddr(img_axi_awaddr), .m_axi_awlen(img_axi_awlen), .m_axi_awsize(img_axi_awsize), .m_axi_awburst(img_axi_awburst),
@@ -655,6 +685,8 @@ module top_level(
         keycode_prev <= keycode;
         if (keycode == 8'h0b && keycode_prev != 8'h0b)   // 'H'
             hud_en <= ~hud_en;
+        if (keycode == 8'h31 && keycode_prev != 8'h31)   // '\' / '|' : image <-> camera
+            cam_mode <= ~cam_mode;
     
         if (reset_ah)
             keycode_last <= 8'h14;

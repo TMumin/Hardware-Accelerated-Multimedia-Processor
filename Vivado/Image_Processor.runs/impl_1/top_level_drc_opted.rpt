@@ -1,7 +1,7 @@
 Copyright 1986-2022 Xilinx, Inc. All Rights Reserved.
 ------------------------------------------------------------------------------------------------------------------
 | Tool Version : Vivado v.2022.2 (win64) Build 3671981 Fri Oct 14 05:00:03 MDT 2022
-| Date         : Tue Dec  1 19:02:33 2026
+| Date         : Fri Dec  4 18:44:55 2026
 | Host         : Taiseer-Laptop running 64-bit major release  (build 9200)
 | Command      : report_drc -file top_level_drc_opted.rpt -pb top_level_drc_opted.pb -rpx top_level_drc_opted.rpx
 | Design       : top_level
@@ -24,20 +24,33 @@ Table of Contents
       Design limits: <entire design considered>
            Ruledeck: default
              Max violations: <unlimited>
-             Violations found: 22
-+-----------+----------+----------------------------+------------+
-| Rule      | Severity | Description                | Violations |
-+-----------+----------+----------------------------+------------+
-| CHECK-3   | Warning  | Report rule limit reached  | 1          |
-| REQP-1709 | Warning  | Clock output buffering     | 1          |
-| REQP-1840 | Warning  | RAMB18 async control check | 20         |
-+-----------+----------+----------------------------+------------+
+             Violations found: 24
++-----------+----------+---------------------------------+------------+
+| Rule      | Severity | Description                     | Violations |
++-----------+----------+---------------------------------+------------+
+| CHECK-3   | Warning  | Report rule limit reached       | 1          |
+| PLCK-12   | Warning  | Clock Placer Checks             | 1          |
+| REQP-1709 | Warning  | Clock output buffering          | 1          |
+| REQP-1840 | Warning  | RAMB18 async control check      | 20         |
+| RPBF-3    | Warning  | IO port buffering is incomplete | 1          |
++-----------+----------+---------------------------------+------------+
 
 2. REPORT DETAILS
 -----------------
 CHECK-3#1 Warning
 Report rule limit reached  
 REQP-1840 rule limit reached: 20 violations have been found.
+Related violations: <none>
+
+PLCK-12#1 Warning
+Clock Placer Checks  
+Poor placement for routing between an IO pin and BUFG. 
+Resolution: Poor placement of an IO pin and a BUFG has resulted in the router using a non-dedicated path between the two.  There are several things that could trigger this DRC, each of which can cause unpredictable clock insertion delays that result in poor timing.  This DRC could be caused by any of the following: (a) a clock port was placed on a pin that is not a CCIO-pin (b)the BUFG has not been placed in the same half of the device or SLR as the CCIO-pin (c) a single ended clock has been placed on the N-Side of a differential pair CCIO-pin.
+ This is normally an ERROR but the CLOCK_DEDICATED_ROUTE constraint is set to FALSE allowing your design to continue. The use of this override is highly discouraged as it may lead to very poor timing results. It is recommended that this error condition be corrected in the design.
+
+	cam_pclk_IBUF_inst (IBUF.O) is locked to H18
+	cam_pclk_bufg (BUFG.I) cannot be placed
+
 Related violations: <none>
 
 REQP-1709#1 Warning
@@ -143,6 +156,11 @@ Related violations: <none>
 REQP-1840#20 Warning
 RAMB18 async control check  
 The RAMB18E1 img_src_i/lb[0].mem_l_reg has an input control pin img_src_i/lb[0].mem_l_reg/ADDRARDADDR[13] (net: img_src_i/drawX_n[9]) which is driven by a register (vga/hc_reg[9]) that has an active asychronous set or reset. This may cause corruption of the memory contents and/or read values when the set/reset is asserted and is not analyzed by the default static timing analysis. It is suggested to eliminate the use of a set/reset to registers driving this RAMB pin or else use a synchronous reset in which the assertion of the reset is timed by default.
+Related violations: <none>
+
+RPBF-3#1 Warning
+IO port buffering is incomplete  
+Device port cam_siod expects both input and output buffering but the buffers are incomplete.
 Related violations: <none>
 
 

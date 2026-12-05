@@ -1,7 +1,7 @@
 Copyright 1986-2022 Xilinx, Inc. All Rights Reserved.
 -------------------------------------------------------------------------------------------------------------------------------------------------
 | Tool Version     : Vivado v.2022.2 (win64) Build 3671981 Fri Oct 14 05:00:03 MDT 2022
-| Date             : Tue Dec  1 19:08:38 2026
+| Date             : Fri Dec  4 18:48:24 2026
 | Host             : Taiseer-Laptop running 64-bit major release  (build 9200)
 | Command          : report_power -file top_level_power_routed.rpt -pb top_level_power_summary_routed.pb -rpx top_level_power_routed.rpx
 | Design           : top_level
@@ -30,10 +30,10 @@ Table of Contents
 ----------
 
 +--------------------------+--------------+
-| Total On-Chip Power (W)  | 1.049        |
+| Total On-Chip Power (W)  | 1.053        |
 | Design Power Budget (W)  | Unspecified* |
 | Power Budget Margin (W)  | NA           |
-| Dynamic (W)              | 0.971        |
+| Dynamic (W)              | 0.975        |
 | Device Static (W)        | 0.078        |
 | Effective TJA (C/W)      | 4.9          |
 | Max Ambient (C)          | 79.8         |
@@ -52,25 +52,25 @@ Table of Contents
 +--------------------------+-----------+----------+-----------+-----------------+
 | On-Chip                  | Power (W) | Used     | Available | Utilization (%) |
 +--------------------------+-----------+----------+-----------+-----------------+
-| Clocks                   |     0.052 |       28 |       --- |             --- |
-| Slice Logic              |     0.031 |    39483 |       --- |             --- |
-|   LUT as Logic           |     0.027 |    16033 |     32600 |           49.18 |
-|   CARRY4                 |     0.001 |      869 |      8150 |           10.66 |
-|   Register               |     0.001 |    14322 |     65200 |           21.97 |
-|   LUT as Distributed RAM |    <0.001 |     1140 |      9600 |           11.88 |
-|   F7/F8 Muxes            |    <0.001 |      232 |     32600 |            0.71 |
-|   LUT as Shift Register  |    <0.001 |      753 |      9600 |            7.84 |
-|   Others                 |    <0.001 |     1665 |       --- |             --- |
-| Signals                  |     0.037 |    30012 |       --- |             --- |
-| Block RAM                |     0.014 |        7 |        75 |            9.33 |
+| Clocks                   |     0.051 |       29 |       --- |             --- |
+| Slice Logic              |     0.031 |    40457 |       --- |             --- |
+|   LUT as Logic           |     0.028 |    16353 |     32600 |           50.16 |
+|   CARRY4                 |     0.001 |      896 |      8150 |           10.99 |
+|   Register               |     0.001 |    14643 |     65200 |           22.46 |
+|   LUT as Distributed RAM |    <0.001 |     1300 |      9600 |           13.54 |
+|   F7/F8 Muxes            |    <0.001 |      256 |     32600 |            0.79 |
+|   LUT as Shift Register  |    <0.001 |      754 |      9600 |            7.85 |
+|   Others                 |    <0.001 |     1671 |       --- |             --- |
+| Signals                  |     0.038 |    30709 |       --- |             --- |
+| Block RAM                |     0.014 |      7.5 |        75 |           10.00 |
 | MMCM                     |     0.205 |        2 |         5 |           40.00 |
 | PLL                      |     0.116 |        1 |         5 |           20.00 |
 | DSPs                     |     0.004 |        7 |       120 |            5.83 |
-| I/O                      |     0.398 |       70 |       210 |           33.33 |
+| I/O                      |     0.401 |       84 |       210 |           40.00 |
 | PHASER                   |     0.113 |       14 |       --- |             --- |
 | XADC                     |     0.002 |        1 |       --- |             --- |
 | Static Power             |     0.078 |          |           |                 |
-| Total                    |     1.049 |          |           |                 |
+| Total                    |     1.053 |          |           |                 |
 +--------------------------+-----------+----------+-----------+-----------------+
 
 
@@ -80,9 +80,9 @@ Table of Contents
 +-----------+-------------+-----------+-------------+------------+-------------+-------------+------------+
 | Source    | Voltage (V) | Total (A) | Dynamic (A) | Static (A) | Powerup (A) | Budget (A)  | Margin (A) |
 +-----------+-------------+-----------+-------------+------------+-------------+-------------+------------+
-| Vccint    |       1.000 |     0.185 |       0.173 |      0.012 |       NA    | Unspecified | NA         |
+| Vccint    |       1.000 |     0.186 |       0.175 |      0.012 |       NA    | Unspecified | NA         |
 | Vccaux    |       1.800 |     0.293 |       0.280 |      0.013 |       NA    | Unspecified | NA         |
-| Vcco33    |       3.300 |     0.041 |       0.040 |      0.001 |       NA    | Unspecified | NA         |
+| Vcco33    |       3.300 |     0.042 |       0.041 |      0.001 |       NA    | Unspecified | NA         |
 | Vcco25    |       2.500 |     0.002 |       0.001 |      0.001 |       NA    | Unspecified | NA         |
 | Vcco18    |       1.800 |     0.000 |       0.000 |      0.000 |       NA    | Unspecified | NA         |
 | Vcco15    |       1.500 |     0.000 |       0.000 |      0.000 |       NA    | Unspecified | NA         |
@@ -135,6 +135,7 @@ Table of Contents
 | Clock                                                                                                                                                     | Domain                                                                                                                                                                                                                          | Constraint (ns) |
 +-----------------------------------------------------------------------------------------------------------------------------------------------------------+---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+-----------------+
 | SYS_CLK_clk_p                                                                                                                                             | SYS_CLK_clk_p                                                                                                                                                                                                                   |             9.8 |
+| cam_pclk                                                                                                                                                  | cam_pclk                                                                                                                                                                                                                        |            40.0 |
 | clk_100                                                                                                                                                   | Clk                                                                                                                                                                                                                             |            10.0 |
 | clk_out1_clk_wiz_0                                                                                                                                        | clk_wiz/inst/clk_out1_clk_wiz_0                                                                                                                                                                                                 |            40.0 |
 | clk_out2_clk_wiz_0                                                                                                                                        | clk_wiz/inst/clk_out2_clk_wiz_0                                                                                                                                                                                                 |             8.0 |
@@ -172,21 +173,21 @@ Table of Contents
 +--------------------------------------+-----------+
 | Name                                 | Power (W) |
 +--------------------------------------+-----------+
-| top_level                            |     0.971 |
+| top_level                            |     0.975 |
 |   clk_wiz                            |     0.106 |
 |     inst                             |     0.106 |
 |   conv_regs_i                        |     0.001 |
-|   img_src_i                          |     0.005 |
-|     axi_i                            |     0.001 |
-|   mb_block_i                         |     0.709 |
+|   img_src_i                          |     0.006 |
+|     axi_i                            |     0.002 |
+|   mb_block_i                         |     0.708 |
 |     gpio_usb_keycode                 |     0.001 |
 |       U0                             |     0.001 |
 |     microblaze_0                     |     0.039 |
 |       U0                             |     0.039 |
 |     microblaze_0_axi_intc            |     0.001 |
 |       U0                             |     0.001 |
-|     microblaze_0_axi_periph          |     0.024 |
-|       m00_couplers                   |     0.003 |
+|     microblaze_0_axi_periph          |     0.023 |
+|       m00_couplers                   |     0.002 |
 |       m01_couplers                   |     0.001 |
 |       m02_couplers                   |     0.003 |
 |       m03_couplers                   |     0.002 |
@@ -204,8 +205,8 @@ Table of Contents
 |   pot_adc_i                          |     0.002 |
 |   vga_to_hdmi                        |     0.132 |
 |     inst                             |     0.132 |
-|   window_generator_b                 |     0.002 |
-|   window_generator_g                 |     0.002 |
+|   window_generator_b                 |     0.003 |
+|   window_generator_g                 |     0.003 |
 |   window_generator_i                 |     0.002 |
 |   window_generator_r                 |     0.002 |
 +--------------------------------------+-----------+

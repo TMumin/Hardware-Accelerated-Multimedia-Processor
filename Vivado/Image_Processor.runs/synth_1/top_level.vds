@@ -2,8 +2,8 @@
 # Vivado v2022.2 (64-bit)
 # SW Build 3671981 on Fri Oct 14 05:00:03 MDT 2022
 # IP Build 3669848 on Fri Oct 14 08:30:02 MDT 2022
-# Start of session at: Tue Dec  1 18:49:34 2026
-# Process ID: 180712
+# Start of session at: Fri Dec  4 18:38:26 2026
+# Process ID: 204392
 # Current directory: C:/Users/taise/Desktop/Homework/SEM_3/ECE_385/Image_Processor/Vivado/Image_Processor.runs/synth_1
 # Command line: vivado.exe -log top_level.vds -product Vivado -mode batch -messageDb vivado.pb -notrace -source top_level.tcl
 # Log file: C:/Users/taise/Desktop/Homework/SEM_3/ECE_385/Image_Processor/Vivado/Image_Processor.runs/synth_1/top_level.vds
@@ -11,13 +11,12 @@
 # Running On: Taiseer-Laptop, OS: Windows, CPU Frequency: 2496 MHz, CPU Physical cores: 10, Host memory: 16849 MB
 #-----------------------------------------------------------
 source top_level.tcl -notrace
-create_project: Time (s): cpu = 00:00:11 ; elapsed = 00:00:12 . Memory (MB): peak = 373.531 ; gain = 65.598
+create_project: Time (s): cpu = 00:00:05 ; elapsed = 00:00:06 . Memory (MB): peak = 374.039 ; gain = 53.402
 INFO: [IP_Flow 19-234] Refreshing IP repositories
 INFO: [IP_Flow 19-1700] Loaded user IP repository 'c:/Users/taise/Desktop/Homework/SEM_3/ECE_385/Image_Processor/IPs'.
 INFO: [IP_Flow 19-2313] Loaded Vivado IP repository 'C:/Xilinx/Vivado/2022.2/data/ip'.
 WARNING: [IP_Flow 19-4995] The host OS only allows 260 characters in a normal path. The IP cache path is more than 80 characters. If you experience issues with IP caching, please consider changing the IP cache to a location with a shorter path. Alternately consider using the OS subst command to map part of the path to a drive letter. 
 Current IP cache path is c:/Users/taise/Desktop/Homework/SEM_3/ECE_385/Image_Processor/Vivado/Image_Processor.cache/ip 
-add_files: Time (s): cpu = 00:00:08 ; elapsed = 00:00:10 . Memory (MB): peak = 436.762 ; gain = 38.340
 Command: read_checkpoint -auto_incremental -incremental C:/Users/taise/Desktop/Homework/SEM_3/ECE_385/Image_Processor/Vivado/Image_Processor.srcs/utils_1/imports/synth_1/top_level.dcp
 INFO: [Vivado 12-5825] Read reference checkpoint from C:/Users/taise/Desktop/Homework/SEM_3/ECE_385/Image_Processor/Vivado/Image_Processor.srcs/utils_1/imports/synth_1/top_level.dcp for incremental synthesis
 INFO: [Vivado 12-7989] Please ensure there are no constraint changes
@@ -26,11 +25,9 @@ Starting synth_design
 Attempting to get a license for feature 'Synthesis' and/or device 'xc7s50'
 INFO: [Common 17-349] Got license for feature 'Synthesis' and/or device 'xc7s50'
 INFO: [Device 21-403] Loading part xc7s50csga324-1
-INFO: [Designutils 20-5440] No compile time benefit to using incremental synthesis; A full resynthesis will be run
-INFO: [Designutils 20-4379] Flow is switching to default flow due to incremental criteria not met. If you would like to alter this behaviour and have the flow terminate instead, please set the following parameter config_implementation {autoIncr.Synth.RejectBehavior Terminate}
 INFO: [Synth 8-7079] Multithreading enabled for synth_design using a maximum of 2 processes.
 INFO: [Synth 8-7078] Launching helper process for spawning children vivado processes
-INFO: [Synth 8-7075] Helper process launched with PID 191884
+INFO: [Synth 8-7075] Helper process launched with PID 177600
 INFO: [Synth 8-11241] undeclared symbol 'REGCCE', assumed default net type 'wire' [C:/Xilinx/Vivado/2022.2/data/verilog/src/unimacro/BRAM_SINGLE_MACRO.v:2170]
 WARNING: [Synth 8-10515] begin/end is required for generate-for in this mode of Verilog [c:/Users/taise/Desktop/Homework/SEM_3/ECE_385/Image_Processor/Vivado/Image_Processor.gen/sources_1/bd/mb_block/ip/mb_block_mig_7series_0_0/mb_block_mig_7series_0_0/user_design/rtl/controller/mig_7series_v4_2_arb_row_col.v:253]
 INFO: [Synth 8-11241] undeclared symbol 'dbg_sel_po_incdec', assumed default net type 'wire' [c:/Users/taise/Desktop/Homework/SEM_3/ECE_385/Image_Processor/Vivado/Image_Processor.gen/sources_1/bd/mb_block/ip/mb_block_mig_7series_0_0/mb_block_mig_7series_0_0/user_design/rtl/mb_block_mig_7series_0_0_mig.v:1262]
@@ -38,9 +35,9 @@ INFO: [Synth 8-11241] undeclared symbol 'dbg_po_f_inc', assumed default net type
 INFO: [Synth 8-11241] undeclared symbol 'dbg_po_f_stg23_sel', assumed default net type 'wire' [c:/Users/taise/Desktop/Homework/SEM_3/ECE_385/Image_Processor/Vivado/Image_Processor.gen/sources_1/bd/mb_block/ip/mb_block_mig_7series_0_0/mb_block_mig_7series_0_0/user_design/rtl/mb_block_mig_7series_0_0_mig.v:1267]
 INFO: [Synth 8-11241] undeclared symbol 'dbg_po_f_dec', assumed default net type 'wire' [c:/Users/taise/Desktop/Homework/SEM_3/ECE_385/Image_Processor/Vivado/Image_Processor.gen/sources_1/bd/mb_block/ip/mb_block_mig_7series_0_0/mb_block_mig_7series_0_0/user_design/rtl/mb_block_mig_7series_0_0_mig.v:1268]
 ---------------------------------------------------------------------------------
-Starting RTL Elaboration : Time (s): cpu = 00:00:25 ; elapsed = 00:00:29 . Memory (MB): peak = 1254.984 ; gain = 427.012
+Starting RTL Elaboration : Time (s): cpu = 00:00:11 ; elapsed = 00:00:11 . Memory (MB): peak = 1254.051 ; gain = 424.664
 ---------------------------------------------------------------------------------
-INFO: [Synth 8-6157] synthesizing module 'top_level' [C:/Users/taise/Desktop/Homework/SEM_3/ECE_385/Image_Processor/Vivado/Image_Processor.srcs/sources_1/new/top_level.sv:5]
+INFO: [Synth 8-6157] synthesizing module 'top_level' [C:/Users/taise/Desktop/Homework/SEM_3/ECE_385/Image_Processor/Vivado/Image_Processor.srcs/sources_1/new/top_level.sv:8]
 INFO: [Synth 8-6157] synthesizing module 'window_feed' [C:/Users/taise/Desktop/Homework/SEM_3/ECE_385/Image_Processor/Vivado/Image_Processor.srcs/sources_1/imports/Downloads/window_feed.sv:10]
 INFO: [Synth 8-6155] done synthesizing module 'window_feed' (0#1) [C:/Users/taise/Desktop/Homework/SEM_3/ECE_385/Image_Processor/Vivado/Image_Processor.srcs/sources_1/imports/Downloads/window_feed.sv:10]
 INFO: [Synth 8-6157] synthesizing module 'mb_block' [c:/Users/taise/Desktop/Homework/SEM_3/ECE_385/Image_Processor/Vivado/Image_Processor.gen/sources_1/bd/mb_block/synth/mb_block.v:2684]
@@ -1849,13 +1846,13 @@ WARNING: [Synth 8-7071] port 'generateout0' of module 'mb_block_axi_timer_0_0' i
 WARNING: [Synth 8-7071] port 'generateout1' of module 'mb_block_axi_timer_0_0' is unconnected for instance 'timer_usb_axi' [c:/Users/taise/Desktop/Homework/SEM_3/ECE_385/Image_Processor/Vivado/Image_Processor.gen/sources_1/bd/mb_block/synth/mb_block.v:3945]
 WARNING: [Synth 8-7071] port 'pwm0' of module 'mb_block_axi_timer_0_0' is unconnected for instance 'timer_usb_axi' [c:/Users/taise/Desktop/Homework/SEM_3/ECE_385/Image_Processor/Vivado/Image_Processor.gen/sources_1/bd/mb_block/synth/mb_block.v:3945]
 WARNING: [Synth 8-7023] instance 'timer_usb_axi' of module 'mb_block_axi_timer_0_0' has 26 connections declared, but only 23 given [c:/Users/taise/Desktop/Homework/SEM_3/ECE_385/Image_Processor/Vivado/Image_Processor.gen/sources_1/bd/mb_block/synth/mb_block.v:3945]
-WARNING: [Synth 8-7071] port 'img_axi_arid' of module 'mb_block' is unconnected for instance 'mb_block_i' [C:/Users/taise/Desktop/Homework/SEM_3/ECE_385/Image_Processor/Vivado/Image_Processor.srcs/sources_1/new/top_level.sv:114]
-WARNING: [Synth 8-7071] port 'img_axi_awid' of module 'mb_block' is unconnected for instance 'mb_block_i' [C:/Users/taise/Desktop/Homework/SEM_3/ECE_385/Image_Processor/Vivado/Image_Processor.srcs/sources_1/new/top_level.sv:114]
-WARNING: [Synth 8-7071] port 'img_axi_bid' of module 'mb_block' is unconnected for instance 'mb_block_i' [C:/Users/taise/Desktop/Homework/SEM_3/ECE_385/Image_Processor/Vivado/Image_Processor.srcs/sources_1/new/top_level.sv:114]
-WARNING: [Synth 8-7071] port 'img_axi_rid' of module 'mb_block' is unconnected for instance 'mb_block_i' [C:/Users/taise/Desktop/Homework/SEM_3/ECE_385/Image_Processor/Vivado/Image_Processor.srcs/sources_1/new/top_level.sv:114]
-WARNING: [Synth 8-7023] instance 'mb_block_i' of module 'mb_block' has 71 connections declared, but only 67 given [C:/Users/taise/Desktop/Homework/SEM_3/ECE_385/Image_Processor/Vivado/Image_Processor.srcs/sources_1/new/top_level.sv:114]
-WARNING: [Synth 8-7071] port 'sync' of module 'vga_controller' is unconnected for instance 'vga' [C:/Users/taise/Desktop/Homework/SEM_3/ECE_385/Image_Processor/Vivado/Image_Processor.srcs/sources_1/new/top_level.sv:176]
-WARNING: [Synth 8-7023] instance 'vga' of module 'vga_controller' has 8 connections declared, but only 7 given [C:/Users/taise/Desktop/Homework/SEM_3/ECE_385/Image_Processor/Vivado/Image_Processor.srcs/sources_1/new/top_level.sv:176]
+WARNING: [Synth 8-7071] port 'img_axi_arid' of module 'mb_block' is unconnected for instance 'mb_block_i' [C:/Users/taise/Desktop/Homework/SEM_3/ECE_385/Image_Processor/Vivado/Image_Processor.srcs/sources_1/new/top_level.sv:126]
+WARNING: [Synth 8-7071] port 'img_axi_awid' of module 'mb_block' is unconnected for instance 'mb_block_i' [C:/Users/taise/Desktop/Homework/SEM_3/ECE_385/Image_Processor/Vivado/Image_Processor.srcs/sources_1/new/top_level.sv:126]
+WARNING: [Synth 8-7071] port 'img_axi_bid' of module 'mb_block' is unconnected for instance 'mb_block_i' [C:/Users/taise/Desktop/Homework/SEM_3/ECE_385/Image_Processor/Vivado/Image_Processor.srcs/sources_1/new/top_level.sv:126]
+WARNING: [Synth 8-7071] port 'img_axi_rid' of module 'mb_block' is unconnected for instance 'mb_block_i' [C:/Users/taise/Desktop/Homework/SEM_3/ECE_385/Image_Processor/Vivado/Image_Processor.srcs/sources_1/new/top_level.sv:126]
+WARNING: [Synth 8-7023] instance 'mb_block_i' of module 'mb_block' has 71 connections declared, but only 67 given [C:/Users/taise/Desktop/Homework/SEM_3/ECE_385/Image_Processor/Vivado/Image_Processor.srcs/sources_1/new/top_level.sv:126]
+WARNING: [Synth 8-7071] port 'sync' of module 'vga_controller' is unconnected for instance 'vga' [C:/Users/taise/Desktop/Homework/SEM_3/ECE_385/Image_Processor/Vivado/Image_Processor.srcs/sources_1/new/top_level.sv:188]
+WARNING: [Synth 8-7023] instance 'vga' of module 'vga_controller' has 8 connections declared, but only 7 given [C:/Users/taise/Desktop/Homework/SEM_3/ECE_385/Image_Processor/Vivado/Image_Processor.srcs/sources_1/new/top_level.sv:188]
 	Parameter NIMG bound to: 32'sb00000000000000000000000000001010 
 	Parameter SECT_PER_IMG bound to: 32'sb00000000000000000000010010110000 
 	Parameter BASE_SECTOR bound to: 0 - type: integer 
@@ -1865,6 +1862,8 @@ INFO: [Synth 8-256] done synthesizing module 'SdCardCtrl' (0#1) [C:/Users/taise/
 	Parameter NIMG bound to: 32'sb00000000000000000000000000001010 
 	Parameter IMG_BASE bound to: -2030043136 - type: integer 
 	Parameter DW bound to: 32'sb00000000000000000000000000100000 
+	Parameter AW bound to: 32'sb00000000000000000000000000001000 
+	Parameter DW bound to: 32'sb00000000000000000000000000100010 
 	Parameter AW bound to: 32'sb00000000000000000000000000001000 
 	Parameter NIMG bound to: 32'sb00000000000000000000000000001010 
 	Parameter IMG_BASE bound to: -2030043136 - type: integer 
@@ -1887,7 +1886,7 @@ INFO: [Synth 8-256] done synthesizing module 'SdCardCtrl' (0#1) [C:/Users/taise/
 	Parameter SIM_MONITOR_FILE bound to: design.txt - type: string 
 INFO: [Synth 8-226] default block is never used [C:/Users/taise/Desktop/Homework/SEM_3/ECE_385/Image_Processor/Vivado/Image_Processor.srcs/sources_1/imports/Downloads/hud.sv:110]
 INFO: [Synth 8-226] default block is never used [C:/Users/taise/Desktop/Homework/SEM_3/ECE_385/Image_Processor/Vivado/Image_Processor.srcs/sources_1/imports/Downloads/hud_font_rom.sv:9]
-INFO: [Synth 8-294] found qualifier unique on case statement: implementing as parallel_case [C:/Users/taise/Desktop/Homework/SEM_3/ECE_385/Image_Processor/Vivado/Image_Processor.srcs/sources_1/new/top_level.sv:634]
+INFO: [Synth 8-294] found qualifier unique on case statement: implementing as parallel_case [C:/Users/taise/Desktop/Homework/SEM_3/ECE_385/Image_Processor/Vivado/Image_Processor.srcs/sources_1/new/top_level.sv:664]
 WARNING: [Synth 8-6014] Unused sequential element Dual.ALLOUT0_ND_G1.READ_REG_GEN[0].GPIO_DBus_i_reg was removed.  [c:/Users/taise/Desktop/Homework/SEM_3/ECE_385/Image_Processor/Vivado/Image_Processor.gen/sources_1/bd/mb_block/ipshared/6219/hdl/axi_gpio_v2_0_vh_rfs.vhd:690]
 WARNING: [Synth 8-6014] Unused sequential element Dual.ALLOUT0_ND_G1.READ_REG_GEN[1].GPIO_DBus_i_reg was removed.  [c:/Users/taise/Desktop/Homework/SEM_3/ECE_385/Image_Processor/Vivado/Image_Processor.gen/sources_1/bd/mb_block/ipshared/6219/hdl/axi_gpio_v2_0_vh_rfs.vhd:690]
 WARNING: [Synth 8-6014] Unused sequential element Dual.ALLOUT0_ND_G1.READ_REG_GEN[2].GPIO_DBus_i_reg was removed.  [c:/Users/taise/Desktop/Homework/SEM_3/ECE_385/Image_Processor/Vivado/Image_Processor.gen/sources_1/bd/mb_block/ipshared/6219/hdl/axi_gpio_v2_0_vh_rfs.vhd:690]
@@ -2083,12 +2082,12 @@ WARNING: [Synth 8-3848] Net io3_1_o in module/entity axi_quad_spi does not have 
 WARNING: [Synth 8-3848] Net io3_1_t in module/entity axi_quad_spi does not have driver. [c:/Users/taise/Desktop/Homework/SEM_3/ECE_385/Image_Processor/Vivado/Image_Processor.gen/sources_1/bd/mb_block/ipshared/75b9/hdl/axi_quad_spi_v3_2_rfs.vhd:36696]
 WARNING: [Synth 8-3848] Net ss_1_o in module/entity axi_quad_spi does not have driver. [c:/Users/taise/Desktop/Homework/SEM_3/ECE_385/Image_Processor/Vivado/Image_Processor.gen/sources_1/bd/mb_block/ipshared/75b9/hdl/axi_quad_spi_v3_2_rfs.vhd:36711]
 WARNING: [Synth 8-3848] Net ss_1_t in module/entity axi_quad_spi does not have driver. [c:/Users/taise/Desktop/Homework/SEM_3/ECE_385/Image_Processor/Vivado/Image_Processor.gen/sources_1/bd/mb_block/ipshared/75b9/hdl/axi_quad_spi_v3_2_rfs.vhd:36712]
-WARNING: [Synth 8-3936] Found unconnected internal register 'lb[2].lq_reg[2]' and it is trimmed from '32' to '28' bits. [C:/Users/taise/Desktop/Homework/SEM_3/ECE_385/Image_Processor/Vivado/Image_Processor.srcs/sources_1/imports/Downloads/ddr_image_src.sv:130]
-WARNING: [Synth 8-3936] Found unconnected internal register 'lb[2].rq_reg[2]' and it is trimmed from '32' to '28' bits. [C:/Users/taise/Desktop/Homework/SEM_3/ECE_385/Image_Processor/Vivado/Image_Processor.srcs/sources_1/imports/Downloads/ddr_image_src.sv:129]
-WARNING: [Synth 8-3936] Found unconnected internal register 'lb[1].lq_reg[1]' and it is trimmed from '32' to '28' bits. [C:/Users/taise/Desktop/Homework/SEM_3/ECE_385/Image_Processor/Vivado/Image_Processor.srcs/sources_1/imports/Downloads/ddr_image_src.sv:130]
-WARNING: [Synth 8-3936] Found unconnected internal register 'lb[1].rq_reg[1]' and it is trimmed from '32' to '28' bits. [C:/Users/taise/Desktop/Homework/SEM_3/ECE_385/Image_Processor/Vivado/Image_Processor.srcs/sources_1/imports/Downloads/ddr_image_src.sv:129]
-WARNING: [Synth 8-3936] Found unconnected internal register 'lb[0].lq_reg[0]' and it is trimmed from '32' to '28' bits. [C:/Users/taise/Desktop/Homework/SEM_3/ECE_385/Image_Processor/Vivado/Image_Processor.srcs/sources_1/imports/Downloads/ddr_image_src.sv:130]
-WARNING: [Synth 8-3936] Found unconnected internal register 'lb[0].rq_reg[0]' and it is trimmed from '32' to '28' bits. [C:/Users/taise/Desktop/Homework/SEM_3/ECE_385/Image_Processor/Vivado/Image_Processor.srcs/sources_1/imports/Downloads/ddr_image_src.sv:129]
+WARNING: [Synth 8-3936] Found unconnected internal register 'lb[2].lq_reg[2]' and it is trimmed from '32' to '28' bits. [C:/Users/taise/Desktop/Homework/SEM_3/ECE_385/Image_Processor/Vivado/Image_Processor.srcs/sources_1/imports/Downloads/ddr_image_src.sv:172]
+WARNING: [Synth 8-3936] Found unconnected internal register 'lb[2].rq_reg[2]' and it is trimmed from '32' to '28' bits. [C:/Users/taise/Desktop/Homework/SEM_3/ECE_385/Image_Processor/Vivado/Image_Processor.srcs/sources_1/imports/Downloads/ddr_image_src.sv:171]
+WARNING: [Synth 8-3936] Found unconnected internal register 'lb[1].lq_reg[1]' and it is trimmed from '32' to '28' bits. [C:/Users/taise/Desktop/Homework/SEM_3/ECE_385/Image_Processor/Vivado/Image_Processor.srcs/sources_1/imports/Downloads/ddr_image_src.sv:172]
+WARNING: [Synth 8-3936] Found unconnected internal register 'lb[1].rq_reg[1]' and it is trimmed from '32' to '28' bits. [C:/Users/taise/Desktop/Homework/SEM_3/ECE_385/Image_Processor/Vivado/Image_Processor.srcs/sources_1/imports/Downloads/ddr_image_src.sv:171]
+WARNING: [Synth 8-3936] Found unconnected internal register 'lb[0].lq_reg[0]' and it is trimmed from '32' to '28' bits. [C:/Users/taise/Desktop/Homework/SEM_3/ECE_385/Image_Processor/Vivado/Image_Processor.srcs/sources_1/imports/Downloads/ddr_image_src.sv:172]
+WARNING: [Synth 8-3936] Found unconnected internal register 'lb[0].rq_reg[0]' and it is trimmed from '32' to '28' bits. [C:/Users/taise/Desktop/Homework/SEM_3/ECE_385/Image_Processor/Vivado/Image_Processor.srcs/sources_1/imports/Downloads/ddr_image_src.sv:171]
 WARNING: [Synth 8-3936] Found unconnected internal register 'hint_sh_reg' and it is trimmed from '176' to '8' bits. [C:/Users/taise/Desktop/Homework/SEM_3/ECE_385/Image_Processor/Vivado/Image_Processor.srcs/sources_1/imports/Downloads/hud.sv:108]
 WARNING: [Synth 8-7129] Port gpio_data[31] in module conv_regs is either unconnected or has no load
 WARNING: [Synth 8-7129] Port gpio_data[30] in module conv_regs is either unconnected or has no load
@@ -2192,20 +2191,20 @@ WARNING: [Synth 8-7129] Port In18[0] in module xlconcat_v2_1_4_xlconcat is eithe
 WARNING: [Synth 8-7129] Port In19[0] in module xlconcat_v2_1_4_xlconcat is either unconnected or has no load
 INFO: [Common 17-14] Message 'Synth 8-7129' appears 100 times and further instances of the messages will be disabled. Use the Tcl command set_msg_config to change the current settings.
 ---------------------------------------------------------------------------------
-Finished RTL Elaboration : Time (s): cpu = 00:01:41 ; elapsed = 00:02:23 . Memory (MB): peak = 2113.492 ; gain = 1285.520
+Finished RTL Elaboration : Time (s): cpu = 00:00:50 ; elapsed = 00:01:03 . Memory (MB): peak = 2120.691 ; gain = 1291.305
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
 Start Handling Custom Attributes
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
-Finished Handling Custom Attributes : Time (s): cpu = 00:01:45 ; elapsed = 00:02:26 . Memory (MB): peak = 2113.492 ; gain = 1285.520
+Finished Handling Custom Attributes : Time (s): cpu = 00:00:51 ; elapsed = 00:01:04 . Memory (MB): peak = 2120.691 ; gain = 1291.305
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
-Finished RTL Optimization Phase 1 : Time (s): cpu = 00:01:45 ; elapsed = 00:02:26 . Memory (MB): peak = 2113.492 ; gain = 1285.520
+Finished RTL Optimization Phase 1 : Time (s): cpu = 00:00:51 ; elapsed = 00:01:04 . Memory (MB): peak = 2120.691 ; gain = 1291.305
 ---------------------------------------------------------------------------------
-Netlist sorting complete. Time (s): cpu = 00:00:03 ; elapsed = 00:00:03 . Memory (MB): peak = 2113.492 ; gain = 0.000
-INFO: [Netlist 29-17] Analyzing 2299 Unisim elements for replacement
-INFO: [Netlist 29-28] Unisim Transformation completed in 2 CPU seconds
+Netlist sorting complete. Time (s): cpu = 00:00:02 ; elapsed = 00:00:02 . Memory (MB): peak = 2120.691 ; gain = 0.000
+INFO: [Netlist 29-17] Analyzing 2300 Unisim elements for replacement
+INFO: [Netlist 29-28] Unisim Transformation completed in 0 CPU seconds
 INFO: [Project 1-570] Preparing netlist for logic optimization
 
 Processing XDC Constraints
@@ -2259,21 +2258,13 @@ Parsing XDC File [c:/Users/taise/Desktop/Homework/SEM_3/ECE_385/Image_Processor/
 Finished Parsing XDC File [c:/Users/taise/Desktop/Homework/SEM_3/ECE_385/Image_Processor/Vivado/Image_Processor.gen/sources_1/bd/mb_block/ip/mb_block_axi_gpio_0_3/mb_block_axi_gpio_0_3.xdc] for cell 'mb_block_i/axi_gpio_conv/U0'
 INFO: [Timing 38-2] Deriving generated clocks
 Parsing XDC File [C:/Users/taise/Desktop/Homework/SEM_3/ECE_385/Image_Processor/Vivado/Image_Processor.srcs/constrs_1/new/constraints.xdc]
-WARNING: [Vivado 12-584] No ports matched 'cam_d[0]'. [C:/Users/taise/Desktop/Homework/SEM_3/ECE_385/Image_Processor/Vivado/Image_Processor.srcs/constrs_1/new/constraints.xdc:119]
-WARNING: [Vivado 12-584] No ports matched 'cam_d[1]'. [C:/Users/taise/Desktop/Homework/SEM_3/ECE_385/Image_Processor/Vivado/Image_Processor.srcs/constrs_1/new/constraints.xdc:120]
-WARNING: [Vivado 12-584] No ports matched 'cam_d[2]'. [C:/Users/taise/Desktop/Homework/SEM_3/ECE_385/Image_Processor/Vivado/Image_Processor.srcs/constrs_1/new/constraints.xdc:121]
-WARNING: [Vivado 12-584] No ports matched 'cam_d[3]'. [C:/Users/taise/Desktop/Homework/SEM_3/ECE_385/Image_Processor/Vivado/Image_Processor.srcs/constrs_1/new/constraints.xdc:122]
-WARNING: [Vivado 12-584] No ports matched 'cam_d[4]'. [C:/Users/taise/Desktop/Homework/SEM_3/ECE_385/Image_Processor/Vivado/Image_Processor.srcs/constrs_1/new/constraints.xdc:123]
-WARNING: [Vivado 12-584] No ports matched 'cam_d[5]'. [C:/Users/taise/Desktop/Homework/SEM_3/ECE_385/Image_Processor/Vivado/Image_Processor.srcs/constrs_1/new/constraints.xdc:124]
-WARNING: [Vivado 12-584] No ports matched 'cam_d[6]'. [C:/Users/taise/Desktop/Homework/SEM_3/ECE_385/Image_Processor/Vivado/Image_Processor.srcs/constrs_1/new/constraints.xdc:125]
-WARNING: [Vivado 12-584] No ports matched 'cam_d[7]'. [C:/Users/taise/Desktop/Homework/SEM_3/ECE_385/Image_Processor/Vivado/Image_Processor.srcs/constrs_1/new/constraints.xdc:126]
-WARNING: [Vivado 12-584] No ports matched 'cam_pclk'. [C:/Users/taise/Desktop/Homework/SEM_3/ECE_385/Image_Processor/Vivado/Image_Processor.srcs/constrs_1/new/constraints.xdc:128]
-WARNING: [Vivado 12-584] No ports matched 'cam_vsync'. [C:/Users/taise/Desktop/Homework/SEM_3/ECE_385/Image_Processor/Vivado/Image_Processor.srcs/constrs_1/new/constraints.xdc:129]
-WARNING: [Vivado 12-584] No ports matched 'cam_href'. [C:/Users/taise/Desktop/Homework/SEM_3/ECE_385/Image_Processor/Vivado/Image_Processor.srcs/constrs_1/new/constraints.xdc:130]
-WARNING: [Vivado 12-584] No ports matched 'cam_xclk'. [C:/Users/taise/Desktop/Homework/SEM_3/ECE_385/Image_Processor/Vivado/Image_Processor.srcs/constrs_1/new/constraints.xdc:131]
-WARNING: [Vivado 12-584] No ports matched 'cam_sioc'. [C:/Users/taise/Desktop/Homework/SEM_3/ECE_385/Image_Processor/Vivado/Image_Processor.srcs/constrs_1/new/constraints.xdc:132]
-WARNING: [Vivado 12-584] No ports matched 'cam_siod'. [C:/Users/taise/Desktop/Homework/SEM_3/ECE_385/Image_Processor/Vivado/Image_Processor.srcs/constrs_1/new/constraints.xdc:133]
-WARNING: [Vivado 12-584] No ports matched 'cam_pclk'. [C:/Users/taise/Desktop/Homework/SEM_3/ECE_385/Image_Processor/Vivado/Image_Processor.srcs/constrs_1/new/constraints.xdc:136]
+WARNING: [Vivado 12-627] No clocks matched 'clk_out1_clk_wiz_0'. [C:/Users/taise/Desktop/Homework/SEM_3/ECE_385/Image_Processor/Vivado/Image_Processor.srcs/constrs_1/new/constraints.xdc:153]
+INFO: [Vivado 12-626] No clocks found. Please use 'create_clock' or 'create_generated_clock' command to create clocks. [C:/Users/taise/Desktop/Homework/SEM_3/ECE_385/Image_Processor/Vivado/Image_Processor.srcs/constrs_1/new/constraints.xdc:153]
+CRITICAL WARNING: [Vivado 12-4739] set_clock_groups:No valid object(s) found for '-group [get_clocks clk_out1_clk_wiz_0]'. [C:/Users/taise/Desktop/Homework/SEM_3/ECE_385/Image_Processor/Vivado/Image_Processor.srcs/constrs_1/new/constraints.xdc:153]
+Resolution: Check if the specified object(s) exists in the current design. If it does, ensure that the correct design hierarchy was specified for the object. If you are working with clocks, make sure create_clock was used to create the clock object before it is referenced.
+CRITICAL WARNING: [Vivado 12-4739] set_clock_groups:No valid object(s) found for '-group '. [C:/Users/taise/Desktop/Homework/SEM_3/ECE_385/Image_Processor/Vivado/Image_Processor.srcs/constrs_1/new/constraints.xdc:153]
+Resolution: Check if the specified object(s) exists in the current design. If it does, ensure that the correct design hierarchy was specified for the object. If you are working with clocks, make sure create_clock was used to create the clock object before it is referenced.
+WARNING: [Vivado 12-507] No nets matched 'cam_pclk_IBUF'. [C:/Users/taise/Desktop/Homework/SEM_3/ECE_385/Image_Processor/Vivado/Image_Processor.srcs/constrs_1/new/constraints.xdc:155]
 Finished Parsing XDC File [C:/Users/taise/Desktop/Homework/SEM_3/ECE_385/Image_Processor/Vivado/Image_Processor.srcs/constrs_1/new/constraints.xdc]
 WARNING: [Project 1-498] One or more constraints failed evaluation while reading constraint file [C:/Users/taise/Desktop/Homework/SEM_3/ECE_385/Image_Processor/Vivado/Image_Processor.srcs/constrs_1/new/constraints.xdc] and the design contains unresolved black boxes. These constraints will be read post-synthesis (as long as their source constraint file is marked as used_in_implementation) and should be applied correctly then. You should review the constraints listed in the file [.Xil/top_level_propImpl.xdc] and check the run log file to verify that these constraints were correctly applied.
 INFO: [Project 1-236] Implementation specific constraints were found while reading constraint file [C:/Users/taise/Desktop/Homework/SEM_3/ECE_385/Image_Processor/Vivado/Image_Processor.srcs/constrs_1/new/constraints.xdc]. These constraints will be ignored for synthesis but will be used in implementation. Impacted constraints are listed in the file [.Xil/top_level_propImpl.xdc].
@@ -2357,7 +2348,7 @@ Resolution: To avoid this warning, move constraints listed in [.Xil/top_level_pr
 INFO: [Project 1-1714] 14 XPM XDC files have been applied to the design.
 Completed Processing XDC Constraints
 
-Netlist sorting complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.055 . Memory (MB): peak = 2246.926 ; gain = 0.000
+Netlist sorting complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.036 . Memory (MB): peak = 2265.453 ; gain = 0.000
 INFO: [Project 1-111] Unisim Transformation Summary:
   A total of 1648 instances were transformed.
   BUFGCE_1 => BUFGCTRL: 1 instance 
@@ -2378,19 +2369,17 @@ INFO: [Project 1-111] Unisim Transformation Summary:
   RAM32M => RAM32M (RAMD32(x6), RAMS32(x2)): 44 instances
   SRL16 => SRL16E: 1 instance 
 
-Constraint Validation Runtime : Time (s): cpu = 00:00:01 ; elapsed = 00:00:01 . Memory (MB): peak = 2246.926 ; gain = 0.000
-INFO: [Designutils 20-5440] No compile time benefit to using incremental synthesis; A full resynthesis will be run
-INFO: [Designutils 20-4379] Flow is switching to default flow due to incremental criteria not met. If you would like to alter this behaviour and have the flow terminate instead, please set the following parameter config_implementation {autoIncr.Synth.RejectBehavior Terminate}
+Constraint Validation Runtime : Time (s): cpu = 00:00:01 ; elapsed = 00:00:00.700 . Memory (MB): peak = 2265.453 ; gain = 0.000
 INFO: [Synth 8-11241] undeclared symbol 'REGCCE', assumed default net type 'wire' [C:/Xilinx/Vivado/2022.2/data/verilog/src/unimacro/BRAM_SINGLE_MACRO.v:2170]
 ---------------------------------------------------------------------------------
-Finished Constraint Validation : Time (s): cpu = 00:02:56 ; elapsed = 00:03:40 . Memory (MB): peak = 2246.926 ; gain = 1418.953
+Finished Constraint Validation : Time (s): cpu = 00:01:27 ; elapsed = 00:01:39 . Memory (MB): peak = 2265.453 ; gain = 1436.066
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
 Start Loading Part and Timing Information
 ---------------------------------------------------------------------------------
 Loading part: xc7s50csga324-1
 ---------------------------------------------------------------------------------
-Finished Loading Part and Timing Information : Time (s): cpu = 00:02:56 ; elapsed = 00:03:40 . Memory (MB): peak = 2246.926 ; gain = 1418.953
+Finished Loading Part and Timing Information : Time (s): cpu = 00:01:27 ; elapsed = 00:01:39 . Memory (MB): peak = 2265.453 ; gain = 1436.066
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
 Start Applying 'set_property' XDC Constraints
@@ -2420,10 +2409,10 @@ Applied set_property KEEP_HIERARCHY = SOFT for mb_block_i/timer_usb_axi/U0. (con
 Applied set_property KEEP_HIERARCHY = SOFT for mb_block_i/spi_usb/U0. (constraint file  C:/Users/taise/Desktop/Homework/SEM_3/ECE_385/Image_Processor/Vivado/Image_Processor.runs/synth_1/dont_touch.xdc, line 113).
 Applied set_property KEEP_HIERARCHY = SOFT for mb_block_i/rst_mig_7series_0_83M/U0. (constraint file  C:/Users/taise/Desktop/Homework/SEM_3/ECE_385/Image_Processor/Vivado/Image_Processor.runs/synth_1/dont_touch.xdc, line 129).
 Applied set_property KEEP_HIERARCHY = SOFT for mb_block_i/microblaze_0/U0. (constraint file  C:/Users/taise/Desktop/Homework/SEM_3/ECE_385/Image_Processor/Vivado/Image_Processor.runs/synth_1/dont_touch.xdc, line 135).
-Applied set_property KEEP_HIERARCHY = SOFT for mb_block_i/microblaze_0_axi_intc/U0. (constraint file  C:/Users/taise/Desktop/Homework/SEM_3/ECE_385/Image_Processor/Vivado/Image_Processor.runs/synth_1/dont_touch.xdc, line 140).
-Applied set_property KEEP_HIERARCHY = SOFT for mb_block_i/mdm_1/U0. (constraint file  C:/Users/taise/Desktop/Homework/SEM_3/ECE_385/Image_Processor/Vivado/Image_Processor.runs/synth_1/dont_touch.xdc, line 148).
-Applied set_property KEEP_HIERARCHY = SOFT for mb_block_i/axi_uartlite_0/U0. (constraint file  C:/Users/taise/Desktop/Homework/SEM_3/ECE_385/Image_Processor/Vivado/Image_Processor.runs/synth_1/dont_touch.xdc, line 153).
-Applied set_property KEEP_HIERARCHY = SOFT for mb_block_i/axi_gpio_conv/U0. (constraint file  C:/Users/taise/Desktop/Homework/SEM_3/ECE_385/Image_Processor/Vivado/Image_Processor.runs/synth_1/dont_touch.xdc, line 161).
+Applied set_property KEEP_HIERARCHY = SOFT for mb_block_i/microblaze_0_axi_intc/U0. (constraint file  C:/Users/taise/Desktop/Homework/SEM_3/ECE_385/Image_Processor/Vivado/Image_Processor.runs/synth_1/dont_touch.xdc, line 158).
+Applied set_property KEEP_HIERARCHY = SOFT for mb_block_i/mdm_1/U0. (constraint file  C:/Users/taise/Desktop/Homework/SEM_3/ECE_385/Image_Processor/Vivado/Image_Processor.runs/synth_1/dont_touch.xdc, line 166).
+Applied set_property KEEP_HIERARCHY = SOFT for mb_block_i/axi_uartlite_0/U0. (constraint file  C:/Users/taise/Desktop/Homework/SEM_3/ECE_385/Image_Processor/Vivado/Image_Processor.runs/synth_1/dont_touch.xdc, line 171).
+Applied set_property KEEP_HIERARCHY = SOFT for mb_block_i/axi_gpio_conv/U0. (constraint file  C:/Users/taise/Desktop/Homework/SEM_3/ECE_385/Image_Processor/Vivado/Image_Processor.runs/synth_1/dont_touch.xdc, line 179).
 Applied set_property KEEP_HIERARCHY = SOFT for mb_block_i. (constraint file  auto generated constraint).
 Applied set_property KEEP_HIERARCHY = SOFT for mb_block_i/gpio_usb_rst. (constraint file  auto generated constraint).
 Applied set_property KEEP_HIERARCHY = SOFT for mb_block_i/gpio_usb_int. (constraint file  auto generated constraint).
@@ -2466,7 +2455,18 @@ Applied set_property KEEP_HIERARCHY = SOFT for mb_block_i/spi_usb/U0/\NO_DUAL_QU
 Applied set_property KEEP_HIERARCHY = SOFT for mb_block_i/spi_usb/U0/\NO_DUAL_QUAD_MODE.QSPI_NORMAL /\QSPI_LEGACY_MD_GEN.QSPI_CORE_INTERFACE_I /\FIFO_EXISTS.RX_FIFO_II . (constraint file  auto generated constraint).
 Applied set_property KEEP_HIERARCHY = SOFT for mb_block_i/spi_usb/U0/\NO_DUAL_QUAD_MODE.QSPI_NORMAL /\QSPI_LEGACY_MD_GEN.QSPI_CORE_INTERFACE_I /\FIFO_EXISTS.TX_FIFO_II /\xpm_fifo_instance.xpm_fifo_async_inst . (constraint file  auto generated constraint).
 ---------------------------------------------------------------------------------
-Finished applying 'set_property' XDC Constraints : Time (s): cpu = 00:02:57 ; elapsed = 00:03:40 . Memory (MB): peak = 2246.926 ; gain = 1418.953
+Finished applying 'set_property' XDC Constraints : Time (s): cpu = 00:01:27 ; elapsed = 00:01:40 . Memory (MB): peak = 2265.453 ; gain = 1436.066
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Preparing Guide Design
+---------------------------------------------------------------------------------
+got a mismatch ov7670_cfg
+WARNING: [Synth 8-6702] IncrSynth : Design change found in an area of the design that prevents previous synthesis information being used, Reverting to default synthesis
+---------------------------------------------------------------------------------
+Finished Doing Graph Differ : Time (s): cpu = 00:01:35 ; elapsed = 00:01:49 . Memory (MB): peak = 2265.453 ; gain = 1436.066
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Preparing Guide Design : Time (s): cpu = 00:01:35 ; elapsed = 00:01:49 . Memory (MB): peak = 2265.453 ; gain = 1436.066
 ---------------------------------------------------------------------------------
 INFO: [Synth 8-802] inferred FSM for state register 'state_reg' in module 'slave_attachment'
 INFO: [Synth 8-802] inferred FSM for state register 'state_reg' in module 'slave_attachment__parameterized0'
@@ -2499,7 +2499,7 @@ INFO: [Synth 8-802] inferred FSM for state register 'gen_fwft.curr_fwft_state_re
 INFO: [Synth 8-802] inferred FSM for state register 'LOCAL_TX_EMPTY_FIFO_12_GEN.spi_cntrl_ps_reg' in module 'qspi_mode_0_module'
 INFO: [Synth 8-802] inferred FSM for state register 'state_reg' in module 'slave_attachment__parameterized4'
 INFO: [Synth 8-802] inferred FSM for state register 'state_reg' in module 'sd_image_loader'
-INFO: [Synth 8-802] inferred FSM for state register 'ws_reg' in module 'img_axi_master'
+INFO: [Synth 8-802] inferred FSM for state register 'st_reg' in module 'ov7670_cfg'
 ---------------------------------------------------------------------------------------------------
                    State |                     New Encoding |                Previous Encoding 
 ---------------------------------------------------------------------------------------------------
@@ -2857,15 +2857,27 @@ INFO: [Synth 8-3354] encoded FSM with state register 'state_reg' using encoding 
 ---------------------------------------------------------------------------------------------------
                    State |                     New Encoding |                Previous Encoding 
 ---------------------------------------------------------------------------------------------------
-                  W_IDLE |                               01 |                               00
-                    W_AW |                               11 |                               01
-                  W_DATA |                               10 |                               10
-                  W_RESP |                               00 |                               11
+                  S_WAIT |                              000 |                              000
+                 S_START |                              001 |                              001
+                  S_BITS |                              010 |                              010
+                  S_STOP |                              011 |                              011
+                  S_NEXT |                              100 |                              100
+                  iSTATE |                              101 |                              101
 ---------------------------------------------------------------------------------------------------
-INFO: [Synth 8-3354] encoded FSM with state register 'ws_reg' using encoding 'sequential' in module 'img_axi_master'
+INFO: [Synth 8-3354] encoded FSM with state register 'st_reg' using encoding 'sequential' in module 'ov7670_cfg'
 ---------------------------------------------------------------------------------
-Finished RTL Optimization Phase 2 : Time (s): cpu = 00:03:53 ; elapsed = 00:04:43 . Memory (MB): peak = 2246.926 ; gain = 1418.953
+Finished RTL Optimization Phase 2 : Time (s): cpu = 00:02:04 ; elapsed = 00:02:20 . Memory (MB): peak = 2265.453 ; gain = 1436.066
 ---------------------------------------------------------------------------------
+
+
+Incremental Synthesis Report Summary:
+
+1. Incremental synthesis run: no
+
+   Reason for not running incremental synthesis : Design change found in an area of the design that prevents previous synthesis information being used
+
+
+INFO: [Synth 8-7130] Flow is switching to default flow due to incremental criteria not met. If you would like to alter this behaviour and have the flow terminate instead, please set the following parameter config_implementation {autoIncr.Synth.RejectBehavior Terminate}
 ---------------------------------------------------------------------------------
 Start RTL Component Statistics 
 ---------------------------------------------------------------------------------
@@ -3070,10 +3082,7 @@ INFO: [Synth 8-3333] propagating constant 0 across sequential element (u_ddr_cal
 INFO: [Synth 8-3333] propagating constant 1 across sequential element (u_ddr_calib_top/\ddr_phy_rdlvl_gen.u_ddr_phy_rdlvl /mpr_rdlvl_done_r1_reg)
 INFO: [Synth 8-3333] propagating constant 0 across sequential element (u_ddr_calib_top/u_ddr_phy_init/mpr_end_if_reset_reg)
 INFO: [Synth 8-3333] propagating constant 0 across sequential element (u_ddr_calib_top/\mb_wrlvl_inst.u_ddr_phy_ck_addr_cmd_delay /po_stg2_c_incdec_reg)
-INFO: [Synth 8-3333] propagating constant 0 across sequential element (u_ddr_calib_top/\ddr_phy_rdlvl_gen.u_ddr_phy_rdlvl /mpr_valid_r1_reg)
-INFO: [Synth 8-3333] propagating constant 0 across sequential element (u_ddr_calib_top/\ddr_phy_rdlvl_gen.u_ddr_phy_rdlvl /\rd_mux_sel_r_reg[1] )
-INFO: [Synth 8-3333] propagating constant 1 across sequential element (u_ddr_calib_top/u_ddr_phy_init/\wrdq_div2_4to1_rdlvl_first.phy_wrdata_reg[95] )
-INFO: [Synth 8-3333] propagating constant 0 across sequential element (u_ddr_calib_top/u_ddr_phy_init/\wrdq_div2_4to1_rdlvl_first.phy_wrdata_reg[124] )
+INFO: [Common 17-14] Message 'Synth 8-3333' appears 100 times and further instances of the messages will be disabled. Use the Tcl command set_msg_config to change the current settings.
 WARNING: [Synth 8-3917] design mig_7series_v4_2_mc has port ecc_err_addr[26] driven by constant 0
 WARNING: [Synth 8-3917] design mig_7series_v4_2_mc has port ecc_err_addr[25] driven by constant 0
 WARNING: [Synth 8-3917] design mig_7series_v4_2_mc has port ecc_err_addr[24] driven by constant 0
@@ -3263,48 +3272,86 @@ INFO: [Synth 8-3333] propagating constant 0 across sequential element (microblaz
 INFO: [Synth 8-3333] propagating constant 0 across sequential element (gpio_usb_keycode/U0/\AXI_LITE_IPIF_I/I_SLAVE_ATTACHMENT/s_axi_rresp_i_reg[0] )
 INFO: [Synth 8-3333] propagating constant 0 across sequential element (gpio_usb_keycode/U0/\AXI_LITE_IPIF_I/I_SLAVE_ATTACHMENT/s_axi_rresp_i_reg[1] )
 INFO: [Synth 8-3333] propagating constant 0 across sequential element (gpio_usb_keycode/U0/\AXI_LITE_IPIF_I/I_SLAVE_ATTACHMENT/s_axi_bresp_i_reg[0] )
+INFO: [Synth 8-3333] propagating constant 0 across sequential element (gpio_usb_keycode/U0/\AXI_LITE_IPIF_I/I_SLAVE_ATTACHMENT/s_axi_bresp_i_reg[1] )
+INFO: [Synth 8-3333] propagating constant 0 across sequential element (microblaze_0/U0/\MicroBlaze_Core_I/Performance.Core /\Using_DCache.Using_WriteBack.DCache_wb_I1 /\Cache_Interface_I1/Using_AXI.M_AXI_ARPROT_reg[1] )
+INFO: [Synth 8-3333] propagating constant 0 across sequential element (microblaze_0/U0/\MicroBlaze_Core_I/Performance.Core /\Using_DCache.Using_WriteBack.DCache_wb_I1 /\Cache_Interface_I1/Using_AXI.M_AXI_ARLEN_reg[7] )
+INFO: [Synth 8-3333] propagating constant 0 across sequential element (microblaze_0/U0/\MicroBlaze_Core_I/Performance.Core /\Using_DCache.Using_WriteBack.DCache_wb_I1 /\Cache_Interface_I1/Using_AXI.M_AXI_ARADDR_I_reg[1] )
 INFO: [Common 17-14] Message 'Synth 8-3333' appears 100 times and further instances of the messages will be disabled. Use the Tcl command set_msg_config to change the current settings.
 INFO: [Common 17-14] Message 'Synth 8-3332' appears 100 times and further instances of the messages will be disabled. Use the Tcl command set_msg_config to change the current settings.
 INFO: [Synth 8-5544] ROM "m_sdcard/" won't be mapped to Block RAM because address size (2) smaller than threshold (5)
 INFO: [Synth 8-5544] ROM "m_sdcard/" won't be mapped to Block RAM because address size (2) smaller than threshold (5)
-INFO: [Synth 8-4471] merging register 'axi_i/line_q_reg[8:0]' into 'axi_i/line_q_reg[8:0]' [C:/Users/taise/Desktop/Homework/SEM_3/ECE_385/Image_Processor/Vivado/Image_Processor.srcs/sources_1/imports/Downloads/img_axi_master.sv:104]
+INFO: [Synth 8-4471] merging register 'axi_i/burst_cnt_reg[13:0]' into 'axi_i/burst_cnt_reg[13:0]' [C:/Users/taise/Desktop/Homework/SEM_3/ECE_385/Image_Processor/Vivado/Image_Processor.srcs/sources_1/imports/Downloads/img_axi_master.sv:93]
+INFO: [Synth 8-4471] merging register 'axi_i/imgs_done_reg[3:0]' into 'axi_i/imgs_done_reg[3:0]' [C:/Users/taise/Desktop/Homework/SEM_3/ECE_385/Image_Processor/Vivado/Image_Processor.srcs/sources_1/imports/Downloads/img_axi_master.sv:60]
+INFO: [Synth 8-4471] merging register 'axi_i/line_q_reg[8:0]' into 'axi_i/line_q_reg[8:0]' [C:/Users/taise/Desktop/Homework/SEM_3/ECE_385/Image_Processor/Vivado/Image_Processor.srcs/sources_1/imports/Downloads/img_axi_master.sv:164]
 DSP Report: Generating DSP axi_i/prod_line_reg, operation Mode is: ((A:0x500)*B2)'.
 DSP Report: register axi_i/line_q_reg is absorbed into DSP axi_i/prod_line_reg.
 DSP Report: register axi_i/prod_line_reg is absorbed into DSP axi_i/prod_line_reg.
 DSP Report: operator axi_i/prod_line0 is absorbed into DSP axi_i/prod_line_reg.
 INFO: [Synth 8-5544] ROM "name_of" won't be mapped to Block RAM because address size (4) smaller than threshold (5)
-INFO: [Synth 8-4471] merging register 'pix_d_reg[11:0]' into 'pix_d_reg[11:0]' [C:/Users/taise/Desktop/Homework/SEM_3/ECE_385/Image_Processor/Vivado/Image_Processor.srcs/sources_1/new/top_level.sv:219]
+INFO: [Synth 8-4471] merging register 'pix_d_reg[11:0]' into 'pix_d_reg[11:0]' [C:/Users/taise/Desktop/Homework/SEM_3/ECE_385/Image_Processor/Vivado/Image_Processor.srcs/sources_1/new/top_level.sv:231]
 INFO: [Synth 8-5587] ROM size for "hud_name" is below threshold of ROM address width. It will be mapped to LUTs
 INFO: [Synth 8-5587] ROM size for "hud_name" is below threshold of ROM address width. It will be mapped to LUTs
-INFO: [Synth 8-7067] Removed DRAM instance img_src_i/i_12/wr_fifo/mem_reg_0_63_30_31 from module ddr_image_src due to constant propagation
-INFO: [Synth 8-7067] Removed DRAM instance img_src_i/i_12/wr_fifo/mem_reg_64_127_30_31 from module ddr_image_src due to constant propagation
-INFO: [Synth 8-7067] Removed DRAM instance img_src_i/i_12/wr_fifo/mem_reg_128_191_30_31 from module ddr_image_src due to constant propagation
-INFO: [Synth 8-7067] Removed DRAM instance img_src_i/i_12/wr_fifo/mem_reg_192_255_30_31 from module ddr_image_src due to constant propagation
-INFO: [Synth 8-7067] Removed DRAM instance img_src_i/i_12/wr_fifo/mem_reg_64_127_30_31 from module ddr_image_src due to constant propagation
-INFO: [Synth 8-7067] Removed DRAM instance img_src_i/i_12/wr_fifo/mem_reg_0_63_12_14 from module ddr_image_src due to constant propagation
-INFO: [Synth 8-7067] Removed DRAM instance img_src_i/i_12/wr_fifo/mem_reg_64_127_12_14 from module ddr_image_src due to constant propagation
-INFO: [Synth 8-7067] Removed DRAM instance img_src_i/i_12/wr_fifo/mem_reg_128_191_12_14 from module ddr_image_src due to constant propagation
-INFO: [Synth 8-7067] Removed DRAM instance img_src_i/i_12/wr_fifo/mem_reg_192_255_12_14 from module ddr_image_src due to constant propagation
-INFO: [Synth 8-7067] Removed DRAM instance img_src_i/i_12/wr_fifo/mem_reg_0_63_12_14 from module ddr_image_src due to constant propagation
+INFO: [Synth 8-7067] Removed DRAM instance img_src_i/i_36/wr_fifo/mem_reg_0_63_30_31 from module ddr_image_src due to constant propagation
+INFO: [Synth 8-7067] Removed DRAM instance img_src_i/i_36/wr_fifo/mem_reg_64_127_30_31 from module ddr_image_src due to constant propagation
+INFO: [Synth 8-7067] Removed DRAM instance img_src_i/i_36/wr_fifo/mem_reg_128_191_30_31 from module ddr_image_src due to constant propagation
+INFO: [Synth 8-7067] Removed DRAM instance img_src_i/i_36/wr_fifo/mem_reg_192_255_30_31 from module ddr_image_src due to constant propagation
+INFO: [Synth 8-7067] Removed DRAM instance img_src_i/i_36/wr_fifo/mem_reg_64_127_30_31 from module ddr_image_src due to constant propagation
+INFO: [Synth 8-7067] Removed DRAM instance img_src_i/i_36/wr_fifo/mem_reg_0_63_12_14 from module ddr_image_src due to constant propagation
+INFO: [Synth 8-7067] Removed DRAM instance img_src_i/i_36/wr_fifo/mem_reg_64_127_12_14 from module ddr_image_src due to constant propagation
+INFO: [Synth 8-7067] Removed DRAM instance img_src_i/i_36/wr_fifo/mem_reg_128_191_12_14 from module ddr_image_src due to constant propagation
+INFO: [Synth 8-7067] Removed DRAM instance img_src_i/i_36/wr_fifo/mem_reg_192_255_12_14 from module ddr_image_src due to constant propagation
+INFO: [Synth 8-7067] Removed DRAM instance img_src_i/i_36/wr_fifo/mem_reg_0_63_12_14 from module ddr_image_src due to constant propagation
+INFO: [Synth 8-7067] Removed DRAM instance img_src_i/i_21/cam_fifo/mem_reg_0_63_12_14 from module ddr_image_src due to constant propagation
+INFO: [Synth 8-7067] Removed DRAM instance img_src_i/i_21/cam_fifo/mem_reg_64_127_12_14 from module ddr_image_src due to constant propagation
+INFO: [Synth 8-7067] Removed DRAM instance img_src_i/i_21/cam_fifo/mem_reg_128_191_12_14 from module ddr_image_src due to constant propagation
+INFO: [Synth 8-7067] Removed DRAM instance img_src_i/i_21/cam_fifo/mem_reg_192_255_12_14 from module ddr_image_src due to constant propagation
+INFO: [Synth 8-7067] Removed DRAM instance img_src_i/i_21/cam_fifo/mem_reg_0_63_12_14 from module ddr_image_src due to constant propagation
 ---------------------------------------------------------------------------------
-Finished Cross Boundary and Area Optimization : Time (s): cpu = 00:05:54 ; elapsed = 00:06:56 . Memory (MB): peak = 2246.926 ; gain = 1418.953
+Finished Cross Boundary and Area Optimization : Time (s): cpu = 00:02:52 ; elapsed = 00:03:09 . Memory (MB): peak = 2265.453 ; gain = 1436.066
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
 Start Applying XDC Timing Constraints
 ---------------------------------------------------------------------------------
 WARNING: [Synth 8-3321] set_false_path : Empty through list for constraint at line 368 of c:/Users/taise/Desktop/Homework/SEM_3/ECE_385/Image_Processor/Vivado/Image_Processor.gen/sources_1/bd/mb_block/ip/mb_block_mig_7series_0_0/mb_block_mig_7series_0_0/user_design/constraints/mb_block_mig_7series_0_0.xdc. [c:/Users/taise/Desktop/Homework/SEM_3/ECE_385/Image_Processor/Vivado/Image_Processor.gen/sources_1/bd/mb_block/ip/mb_block_mig_7series_0_0/mb_block_mig_7series_0_0/user_design/constraints/mb_block_mig_7series_0_0.xdc:368]
 ---------------------------------------------------------------------------------
-Finished Applying XDC Timing Constraints : Time (s): cpu = 00:06:16 ; elapsed = 00:07:19 . Memory (MB): peak = 2246.926 ; gain = 1418.953
+Finished Applying XDC Timing Constraints : Time (s): cpu = 00:03:03 ; elapsed = 00:03:21 . Memory (MB): peak = 2265.453 ; gain = 1436.066
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
 Start Timing Optimization
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
-Finished Timing Optimization : Time (s): cpu = 00:06:37 ; elapsed = 00:07:42 . Memory (MB): peak = 2246.926 ; gain = 1418.953
+Finished Timing Optimization : Time (s): cpu = 00:03:13 ; elapsed = 00:03:32 . Memory (MB): peak = 2265.453 ; gain = 1436.066
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
 Start Technology Mapping
 ---------------------------------------------------------------------------------
+warning: C:/Users/taise/Desktop/Homework/SEM_3/ECE_385/Image_Processor/Vivado/Image_Processor.runs/synth_1/.Xil/Vivado-204392-Taiseer-Laptop/realtime/tmp/parallel_timing.xdc:183: incorrect argument "_f0a8a8512c010000_p_TClock" for "set_clock_groups" (too many arguments?)
+---------------------------------------------------------------------
+Usage:
+  set_clock_groups
+    [-help]
+    [-name <String>]
+    [-physically_exclusive]
+    [-logically_exclusive]
+    [-asynchronous]
+    [-allow_paths]
+    [-group <List>]*
+    [{>|>>} <stdoutFile>]
+---------------------------------------------------------------------
+warning: C:/Users/taise/Desktop/Homework/SEM_3/ECE_385/Image_Processor/Vivado/Image_Processor.runs/synth_1/.Xil/Vivado-204392-Taiseer-Laptop/realtime/tmp/parallel_timing.xdc:183: incorrect argument "_e0f6425b1c020000_p_TClock" for "set_clock_groups" (too many arguments?)
+---------------------------------------------------------------------
+Usage:
+  set_clock_groups
+    [-help]
+    [-name <String>]
+    [-physically_exclusive]
+    [-logically_exclusive]
+    [-asynchronous]
+    [-allow_paths]
+    [-group <List>]*
+    [{>|>>} <stdoutFile>]
+---------------------------------------------------------------------
+INFO: [Synth 8-7052] The timing for the instance i_0/cam_cfg_i/idx_reg_rep (implemented as a Block RAM) might be sub-optimal as no optional output register could be merged into the ram block. Providing additional output register may help in improving timing.
 INFO: [Synth 8-7052] The timing for the instance i_0/img_src_i/lb[1].mem_r_reg (implemented as a Block RAM) might be sub-optimal as no optional output register could be merged into the ram block. Providing additional output register may help in improving timing.
 INFO: [Synth 8-7052] The timing for the instance i_0/img_src_i/lb[0].mem_r_reg (implemented as a Block RAM) might be sub-optimal as no optional output register could be merged into the ram block. Providing additional output register may help in improving timing.
 INFO: [Synth 8-7052] The timing for the instance i_0/img_src_i/lb[2].mem_r_reg (implemented as a Block RAM) might be sub-optimal as no optional output register could be merged into the ram block. Providing additional output register may help in improving timing.
@@ -3312,7 +3359,7 @@ INFO: [Synth 8-7052] The timing for the instance i_0/img_src_i/lb[1].mem_l_reg (
 INFO: [Synth 8-7052] The timing for the instance i_0/img_src_i/lb[0].mem_l_reg (implemented as a Block RAM) might be sub-optimal as no optional output register could be merged into the ram block. Providing additional output register may help in improving timing.
 INFO: [Synth 8-7052] The timing for the instance i_0/img_src_i/lb[2].mem_l_reg (implemented as a Block RAM) might be sub-optimal as no optional output register could be merged into the ram block. Providing additional output register may help in improving timing.
 ---------------------------------------------------------------------------------
-Finished Technology Mapping : Time (s): cpu = 00:07:04 ; elapsed = 00:08:28 . Memory (MB): peak = 2246.926 ; gain = 1418.953
+Finished Technology Mapping : Time (s): cpu = 00:03:29 ; elapsed = 00:03:57 . Memory (MB): peak = 2265.453 ; gain = 1436.066
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
 Start IO Insertion
@@ -3326,6 +3373,7 @@ Finished Flattening Before IO Insertion
 ---------------------------------------------------------------------------------
 Start Final Netlist Cleanup
 ---------------------------------------------------------------------------------
+INFO: [Synth 8-7052] The timing for the instance cam_cfg_i/idx_reg_rep (implemented as a Block RAM) might be sub-optimal as no optional output register could be merged into the ram block. Providing additional output register may help in improving timing.
 INFO: [Synth 8-7052] The timing for the instance img_src_i/lb[1].mem_r_reg (implemented as a Block RAM) might be sub-optimal as no optional output register could be merged into the ram block. Providing additional output register may help in improving timing.
 INFO: [Synth 8-7052] The timing for the instance img_src_i/lb[0].mem_r_reg (implemented as a Block RAM) might be sub-optimal as no optional output register could be merged into the ram block. Providing additional output register may help in improving timing.
 INFO: [Synth 8-7052] The timing for the instance img_src_i/lb[2].mem_r_reg (implemented as a Block RAM) might be sub-optimal as no optional output register could be merged into the ram block. Providing additional output register may help in improving timing.
@@ -3336,37 +3384,37 @@ INFO: [Synth 8-7052] The timing for the instance img_src_i/lb[2].mem_l_reg (impl
 Finished Final Netlist Cleanup
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
-Finished IO Insertion : Time (s): cpu = 00:07:21 ; elapsed = 00:08:47 . Memory (MB): peak = 2246.926 ; gain = 1418.953
+Finished IO Insertion : Time (s): cpu = 00:03:37 ; elapsed = 00:04:06 . Memory (MB): peak = 2265.453 ; gain = 1436.066
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
 Start Renaming Generated Instances
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
-Finished Renaming Generated Instances : Time (s): cpu = 00:07:22 ; elapsed = 00:08:47 . Memory (MB): peak = 2246.926 ; gain = 1418.953
+Finished Renaming Generated Instances : Time (s): cpu = 00:03:37 ; elapsed = 00:04:06 . Memory (MB): peak = 2265.453 ; gain = 1436.066
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
 Start Rebuilding User Hierarchy
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
-Finished Rebuilding User Hierarchy : Time (s): cpu = 00:07:36 ; elapsed = 00:09:03 . Memory (MB): peak = 2246.926 ; gain = 1418.953
+Finished Rebuilding User Hierarchy : Time (s): cpu = 00:03:43 ; elapsed = 00:04:12 . Memory (MB): peak = 2265.453 ; gain = 1436.066
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
 Start Renaming Generated Ports
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
-Finished Renaming Generated Ports : Time (s): cpu = 00:07:37 ; elapsed = 00:09:04 . Memory (MB): peak = 2246.926 ; gain = 1418.953
+Finished Renaming Generated Ports : Time (s): cpu = 00:03:43 ; elapsed = 00:04:12 . Memory (MB): peak = 2265.453 ; gain = 1436.066
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
 Start Handling Custom Attributes
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
-Finished Handling Custom Attributes : Time (s): cpu = 00:07:39 ; elapsed = 00:09:06 . Memory (MB): peak = 2246.926 ; gain = 1418.953
+Finished Handling Custom Attributes : Time (s): cpu = 00:03:44 ; elapsed = 00:04:13 . Memory (MB): peak = 2265.453 ; gain = 1436.066
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
 Start Renaming Generated Nets
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
-Finished Renaming Generated Nets : Time (s): cpu = 00:07:40 ; elapsed = 00:09:07 . Memory (MB): peak = 2246.926 ; gain = 1418.953
+Finished Renaming Generated Nets : Time (s): cpu = 00:03:45 ; elapsed = 00:04:14 . Memory (MB): peak = 2265.453 ; gain = 1436.066
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
 Start Writing Synthesis Report
@@ -3402,29 +3450,29 @@ Report Cell Usage:
 |2     |hdmi_tx               |     1|
 |3     |AND2B1L               |    11|
 |4     |BSCANE2               |     1|
-|5     |BUFG                  |     8|
+|5     |BUFG                  |     9|
 |6     |BUFGCE                |     1|
 |7     |BUFH                  |     1|
 |8     |BUFIO                 |     1|
-|9     |CARRY4                |   699|
+|9     |CARRY4                |   726|
 |10    |DSP48E1               |     7|
 |16    |IDELAYCTRL            |     1|
 |17    |IDELAYE2              |    16|
 |18    |IN_FIFO               |     2|
 |19    |ISERDESE2             |    16|
-|20    |LUT1                  |   589|
-|21    |LUT2                  |  1614|
-|22    |LUT3                  |  4035|
-|23    |LUT4                  |  3143|
-|24    |LUT5                  |  4253|
-|25    |LUT6                  |  6346|
+|20    |LUT1                  |   634|
+|21    |LUT2                  |  1708|
+|22    |LUT3                  |  4112|
+|23    |LUT4                  |  3197|
+|24    |LUT5                  |  4336|
+|25    |LUT6                  |  6429|
 |27    |MMCME2_ADV            |     1|
 |28    |MULT_AND              |    10|
 |29    |MUXCY                 |   195|
 |30    |MUXCY_L               |   360|
-|31    |MUXF7                 |   227|
+|31    |MUXF7                 |   251|
 |32    |MUXF8                 |     4|
-|33    |ODDR                  |     5|
+|33    |ODDR                  |     6|
 |34    |OR2L                  |     2|
 |35    |OSERDESE2             |    41|
 |38    |OUT_FIFO              |     4|
@@ -3436,48 +3484,48 @@ Report Cell Usage:
 |46    |RAM16X1D              |    32|
 |47    |RAM32M                |   110|
 |48    |RAM32X1D              |     8|
-|49    |RAM64M                |   163|
+|49    |RAM64M                |   203|
 |50    |RAM64X1D              |     4|
-|51    |RAMB18E1              |     6|
-|52    |RAMB36E1              |     4|
-|53    |SRL16                 |     1|
-|54    |SRL16E                |   333|
-|55    |SRLC16E               |    48|
-|56    |SRLC32E               |   567|
-|57    |XADC                  |     1|
-|58    |XORCY                 |   275|
-|59    |FD                    |     2|
-|60    |FDCE                  |    61|
-|61    |FDC                   |     1|
-|62    |FDPE                  |    82|
-|63    |FDR                   |   168|
-|64    |FDRE                  | 13863|
-|66    |FDS                   |     1|
-|67    |FDSE                  |   550|
-|68    |IBUF                  |     6|
-|69    |IBUFGDS               |     1|
-|70    |IOBUFDS_INTERMDISABLE |     2|
-|71    |IOBUF_INTERMDISABLE   |    16|
-|72    |OBUF                  |    30|
-|73    |OBUFDS                |     1|
-|74    |OBUFT                 |     2|
+|51    |RAMB18E1              |     7|
+|53    |RAMB36E1              |     4|
+|54    |SRL16                 |     1|
+|55    |SRL16E                |   333|
+|56    |SRLC16E               |    48|
+|57    |SRLC32E               |   567|
+|58    |XADC                  |     1|
+|59    |XORCY                 |   275|
+|60    |FD                    |     2|
+|61    |FDCE                  |    61|
+|62    |FDC                   |     1|
+|63    |FDPE                  |    82|
+|64    |FDR                   |   168|
+|65    |FDRE                  | 14160|
+|67    |FDS                   |     1|
+|68    |FDSE                  |   562|
+|69    |IBUF                  |    17|
+|70    |IBUFGDS               |     1|
+|71    |IOBUFDS_INTERMDISABLE |     2|
+|72    |IOBUF_INTERMDISABLE   |    16|
+|73    |OBUF                  |    32|
+|74    |OBUFDS                |     1|
+|75    |OBUFT                 |     3|
 +------+----------------------+------+
 ---------------------------------------------------------------------------------
-Finished Writing Synthesis Report : Time (s): cpu = 00:07:40 ; elapsed = 00:09:07 . Memory (MB): peak = 2246.926 ; gain = 1418.953
+Finished Writing Synthesis Report : Time (s): cpu = 00:03:45 ; elapsed = 00:04:14 . Memory (MB): peak = 2265.453 ; gain = 1436.066
 ---------------------------------------------------------------------------------
-Synthesis finished with 0 errors, 0 critical warnings and 296 warnings.
-Synthesis Optimization Runtime : Time (s): cpu = 00:05:02 ; elapsed = 00:08:18 . Memory (MB): peak = 2246.926 ; gain = 1285.520
-Synthesis Optimization Complete : Time (s): cpu = 00:07:40 ; elapsed = 00:09:11 . Memory (MB): peak = 2246.926 ; gain = 1418.953
+Synthesis finished with 0 errors, 0 critical warnings and 297 warnings.
+Synthesis Optimization Runtime : Time (s): cpu = 00:02:26 ; elapsed = 00:03:49 . Memory (MB): peak = 2265.453 ; gain = 1291.305
+Synthesis Optimization Complete : Time (s): cpu = 00:03:45 ; elapsed = 00:04:15 . Memory (MB): peak = 2265.453 ; gain = 1436.066
 INFO: [Project 1-571] Translating synthesized netlist
-Netlist sorting complete. Time (s): cpu = 00:00:02 ; elapsed = 00:00:02 . Memory (MB): peak = 2246.926 ; gain = 0.000
-INFO: [Netlist 29-17] Analyzing 2459 Unisim elements for replacement
-INFO: [Netlist 29-28] Unisim Transformation completed in 1 CPU seconds
+Netlist sorting complete. Time (s): cpu = 00:00:01 ; elapsed = 00:00:00.792 . Memory (MB): peak = 2265.453 ; gain = 0.000
+INFO: [Netlist 29-17] Analyzing 2552 Unisim elements for replacement
+INFO: [Netlist 29-28] Unisim Transformation completed in 0 CPU seconds
 INFO: [Project 1-570] Preparing netlist for logic optimization
 INFO: [Opt 31-140] Inserted 2 IBUFs to IO ports without IO buffers.
 INFO: [Opt 31-138] Pushed 2 inverter(s) to 16 load pin(s).
-Netlist sorting complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.042 . Memory (MB): peak = 2246.926 ; gain = 0.000
+Netlist sorting complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.023 . Memory (MB): peak = 2265.453 ; gain = 0.000
 INFO: [Project 1-111] Unisim Transformation Summary:
-  A total of 814 instances were transformed.
+  A total of 854 instances were transformed.
   (MUXCY,XORCY) => CARRY4: 172 instances
   BUFGCE_1 => BUFGCTRL: 1 instance 
   FD => FDRE: 2 instances
@@ -3494,16 +3542,17 @@ INFO: [Project 1-111] Unisim Transformation Summary:
   RAM16X1D => RAM32X1D (RAMD32(x2)): 32 instances
   RAM32M => RAM32M (RAMD32(x6), RAMS32(x2)): 110 instances
   RAM32X1D => RAM32X1D (RAMD32(x2)): 8 instances
-  RAM64M => RAM64M (RAMD64E(x4)): 163 instances
+  RAM64M => RAM64M (RAMD64E(x4)): 203 instances
   RAM64X1D => RAM64X1D (RAMD64E(x2)): 4 instances
   SRL16 => SRL16E: 1 instance 
 
-Synth Design complete, checksum: f8b429bc
+Synth Design complete, checksum: 428958da
 INFO: [Common 17-83] Releasing license: Synthesis
-1174 Infos, 490 Warnings, 0 Critical Warnings and 0 Errors encountered.
+1182 Infos, 478 Warnings, 2 Critical Warnings and 0 Errors encountered.
 synth_design completed successfully
-synth_design: Time (s): cpu = 00:08:14 ; elapsed = 00:09:51 . Memory (MB): peak = 2246.926 ; gain = 1793.832
+synth_design: Time (s): cpu = 00:04:02 ; elapsed = 00:04:34 . Memory (MB): peak = 2265.453 ; gain = 1811.570
+INFO: [runtcl-6] Synthesis results are not added to the cache due to CRITICAL_WARNING
 INFO: [Common 17-1381] The checkpoint 'C:/Users/taise/Desktop/Homework/SEM_3/ECE_385/Image_Processor/Vivado/Image_Processor.runs/synth_1/top_level.dcp' has been generated.
-write_checkpoint: Time (s): cpu = 00:00:34 ; elapsed = 00:00:33 . Memory (MB): peak = 2246.926 ; gain = 0.000
+write_checkpoint: Time (s): cpu = 00:00:17 ; elapsed = 00:00:17 . Memory (MB): peak = 2265.453 ; gain = 0.000
 INFO: [runtcl-4] Executing : report_utilization -file top_level_utilization_synth.rpt -pb top_level_utilization_synth.pb
-INFO: [Common 17-206] Exiting Vivado at Tue Dec  1 19:00:28 2026...
+INFO: [Common 17-206] Exiting Vivado at Fri Dec  4 18:43:33 2026...

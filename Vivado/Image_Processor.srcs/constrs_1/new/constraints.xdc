@@ -148,3 +148,8 @@ set_max_delay -datapath_only -from [get_clocks clk_pll_i] -to [get_clocks clk_ou
 set_property PACKAGE_PIN J10 [get_ports vp_in]
 set_property PACKAGE_PIN K9  [get_ports vn_in]
 
+# OV7670 camera: pclk (25 MHz from the camera) is asynchronous to the video clock and the MIG ui_clk.
+# (create_clock for cam_pclk is already in your main XDC.)
+set_clock_groups -asynchronous -group [get_clocks cam_pclk] -group [get_clocks clk_out1_clk_wiz_0] -group [get_clocks clk_pll_i]
+# Pmod B pin 1 (H18) may not be a clock-capable pin; this lets the router use general routing if so.
+set_property CLOCK_DEDICATED_ROUTE FALSE [get_nets cam_pclk_IBUF]

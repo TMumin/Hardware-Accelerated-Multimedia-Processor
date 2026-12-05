@@ -471,8 +471,6 @@ set_property src_info {type:XDC file:3 line:132 export:INPUT save:INPUT read:REA
 set_property -dict {PACKAGE_PIN H16 IOSTANDARD LVCMOS33 PULLUP TRUE} [get_ports cam_sioc] ;# Pmod B pin 7
 set_property src_info {type:XDC file:3 line:133 export:INPUT save:INPUT read:READ} [current_design]
 set_property -dict {PACKAGE_PIN H17 IOSTANDARD LVCMOS33 PULLUP TRUE} [get_ports cam_siod] ;# Pmod B pin 8
-set_property src_info {type:XDC file:3 line:136 export:INPUT save:INPUT read:READ} [current_design]
-create_clock -period 40.000 -name cam_pclk [get_ports cam_pclk]
 set_property src_info {type:XDC file:3 line:143 export:INPUT save:INPUT read:READ} [current_design]
 set_max_delay -datapath_only -from [get_clocks clk_out1_clk_wiz_0] -to [get_clocks clk_pll_i] 10.0
 set_property src_info {type:XDC file:3 line:144 export:INPUT save:INPUT read:READ} [current_design]
@@ -481,6 +479,8 @@ set_property src_info {type:XDC file:3 line:148 export:INPUT save:INPUT read:REA
 set_property PACKAGE_PIN J10 [get_ports vp_in]
 set_property src_info {type:XDC file:3 line:149 export:INPUT save:INPUT read:READ} [current_design]
 set_property PACKAGE_PIN K9  [get_ports vn_in]
+set_property src_info {type:XDC file:3 line:155 export:INPUT save:INPUT read:READ} [current_design]
+set_property CLOCK_DEDICATED_ROUTE FALSE [get_nets cam_pclk_IBUF]
 set_property src_info {type:XDC file:4 line:2 export:INPUT save:INPUT read:READ} [current_design]
 set_property -dict {PACKAGE_PIN N18 IOSTANDARD LVCMOS33} [get_ports sd_cs_n]   ;# SD_DQ3 = CS
 set_property src_info {type:XDC file:4 line:3 export:INPUT save:INPUT read:READ} [current_design]

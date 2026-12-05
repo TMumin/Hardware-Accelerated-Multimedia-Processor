@@ -1,4 +1,4 @@
-19:18:07 **** Incremental Build of configuration Debug for project processor ****
+18:51:19 **** Incremental Build of configuration Debug for project processor ****
 make all 
 'Building file: ../src/lw_usb/MAX3421E.c'
 'Invoking: MicroBlaze gcc compiler'
@@ -79,5 +79,5 @@ mb-size processor.elf  |tee "processor.elf.size"
 'Finished building: processor.elf.size'
 ' '
 
-19:18:14 Build Finished (took 7s.72ms)
+18:51:24 Build Finished (took 5s.415ms)
 

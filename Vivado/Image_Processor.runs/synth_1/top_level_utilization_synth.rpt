@@ -1,7 +1,7 @@
 Copyright 1986-2022 Xilinx, Inc. All Rights Reserved.
 -------------------------------------------------------------------------------------------------------------
 | Tool Version : Vivado v.2022.2 (win64) Build 3671981 Fri Oct 14 05:00:03 MDT 2022
-| Date         : Tue Dec  1 19:00:27 2026
+| Date         : Fri Dec  4 18:43:33 2026
 | Host         : Taiseer-Laptop running 64-bit major release  (build 9200)
 | Command      : report_utilization -file top_level_utilization_synth.rpt -pb top_level_utilization_synth.pb
 | Design       : top_level
@@ -31,16 +31,16 @@ Table of Contents
 +----------------------------+-------+-------+------------+-----------+-------+
 |          Site Type         |  Used | Fixed | Prohibited | Available | Util% |
 +----------------------------+-------+-------+------------+-----------+-------+
-| Slice LUTs*                | 18682 |     0 |          0 |     32600 | 57.31 |
-|   LUT as Logic             | 16553 |     0 |          0 |     32600 | 50.78 |
-|   LUT as Memory            |  2129 |     0 |          0 |      9600 | 22.18 |
-|     LUT as Distributed RAM |  1180 |     0 |            |           |       |
+| Slice LUTs*                | 19173 |     0 |          0 |     32600 | 58.81 |
+|   LUT as Logic             | 16884 |     0 |          0 |     32600 | 51.79 |
+|   LUT as Memory            |  2289 |     0 |          0 |      9600 | 23.84 |
+|     LUT as Distributed RAM |  1340 |     0 |            |           |       |
 |     LUT as Shift Register  |   949 |     0 |            |           |       |
-| Slice Registers            | 14741 |     3 |          0 |     65200 | 22.61 |
-|   Register as Flip Flop    | 14728 |     3 |          0 |     65200 | 22.59 |
+| Slice Registers            | 15050 |     3 |          0 |     65200 | 23.08 |
+|   Register as Flip Flop    | 15037 |     3 |          0 |     65200 | 23.06 |
 |   Register as Latch        |     0 |     0 |          0 |     65200 |  0.00 |
 |   Register as AND/OR       |    13 |     0 |          0 |     65200 |  0.02 |
-| F7 Muxes                   |   227 |     0 |          0 |     16300 |  1.39 |
+| F7 Muxes                   |   251 |     0 |          0 |     16300 |  1.54 |
 | F8 Muxes                   |     4 |     0 |          0 |      8150 |  0.05 |
 +----------------------------+-------+-------+------------+-----------+-------+
 * Warning! The Final LUT count, after physical optimizations and full implementation, is typically lower. Run opt_design after synthesis, if not already completed, for a more realistic count.
@@ -61,8 +61,8 @@ Warning! LUT value is adjusted to account for LUT combining.
 | 0     |          Yes |           - |            - |
 | 82    |          Yes |           - |          Set |
 | 62    |          Yes |           - |        Reset |
-| 551   |          Yes |         Set |            - |
-| 14033 |          Yes |       Reset |            - |
+| 563   |          Yes |         Set |            - |
+| 14330 |          Yes |       Reset |            - |
 +-------+--------------+-------------+--------------+
 
 
@@ -72,11 +72,11 @@ Warning! LUT value is adjusted to account for LUT combining.
 +-------------------+------+-------+------------+-----------+-------+
 |     Site Type     | Used | Fixed | Prohibited | Available | Util% |
 +-------------------+------+-------+------------+-----------+-------+
-| Block RAM Tile    |    7 |     0 |          0 |        75 |  9.33 |
+| Block RAM Tile    |  7.5 |     0 |          0 |        75 | 10.00 |
 |   RAMB36/FIFO*    |    4 |     0 |          0 |        75 |  5.33 |
 |     RAMB36E1 only |    4 |       |            |           |       |
-|   RAMB18          |    6 |     0 |          0 |       150 |  4.00 |
-|     RAMB18E1 only |    6 |       |            |           |       |
+|   RAMB18          |    7 |     0 |          0 |       150 |  4.67 |
+|     RAMB18E1 only |    7 |       |            |           |       |
 +-------------------+------+-------+------------+-----------+-------+
 * Note: Each Block RAM Tile only has one FIFO logic available and therefore can accommodate only one FIFO36E1 or one FIFO18E1. However, if a FIFO18E1 occupies a Block RAM Tile, that tile can still accommodate a RAMB18E1
 
@@ -98,7 +98,7 @@ Warning! LUT value is adjusted to account for LUT combining.
 +-----------------------------+------+-------+------------+-----------+--------+
 |          Site Type          | Used | Fixed | Prohibited | Available |  Util% |
 +-----------------------------+------+-------+------------+-----------+--------+
-| Bonded IOB                  |   62 |     0 |          0 |       210 |  29.52 |
+| Bonded IOB                  |   76 |     0 |          0 |       210 |  36.19 |
 | Bonded IPADs                |    2 |     0 |          0 |         2 | 100.00 |
 | PHY_CONTROL                 |    1 |     0 |          0 |         5 |  20.00 |
 | PHASER_REF                  |    1 |     0 |          0 |         5 |  20.00 |
@@ -114,9 +114,9 @@ Warning! LUT value is adjusted to account for LUT combining.
 |   IDELAYE2 only             |   16 |     0 |            |           |        |
 | ILOGIC                      |   16 |     0 |          0 |       210 |   7.62 |
 |   ISERDES                   |   16 |       |          0 |       210 |        |
-| OLOGIC                      |   46 |     0 |          0 |       210 |  21.90 |
+| OLOGIC                      |   47 |     0 |          0 |       210 |  22.38 |
 |   OSERDES                   |   41 |       |          0 |       210 |        |
-|   ODDR                      |    5 |       |            |           |        |
+|   ODDR                      |    6 |       |            |           |        |
 +-----------------------------+------+-------+------------+-----------+--------+
 
 
@@ -126,7 +126,7 @@ Warning! LUT value is adjusted to account for LUT combining.
 +------------+------+-------+------------+-----------+-------+
 |  Site Type | Used | Fixed | Prohibited | Available | Util% |
 +------------+------+-------+------------+-----------+-------+
-| BUFGCTRL   |    9 |     0 |          0 |        32 | 28.13 |
+| BUFGCTRL   |   10 |     0 |          0 |        32 | 31.25 |
 | BUFIO      |    0 |     0 |          0 |        20 |  0.00 |
 | MMCME2_ADV |    1 |     0 |          0 |         5 | 20.00 |
 | PLLE2_ADV  |    1 |     0 |          0 |         5 | 20.00 |
@@ -159,36 +159,36 @@ Warning! LUT value is adjusted to account for LUT combining.
 +--------------------------+-------+---------------------+
 |         Ref Name         |  Used | Functional Category |
 +--------------------------+-------+---------------------+
-| FDRE                     | 14033 |        Flop & Latch |
-| LUT6                     |  6346 |                 LUT |
-| LUT5                     |  4373 |                 LUT |
-| LUT3                     |  4035 |                 LUT |
-| LUT4                     |  3143 |                 LUT |
-| LUT2                     |  1624 |                 LUT |
-| CARRY4                   |   871 |          CarryLogic |
+| FDRE                     | 14330 |        Flop & Latch |
+| LUT6                     |  6429 |                 LUT |
+| LUT5                     |  4456 |                 LUT |
+| LUT3                     |  4112 |                 LUT |
+| LUT4                     |  3197 |                 LUT |
+| LUT2                     |  1718 |                 LUT |
+| CARRY4                   |   898 |          CarryLogic |
+| RAMD64E                  |   820 |  Distributed Memory |
 | RAMD32                   |   740 |  Distributed Memory |
-| RAMD64E                  |   660 |  Distributed Memory |
-| LUT1                     |   587 |                 LUT |
+| LUT1                     |   632 |                 LUT |
 | SRLC32E                  |   567 |  Distributed Memory |
-| FDSE                     |   551 |        Flop & Latch |
+| FDSE                     |   563 |        Flop & Latch |
 | SRL16E                   |   334 |  Distributed Memory |
-| MUXF7                    |   227 |               MuxFx |
+| MUXF7                    |   251 |               MuxFx |
 | RAMS32                   |   220 |  Distributed Memory |
 | FDPE                     |    82 |        Flop & Latch |
 | FDCE                     |    62 |        Flop & Latch |
 | SRLC16E                  |    48 |  Distributed Memory |
 | OSERDESE2                |    41 |                  IO |
-| OBUF                     |    30 |                  IO |
-| OBUFT                    |    18 |                  IO |
+| OBUF                     |    32 |                  IO |
+| OBUFT                    |    19 |                  IO |
+| IBUF                     |    19 |                  IO |
 | ISERDESE2                |    16 |                  IO |
 | IDELAYE2                 |    16 |                  IO |
 | IBUF_INTERMDISABLE       |    16 |                  IO |
 | AND2B1L                  |    11 |              Others |
-| IBUF                     |     8 |                  IO |
-| BUFG                     |     8 |               Clock |
+| BUFG                     |     9 |               Clock |
+| RAMB18E1                 |     7 |        Block Memory |
 | DSP48E1                  |     7 |    Block Arithmetic |
-| RAMB18E1                 |     6 |        Block Memory |
-| ODDR                     |     5 |                  IO |
+| ODDR                     |     6 |                  IO |
 | RAMB36E1                 |     4 |        Block Memory |
 | PHASER_OUT_PHY           |     4 |                  IO |
 | OUT_FIFO                 |     4 |                  IO |
